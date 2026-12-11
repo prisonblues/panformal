@@ -1,0 +1,60 @@
+name: pages
+
+# Publishes the machine-readable files behind panformal's permanent identifiers
+# (https://w3id.org/panformal/, DECISIONS D28) to GitHub Pages, where they are served
+# with their proper content types. Every file is copied from the repository at build
+# time, so nothing is kept twice. w3id.org redirects RDF and JSON clients here, and
+# people to the rendered documentation on GitHub.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/profile/**"
+      - "src/panformal/model/schema.json"
+      - "src/panformal/vocab.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          version=$(sed -n 's/^PROFILE_VERSION = "\(.*\)"$/\1/p' src/panformal/vocab.py)
+          test -n "$version"
+          mkdir -p "_site/ns/profile/$version"
+          cp docs/profile/profile.ttl _site/ns/profile.ttl
+          cp docs/profile/profile.ttl "_site/ns/profile/$version/profile.ttl"
+          cp src/panformal/model/schema.json "_site/ns/profile/$version/panformal.schema.json"
+          touch _site/.nojekyll
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>panformal</title>
+          <meta http-equiv="refresh" content="0; url=https://github.com/prisonblues/panformal">
+          <p><a href="https://github.com/prisonblues/panformal">panformal on GitHub</a></p>
+          EOF
+          find _site -type f | sort
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
