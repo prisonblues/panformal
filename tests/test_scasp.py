@@ -21,7 +21,7 @@ from panformal.formats import scasp
 SOLVER = os.environ.get("PANFORMAL_SCASP") or shutil.which("scasp")
 needs_solver = pytest.mark.skipif(
     SOLVER is None,
-    reason="s(CASP) is missing: set PANFORMAL_SCASP, or put `scasp` (built from the "
+    reason="[needs:scasp] s(CASP) is missing: set PANFORMAL_SCASP, or put `scasp` (built from the "
     "SWI-Prolog scasp pack) on PATH",
 )
 

@@ -22,7 +22,7 @@ from panformal.formats import catala
 CHECKER = os.environ.get("PANFORMAL_CATALA") or shutil.which("catala")
 needs_catala = pytest.mark.skipif(
     CHECKER is None,
-    reason="Catala is missing: set PANFORMAL_CATALA, or put `catala` 1.3.2 on PATH",
+    reason="[needs:catala] Catala is missing: set PANFORMAL_CATALA, or put `catala` 1.3.2 on PATH",
 )
 
 SOURCE = "http://example.org/act"

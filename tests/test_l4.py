@@ -22,8 +22,8 @@ from panformal.formats import l4
 CHECKER = os.environ.get("PANFORMAL_L4") or shutil.which("l4")
 needs_checker = pytest.mark.skipif(
     CHECKER is None,
-    reason="L4's checker is missing: set PANFORMAL_L4, or put `l4` from a legalese/l4-ide "
-    "release on PATH",
+    reason="[needs:l4] L4's checker is missing: set PANFORMAL_L4, or put `l4` from a "
+    "legalese/l4-ide release on PATH",
 )
 
 SOURCE = "http://example.org/act"

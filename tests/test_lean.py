@@ -229,7 +229,7 @@ def test_judgements_are_inputs_never_values():
 def _lake() -> str:
     lake = shutil.which("lake")
     if lake is None:
-        pytest.skip("lake is not on PATH; see lean/README.md to install Lean")
+        pytest.skip("[needs:lean] lake is not on PATH; see lean/README.md to install Lean")
     return lake
 
 

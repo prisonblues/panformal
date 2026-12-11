@@ -32,9 +32,10 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: uv sync --locked
-      - run: uv run pytest -q -k lean
+      # The whole suite: every test that needs lean must run, whatever its name.
+      - run: uv run pytest -q
         env:
-          PANFORMAL_NO_SKIP: "1"
+          PANFORMAL_NO_SKIP: lean
 
   l4:
     # Check every fixture's L4 output with L4's own checker, from a pinned release.
@@ -54,9 +55,10 @@ jobs:
           chmod +x "$RUNNER_TEMP/l4/extension/bin/linux-x64/"*
           echo "PANFORMAL_L4=$RUNNER_TEMP/l4/extension/bin/linux-x64/l4" >> "$GITHUB_ENV"
       - run: uv sync --locked
-      - run: uv run pytest -q -k l4
+      # The whole suite: every test that needs l4 must run, whatever its name.
+      - run: uv run pytest -q
         env:
-          PANFORMAL_NO_SKIP: "1"
+          PANFORMAL_NO_SKIP: l4
 
   catala:
     # Typecheck and run every fixture's Catala output with the pinned compiler. Catala
@@ -72,14 +74,16 @@ jobs:
       - run: opam install -y catala.1.3.2
       - run: echo "PANFORMAL_CATALA=$(opam exec -- which catala)" >> "$GITHUB_ENV"
       - run: uv sync --locked
-      - run: uv run pytest -q -k catala
+      # The whole suite: every test that needs catala must run, whatever its name.
+      - run: uv run pytest -q
         env:
-          PANFORMAL_NO_SKIP: "1"
+          PANFORMAL_NO_SKIP: catala
 
   scasp:
     # Load and query every fixture's s(CASP) output. The solver is built from the scasp
     # pack at a pinned commit (tag V2.0.2), which needs SWI-Prolog 10 from the PPA.
-    runs-on: ubuntu-latest
+    # The PPA has no build for ubuntu-latest (26.04) yet, so this job pins 24.04.
+    runs-on: ubuntu-24.04
     env:
       SCASP_COMMIT: 962548162fbe4598ea5745fc728c5d8b207afd83
     steps:
@@ -98,6 +102,7 @@ jobs:
           make -C "$RUNNER_TEMP/sCASP" scasp
           echo "PANFORMAL_SCASP=$RUNNER_TEMP/sCASP/scasp" >> "$GITHUB_ENV"
       - run: uv sync --locked
-      - run: uv run pytest -q -k scasp
+      # The whole suite: every test that needs scasp must run, whatever its name.
+      - run: uv run pytest -q
         env:
-          PANFORMAL_NO_SKIP: "1"
+          PANFORMAL_NO_SKIP: scasp
