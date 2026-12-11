@@ -1,0 +1,253 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2022/2554 (Digital Operational Resilience Act),
+-- http://data.europa.eu/eli/reg/2022/2554/oj, 2022-12-27, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/dora-art19-1/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2022/2554/oj", "title": "Regulation (EU) 2022/2554 (Digital Operational Resilience Act)", "version_date": "2022-12-27", "language": "en"}, "roles": [{"key": "financial_entity", "label": "financial entity", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 2(2)", "quote": "entities referred to in paragraph 1, points (a) to (t), shall collectively be referred to as \u2018financial entities\u2019"}}, {"key": "credit_institution", "label": "credit institution", "sub_class_of": "financial_entity", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 3, point (31)", "quote": "\u2018credit institution\u2019 means a credit institution as defined in Article 4(1), point (1), of Regulation (EU) No 575/2013"}}, {"key": "significant_credit_institution", "label": "credit institution classified as significant", "sub_class_of": "credit_institution", "source": {"system_source": "http://data.europa.eu/eli/reg/2013/1024/oj", "ref_id": "Article 6(4)", "quote": "a credit institution or financial holding company or mixed financial holding company shall not be considered less significant, unless justified by particular circumstances to be specified in the methodology, if any of the following conditions is met"}}, {"key": "member_state", "label": "Member State"}, {"key": "competent_authority", "label": "relevant competent authority as referred to in Article 46", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 46", "quote": "compliance with this Regulation shall be ensured by the following competent authorities"}}, {"key": "national_competent_authority", "label": "national competent authority designated in accordance with Article 4 of Directive 2013/36/EU", "sub_class_of": "competent_authority", "source": {"system_source": "http://data.europa.eu/eli/dir/2013/36/oj", "ref_id": "Article 4(1)", "quote": "Member States shall designate competent authorities that carry out the functions and duties provided for in this Directive and in Regulation (EU) No 575/2013"}}, {"key": "ecb", "label": "ECB", "sub_class_of": "competent_authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 46, point (a)", "quote": "for credit institutions classified as significant in accordance with Article 6(4) of Regulation (EU) No 1024/2013, the ECB in accordance with the powers and tasks conferred by that Regulation"}}], "terms": [{"key": "credit_institution", "label": "credit institution", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2013/575/oj", "ref_id": "Article 4(1), point (1)", "quote": "\u2027credit institution\u2027 means an undertaking the business of which is to take deposits or other repayable funds from the public and to grant credits for its own account"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 3, point (31)", "quote": "\u2018credit institution\u2019 means a credit institution as defined in Article 4(1), point (1), of Regulation (EU) No 575/2013"}}, {"key": "financial_entities", "label": "financial entities", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 2(2)", "quote": "entities referred to in paragraph 1, points (a) to (t), shall collectively be referred to as \u2018financial entities\u2019"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "Financial entities shall report major ICT-related incidents"}}, {"key": "major_ict_related_incident", "label": "major ICT-related incident", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 3, point (10)", "quote": "\u2018major ICT-related incident\u2019 means an ICT-related incident that has a high adverse impact on the network and information systems that support critical or important functions of the financial entity"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "report major ICT-related incidents", "prefix": "entities shall "}}]}
+
+§ `Parties`
+
+-- financial entity is defined in Article 2(2): “entities referred to in paragraph 1,
+-- points (a) to (t), shall collectively be referred to as ‘financial entities’”
+-- credit institution is defined in Article 3, point (31): “‘credit institution’ means a
+-- credit institution as defined in Article 4(1), point (1), of Regulation (EU) No
+-- 575/2013”
+-- credit institution classified as significant is defined in Article 6(4) of
+-- http://data.europa.eu/eli/reg/2013/1024/oj: “a credit institution or financial
+-- holding company or mixed financial holding company shall not be considered less
+-- significant, unless justified by particular circumstances to be specified in the
+-- methodology, if any of the following conditions is met”
+-- relevant competent authority as referred to in Article 46 is defined in Article 46:
+-- “compliance with this Regulation shall be ensured by the following competent
+-- authorities”
+-- national competent authority designated in accordance with Article 4 of Directive
+-- 2013/36/EU is defined in Article 4(1) of http://data.europa.eu/eli/dir/2013/36/oj:
+-- “Member States shall designate competent authorities that carry out the functions and
+-- duties provided for in this Directive and in Regulation (EU) No 575/2013”
+-- ECB is defined in Article 46, point (a): “for credit institutions classified as
+-- significant in accordance with Article 6(4) of Regulation (EU) No 1024/2013, the ECB
+-- in accordance with the powers and tasks conferred by that Regulation”
+DECLARE Party IS ONE OF
+    `financial entity`  -- id: financial_entity
+    `credit institution`  -- id: credit_institution
+    `credit institution classified as significant`  -- id: significant_credit_institution
+    `Member State`  -- id: member_state
+    `relevant competent authority as referred to in Article 46`  -- id: competent_authority
+    `national competent authority designated in accordance with Article 4 of Directive 2013/36/EU`  -- id: national_competent_authority
+    `ECB`  -- id: ecb
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `credit institution` THEN JUST `financial entity`
+    WHEN `credit institution classified as significant` THEN JUST `credit institution`
+    WHEN `national competent authority designated in accordance with Article 4 of Directive 2013/36/EU` THEN JUST `relevant competent authority as referred to in Article 46`
+    WHEN `ECB` THEN JUST `relevant competent authority as referred to in Article 46`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “credit institution” (id credit_institution)
+  -- defined in Article 4(1), point (1) of http://data.europa.eu/eli/reg/2013/575/oj:
+  -- “‧credit institution‧ means an undertaking the business of which is to take
+  -- deposits or other repayable funds from the public and to grant credits for its own
+  -- account”
+  -- used in Article 3, point (31): “‘credit institution’ means a credit institution as
+  -- defined in Article 4(1), point (1), of Regulation (EU) No 575/2013”
+-- “financial entities” (id financial_entities)
+  -- defined in Article 2(2): “entities referred to in paragraph 1, points (a) to (t),
+  -- shall collectively be referred to as ‘financial entities’”
+  -- used in Article 19(1): “Financial entities shall report major ICT-related
+  -- incidents”
+-- “major ICT-related incident” (id major_ict_related_incident)
+  -- defined in Article 3, point (10): “‘major ICT-related incident’ means an
+  -- ICT-related incident that has a high adverse impact on the network and information
+  -- systems that support critical or important functions of the financial entity”
+  -- used in Article 19(1): “report major ICT-related incidents”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `report to the relevant competent authority as referred to in Article 46: major ICT-related incidents`
+    `designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in Article 19`
+    `report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU: major ICT-related incidents`
+    `transmit that report to the ECB: the report of a major ICT-related incident made by a credit institution classified as significant`
+
+§ `Inputs`
+
+-- Article 19(1): “ICT-related incidents”
+@desc fact: a supplied fact decides it
+ASSUME `an ICT-related incident has occurred at the financial entity` IS A BOOLEAN
+
+-- Article 19(1): “major ICT-related incidents”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the financial entity` IS A BOOLEAN
+
+-- Article 19(1): “in accordance with paragraph 4 of this Article”
+@desc reference: decided by http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4
+ASSUME `the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report` IS A BOOLEAN
+
+-- Article 19(1): “Where a financial entity is subject to supervision by more than one
+-- national competent authority referred to in Article 46”
+@desc fact: a supplied fact decides it
+ASSUME `a financial entity is subject to supervision by more than one national competent authority referred to in Article 46` IS A BOOLEAN
+
+-- Article 19(1): “ICT-related incidents”
+@desc fact: a supplied fact decides it
+ASSUME `an ICT-related incident has occurred at the credit institution` IS A BOOLEAN
+
+-- Article 19(1): “major ICT-related incidents”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution` IS A BOOLEAN
+
+-- Article 19(1): “the relevant national competent authority designated in accordance
+-- with Article 4 of Directive 2013/36/EU, which shall immediately transmit that report”
+@desc fact: a supplied fact decides it
+ASSUME `a credit institution classified as significant has reported a major ICT-related incident to the national competent authority under the third subparagraph` IS A BOOLEAN
+
+-- Article 19(1): “which shall immediately transmit that report to the ECB”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art19-1-third-ecb is done immediately` IS A BOOLEAN
+
+§ `art19-1-first`
+
+-- panformal-model: {"key": "art19-1-first", "modality": "obligation", "bearer": "financial_entity", "auxiliary_party": "competent_authority", "action": {"text": "report to the relevant competent authority as referred to in Article 46", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "shall report major ICT-related incidents to the relevant competent authority as referred to in Article 46"}}, "object": {"text": "major ICT-related incidents", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "entities shall report "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "an ICT-related incident has occurred at the financial entity", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "ICT-related incidents", "prefix": "entities shall report major "}}, {"op": "atom", "kind": "judgement", "rel": "the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the financial entity", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "entities shall report "}}]}, "requirements": {"op": "atom", "kind": "holds", "rel": "the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report", "target": "http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "in accordance with paragraph 4 of this Article"}}, "times": [{"kind": "deadline", "paraphrase": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)", "duration": null, "comment": "The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.", "comparator": "<=", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(4)", "quote": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), first subparagraph", "quote": "Financial entities shall report major ICT-related incidents to the relevant competent authority as referred to in Article 46 in accordance with paragraph 4 of this Article."}}
+-- Article 19(1), first subparagraph: “Financial entities shall report major ICT-related
+-- incidents to the relevant competent authority as referred to in Article 46 in
+-- accordance with paragraph 4 of this Article.”
+-- Owed to `relevant competent authority as referred to in Article 46`. L4 rules have no
+-- counterparty.
+-- Object: “major ICT-related incidents”.
+-- Object from Article 19(1): “major ICT-related incidents”
+-- Action from Article 19(1): “shall report major ICT-related incidents to the relevant
+-- competent authority as referred to in Article 46”
+-- Timing (deadline): “within the time limits to be laid down in accordance with Article
+-- 20, first paragraph, point (a), point (ii)”; no bound: The text states no number. The
+-- time limits are to be laid down in an act adopted under Article 20, not in this
+-- Regulation; counted under eu-1182-71; from Article 19(4): “within the time limits to
+-- be laid down in accordance with Article 20, first paragraph, point (a), point (ii)”;
+-- carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art19-1-first applies` IF
+        (NOT `art19-1-third applies`)
+    AND `an ICT-related incident has occurred at the financial entity`
+    AND `the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the financial entity`
+
+@ref Article 19(1), first subparagraph
+GIVETH A DEONTIC Party Action
+`art19-1-first` MEANS
+    IF `art19-1-third applies`
+    THEN FULFILLED
+    ELSE IF `art19-1-first applies`
+         THEN PARTY `financial entity`
+              MUST `report to the relevant competent authority as referred to in Article 46: major ICT-related incidents`
+              PROVIDED `the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report`
+         ELSE REFUSE "art19-1-first: its conditions are an open list, so when they fail it says nothing"
+
+§ `art19-1-second`
+
+-- panformal-model: {"key": "art19-1-second", "modality": "obligation", "bearer": "member_state", "action": {"text": "designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in Article 19", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "Member States shall designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in this Article"}}, "if": {"op": "atom", "kind": "fact", "rel": "a financial entity is subject to supervision by more than one national competent authority referred to in Article 46", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "Where a financial entity is subject to supervision by more than one national competent authority referred to in Article 46"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), second subparagraph", "quote": "Where a financial entity is subject to supervision by more than one national competent authority referred to in Article 46, Member States shall designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in this Article."}}
+-- Article 19(1), second subparagraph: “Where a financial entity is subject to
+-- supervision by more than one national competent authority referred to in Article 46,
+-- Member States shall designate a single competent authority as the relevant competent
+-- authority responsible for carrying out the functions and duties provided for in this
+-- Article.”
+-- Action from Article 19(1): “Member States shall designate a single competent
+-- authority as the relevant competent authority responsible for carrying out the
+-- functions and duties provided for in this Article”
+
+GIVETH A BOOLEAN
+DECIDE `art19-1-second applies` IF
+    `a financial entity is subject to supervision by more than one national competent authority referred to in Article 46`
+
+@ref Article 19(1), second subparagraph
+GIVETH A DEONTIC Party Action
+`art19-1-second` MEANS
+    IF `art19-1-second applies`
+    THEN PARTY `Member State`
+         MUST `designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in Article 19`
+    ELSE REFUSE "art19-1-second: its conditions are an open list, so when they fail it says nothing"
+
+§ `art19-1-third`
+
+-- panformal-model: {"key": "art19-1-third", "question": "Does the third subparagraph displace the first for credit institutions classified as significant, so that they report to the national competent authority instead of to the ECB?", "alternatives": [{"primary": true, "answer": "yes: they report to the national competent authority, which transmits the report to the ECB", "statement": {"key": "art19-1-third.r1", "modality": "obligation", "bearer": "significant_credit_institution", "auxiliary_party": "national_competent_authority", "action": {"text": "report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "shall report major ICT-related incidents to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU"}}, "object": {"text": "major ICT-related incidents", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "1024/2013, shall report "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "an ICT-related incident has occurred at the credit institution", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "ICT-related incidents", "prefix": "1024/2013, shall report major "}}, {"op": "atom", "kind": "judgement", "rel": "the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "1024/2013, shall report "}}]}, "requirements": {"op": "atom", "kind": "holds", "rel": "the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report", "target": "http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "in accordance with paragraph 4 of this Article"}}, "times": [{"kind": "deadline", "paraphrase": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)", "duration": null, "comment": "The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.", "comparator": "<=", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(4)", "quote": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)"}}], "relations": [{"type": "override", "target": "art19-1-first", "inferred": true, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "Credit institutions classified as significant, in accordance with Article 6(4) of Regulation (EU) No 1024/2013, shall report major ICT-related incidents to the relevant national competent authority"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), third subparagraph", "quote": "Credit institutions classified as significant, in accordance with Article 6(4) of Regulation (EU) No 1024/2013, shall report major ICT-related incidents to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU"}}}, {"primary": false, "answer": "no: both duties apply, so they report to the national competent authority and also to the ECB as their competent authority under Article 46", "statement": {"key": "art19-1-third.r2", "modality": "obligation", "bearer": "significant_credit_institution", "auxiliary_party": "national_competent_authority", "action": {"text": "report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "shall report major ICT-related incidents to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU"}}, "object": {"text": "major ICT-related incidents", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "1024/2013, shall report "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "an ICT-related incident has occurred at the credit institution", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "ICT-related incidents", "prefix": "1024/2013, shall report major "}}, {"op": "atom", "kind": "judgement", "rel": "the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "major ICT-related incidents", "prefix": "1024/2013, shall report "}}]}, "requirements": {"op": "atom", "kind": "holds", "rel": "the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report", "target": "http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "in accordance with paragraph 4 of this Article"}}, "times": [{"kind": "deadline", "paraphrase": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)", "duration": null, "comment": "The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.", "comparator": "<=", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(4)", "quote": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), third subparagraph", "quote": "Credit institutions classified as significant, in accordance with Article 6(4) of Regulation (EU) No 1024/2013, shall report major ICT-related incidents to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU"}}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), third subparagraph", "quote": "Credit institutions classified as significant, in accordance with Article 6(4) of Regulation (EU) No 1024/2013, shall report major ICT-related incidents to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU"}}
+-- Article 19(1), third subparagraph: “Credit institutions classified as significant, in
+-- accordance with Article 6(4) of Regulation (EU) No 1024/2013, shall report major
+-- ICT-related incidents to the relevant national competent authority designated in
+-- accordance with Article 4 of Directive 2013/36/EU”
+-- Owed to `national competent authority designated in accordance with Article 4 of
+-- Directive 2013/36/EU`. L4 rules have no counterparty.
+-- Object: “major ICT-related incidents”.
+-- Object from Article 19(1): “major ICT-related incidents”
+-- Action from Article 19(1): “shall report major ICT-related incidents to the relevant
+-- national competent authority designated in accordance with Article 4 of Directive
+-- 2013/36/EU”
+-- The text is ambiguous. Only the primary reading is written here.
+-- Reading r1 (written): Does the third subparagraph displace the first for credit
+-- institutions classified as significant, so that they report to the national competent
+-- authority instead of to the ECB? yes: they report to the national competent
+-- authority, which transmits the report to the ECB
+-- Reading r2 (not carried): Does the third subparagraph displace the first for credit
+-- institutions classified as significant, so that they report to the national competent
+-- authority instead of to the ECB? no: both duties apply, so they report to the
+-- national competent authority and also to the ECB as their competent authority under
+-- Article 46
+-- Timing (deadline): “within the time limits to be laid down in accordance with Article
+-- 20, first paragraph, point (a), point (ii)”; no bound: The text states no number. The
+-- time limits are to be laid down in an act adopted under Article 20, not in this
+-- Regulation; counted under eu-1182-71; from Article 19(4): “within the time limits to
+-- be laid down in accordance with Article 20, first paragraph, point (a), point (ii)”;
+-- carried in this comment only.
+-- Overrides `art19-1-first` (inferred by the reading): `art19-1-first applies` is false
+-- whenever `art19-1-third applies` is true. From Article 19(1): “Credit institutions
+-- classified as significant, in accordance with Article 6(4) of Regulation (EU) No
+-- 1024/2013, shall report major ICT-related incidents to the relevant national
+-- competent authority”
+
+GIVETH A BOOLEAN
+DECIDE `art19-1-third applies` IF
+        `an ICT-related incident has occurred at the credit institution`
+    AND `the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution`
+
+@ref Article 19(1), third subparagraph
+GIVETH A DEONTIC Party Action
+`art19-1-third` MEANS
+    IF `art19-1-third applies`
+    THEN PARTY `credit institution classified as significant`
+         MUST `report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU: major ICT-related incidents`
+         PROVIDED `the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report`
+    ELSE REFUSE "art19-1-third: its conditions are an open list, so when they fail it says nothing"
+
+§ `art19-1-third-ecb`
+
+-- panformal-model: {"key": "art19-1-third-ecb", "modality": "obligation", "bearer": "national_competent_authority", "auxiliary_party": "ecb", "action": {"text": "transmit that report to the ECB", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "transmit that report to the ECB"}}, "object": {"text": "the report of a major ICT-related incident made by a credit institution classified as significant", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "that report"}}, "if": {"op": "atom", "kind": "fact", "rel": "a credit institution classified as significant has reported a major ICT-related incident to the national competent authority under the third subparagraph", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU, which shall immediately transmit that report"}}, "times": [{"kind": "standard", "paraphrase": "immediately", "duration": null, "comment": "A time standard: the text states no number, and whether a transmission was immediate is a judgement.", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1)", "quote": "which shall immediately transmit that report to the ECB"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2554/oj", "ref_id": "Article 19(1), third subparagraph", "quote": "the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU, which shall immediately transmit that report to the ECB."}}
+-- Article 19(1), third subparagraph: “the relevant national competent authority
+-- designated in accordance with Article 4 of Directive 2013/36/EU, which shall
+-- immediately transmit that report to the ECB.”
+-- Owed to `ECB`. L4 rules have no counterparty.
+-- Object: “the report of a major ICT-related incident made by a credit institution
+-- classified as significant”.
+-- Object from Article 19(1): “that report”
+-- Action from Article 19(1): “transmit that report to the ECB”
+-- Timing (standard): “immediately”; no bound: A time standard: the text states no
+-- number, and whether a transmission was immediate is a judgement; from Article 19(1):
+-- “which shall immediately transmit that report to the ECB”; carried as a judgement
+-- input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art19-1-third-ecb applies` IF
+    `a credit institution classified as significant has reported a major ICT-related incident to the national competent authority under the third subparagraph`
+
+@ref Article 19(1), third subparagraph
+GIVETH A DEONTIC Party Action
+`art19-1-third-ecb` MEANS
+    IF `art19-1-third-ecb applies`
+    THEN PARTY `national competent authority designated in accordance with Article 4 of Directive 2013/36/EU`
+         MUST `transmit that report to the ECB: the report of a major ICT-related incident made by a credit institution classified as significant`
+         PROVIDED `art19-1-third-ecb is done immediately`
+    ELSE REFUSE "art19-1-third-ecb: its conditions are an open list, so when they fail it says nothing"

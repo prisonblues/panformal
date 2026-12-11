@@ -1,0 +1,652 @@
+# Directive (EU) 2022/2555 (NIS 2 Directive)
+
+Source: http://data.europa.eu/eli/dir/2022/2555/oj, 2022-12-27, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Entity  # id: "entity"
+  # Defined in Article 6(38): "‘entity’ means a natural or legal person created and recognised as such under the national law of its place of establishment, which may, acting under its own name, exercise rights and be subject to obligations"
+  -- EssentialOrImportantEntity  # id: "essential_or_important_entity"
+  # Defined in Article 3(1) and (2)
+  -- TrustServiceProvider  # id: "trust_service_provider"
+  # Defined in Article 6(25): "‘trust service provider’ means a trust service provider as defined in Article\u00a03, point (19), of Regulation (EU) No\u00a0910/2014"
+  -- CsirtOrWhereApplicableCompetentAuthority  # id: "csirt_or_competent_authority"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Entity: Absent
+    -- EssentialOrImportantEntity: Present content Entity
+    -- TrustServiceProvider: Present content EssentialOrImportantEntity
+    -- CsirtOrWhereApplicableCompetentAuthority: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “incident” (id incident).
+# Defined in Article 6(6): "‘incident’ means an event compromising the availability, authenticity, integrity or confidentiality of stored, transmitted or processed data or of the services offered by, or accessible via, network and information systems"
+# Used in Article 23(3): "An incident"
+# Term “significant incident” (id significant_incident).
+# Defined in Article 23(3): "An incident shall be considered to be significant if:"
+# Used in Article 23(1): "(significant incident)"
+# Term “trust service provider” (id trust_service_provider).
+# Defined in Article 3(19) of http://data.europa.eu/eli/reg/2014/910/oj: "‘trust service provider’ means a natural or a legal person who provides one or more trust services either as a qualified or as a non-qualified trust service provider"
+# Used in Article 6(25): "‘trust service provider’ means a trust service provider as defined in Article\u00a03, point (19), of Regulation (EU) No\u00a0910/2014"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "there is an incident"
+  ## From Article 23(3): "An incident"
+  input there_is_an_incident content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the incident has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned"
+  ## From Article 23(3)(a): "it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned"
+  input the_incident_has_caused_or_is_capable_of content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the incident has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage"
+  ## From Article 23(3)(b): "it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage"
+  input the_incident_has_affected_or_is_capable content Answer
+  ## A reference: decided by `art23_3`, supplied here.
+  ## "the incident is a significant incident"
+  ## From Article 23(1): "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+  input the_incident_is_a_significant_incident content Answer
+  ## A fact: a supplied fact decides it.
+  ## "where applicable, the early warning indicates whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact"
+  ## From Article 23(4)(a): "where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact"
+  input where_applicable_the_early_warning content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art23-4-a is done without undue delay"
+  ## From Article 23(4)(a): "without undue delay"
+  input art23_4_a_is_done_without_undue_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "where applicable, the incident notification updates the information referred to in point (a)"
+  ## From Article 23(4)(b): "where applicable, shall update the information referred to in point (a)"
+  input where_applicable_the_incident content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the incident notification indicates an initial assessment of the significant incident, including its severity and impact"
+  ## From Article 23(4)(b): "indicate an initial assessment of the significant incident, including its severity and impact"
+  input the_incident_notification_indicates_an content Answer
+  ## A fact: a supplied fact decides it.
+  ## "where available, the incident notification indicates the indicators of compromise"
+  ## From Article 23(4)(b): "where available, the indicators of compromise"
+  input where_available_the_incident content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art23-4-b is done without undue delay"
+  ## From Article 23(4)(b): "without undue delay"
+  input art23_4_b_is_done_without_undue_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a CSIRT or, where applicable, the competent authority has requested an intermediate report"
+  ## From Article 23(4)(c): "upon the request of a CSIRT or, where applicable, the competent authority"
+  input a_csirt_or_where_applicable_the content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the final report includes a detailed description of the incident, including its severity and impact"
+  ## From Article 23(4)(d)(i): "a detailed description of the incident, including its severity and impact"
+  input the_final_report_includes_a_detailed content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the final report includes the type of threat or root cause that is likely to have triggered the incident"
+  ## From Article 23(4)(d)(ii): "the type of threat or root cause that is likely to have triggered the incident"
+  input the_final_report_includes_the_type_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the final report includes applied and ongoing mitigation measures"
+  ## From Article 23(4)(d)(iii): "applied and ongoing mitigation measures"
+  input the_final_report_includes_applied_and content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the final report includes where applicable, the cross-border impact of the incident"
+  ## From Article 23(4)(d)(iv): "where applicable, the cross-border impact of the incident"
+  input the_final_report_includes_where content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the incident is ongoing at the time of the submission of the final report referred to in point (d)"
+  ## From Article 23(4)(e): "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d)"
+  input the_incident_is_ongoing_at_the_time_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the significant incident has an impact on the provision of the provider's trust services"
+  ## From Article 23(4), second subparagraph: "with regard to significant incidents that have an impact on the provision of its trust services"
+  input the_significant_incident_has_an_impact content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art23-4-tsp is done without undue delay"
+  ## From Article 23(4), second subparagraph: "without undue delay"
+  input art23_4_tsp_is_done_without_undue_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the CSIRT or the competent authority has received the early warning referred to in paragraph 4, point (a)"
+  ## From Article 23(5): "receiving the early warning referred to in paragraph 4, point (a)"
+  input the_csirt_or_the_competent_authority_has content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art23-5-response is done without undue delay"
+  ## From Article 23(5): "without undue delay"
+  input art23_5_response_is_done_without_undue content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity has requested guidance or operational advice"
+  ## From Article 23(5): "upon request of the entity"
+  input the_entity_has_requested_guidance_or content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art23-5-guidance is done without undue delay"
+  ## From Article 23(5): "without undue delay"
+  input art23_5_guidance_is_done_without_undue content Answer
+  ## Whether "art23-3" holds.
+  output art23_3 content Answer
+  internal art23_3_conditions content Answer
+  ## Whether "art23-4-a" holds.
+  output art23_4_a content Answer
+  internal art23_4_a_conditions content Answer
+  ## Whether what was done meets what "art23-4-a" requires.
+  output art23_4_a_requirements content Answer
+  output art23_4_a_bearer content Party
+  output art23_4_a_counterparty content Party
+  ## Whether "art23-4-b" holds.
+  output art23_4_b content Answer
+  internal art23_4_b_conditions content Answer
+  ## Whether what was done meets what "art23-4-b" requires.
+  output art23_4_b_requirements content Answer
+  output art23_4_b_bearer content Party
+  output art23_4_b_counterparty content Party
+  ## Whether "art23-4-c" holds.
+  output art23_4_c content Answer
+  internal art23_4_c_conditions content Answer
+  output art23_4_c_bearer content Party
+  output art23_4_c_counterparty content Party
+  ## Whether "art23-4-d" holds.
+  output art23_4_d content Answer
+  internal art23_4_d_conditions content Answer
+  ## Whether what was done meets what "art23-4-d" requires.
+  output art23_4_d_requirements content Answer
+  output art23_4_d_bearer content Party
+  output art23_4_d_counterparty content Party
+  output art23_4_d_deadline content duration
+  ## Whether "art23-4-e-progress" holds.
+  output art23_4_e_progress content Answer
+  internal art23_4_e_progress_conditions content Answer
+  output art23_4_e_progress_bearer content Party
+  output art23_4_e_progress_counterparty content Party
+  ## Whether "art23-4-e-final" holds.
+  output art23_4_e_final content Answer
+  internal art23_4_e_final_conditions content Answer
+  internal art23_4_e_final_applies content Answer
+  ## Whether what was done meets what "art23-4-e-final" requires.
+  output art23_4_e_final_requirements content Answer
+  output art23_4_e_final_bearer content Party
+  output art23_4_e_final_counterparty content Party
+  output art23_4_e_final_deadline content duration
+  ## Whether "art23-4-tsp" holds.
+  output art23_4_tsp content Answer
+  internal art23_4_tsp_conditions content Answer
+  internal art23_4_tsp_applies content Answer
+  ## Whether what was done meets what "art23-4-tsp" requires.
+  output art23_4_tsp_requirements content Answer
+  output art23_4_tsp_bearer content Party
+  output art23_4_tsp_counterparty content Party
+  ## Whether "art23-5-response" holds.
+  output art23_5_response content Answer
+  internal art23_5_response_conditions content Answer
+  ## Whether what was done meets what "art23-5-response" requires.
+  output art23_5_response_requirements content Answer
+  output art23_5_response_bearer content Party
+  output art23_5_response_counterparty content Party
+  ## Whether "art23-5-guidance" holds.
+  output art23_5_guidance content Answer
+  internal art23_5_guidance_conditions content Answer
+  ## Whether what was done meets what "art23-5-guidance" requires.
+  output art23_5_guidance_requirements content Answer
+  output art23_5_guidance_bearer content Party
+  output art23_5_guidance_counterparty content Party
+```
+
+## Article 23(3) (art23-3)
+
+An incident shall be considered to be significant if:
+
+```catala
+# Constitutive rule: be considered to be a significant incident. `art23_3` says whether
+# it holds.
+# Action from Article 23(3): "shall be considered to be significant"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art23_3_conditions equals
+    all_of of [
+      there_is_an_incident;
+      (any_of of [
+        the_incident_has_caused_or_is_capable_of;
+        the_incident_has_affected_or_is_capable
+      ])
+    ]
+
+  label art23_3_open definition art23_3 equals Unknown
+
+  label art23_3_holds exception art23_3_open definition art23_3
+    under condition art23_3_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 23(4)(a) (art23-4-a)
+
+without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning, which, where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact;
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must submit
+# an early warning to the CSIRT or, where applicable, the competent authority.
+# `art23_4_a` says whether it holds.
+# As drafted: “Member States shall ensure that ... the entities concerned submit”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Object: “an early warning”.
+# Action from Article 23(4): "submit to the CSIRT or, where applicable, the competent authority"
+# Object from Article 23(4)(a): "an early warning"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in `art23_4_a_requirements`.
+# Timing from Article 23(4)(a): "without undue delay"
+# Timing (deadline): “in any event within 24 hours of becoming aware of the significant
+# incident”; bound <= 24 hours; runs from “becoming aware of the significant incident”;
+# counted under eu-1182-71; not a duration output, as Catala has no hours; carried in
+# this comment only.
+# Timing from Article 23(4)(a): "in any event within 24 hours of becoming aware of the significant incident"
+scope Reading:
+  definition art23_4_a_conditions equals the_incident_is_a_significant_incident
+
+  label art23_4_a_open definition art23_4_a equals Unknown
+
+  label art23_4_a_holds exception art23_4_a_open definition art23_4_a
+    under condition art23_4_a_conditions = Yes
+    consequence equals Yes
+
+  definition art23_4_a_requirements equals
+    all_of of [
+      where_applicable_the_early_warning;
+      art23_4_a_is_done_without_undue_delay
+    ]
+
+  definition art23_4_a_bearer equals EssentialOrImportantEntity
+  definition art23_4_a_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+```
+
+## Article 23(4)(b) (art23-4-b)
+
+without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification, which, where applicable, shall update the information referred to in point (a) and indicate an initial assessment of the significant incident, including its severity and impact, as well as, where available, the indicators of compromise;
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must submit
+# an incident notification to the CSIRT or, where applicable, the competent authority.
+# `art23_4_b` says whether it holds.
+# As drafted: “Member States shall ensure that ... the entities concerned submit”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Object: “an incident notification”.
+# Action from Article 23(4): "submit to the CSIRT or, where applicable, the competent authority"
+# Object from Article 23(4)(b): "an incident notification"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in `art23_4_b_requirements`.
+# Timing from Article 23(4)(b): "without undue delay"
+# Timing (deadline): “in any event within 72 hours of becoming aware of the significant
+# incident”; bound <= 72 hours; runs from “becoming aware of the significant incident”;
+# counted under eu-1182-71; not a duration output, as Catala has no hours; carried in
+# this comment only.
+# Timing from Article 23(4)(b): "in any event within 72 hours of becoming aware of the significant incident"
+scope Reading:
+  definition art23_4_b_conditions equals the_incident_is_a_significant_incident
+
+  label art23_4_b_open definition art23_4_b equals Unknown
+
+  label art23_4_b_holds exception art23_4_b_open definition art23_4_b
+    under condition art23_4_b_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art23_4_tsp`: No when an overrider surely applies.
+  label art23_4_b_overridden exception art23_4_b_holds definition art23_4_b
+    under condition art23_4_tsp_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art23_4_b_overridden exception art23_4_b_holds definition art23_4_b
+    under condition art23_4_tsp_applies = Unknown and art23_4_b_conditions = Yes
+    consequence equals Unknown
+
+  definition art23_4_b_requirements equals
+    all_of of [
+      (all_of of [
+        where_applicable_the_incident;
+        the_incident_notification_indicates_an;
+        where_available_the_incident
+      ]);
+      art23_4_b_is_done_without_undue_delay
+    ]
+
+  definition art23_4_b_bearer equals EssentialOrImportantEntity
+  definition art23_4_b_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+```
+
+## Article 23(4)(c) (art23-4-c)
+
+upon the request of a CSIRT or, where applicable, the competent authority, an intermediate report on relevant status updates;
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must submit
+# an intermediate report on relevant status updates to the CSIRT or, where applicable,
+# the competent authority. `art23_4_c` says whether it holds.
+# As drafted: “Member States shall ensure that ... the entities concerned submit”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Object: “an intermediate report on relevant status updates”.
+# Action from Article 23(4): "submit to the CSIRT or, where applicable, the competent authority"
+# Object from Article 23(4)(c): "an intermediate report on relevant status updates"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art23_4_c_conditions equals
+    all_of of [the_incident_is_a_significant_incident; a_csirt_or_where_applicable_the]
+
+  label art23_4_c_open definition art23_4_c equals Unknown
+
+  label art23_4_c_holds exception art23_4_c_open definition art23_4_c
+    under condition art23_4_c_conditions = Yes
+    consequence equals Yes
+
+  definition art23_4_c_bearer equals EssentialOrImportantEntity
+  definition art23_4_c_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+```
+
+## Article 23(4)(d) (art23-4-d)
+
+a final report not later than one month after the submission of the incident notification under point (b), including the following:
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must submit
+# a final report to the CSIRT or, where applicable, the competent authority. `art23_4_d`
+# says whether it holds.
+# As drafted: “Member States shall ensure that ... the entities concerned submit”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Object: “a final report”.
+# Action from Article 23(4): "submit to the CSIRT or, where applicable, the competent authority"
+# Object from Article 23(4)(d): "a final report"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “not later than one month after the submission of the incident
+# notification under point (b)”; bound <= 1 month; runs from “the submission of the
+# incident notification under point (b)”; counted under eu-1182-71; carried as
+# `art23_4_d_deadline`.
+# Timing from Article 23(4)(d): "not later than one month after the submission of the incident notification under point (b)"
+scope Reading:
+  definition art23_4_d_conditions equals the_incident_is_a_significant_incident
+
+  label art23_4_d_open definition art23_4_d equals Unknown
+
+  label art23_4_d_holds exception art23_4_d_open definition art23_4_d
+    under condition art23_4_d_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art23_4_e_final`: No when an overrider surely applies.
+  label art23_4_d_overridden exception art23_4_d_holds definition art23_4_d
+    under condition art23_4_e_final_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art23_4_d_overridden exception art23_4_d_holds definition art23_4_d
+    under condition art23_4_e_final_applies = Unknown and art23_4_d_conditions = Yes
+    consequence equals Unknown
+
+  definition art23_4_d_requirements equals
+    all_of of [
+      the_final_report_includes_a_detailed;
+      the_final_report_includes_the_type_of;
+      the_final_report_includes_applied_and;
+      the_final_report_includes_where
+    ]
+
+  definition art23_4_d_bearer equals EssentialOrImportantEntity
+  definition art23_4_d_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+
+  definition art23_4_d_deadline equals 1 month
+```
+
+## Article 23(4)(e) (art23-4-e-progress)
+
+in the event of an ongoing incident at the time of the submission of the final report referred to in point (d), Member States shall ensure that entities concerned provide a progress report at that time and a final report within one month of their handling of the incident.
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must
+# provide a progress report. `art23_4_e_progress` says whether it holds.
+# As drafted: “Member States shall ensure that entities concerned provide”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Action from Article 23(4)(e): "provide a progress report"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “at that time”; no bound: the report is due when the final report
+# under point (d) would be submitted; the point states no period of its own; runs from
+# “the time of the submission of the final report referred to in point (d)”; carried in
+# this comment only.
+# Timing from Article 23(4)(e): "a progress report at that time"
+scope Reading:
+  definition art23_4_e_progress_conditions equals
+    all_of of [
+      the_incident_is_a_significant_incident;
+      the_incident_is_ongoing_at_the_time_of
+    ]
+
+  label art23_4_e_progress_open definition art23_4_e_progress equals Unknown
+
+  label art23_4_e_progress_holds exception art23_4_e_progress_open definition art23_4_e_progress
+    under condition art23_4_e_progress_conditions = Yes
+    consequence equals Yes
+
+  definition art23_4_e_progress_bearer equals EssentialOrImportantEntity
+  definition art23_4_e_progress_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+```
+
+## Article 23(4)(e) (art23-4-e-final)
+
+in the event of an ongoing incident at the time of the submission of the final report referred to in point (d), Member States shall ensure that entities concerned provide a progress report at that time and a final report within one month of their handling of the incident.
+
+```catala
+# Obligation: the essential or important entity (EssentialOrImportantEntity) must
+# provide a final report. `art23_4_e_final` says whether it holds.
+# As drafted: “Member States shall ensure that entities concerned provide”.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Action from Article 23(4)(e): "a final report within one month of their handling of the incident"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “within one month of their handling of the incident”; bound <= 1
+# month; runs from “the end of the entity's handling of the incident”; counted under
+# eu-1182-71; carried as `art23_4_e_final_deadline`.
+# Timing from Article 23(4)(e): "within one month of their handling of the incident"
+# Overrides `art23_4_d` (inferred by the reading): an exception to `art23_4_d`, written
+# in its section.
+# Relation from Article 23(4)(e): "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d)"
+scope Reading:
+  definition art23_4_e_final_conditions equals
+    all_of of [
+      the_incident_is_a_significant_incident;
+      the_incident_is_ongoing_at_the_time_of
+    ]
+
+  label art23_4_e_final_open definition art23_4_e_final equals Unknown
+
+  label art23_4_e_final_holds exception art23_4_e_final_open definition art23_4_e_final
+    under condition art23_4_e_final_conditions = Yes
+    consequence equals Yes
+
+  definition art23_4_e_final_applies equals art23_4_e_final_conditions
+
+  definition art23_4_e_final_requirements equals
+    all_of of [
+      the_final_report_includes_a_detailed;
+      the_final_report_includes_the_type_of;
+      the_final_report_includes_applied_and;
+      the_final_report_includes_where
+    ]
+
+  definition art23_4_e_final_bearer equals EssentialOrImportantEntity
+  definition art23_4_e_final_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+
+  definition art23_4_e_final_deadline equals 1 month
+```
+
+## Article 23(4), second subparagraph (art23-4-tsp)
+
+By way of derogation from the first subparagraph, point (b), a trust service provider shall, with regard to significant incidents that have an impact on the provision of its trust services, notify the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware of the significant incident.
+
+```catala
+# Obligation: the trust service provider (TrustServiceProvider) must notify the CSIRT
+# or, where applicable, the competent authority. `art23_4_tsp` says whether it holds.
+# Owed to the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority).
+# Action from Article 23(4), second subparagraph: "notify the CSIRT or, where applicable, the competent authority"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art23_4_tsp_requirements`.
+# Timing from Article 23(4), second subparagraph: "without undue delay"
+# Timing (deadline): “in any event within 24 hours of becoming aware of the significant
+# incident”; bound <= 24 hours; runs from “becoming aware of the significant incident”;
+# counted under eu-1182-71; not a duration output, as Catala has no hours; carried in
+# this comment only.
+# Timing from Article 23(4), second subparagraph: "in any event within 24 hours of becoming aware of the significant incident"
+# Overrides `art23_4_b` (stated in the text): an exception to `art23_4_b`, written in
+# its section.
+# Relation from Article 23(4), second subparagraph: "By way of derogation from the first subparagraph, point (b)"
+scope Reading:
+  definition art23_4_tsp_conditions equals
+    all_of of [
+      the_incident_is_a_significant_incident;
+      the_significant_incident_has_an_impact
+    ]
+
+  label art23_4_tsp_open definition art23_4_tsp equals Unknown
+
+  label art23_4_tsp_holds exception art23_4_tsp_open definition art23_4_tsp
+    under condition art23_4_tsp_conditions = Yes
+    consequence equals Yes
+
+  definition art23_4_tsp_applies equals art23_4_tsp_conditions
+
+  definition art23_4_tsp_requirements equals
+    all_of of [
+      (all_of of [
+        where_applicable_the_incident;
+        the_incident_notification_indicates_an;
+        where_available_the_incident
+      ]);
+      art23_4_tsp_is_done_without_undue_delay
+    ]
+
+  definition art23_4_tsp_bearer equals TrustServiceProvider
+  definition art23_4_tsp_counterparty equals CsirtOrWhereApplicableCompetentAuthority
+```
+
+## Article 23(5) (art23-5-response)
+
+The CSIRT or the competent authority shall provide, without undue delay and where possible within 24 hours of receiving the early warning referred to in paragraph 4, point (a), a response to the notifying entity, including initial feedback on the significant incident and, upon request of the entity, guidance or operational advice on the implementation of possible mitigation measures.
+
+```catala
+# Obligation: the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority) must provide a response to the notifying
+# entity, including initial feedback on the significant incident. `art23_5_response`
+# says whether it holds.
+# Owed to the essential or important entity (EssentialOrImportantEntity).
+# Action from Article 23(5): "a response to the notifying entity, including initial feedback on the significant incident"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art23_5_response_requirements`.
+# Timing from Article 23(5): "without undue delay"
+# Timing (deadline): “within 24 hours of receiving the early warning referred to in
+# paragraph 4, point (a)”; bound <= 24 hours; runs from “receiving the early warning
+# referred to in paragraph 4, point (a)”; counted under eu-1182-71; qualified by “where
+# possible”; not a duration output, as Catala has no hours; carried in this comment
+# only.
+# Timing from Article 23(5): "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)"
+scope Reading:
+  definition art23_5_response_conditions equals the_csirt_or_the_competent_authority_has
+
+  label art23_5_response_open definition art23_5_response equals Unknown
+
+  label art23_5_response_holds exception art23_5_response_open definition art23_5_response
+    under condition art23_5_response_conditions = Yes
+    consequence equals Yes
+
+  definition art23_5_response_requirements equals art23_5_response_is_done_without_undue
+
+  definition art23_5_response_bearer equals CsirtOrWhereApplicableCompetentAuthority
+  definition art23_5_response_counterparty equals EssentialOrImportantEntity
+```
+
+## Article 23(5) (art23-5-guidance)
+
+The CSIRT or the competent authority shall provide, without undue delay and where possible within 24 hours of receiving the early warning referred to in paragraph 4, point (a), a response to the notifying entity, including initial feedback on the significant incident and, upon request of the entity, guidance or operational advice on the implementation of possible mitigation measures.
+
+```catala
+# Obligation: the CSIRT or, where applicable, competent authority
+# (CsirtOrWhereApplicableCompetentAuthority) must provide guidance or operational advice
+# on the implementation of possible mitigation measures. `art23_5_guidance` says whether
+# it holds.
+# Owed to the essential or important entity (EssentialOrImportantEntity).
+# Action from Article 23(5): "guidance or operational advice on the implementation of possible mitigation measures"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art23_5_guidance_requirements`.
+# Timing from Article 23(5): "without undue delay"
+# Timing (deadline): “within 24 hours of receiving the early warning referred to in
+# paragraph 4, point (a)”; bound <= 24 hours; runs from “receiving the early warning
+# referred to in paragraph 4, point (a)”; counted under eu-1182-71; qualified by “where
+# possible”; not a duration output, as Catala has no hours; carried in this comment
+# only.
+# Timing from Article 23(5): "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)"
+scope Reading:
+  definition art23_5_guidance_conditions equals
+    all_of of [
+      the_csirt_or_the_competent_authority_has;
+      the_entity_has_requested_guidance_or
+    ]
+
+  label art23_5_guidance_open definition art23_5_guidance equals Unknown
+
+  label art23_5_guidance_holds exception art23_5_guidance_open definition art23_5_guidance
+    under condition art23_5_guidance_conditions = Yes
+    consequence equals Yes
+
+  definition art23_5_guidance_requirements equals art23_5_guidance_is_done_without_undue
+
+  definition art23_5_guidance_bearer equals CsirtOrWhereApplicableCompetentAuthority
+  definition art23_5_guidance_counterparty equals EssentialOrImportantEntity
+```

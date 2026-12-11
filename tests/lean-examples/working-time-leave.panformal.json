@@ -1,0 +1,132 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/uksi/1998/1833",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "worker",
+      "label": "worker"
+    },
+    {
+      "key": "employer",
+      "label": "employer"
+    }
+  ],
+  "statements": [
+    {
+      "key": "reg13-1",
+      "description": "Four weeks a year (regulation 13(1)).",
+      "modality": "right",
+      "bearer": "worker",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "take four weeks' annual leave in each leave year"
+      },
+      "times": [
+        {
+          "kind": "recurring",
+          "paraphrase": "in each leave year",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "year"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/1998/1833"
+      }
+    },
+    {
+      "key": "reg13A-2",
+      "description": "On top of that, 1.6 weeks (regulation 13A(2)(e)).",
+      "modality": "right",
+      "bearer": "worker",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "take additional leave"
+      },
+      "object": {
+        "text": "1.6 weeks in each leave year"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the worker is entitled to leave under regulation 13",
+        "target": "reg13-1"
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "1.6 weeks",
+          "duration": {
+            "numeric_duration": 1.6,
+            "unit_type": "week"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/1998/1833"
+      }
+    },
+    {
+      "key": "reg13-9",
+      "description": "No pay in lieu of the regulation 13 leave while the job goes on (regulation 13(9)(b)).",
+      "modality": "prohibition",
+      "bearer": "employer",
+      "action": {
+        "text": "replace the worker's regulation 13 leave with a payment in lieu"
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the worker's employment is terminated"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/1998/1833"
+      }
+    },
+    {
+      "key": "reg14",
+      "description": "When the job ends part-way through the year, untaken leave is paid (regulation 14).",
+      "modality": "obligation",
+      "bearer": "employer",
+      "auxiliary_party": "worker",
+      "action": {
+        "text": "make a payment in lieu of leave the worker has not taken"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the worker's employment is terminated during the leave year"
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the worker has leave outstanding on the termination date"
+          }
+        ]
+      },
+      "closed": true,
+      "relations": [
+        {
+          "type": "override",
+          "target": "reg13-9",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/1998/1833"
+      }
+    }
+  ]
+}

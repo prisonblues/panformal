@@ -1,0 +1,1187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/gdpr-art12-3/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 12(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 12(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-controller"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-data_subject"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20provide%20information%20on%20action%20taken%20on%20a%20request%20under%20Articles%C2%A015%20to%C2%A022%20to%20the%20data%20subject%20without%20undue%20delay%20and%20in%20any%20event%20within%20one%20month%20of%20receipt%20of%20the%20request.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=a%20request%20under%20Articles%C2%A015%20to%C2%A022)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%20within%20one%20month%20of%20receipt%20of%20the%20request)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20provide%20information%20on%20action%20taken%20on%20a%20request%20under%20Articles%C2%A015%20to%C2%A022%20to%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art12-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=information%20on%20action%20taken%20on%20a%20request%20under%20Articles%C2%A015%20to%C2%A022)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-3-extend">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-3-extend" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=That%20period%20may%20be%20extended%20by%20two%20further%20months%20where%20necessary%2C%20taking%20into%20account%20the%20complexity%20and%20number%20of%20the%20requests.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-3-extend" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=where%20necessary%2C%20taking%20into%20account%20the%20complexity%20and%20number%20of%20the%20requests)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-3-extend" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=That%20period%20may%20be%20extended%20by%20two%20further%20months)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-3-extended">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=That%20period%20may%20be%20extended%20by%20two%20further%20months%20where%20necessary%2C%20taking%20into%20account%20the%20complexity%20and%20number%20of%20the%20requests.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=a%20request%20under%20Articles%C2%A015%20to%C2%A022)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=where%20necessary%2C%20taking%20into%20account%20the%20complexity%20and%20number%20of%20the%20requests)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=extended%20by%20two%20further%20months)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=two%20further%20months)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20provide%20information%20on%20action%20taken%20on%20a%20request%20under%20Articles%C2%A015%20to%C2%A022%20to%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=information%20on%20action%20taken%20on%20a%20request%20under%20Articles%C2%A015%20to%C2%A022)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art12-3-extended" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=That%20period%20may%20be%20extended)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-3-inform">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-3-inform" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20inform%20the%20data%20subject%20of%20any%20such%20extension%20within%20one%20month%20of%20receipt%20of%20the%20request%2C%20together%20with%20the%20reasons%20for%20the%20delay.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-3-inform" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=any%20such%20extension)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-3-inform" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=of%20any%20such%20extension%20within%20one%20month%20of%20receipt%20of%20the%20request)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art12-3-inform" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20inform%20the%20data%20subject%20of%20any%20such%20extension)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art12-3-inform" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=together%20with%20the%20reasons%20for%20the%20delay)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-3-electronic">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-3-electronic" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20data%20subject%20makes%20the%20request%20by%20electronic%20form%20means%2C%20the%20information%20shall%20be%20provided%20by%20electronic%20means%20where%20possible%2C%20unless%20otherwise%20requested%20by%20the%20data%20subject.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-3-electronic" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20data%20subject%20makes%20the%20request%20by%20electronic%20form%20means)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-3-electronic" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=where%20possible)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art12-3-electronic" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=unless%20otherwise%20requested%20by%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art12-3-electronic" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20information%20shall%20be%20provided%20by%20electronic%20means)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art12-4">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=If%20the%20controller%20does%20not%20take%20action%20on%20the%20request%20of%20the%20data%20subject%2C%20the%20controller%20shall%20inform%20the%20data%20subject%20without%20delay%20and%20at%20the%20latest%20within%20one%20month%20of%20receipt%20of%20the%20request%20of%20the%20reasons%20for%20not%20taking%20action%20and%20on%20the%20possibility%20of%20lodging%20a%20complaint%20with%20a%20supervisory%20authority%20and%20seeking%20a%20judicial%20remedy.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=the%20request%20of%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=If%20the%20controller%20does%20not%20take%20action%20on%20the%20request%20of%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=without%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=at%20the%20latest%20within%20one%20month%20of%20receipt%20of%20the%20request)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=the%20controller%20shall%20inform%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=the%20reasons%20for%20not%20taking%20action)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art12-4" sameAs="http://data.europa.eu/eli/reg/2016/679/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=the%20possibility%20of%20lodging%20a%20complaint%20with%20a%20supervisory%20authority%20and%20seeking%20a%20judicial%20remedy)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art12-3"/>
+          <lrml:toTarget keyref="#st-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art12-3"/>
+          <lrml:toTarget keyref="#at-c-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art12-3"/>
+          <lrml:toTarget keyref="#ti-0-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-art12-3"/>
+          <lrml:toTarget keyref="#ti-1-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-art12-3"/>
+          <lrml:toTarget keyref="#ac-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-6-art12-3"/>
+          <lrml:toTarget keyref="#ob-art12-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-3-extend">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art12-3-extend"/>
+          <lrml:toTarget keyref="#st-art12-3-extend"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art12-3-extend"/>
+          <lrml:toTarget keyref="#at-c-art12-3-extend"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art12-3-extend"/>
+          <lrml:toTarget keyref="#ac-art12-3-extend"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-3-extended">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art12-3-extended"/>
+          <lrml:toTarget keyref="#st-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art12-3-extended"/>
+          <lrml:toTarget keyref="#at-c.0-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art12-3-extended"/>
+          <lrml:toTarget keyref="#at-c.1-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-art12-3-extended"/>
+          <lrml:toTarget keyref="#at-c.2-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-art12-3-extended"/>
+          <lrml:toTarget keyref="#ti-0-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-6-art12-3-extended"/>
+          <lrml:toTarget keyref="#ti-1-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-7-art12-3-extended"/>
+          <lrml:toTarget keyref="#ac-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-8-art12-3-extended"/>
+          <lrml:toTarget keyref="#ob-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-9-art12-3-extended"/>
+          <lrml:toTarget keyref="#re-0-art12-3-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-3-inform">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art12-3-inform"/>
+          <lrml:toTarget keyref="#st-art12-3-inform"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art12-3-inform"/>
+          <lrml:toTarget keyref="#at-c-art12-3-inform"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art12-3-inform"/>
+          <lrml:toTarget keyref="#ti-0-art12-3-inform"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-art12-3-inform"/>
+          <lrml:toTarget keyref="#ac-art12-3-inform"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-art12-3-inform"/>
+          <lrml:toTarget keyref="#at-q-art12-3-inform"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-3-electronic">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art12-3-electronic"/>
+          <lrml:toTarget keyref="#st-art12-3-electronic"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art12-3-electronic"/>
+          <lrml:toTarget keyref="#at-c.0-art12-3-electronic"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art12-3-electronic"/>
+          <lrml:toTarget keyref="#at-c.1-art12-3-electronic"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-art12-3-electronic"/>
+          <lrml:toTarget keyref="#at-c.2.0-art12-3-electronic"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-art12-3-electronic"/>
+          <lrml:toTarget keyref="#ac-art12-3-electronic"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art12-4">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art12-4"/>
+          <lrml:toTarget keyref="#st-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-2-art12-4"/>
+          <lrml:toTarget keyref="#at-c.0-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-3-art12-4"/>
+          <lrml:toTarget keyref="#at-c.1-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-4-art12-4"/>
+          <lrml:toTarget keyref="#ti-0-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-5-art12-4"/>
+          <lrml:toTarget keyref="#ti-1-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-6-art12-4"/>
+          <lrml:toTarget keyref="#ac-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-7-art12-4"/>
+          <lrml:toTarget keyref="#at-q.0-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-8-art12-4"/>
+          <lrml:toTarget keyref="#at-q.1-art12-4"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Regulation (EU) 2016/679 (General Data Protection Regulation)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2016-05-04</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-controller">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">controller</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-data_subject">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">data subject</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-3">
+      <lrml:appliesAssociations keyref="#as-art12-3"/>
+      <lrml:inScope keyref="#st-art12-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-3">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-3">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art12-3">
+                  <ruleml:op>
+                    <ruleml:Rel>the data subject has made a request under Articles 15 to 22</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art12-3">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject">data subject</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art12-3">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art12-3">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art12-3">
+                              <ruleml:op>
+                                <ruleml:Rel>provide information on action taken on the request to the data subject</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art12-3">information on action taken on the request</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art12-3">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art12-3">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in any event within one month of receipt of the request</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>receipt of the request</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-3-extend">
+      <lrml:appliesAssociations keyref="#as-art12-3-extend"/>
+      <lrml:inScope keyref="#st-art12-3-extend"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-3-extend">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-3-extend">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-3-extend">
+              <ruleml:if>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-art12-3-extend">
+                      <ruleml:op>
+                        <ruleml:Rel>an extension is necessary, taking into account the complexity and number of the requests</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Operation>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-art12-3-extend">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may be extended</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art12-3-extend">
+                      <ruleml:op>
+                        <ruleml:Rel>extend the one-month period by two further months</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-3-extended">
+      <lrml:appliesAssociations keyref="#as-art12-3-extended"/>
+      <lrml:inScope keyref="#st-art12-3-extended"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-3-extended">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-3-extended">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-3-extended">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art12-3-extended">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art12-3-extended">
+                      <ruleml:op>
+                        <ruleml:Rel>the data subject has made a request under Articles 15 to 22</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art12-3-extended">
+                          <ruleml:op>
+                            <ruleml:Rel>an extension is necessary, taking into account the complexity and number of the requests</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art12-3-extended">
+                      <ruleml:op>
+                        <ruleml:Rel>the controller has extended the period by two further months</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art12-3-extended">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject">data subject</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art12-3-extended">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art12-3-extended">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art12-3-extended">
+                              <ruleml:op>
+                                <ruleml:Rel>provide information on action taken on the request to the data subject</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art12-3-extended">information on action taken on the request</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art12-3-extended">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art12-3-extended">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>two further months</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">2</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the one-month period in the first sentence</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art12-3-extended">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art12-3-extended" over="#st-art12-3-extended" under="#st-art12-3"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-3-inform">
+      <lrml:appliesAssociations keyref="#as-art12-3-inform"/>
+      <lrml:inScope keyref="#st-art12-3-inform"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-3-inform">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-3-inform">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-3-inform">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art12-3-inform">
+                  <ruleml:op>
+                    <ruleml:Rel>the controller has extended the period by two further months</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art12-3-inform">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject">data subject</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art12-3-inform">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art12-3-inform">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art12-3-inform">
+                              <ruleml:op>
+                                <ruleml:Rel>inform the data subject of the extension, together with the reasons for the delay</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art12-3-inform">
+                              <ruleml:op>
+                                <ruleml:Rel>the information gives the reasons for the delay</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art12-3-inform">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within one month of receipt of the request</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>receipt of the request</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-3-electronic">
+      <lrml:appliesAssociations keyref="#as-art12-3-electronic"/>
+      <lrml:inScope keyref="#st-art12-3-electronic"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-3-electronic">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-3-electronic">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-3-electronic">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art12-3-electronic">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art12-3-electronic">
+                      <ruleml:op>
+                        <ruleml:Rel>the data subject made the request by electronic means</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art12-3-electronic">
+                          <ruleml:op>
+                            <ruleml:Rel>providing the information by electronic means is possible</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Neg key=":cn-c.2-art12-3-electronic">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.2.0-art12-3-electronic">
+                          <ruleml:op>
+                            <ruleml:Rel>the data subject has requested otherwise</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art12-3-electronic">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall be provided</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject">data subject</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art12-3-electronic">
+                      <ruleml:op>
+                        <ruleml:Rel>provide the information by electronic means</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art12-4">
+      <lrml:appliesAssociations keyref="#as-art12-4"/>
+      <lrml:inScope keyref="#st-art12-4"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art12-4">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art12-4">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art12-4">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art12-4">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art12-4">
+                      <ruleml:op>
+                        <ruleml:Rel>the data subject has made a request under Articles 15 to 22</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art12-4">
+                      <ruleml:op>
+                        <ruleml:Rel>the controller does not take action on the request</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art12-4">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art12-3/#pa-data_subject">data subject</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art12-4">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art12-4">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art12-4">
+                              <ruleml:op>
+                                <ruleml:Rel>inform the data subject of the reasons for not taking action and of the possibility of lodging a complaint and seeking a judicial remedy</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art12-4">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.0-art12-4">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the information gives the reasons for not taking action</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art12-4">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the information covers the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art12-4">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is delay</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":ti-1-art12-4">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>at the latest within one month of receipt of the request</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>receipt of the request</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

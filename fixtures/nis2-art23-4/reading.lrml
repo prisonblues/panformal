@@ -1,0 +1,2498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/nis2-art23-4/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 6(38)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 3(1) and (2)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 6(25)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 23(3)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 6(6)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Article 23(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 3(19)" refIDSystemSource="http://data.europa.eu/eli/reg/2014/910/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 23(3)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 23(3)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 23(4)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="Article 23(4)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="Article 23(4)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="Article 23(4)(c)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-14" refID="Article 23(4)(d)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-15" refID="Article 23(4)(d)(i)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-16" refID="Article 23(4)(d)(ii)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-17" refID="Article 23(4)(d)(iii)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-18" refID="Article 23(4)(d)(iv)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-19" refID="Article 23(4)(e)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-20" refID="Article 23(4), second subparagraph" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-21" refID="Article 23(5)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-essential_or_important_entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-trust_service_provider"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-csirt_or_competent_authority"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_6/par_38/oj#selector(type=TextQuoteSelector,exact=%E2%80%98entity%E2%80%99%20means%20a%20natural%20or%20legal%20person%20created%20and%20recognised%20as%20such%20under%20the%20national%20law%20of%20its%20place%20of%20establishment%2C%20which%20may%2C%20acting%20under%20its%20own%20name%2C%20exercise%20rights%20and%20be%20subject%20to%20obligations)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_6/par_25/oj#selector(type=TextQuoteSelector,exact=%E2%80%98trust%20service%20provider%E2%80%99%20means%20a%20trust%20service%20provider%20as%20defined%20in%20Article%C2%A03%2C%20point%20%2819%29%2C%20of%20Regulation%20%28EU%29%20No%C2%A0910%2F2014)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_3/oj#selector(type=TextQuoteSelector,exact=An%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_6/par_6/oj#selector(type=TextQuoteSelector,exact=%E2%80%98incident%E2%80%99%20means%20an%20event%20compromising%20the%20availability%2C%20authenticity%2C%20integrity%20or%20confidentiality%20of%20stored%2C%20transmitted%20or%20processed%20data%20or%20of%20the%20services%20offered%20by%2C%20or%20accessible%20via%2C%20network%20and%20information%20systems)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_3/oj#selector(type=TextQuoteSelector,exact=An%20incident%20shall%20be%20considered%20to%20be%20significant%20if%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-7" sameAs="http://data.europa.eu/eli/reg/2014/910/art_3/par_19/oj#selector(type=TextQuoteSelector,exact=%E2%80%98trust%20service%20provider%E2%80%99%20means%20a%20natural%20or%20a%20legal%20person%20who%20provides%20one%20or%20more%20trust%20services%20either%20as%20a%20qualified%20or%20as%20a%20non-qualified%20trust%20service%20provider)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_3/oj#selector(type=TextQuoteSelector,exact=An%20incident%20shall%20be%20considered%20to%20be%20significant%20if%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_3/oj#selector(type=TextQuoteSelector,exact=An%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=it%20has%20caused%20or%20is%20capable%20of%20causing%20severe%20operational%20disruption%20of%20the%20services%20or%20financial%20loss%20for%20the%20entity%20concerned)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=it%20has%20affected%20or%20is%20capable%20of%20affecting%20other%20natural%20or%20legal%20persons%20by%20causing%20considerable%20material%20or%20non-material%20damage)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20be%20significant)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay%20and%20in%20any%20event%20within%2024%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident%2C%20an%20early%20warning%2C%20which%2C%20where%20applicable%2C%20shall%20indicate%20whether%20the%20significant%20incident%20is%20suspected%20of%20being%20caused%20by%20unlawful%20or%20malicious%20acts%20or%20could%20have%20a%20cross-border%20impact%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay,prefix=%28a%29%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%20within%2024%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident,prefix=%28a%29%20without%20undue%20delay%20and%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_4/oj#selector(type=TextQuoteSelector,exact=submit%20to%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=an%20early%20warning)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art23-4-a" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20shall%20indicate%20whether%20the%20significant%20incident%20is%20suspected%20of%20being%20caused%20by%20unlawful%20or%20malicious%20acts%20or%20could%20have%20a%20cross-border%20impact)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay%20and%20in%20any%20event%20within%2072%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident%2C%20an%20incident%20notification%2C%20which%2C%20where%20applicable%2C%20shall%20update%20the%20information%20referred%20to%20in%20point%20%28a%29%20and%20indicate%20an%20initial%20assessment%20of%20the%20significant%20incident%2C%20including%20its%20severity%20and%20impact%2C%20as%20well%20as%2C%20where%20available%2C%20the%20indicators%20of%20compromise%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay,prefix=%28b%29%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%20within%2072%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_4/oj#selector(type=TextQuoteSelector,exact=submit%20to%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=an%20incident%20notification)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20shall%20update%20the%20information%20referred%20to%20in%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=indicate%20an%20initial%20assessment%20of%20the%20significant%20incident%2C%20including%20its%20severity%20and%20impact)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art23-4-b" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20available%2C%20the%20indicators%20of%20compromise)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-c">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-c" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=upon%20the%20request%20of%20a%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority%2C%20an%20intermediate%20report%20on%20relevant%20status%20updates%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-c" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-c" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=upon%20the%20request%20of%20a%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-c" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_4/oj#selector(type=TextQuoteSelector,exact=submit%20to%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-c" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=an%20intermediate%20report%20on%20relevant%20status%20updates)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-d">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20final%20report%20not%20later%20than%20one%20month%20after%20the%20submission%20of%20the%20incident%20notification%20under%20point%20%28b%29%2C%20including%20the%20following%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=not%20later%20than%20one%20month%20after%20the%20submission%20of%20the%20incident%20notification%20under%20point%20%28b%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_4/oj#selector(type=TextQuoteSelector,exact=submit%20to%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20final%20report,prefix=%28d%29%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20detailed%20description%20of%20the%20incident%2C%20including%20its%20severity%20and%20impact)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20type%20of%20threat%20or%20root%20cause%20that%20is%20likely%20to%20have%20triggered%20the%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=applied%20and%20ongoing%20mitigation%20measures)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art23-4-d" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20the%20cross-border%20impact%20of%20the%20incident)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-e-progress">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-e-progress" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20the%20event%20of%20an%20ongoing%20incident%20at%20the%20time%20of%20the%20submission%20of%20the%20final%20report%20referred%20to%20in%20point%20%28d%29%2C%20Member%20States%20shall%20ensure%20that%20entities%20concerned%20provide%20a%20progress%20report%20at%20that%20time%20and%20a%20final%20report%20within%20one%20month%20of%20their%20handling%20of%20the%20incident.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-e-progress" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-e-progress" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20the%20event%20of%20an%20ongoing%20incident%20at%20the%20time%20of%20the%20submission%20of%20the%20final%20report%20referred%20to%20in%20point%20%28d%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-e-progress" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20progress%20report%20at%20that%20time)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-e-progress" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=provide%20a%20progress%20report)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-e-final">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20the%20event%20of%20an%20ongoing%20incident%20at%20the%20time%20of%20the%20submission%20of%20the%20final%20report%20referred%20to%20in%20point%20%28d%29%2C%20Member%20States%20shall%20ensure%20that%20entities%20concerned%20provide%20a%20progress%20report%20at%20that%20time%20and%20a%20final%20report%20within%20one%20month%20of%20their%20handling%20of%20the%20incident.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20the%20event%20of%20an%20ongoing%20incident%20at%20the%20time%20of%20the%20submission%20of%20the%20final%20report%20referred%20to%20in%20point%20%28d%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=within%20one%20month%20of%20their%20handling%20of%20the%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20final%20report%20within%20one%20month%20of%20their%20handling%20of%20the%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=a%20detailed%20description%20of%20the%20incident%2C%20including%20its%20severity%20and%20impact)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20type%20of%20threat%20or%20root%20cause%20that%20is%20likely%20to%20have%20triggered%20the%20incident)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=applied%20and%20ongoing%20mitigation%20measures)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art23-4-e-final" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20the%20cross-border%20impact%20of%20the%20incident)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-4-tsp">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=By%20way%20of%20derogation%20from%20the%20first%20subparagraph%2C%20point%20%28b%29%2C%20a%20trust%20service%20provider%20shall%2C%20with%20regard%20to%20significant%20incidents%20that%20have%20an%20impact%20on%20the%20provision%20of%20its%20trust%20services%2C%20notify%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority%2C%20without%20undue%20delay%20and%20in%20any%20event%20within%2024%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_1/oj#selector(type=TextQuoteSelector,exact=any%20incident%20that%20has%20a%20significant%20impact%20on%20the%20provision%20of%20their%20services%20as%20referred%20to%20in%20paragraph%203%20%28significant%20incident%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=with%20regard%20to%20significant%20incidents%20that%20have%20an%20impact%20on%20the%20provision%20of%20its%20trust%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay,prefix=authority%2C%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%20within%2024%20hours%20of%20becoming%20aware%20of%20the%20significant%20incident,prefix=authority%2C%20without%20undue%20delay%20and%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=notify%20the%20CSIRT%20or%2C%20where%20applicable%2C%20the%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20shall%20update%20the%20information%20referred%20to%20in%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=indicate%20an%20initial%20assessment%20of%20the%20significant%20incident%2C%20including%20its%20severity%20and%20impact)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20available%2C%20the%20indicators%20of%20compromise)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-10-art23-4-tsp" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=By%20way%20of%20derogation%20from%20the%20first%20subparagraph%2C%20point%20%28b%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-5-response">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-5-response" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=The%20CSIRT%20or%20the%20competent%20authority%20shall%20provide%2C%20without%20undue%20delay%20and%20where%20possible%20within%2024%20hours%20of%20receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29%2C%20a%20response%20to%20the%20notifying%20entity%2C%20including%20initial%20feedback%20on%20the%20significant%20incident%20and%2C%20upon%20request%20of%20the%20entity%2C%20guidance%20or%20operational%20advice%20on%20the%20implementation%20of%20possible%20mitigation%20measures.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-5-response" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-5-response" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-5-response" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=within%2024%20hours%20of%20receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-5-response" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=a%20response%20to%20the%20notifying%20entity%2C%20including%20initial%20feedback%20on%20the%20significant%20incident)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art23-5-guidance">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=The%20CSIRT%20or%20the%20competent%20authority%20shall%20provide%2C%20without%20undue%20delay%20and%20where%20possible%20within%2024%20hours%20of%20receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29%2C%20a%20response%20to%20the%20notifying%20entity%2C%20including%20initial%20feedback%20on%20the%20significant%20incident%20and%2C%20upon%20request%20of%20the%20entity%2C%20guidance%20or%20operational%20advice%20on%20the%20implementation%20of%20possible%20mitigation%20measures.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=upon%20request%20of%20the%20entity)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=within%2024%20hours%20of%20receiving%20the%20early%20warning%20referred%20to%20in%20paragraph%204%2C%20point%20%28a%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art23-5-guidance" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_23/par_5/oj#selector(type=TextQuoteSelector,exact=guidance%20or%20operational%20advice%20on%20the%20implementation%20of%20possible%20mitigation%20measures)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#pa-essential_or_important_entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#pa-trust_service_provider"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#td-incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#tl-significant_incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#td-significant_incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#tl-trust_service_provider"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#rq-7"/>
+          <lrml:toTarget keyref="#td-trust_service_provider"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-art23-3"/>
+          <lrml:toTarget keyref="#st-art23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-art23-3"/>
+          <lrml:toTarget keyref="#at-c.0-art23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art23-3"/>
+          <lrml:toTarget keyref="#at-c.1.0-art23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-art23-3"/>
+          <lrml:toTarget keyref="#at-c.1.1-art23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-5-art23-3"/>
+          <lrml:toTarget keyref="#ac-art23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-a"/>
+          <lrml:toTarget keyref="#st-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-a"/>
+          <lrml:toTarget keyref="#at-c-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-a"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-a"/>
+          <lrml:toTarget keyref="#ti-1-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-a"/>
+          <lrml:toTarget keyref="#ac-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-6-art23-4-a"/>
+          <lrml:toTarget keyref="#ob-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-7-art23-4-a"/>
+          <lrml:toTarget keyref="#at-q-art23-4-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-b"/>
+          <lrml:toTarget keyref="#st-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-b"/>
+          <lrml:toTarget keyref="#at-c-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-b"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-b"/>
+          <lrml:toTarget keyref="#ti-1-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-b"/>
+          <lrml:toTarget keyref="#ac-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-6-art23-4-b"/>
+          <lrml:toTarget keyref="#ob-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-7-art23-4-b"/>
+          <lrml:toTarget keyref="#at-q.0-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-8-art23-4-b"/>
+          <lrml:toTarget keyref="#at-q.1-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-9-art23-4-b"/>
+          <lrml:toTarget keyref="#at-q.2-art23-4-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-c">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-c"/>
+          <lrml:toTarget keyref="#st-art23-4-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-c"/>
+          <lrml:toTarget keyref="#at-c.0-art23-4-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-c"/>
+          <lrml:toTarget keyref="#at-c.1-art23-4-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-c"/>
+          <lrml:toTarget keyref="#ac-art23-4-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-c"/>
+          <lrml:toTarget keyref="#ob-art23-4-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-d">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-d"/>
+          <lrml:toTarget keyref="#st-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-d"/>
+          <lrml:toTarget keyref="#at-c-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-d"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-d"/>
+          <lrml:toTarget keyref="#ac-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-d"/>
+          <lrml:toTarget keyref="#ob-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-6-art23-4-d"/>
+          <lrml:toTarget keyref="#at-q.0-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-7-art23-4-d"/>
+          <lrml:toTarget keyref="#at-q.1-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-8-art23-4-d"/>
+          <lrml:toTarget keyref="#at-q.2-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-9-art23-4-d"/>
+          <lrml:toTarget keyref="#at-q.3-art23-4-d"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-e-progress">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-e-progress"/>
+          <lrml:toTarget keyref="#st-art23-4-e-progress"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-e-progress"/>
+          <lrml:toTarget keyref="#at-c.0-art23-4-e-progress"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-e-progress"/>
+          <lrml:toTarget keyref="#at-c.1-art23-4-e-progress"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-e-progress"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-e-progress"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-e-progress"/>
+          <lrml:toTarget keyref="#ac-art23-4-e-progress"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-e-final">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-e-final"/>
+          <lrml:toTarget keyref="#st-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-c.0-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-c.1-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-e-final"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-e-final"/>
+          <lrml:toTarget keyref="#ac-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-6-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-q.0-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-7-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-q.1-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-8-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-q.2-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-9-art23-4-e-final"/>
+          <lrml:toTarget keyref="#at-q.3-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-e-final"/>
+          <lrml:toTarget keyref="#re-0-art23-4-e-final"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-4-tsp">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-1-art23-4-tsp"/>
+          <lrml:toTarget keyref="#st-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art23-4-tsp"/>
+          <lrml:toTarget keyref="#at-c.0-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-3-art23-4-tsp"/>
+          <lrml:toTarget keyref="#at-c.1-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-4-art23-4-tsp"/>
+          <lrml:toTarget keyref="#ti-0-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-5-art23-4-tsp"/>
+          <lrml:toTarget keyref="#ti-1-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-6-art23-4-tsp"/>
+          <lrml:toTarget keyref="#ac-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-7-art23-4-tsp"/>
+          <lrml:toTarget keyref="#at-q.0-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-8-art23-4-tsp"/>
+          <lrml:toTarget keyref="#at-q.1-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-9-art23-4-tsp"/>
+          <lrml:toTarget keyref="#at-q.2-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-10-art23-4-tsp"/>
+          <lrml:toTarget keyref="#re-0-art23-4-tsp"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-5-response">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-1-art23-5-response"/>
+          <lrml:toTarget keyref="#st-art23-5-response"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-2-art23-5-response"/>
+          <lrml:toTarget keyref="#at-c-art23-5-response"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-3-art23-5-response"/>
+          <lrml:toTarget keyref="#ti-0-art23-5-response"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-4-art23-5-response"/>
+          <lrml:toTarget keyref="#ti-1-art23-5-response"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-5-art23-5-response"/>
+          <lrml:toTarget keyref="#ac-art23-5-response"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art23-5-guidance">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-1-art23-5-guidance"/>
+          <lrml:toTarget keyref="#st-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-2-art23-5-guidance"/>
+          <lrml:toTarget keyref="#at-c.0-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-3-art23-5-guidance"/>
+          <lrml:toTarget keyref="#at-c.1-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-4-art23-5-guidance"/>
+          <lrml:toTarget keyref="#ti-0-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-5-art23-5-guidance"/>
+          <lrml:toTarget keyref="#ti-1-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-21"/>
+          <lrml:appliesSource keyref="#lq-6-art23-5-guidance"/>
+          <lrml:toTarget keyref="#ac-art23-5-guidance"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Directive (EU) 2022/2555 (NIS 2 Directive)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2022-12-27</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-entity">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-entity"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">entity</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-essential_or_important_entity">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">essential or important entity</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-trust_service_provider">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-trust_service_provider"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">trust service provider</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-trust_service_provider"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-csirt_or_competent_authority">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">CSIRT or, where applicable, competent authority</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-incident">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">incident</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-significant_incident">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-significant_incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-significant_incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">significant incident</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-significant_incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-significant_incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-trust_service_provider">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-trust_service_provider">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-trust_service_provider"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">trust service provider</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-trust_service_provider">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#te-trust_service_provider"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2014/910/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-3">
+      <lrml:appliesAssociations keyref="#as-art23-3"/>
+      <lrml:inScope keyref="#st-art23-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-3">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art23-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-3">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-3">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-3">
+                      <ruleml:op>
+                        <ruleml:Rel>there is an incident</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-c.1-art23-3">
+                      <ruleml:formula index="1">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.1.0-art23-3">
+                              <ruleml:op>
+                                <ruleml:Rel>the incident has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.1.1-art23-3">
+                              <ruleml:op>
+                                <ruleml:Rel>the incident has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art23-3">
+                  <ruleml:op>
+                    <ruleml:Rel>be considered to be a significant incident</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-a">
+      <lrml:appliesAssociations keyref="#as-art23-4-a"/>
+      <lrml:inScope keyref="#st-art23-4-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-a">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-a">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art23-4-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that ... the entities concerned submit</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-a">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-a">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-a">
+                              <ruleml:op>
+                                <ruleml:Rel>submit an early warning to the CSIRT or, where applicable, the competent authority</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art23-4-a">an early warning</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art23-4-a">
+                              <ruleml:op>
+                                <ruleml:Rel>where applicable, the early warning indicates whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art23-4-a">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":ti-1-art23-4-a">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in any event within 24 hours of becoming aware of the significant incident</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>becoming aware of the significant incident</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-b">
+      <lrml:appliesAssociations keyref="#as-art23-4-b"/>
+      <lrml:inScope keyref="#st-art23-4-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-b">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-b">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art23-4-b">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-b">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that ... the entities concerned submit</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-b">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-b">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-b">
+                              <ruleml:op>
+                                <ruleml:Rel>submit an incident notification to the CSIRT or, where applicable, the competent authority</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art23-4-b">an incident notification</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art23-4-b">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.0-art23-4-b">
+                                  <ruleml:op>
+                                    <ruleml:Rel>where applicable, the incident notification updates the information referred to in point (a)</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art23-4-b">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the incident notification indicates an initial assessment of the significant incident, including its severity and impact</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="3">
+                                <ruleml:Atom key=":at-q.2-art23-4-b">
+                                  <ruleml:op>
+                                    <ruleml:Rel>where available, the incident notification indicates the indicators of compromise</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art23-4-b">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":ti-1-art23-4-b">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in any event within 72 hours of becoming aware of the significant incident</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">72</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>becoming aware of the significant incident</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-c">
+      <lrml:appliesAssociations keyref="#as-art23-4-c"/>
+      <lrml:inScope keyref="#st-art23-4-c"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-c">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-c">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-c">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-4-c">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-4-c">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art23-4-c">
+                      <ruleml:op>
+                        <ruleml:Rel>a CSIRT or, where applicable, the competent authority has requested an intermediate report</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-c">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that ... the entities concerned submit</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art23-4-c">
+                      <ruleml:op>
+                        <ruleml:Rel>submit an intermediate report on relevant status updates to the CSIRT or, where applicable, the competent authority</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-art23-4-c">an intermediate report on relevant status updates</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-d">
+      <lrml:appliesAssociations keyref="#as-art23-4-d"/>
+      <lrml:inScope keyref="#st-art23-4-d"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-d">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-d">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-d">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art23-4-d">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-d">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that ... the entities concerned submit</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-d">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-d">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-d">
+                              <ruleml:op>
+                                <ruleml:Rel>submit a final report to the CSIRT or, where applicable, the competent authority</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art23-4-d">a final report</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art23-4-d">
+                              <ruleml:formula index="1">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-q.0-art23-4-d">
+                                      <ruleml:op>
+                                        <ruleml:Rel>the final report includes a detailed description of the incident, including its severity and impact</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art23-4-d">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes the type of threat or root cause that is likely to have triggered the incident</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="3">
+                                <ruleml:Atom key=":at-q.2-art23-4-d">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes applied and ongoing mitigation measures</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="4">
+                                <ruleml:Atom key=":at-q.3-art23-4-d">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes where applicable, the cross-border impact of the incident</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art23-4-d">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>not later than one month after the submission of the incident notification under point (b)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the submission of the incident notification under point (b)</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-e-progress">
+      <lrml:appliesAssociations keyref="#as-art23-4-e-progress"/>
+      <lrml:inScope keyref="#st-art23-4-e-progress"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-e-progress">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-e-progress">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-e-progress">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-4-e-progress">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-4-e-progress">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art23-4-e-progress">
+                      <ruleml:op>
+                        <ruleml:Rel>the incident is ongoing at the time of the submission of the final report referred to in point (d)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-e-progress">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that entities concerned provide</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-e-progress">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-e-progress">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-e-progress">
+                              <ruleml:op>
+                                <ruleml:Rel>provide a progress report</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art23-4-e-progress">
+                              <lrml:hasComment>
+                                <lrml:Comment>the report is due when the final report under point (d) would be submitted; the point states no period of its own</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>at that time</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the time of the submission of the final report referred to in point (d)</ruleml:Ind>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-e-final">
+      <lrml:appliesAssociations keyref="#as-art23-4-e-final"/>
+      <lrml:inScope keyref="#st-art23-4-e-final"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-e-final">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-e-final">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-e-final">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-4-e-final">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-4-e-final">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art23-4-e-final">
+                      <ruleml:op>
+                        <ruleml:Rel>the incident is ongoing at the time of the submission of the final report referred to in point (d)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-e-final">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall ensure that entities concerned provide</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-e-final">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-e-final">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-e-final">
+                              <ruleml:op>
+                                <ruleml:Rel>provide a final report</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art23-4-e-final">
+                              <ruleml:formula index="1">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-q.0-art23-4-e-final">
+                                      <ruleml:op>
+                                        <ruleml:Rel>the final report includes a detailed description of the incident, including its severity and impact</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art23-4-e-final">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes the type of threat or root cause that is likely to have triggered the incident</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="3">
+                                <ruleml:Atom key=":at-q.2-art23-4-e-final">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes applied and ongoing mitigation measures</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="4">
+                                <ruleml:Atom key=":at-q.3-art23-4-e-final">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the final report includes where applicable, the cross-border impact of the incident</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art23-4-e-final">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within one month of their handling of the incident</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the entity's handling of the incident</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art23-4-e-final">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art23-4-e-final" over="#st-art23-4-e-final" under="#st-art23-4-d" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-4-tsp">
+      <lrml:appliesAssociations keyref="#as-art23-4-tsp"/>
+      <lrml:inScope keyref="#st-art23-4-tsp"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-4-tsp">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-4-tsp">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-4-tsp">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-4-tsp">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-4-tsp">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the incident is a significant incident</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#st-art23-3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art23-4-tsp">
+                      <ruleml:op>
+                        <ruleml:Rel>the significant incident has an impact on the provision of the provider's trust services</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-4-tsp">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-trust_service_provider">trust service provider</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-4-tsp">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-4-tsp">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-4-tsp">
+                              <ruleml:op>
+                                <ruleml:Rel>notify the CSIRT or, where applicable, the competent authority</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art23-4-tsp">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.0-art23-4-tsp">
+                                  <ruleml:op>
+                                    <ruleml:Rel>where applicable, the incident notification updates the information referred to in point (a)</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art23-4-tsp">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the incident notification indicates an initial assessment of the significant incident, including its severity and impact</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="3">
+                                <ruleml:Atom key=":at-q.2-art23-4-tsp">
+                                  <ruleml:op>
+                                    <ruleml:Rel>where available, the incident notification indicates the indicators of compromise</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art23-4-tsp">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":ti-1-art23-4-tsp">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in any event within 24 hours of becoming aware of the significant incident</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>becoming aware of the significant incident</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art23-4-tsp">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art23-4-tsp" over="#st-art23-4-tsp" under="#st-art23-4-b"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-5-response">
+      <lrml:appliesAssociations keyref="#as-art23-5-response"/>
+      <lrml:inScope keyref="#st-art23-5-response"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-5-response">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-5-response">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-5-response">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art23-5-response">
+                  <ruleml:op>
+                    <ruleml:Rel>the CSIRT or the competent authority has received the early warning referred to in paragraph 4, point (a)</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-5-response">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-5-response">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-5-response">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-5-response">
+                              <ruleml:op>
+                                <ruleml:Rel>provide a response to the notifying entity, including initial feedback on the significant incident</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art23-5-response">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art23-5-response">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within 24 hours of receiving the early warning referred to in paragraph 4, point (a)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>receiving the early warning referred to in paragraph 4, point (a)</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>
+                                <ruleml:Data xsi:type="xs:string">where possible</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art23-5-guidance">
+      <lrml:appliesAssociations keyref="#as-art23-5-guidance"/>
+      <lrml:inScope keyref="#st-art23-5-guidance"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art23-5-guidance">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art23-5-guidance">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art23-5-guidance">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art23-5-guidance">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art23-5-guidance">
+                      <ruleml:op>
+                        <ruleml:Rel>the CSIRT or the competent authority has received the early warning referred to in paragraph 4, point (a)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art23-5-guidance">
+                      <ruleml:op>
+                        <ruleml:Rel>the entity has requested guidance or operational advice</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art23-5-guidance">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-csirt_or_competent_authority">CSIRT or, where applicable, competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art23-4/#pa-essential_or_important_entity">essential or important entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art23-5-guidance">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art23-5-guidance">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art23-5-guidance">
+                              <ruleml:op>
+                                <ruleml:Rel>provide guidance or operational advice on the implementation of possible mitigation measures</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art23-5-guidance">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art23-5-guidance">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within 24 hours of receiving the early warning referred to in paragraph 4, point (a)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>receiving the early warning referred to in paragraph 4, point (a)</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>
+                                <ruleml:Data xsi:type="xs:string">where possible</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

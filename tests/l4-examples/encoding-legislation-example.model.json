@@ -1,0 +1,80 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;9lRO4_LeaFbvqwzTJl6JnOhCLxwWVgQWbCbmYLPU7iU"
+  },
+  "statements": [
+    {
+      "key": "the_person_must_not_sell_alcohol",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the person must not sell alcohol"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is a body corporate"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person engages in business for profit"
+              }
+            ]
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "the person is a public house"
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "the person is a hotel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person has an unspent conviction for fraud"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person has an unspent conviction for providing misleading information"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person has an alcohol banning order"
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;9lRO4_LeaFbvqwzTJl6JnOhCLxwWVgQWbCbmYLPU7iU"
+      }
+    }
+  ]
+}

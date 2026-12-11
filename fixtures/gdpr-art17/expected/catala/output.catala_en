@@ -1,0 +1,357 @@
+# Regulation (EU) 2016/679 (General Data Protection Regulation)
+
+Source: http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Controller  # id: "controller"
+  -- DataSubject  # id: "data_subject"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Controller: Absent
+    -- DataSubject: Absent
+```
+
+```catala
+declaration scope Reading:
+  ## A judgement: an open-textured standard a person decides.
+  ## "the personal data are no longer necessary for the purposes for which they were collected or otherwise processed"
+  ## From Article 17(1): "the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed"
+  input the_personal_data_are_no_longer content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)"
+  ## From Article 17(1): "the data subject withdraws consent on which the processing is based according to point\u00a0(a) of Article 6(1), or point\u00a0(a) of Article 9(2)"
+  input the_data_subject_withdraws_consent_on content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "there is no other legal ground for the processing"
+  ## From Article 17(1): "there is no other legal ground for the processing"
+  input there_is_no_other_legal_ground_for_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the data subject objects to the processing under Article 21(1)"
+  ## From Article 17(1): "the data subject objects to the processing pursuant to Article 21(1)"
+  input the_data_subject_objects_to_the content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "there are overriding legitimate grounds for the processing"
+  ## From Article 17(1): "overriding legitimate grounds for the processing"
+  input there_are_overriding_legitimate_grounds content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the data subject objects to the processing under Article 21(2)"
+  ## From Article 17(1): "the data subject objects to the processing pursuant to Article 21(2)"
+  input the_data_subject_objects_to_the_2 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the personal data have been unlawfully processed"
+  ## From Article 17(1): "the personal data have been unlawfully processed"
+  input the_personal_data_have_been_unlawfully content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject"
+  ## From Article 17(1): "the personal data have to be erased for compliance with a legal obligation in Union or Member\u00a0State law to which the controller is subject"
+  input the_personal_data_have_to_be_erased_for content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)"
+  ## From Article 17(1): "the personal data have been collected in relation to the offer of information society services referred to in Article\u00a08(1)"
+  input the_personal_data_have_been_collected_in content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art17-1-right is done without undue delay"
+  ## From Article 17(1): "without undue delay"
+  input art17_1_right_is_done_without_undue content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art17-1-duty is done without undue delay"
+  ## From Article 17(1): "without undue delay"
+  input art17_1_duty_is_done_without_undue_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the controller has made the personal data public"
+  ## From Article 17(2): "the controller has made the personal data public"
+  input the_controller_has_made_the_personal content Answer
+  ## A reference: decided by `art17_1_duty`, supplied here.
+  ## "the controller is obliged under paragraph 1 to erase the personal data"
+  ## From Article 17(2): "is obliged pursuant to paragraph\u00a01 to erase the personal data"
+  input the_controller_is_obliged_under content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the steps are reasonable, taking account of available technology and the cost of implementation"
+  ## From Article 17(2): "taking account of available technology and the cost of implementation"
+  input the_steps_are_reasonable_taking_account content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "processing is necessary for exercising the right of freedom of expression and information"
+  ## From Article 17(3): "for exercising the right of freedom of expression and information"
+  input processing_is_necessary_for_exercising content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "processing is necessary for compliance with a legal obligation under Union or Member State law to which the controller is subject, or for a task in the public interest or in the exercise of official authority vested in the controller"
+  ## From Article 17(3): "for compliance with a legal obligation which requires processing by Union or Member\u00a0State law to which the controller is subject or for the performance of a task carried out in the public interest or in the exercise of official authority vested in the controller"
+  input processing_is_necessary_for_compliance content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "processing is necessary for reasons of public interest in the area of public health under points (h) and (i) of Article 9(2) and Article 9(3)"
+  ## From Article 17(3): "for reasons of public interest in the area of public health in accordance with points\u00a0(h) and (i) of Article 9(2) as well as Article 9(3)"
+  input processing_is_necessary_for_reasons_of content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes under Article 89(1)"
+  ## From Article 17(3): "for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1)"
+  input processing_is_necessary_for_archiving content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the right in paragraph 1 is likely to render impossible or seriously impair the achievement of the objectives of that processing"
+  ## From Article 17(3): "in so far as the right referred to in paragraph\u00a01 is likely to render impossible or seriously impair the achievement of the objectives of that processing"
+  input the_right_in_paragraph_1_is_likely_to content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "processing is necessary for the establishment, exercise or defence of legal claims"
+  ## From Article 17(3): "for the establishment, exercise or defence of legal claims"
+  input processing_is_necessary_for_the content Answer
+  ## Whether "art17-1-right" holds.
+  output art17_1_right content Answer
+  internal art17_1_right_conditions content Answer
+  ## Whether what was done meets what "art17-1-right" requires.
+  output art17_1_right_requirements content Answer
+  output art17_1_right_bearer content Party
+  output art17_1_right_counterparty content Party
+  ## Whether "art17-1-duty" holds.
+  output art17_1_duty content Answer
+  internal art17_1_duty_conditions content Answer
+  ## Whether what was done meets what "art17-1-duty" requires.
+  output art17_1_duty_requirements content Answer
+  output art17_1_duty_bearer content Party
+  output art17_1_duty_counterparty content Party
+  ## Whether "art17-2" holds.
+  output art17_2 content Answer
+  internal art17_2_conditions content Answer
+  ## Whether what was done meets what "art17-2" requires.
+  output art17_2_requirements content Answer
+  output art17_2_bearer content Party
+  ## Whether "art17-3" holds.
+  output art17_3 content Answer
+  internal art17_3_conditions content Answer
+  internal art17_3_applies content Answer
+  output art17_3_bearer content Party
+```
+
+## Article 17(1) (art17-1-right)
+
+The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay
+
+```catala
+# Right: the data subject (DataSubject) may obtain from the controller the erasure of
+# personal data concerning him or her. `art17_1_right` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the controller (Controller).
+# Object: “personal data concerning the data subject”.
+# Action from Article 17(1): "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her"
+# Object from Article 17(1): "personal data concerning him or her"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art17_1_right_requirements`.
+# Timing from Article 17(1): "without undue delay"
+scope Reading:
+  definition art17_1_right_conditions equals
+    any_of of [
+      the_personal_data_are_no_longer;
+      (all_of of [
+        the_data_subject_withdraws_consent_on;
+        there_is_no_other_legal_ground_for_the
+      ]);
+      (any_of of [
+        (all_of of [
+          the_data_subject_objects_to_the;
+          (negation of there_are_overriding_legitimate_grounds)
+        ]);
+        the_data_subject_objects_to_the_2
+      ]);
+      the_personal_data_have_been_unlawfully;
+      the_personal_data_have_to_be_erased_for;
+      the_personal_data_have_been_collected_in
+    ]
+
+  label art17_1_right_holds definition art17_1_right equals art17_1_right_conditions
+
+  # Overridden by `art17_3`: No when an overrider surely applies.
+  label art17_1_right_overridden exception art17_1_right_holds definition art17_1_right
+    under condition art17_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art17_1_right_overridden exception art17_1_right_holds definition art17_1_right
+    under condition art17_3_applies = Unknown and art17_1_right_conditions = Yes
+    consequence equals Unknown
+
+  definition art17_1_right_requirements equals art17_1_right_is_done_without_undue
+
+  definition art17_1_right_bearer equals DataSubject
+  definition art17_1_right_counterparty equals Controller
+```
+
+## Article 17(1) (art17-1-duty)
+
+the controller shall have the obligation to erase personal data without undue delay where one of the following grounds applies:
+
+```catala
+# Obligation: the controller (Controller) must erase personal data. `art17_1_duty` says
+# whether it holds.
+# Owed to the data subject (DataSubject).
+# Object: “personal data concerning the data subject”.
+# Action from Article 17(1): "the controller shall have the obligation to erase personal data"
+# Object from Article 17(1): "personal data concerning him or her"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art17_1_duty_requirements`.
+# Timing from Article 17(1): "without undue delay"
+scope Reading:
+  definition art17_1_duty_conditions equals
+    any_of of [
+      the_personal_data_are_no_longer;
+      (all_of of [
+        the_data_subject_withdraws_consent_on;
+        there_is_no_other_legal_ground_for_the
+      ]);
+      (any_of of [
+        (all_of of [
+          the_data_subject_objects_to_the;
+          (negation of there_are_overriding_legitimate_grounds)
+        ]);
+        the_data_subject_objects_to_the_2
+      ]);
+      the_personal_data_have_been_unlawfully;
+      the_personal_data_have_to_be_erased_for;
+      the_personal_data_have_been_collected_in
+    ]
+
+  label art17_1_duty_holds definition art17_1_duty equals art17_1_duty_conditions
+
+  # Overridden by `art17_3`: No when an overrider surely applies.
+  label art17_1_duty_overridden exception art17_1_duty_holds definition art17_1_duty
+    under condition art17_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art17_1_duty_overridden exception art17_1_duty_holds definition art17_1_duty
+    under condition art17_3_applies = Unknown and art17_1_duty_conditions = Yes
+    consequence equals Unknown
+
+  definition art17_1_duty_requirements equals art17_1_duty_is_done_without_undue_delay
+
+  definition art17_1_duty_bearer equals Controller
+  definition art17_1_duty_counterparty equals DataSubject
+```
+
+## Article 17(2) (art17-2)
+
+Where the controller has made the personal data public and is obliged pursuant to paragraph 1 to erase the personal data, the controller, taking account of available technology and the cost of implementation, shall take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure by such controllers of any links to, or copy or replication of, those personal data.
+
+```catala
+# Obligation: the controller (Controller) must take reasonable steps, including
+# technical measures, to inform controllers which are processing the personal data that
+# the data subject has requested the erasure of any links to, or copy or replication of,
+# those personal data. `art17_2` says whether it holds.
+# Action from Article 17(2): "shall take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure by such controllers of any links to, or copy or replication of, those personal data"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art17_2_conditions equals
+    all_of of [the_controller_has_made_the_personal; the_controller_is_obliged_under]
+
+  label art17_2_open definition art17_2 equals Unknown
+
+  label art17_2_holds exception art17_2_open definition art17_2
+    under condition art17_2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art17_3`: No when an overrider surely applies.
+  label art17_2_overridden exception art17_2_holds definition art17_2
+    under condition art17_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art17_2_overridden exception art17_2_holds definition art17_2
+    under condition art17_3_applies = Unknown and art17_2_conditions = Yes
+    consequence equals Unknown
+
+  definition art17_2_requirements equals the_steps_are_reasonable_taking_account
+
+  definition art17_2_bearer equals Controller
+```
+
+## Article 17(3) (art17-3)
+
+Paragraphs 1 and 2 shall not apply to the extent that processing is necessary:
+
+```catala
+# Permission: the controller (Controller) may not erase the personal data, and not
+# inform other controllers, under paragraphs 1 and 2. `art17_3` says whether it holds.
+# As drafted: “shall not apply”.
+# Action from Article 17(3): "Paragraphs 1 and 2 shall not apply"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `art17_1_right` (stated in the text): an exception to `art17_1_right`,
+# written in its section.
+# Relation from Article 17(3): "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"
+# Overrides `art17_1_duty` (stated in the text): an exception to `art17_1_duty`, written
+# in its section.
+# Relation from Article 17(3): "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"
+# Overrides `art17_2` (stated in the text): an exception to `art17_2`, written in its
+# section.
+# Relation from Article 17(3): "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"
+scope Reading:
+  definition art17_3_conditions equals
+    any_of of [
+      processing_is_necessary_for_exercising;
+      processing_is_necessary_for_compliance;
+      processing_is_necessary_for_reasons_of;
+      (all_of of [
+        processing_is_necessary_for_archiving;
+        the_right_in_paragraph_1_is_likely_to
+      ]);
+      processing_is_necessary_for_the
+    ]
+
+  label art17_3_open definition art17_3 equals Unknown
+
+  label art17_3_holds exception art17_3_open definition art17_3
+    under condition art17_3_conditions = Yes
+    consequence equals Yes
+
+  definition art17_3_applies equals art17_3_conditions
+
+  definition art17_3_bearer equals Controller
+```

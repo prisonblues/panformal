@@ -1,0 +1,716 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/crd-art9-10/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/dir/2011/83/oj",
+    "title": "Directive 2011/83/EU on consumer rights",
+    "version_date": "2011-11-22",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "consumer",
+      "label": "consumer",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 2, point (1)",
+        "quote": "‘consumer’ means any natural person who, in contracts covered by this Directive, is acting for purposes which are outside his trade, business, craft or profession"
+      }
+    },
+    {
+      "key": "trader",
+      "label": "trader",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 2, point (2)",
+        "quote": "‘trader’ means any natural person or any legal person, irrespective of whether privately or publicly owned, who is acting, including through any other person acting in his name or on his behalf, for purposes relating to his trade, business, craft or profession in relation to contracts covered by this Directive"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "sales_contract",
+      "label": "sales contract",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 2, point (5)",
+        "quote": "‘sales contract’ means any contract under which the trader transfers or undertakes to transfer the ownership of goods to the consumer and the consumer pays or undertakes to pay the price thereof, including any contract having as its object both goods and services"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 9(2)",
+        "quote": "in the case of sales contracts"
+      }
+    },
+    {
+      "key": "service_contract",
+      "label": "service contract",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 2, point (6)",
+        "quote": "‘service contract’ means any contract other than a sales contract under which the trader supplies or undertakes to supply a service to the consumer and the consumer pays or undertakes to pay the price thereof"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 9(2)",
+        "quote": "in the case of service contracts"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art6-1-h",
+      "modality": "obligation",
+      "bearer": "trader",
+      "auxiliary_party": "consumer",
+      "action": {
+        "text": "provide the consumer with the information on the right of withdrawal",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 6(1), introductory words",
+          "quote": "the trader shall provide the consumer with the following information"
+        }
+      },
+      "object": {
+        "text": "the conditions, time limit and procedures for exercising the right of withdrawal, and the model withdrawal form",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 6(1), point (h)",
+          "quote": "the conditions, time limit and procedures for exercising that right in accordance with Article 11(1), as well as the model withdrawal form set out in Annex I(B)"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a distance or off-premises contract, or a corresponding offer",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 6(1), introductory words",
+              "quote": "a distance or off-premises contract, or any corresponding offer"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "a right of withdrawal exists",
+            "target": "art9-1",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 6(1), point (h)",
+              "quote": "where a right of withdrawal exists"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the information is given in a clear and comprehensible manner",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 6(1), introductory words",
+          "quote": "in a clear and comprehensible manner"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "before the consumer is bound by the contract or offer",
+          "duration": null,
+          "comment": "The limit is an event, the consumer becoming bound, not a length of time.",
+          "comparator": "<",
+          "has_beginning": "the consumer is bound by a distance or off-premises contract, or any corresponding offer",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 6(1), introductory words",
+            "quote": "Before the consumer is bound by a distance or off-premises contract, or any corresponding offer"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 6(1), introductory words",
+        "quote": "Before the consumer is bound by a distance or off-premises contract, or any corresponding offer, the trader shall provide the consumer with the following information in a clear and comprehensible manner:"
+      }
+    },
+    {
+      "key": "art9-1",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "withdraw from the contract without giving any reason",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason"
+        }
+      },
+      "object": {
+        "text": "the distance or off-premises contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "a distance or off-premises contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a distance or off-premises contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 9(1)",
+              "quote": "a distance or off-premises contract"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the exceptions provided for in Article 16 apply",
+                "target": "http://data.europa.eu/eli/dir/2011/83/oj#art_16",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+                  "ref_id": "Article 9(1)",
+                  "quote": "Save where the exceptions provided for in Article 16 apply"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "without incurring any costs other than those provided for in Article 13(2) and Article 14"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "a period of 14 days",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the day set by Article 9(2) for the type of contract",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(1)",
+            "quote": "a period of 14 days"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 9(1)",
+        "quote": "Save where the exceptions provided for in Article 16 apply, the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason, and without incurring any costs other than those provided for in Article 13(2) and Article 14."
+      }
+    },
+    {
+      "key": "art9-2-a-c",
+      "modality": null,
+      "paraphrase": "shall expire",
+      "bearer": null,
+      "action": {
+        "text": "the withdrawal period expires 14 days after the day of the conclusion of the contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(2)",
+          "quote": "the withdrawal period referred to in paragraph 1 of this Article shall expire after 14 days from"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a service contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 9(2)",
+              "quote": "in the case of service contracts"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is for the supply of water, gas or electricity not put up for sale in a limited volume or set quantity, of district heating, or of digital content not supplied on a tangible medium",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 9(2)",
+              "quote": "in the case of contracts for the supply of water, gas or electricity, where they are not put up for sale in a limited volume or set quantity, of district heating or of digital content which is not supplied on a tangible medium"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "after 14 days from the day of the conclusion of the contract",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the day of the conclusion of the contract",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "shall expire after 14 days from"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 9(2)",
+        "quote": "the withdrawal period referred to in paragraph 1 of this Article shall expire after 14 days from: (a) in the case of service contracts, the day of the conclusion of the contract;"
+      }
+    },
+    {
+      "key": "art9-2-b",
+      "modality": null,
+      "paraphrase": "shall expire",
+      "bearer": null,
+      "action": {
+        "text": "the withdrawal period expires 14 days after the consumer, or a third party other than the carrier indicated by the consumer, acquires physical possession of the goods",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(2)",
+          "quote": "the withdrawal period referred to in paragraph 1 of this Article shall expire after 14 days from"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the contract is a sales contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(2)",
+          "quote": "in the case of sales contracts"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "after 14 days from the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods; of the last good, lot or piece, or of the first good, in the cases in points (i) to (iii)",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 9(2)",
+        "quote": "(b) in the case of sales contracts, the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods or:"
+      }
+    },
+    {
+      "key": "art10-1",
+      "modality": null,
+      "paraphrase": "shall expire",
+      "bearer": null,
+      "action": {
+        "text": "the withdrawal period expires 12 months from the end of the initial withdrawal period",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 10(1)",
+          "quote": "the withdrawal period shall expire 12 months from the end of the initial withdrawal period, as determined in accordance with Article 9(2)"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the trader has not provided the consumer with the information on the right of withdrawal required by point (h) of Article 6(1)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 10(1)",
+          "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1)"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "12 months from the end of the initial withdrawal period",
+          "duration": {
+            "numeric_duration": 12,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the initial withdrawal period, as determined in accordance with Article 9(2)",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(1)",
+            "quote": "12 months from the end of the initial withdrawal period"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "art6-1-h",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(1)",
+            "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1)"
+          }
+        },
+        {
+          "type": "override",
+          "target": "art9-2-a-c",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "Without prejudice to Article 10"
+          }
+        },
+        {
+          "type": "override",
+          "target": "art9-2-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "Without prejudice to Article 10"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 10(1)",
+        "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1), the withdrawal period shall expire 12 months from the end of the initial withdrawal period, as determined in accordance with Article 9(2)."
+      }
+    },
+    {
+      "key": "art10-2",
+      "modality": null,
+      "paraphrase": "shall expire",
+      "bearer": null,
+      "action": {
+        "text": "the withdrawal period expires 14 days after the day on which the consumer receives the information",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 10(2)",
+          "quote": "the withdrawal period shall expire 14 days after the day upon which the consumer receives that information"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the trader has provided the consumer with the information in point (h) of Article 6(1) within 12 months from the day referred to in Article 9(2)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 10(2)",
+          "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2)"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "14 days after the day upon which the consumer receives that information",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the day upon which the consumer receives the information",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(2)",
+            "quote": "14 days after the day upon which the consumer receives that information"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art10-1",
+          "inferred": true,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(2)",
+            "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2)"
+          }
+        },
+        {
+          "type": "reparation",
+          "target": "art6-1-h",
+          "inferred": true,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(2)",
+            "quote": "the information provided for in paragraph 1 of this Article"
+          }
+        },
+        {
+          "type": "override",
+          "target": "art9-2-a-c",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "Without prejudice to Article 10"
+          }
+        },
+        {
+          "type": "override",
+          "target": "art9-2-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 9(2)",
+            "quote": "Without prejudice to Article 10"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 10(2)",
+        "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2), the withdrawal period shall expire 14 days after the day upon which the consumer receives that information."
+      }
+    },
+    {
+      "key": "art10-1-right",
+      "description": "Article 9(1)'s right to withdraw, with the period Article 10(1) gives it.",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "withdraw from the contract without giving any reason",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason"
+        }
+      },
+      "object": {
+        "text": "the distance or off-premises contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "a distance or off-premises contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a distance or off-premises contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 9(1)",
+              "quote": "a distance or off-premises contract"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the exceptions provided for in Article 16 apply",
+                "target": "http://data.europa.eu/eli/dir/2011/83/oj#art_16",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+                  "ref_id": "Article 9(1)",
+                  "quote": "Save where the exceptions provided for in Article 16 apply"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trader has not provided the consumer with the information on the right of withdrawal required by point (h) of Article 6(1)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 10(1)",
+              "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1)"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "without incurring any costs other than those provided for in Article 13(2) and Article 14"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "12 months from the end of the initial withdrawal period",
+          "duration": {
+            "numeric_duration": 12,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the initial withdrawal period, as determined in accordance with Article 9(2)",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(1)",
+            "quote": "12 months from the end of the initial withdrawal period"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art9-1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 10(1)",
+        "quote": "If the trader has not provided the consumer with the information on the right of withdrawal as required by point (h) of Article 6(1), the withdrawal period shall expire 12 months from the end of the initial withdrawal period, as determined in accordance with Article 9(2)."
+      }
+    },
+    {
+      "key": "art10-2-right",
+      "description": "Article 9(1)'s right to withdraw, with the period Article 10(2) gives it.",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "withdraw from the contract without giving any reason",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "the consumer shall have a period of 14 days to withdraw from a distance or off-premises contract, without giving any reason"
+        }
+      },
+      "object": {
+        "text": "the distance or off-premises contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "a distance or off-premises contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a distance or off-premises contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 9(1)",
+              "quote": "a distance or off-premises contract"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the exceptions provided for in Article 16 apply",
+                "target": "http://data.europa.eu/eli/dir/2011/83/oj#art_16",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+                  "ref_id": "Article 9(1)",
+                  "quote": "Save where the exceptions provided for in Article 16 apply"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trader has provided the consumer with the information in point (h) of Article 6(1) within 12 months from the day referred to in Article 9(2)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+              "ref_id": "Article 10(2)",
+              "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2)"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+          "ref_id": "Article 9(1)",
+          "quote": "without incurring any costs other than those provided for in Article 13(2) and Article 14"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "14 days after the day upon which the consumer receives that information",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the day upon which the consumer receives the information",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+            "ref_id": "Article 10(2)",
+            "quote": "14 days after the day upon which the consumer receives that information"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art9-1",
+          "inferred": true
+        },
+        {
+          "type": "override",
+          "target": "art10-1-right",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2011/83/oj",
+        "ref_id": "Article 10(2)",
+        "quote": "If the trader has provided the consumer with the information provided for in paragraph 1 of this Article within 12 months from the day referred to in Article 9(2), the withdrawal period shall expire 14 days after the day upon which the consumer receives that information."
+      }
+    }
+  ]
+}

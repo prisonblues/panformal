@@ -1,0 +1,558 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-wtr-reg13/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+    "title": "The Working Time Regulations 1998",
+    "version_date": "2026-10-01",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "worker",
+      "label": "worker",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 2(1)"
+      }
+    },
+    {
+      "key": "employer",
+      "label": "employer",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 2(1)"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "leave_year",
+      "label": "leave year",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(3)",
+        "quote": "A worker’s leave year, for the purposes of this regulation, begins—"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(1)",
+        "quote": "in each leave year"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "reg13-A1",
+      "modality": null,
+      "paraphrase": "applies to",
+      "bearer": null,
+      "action": {
+        "text": "regulation 13 applies to the worker in respect of the leave year",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(A1)",
+          "quote": "This regulation applies to"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the leave year began before 1 April 2024",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(A1)(a)",
+              "quote": "a worker in respect of any leave years beginning before 1st April 2024"
+            }
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "neg",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "regulation 15B applies to the worker",
+                    "target": "http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/15B",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                      "ref_id": "regulation 13(A1)(b)",
+                      "quote": "a worker to whom regulation 15B does not apply"
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the leave year began on or after 1 April 2024",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                  "ref_id": "regulation 13(A1)(b)",
+                  "quote": "in respect of any leave years beginning on or after 1st April 2024"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(A1)",
+        "quote": "This regulation applies to—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-1",
+      "modality": "right",
+      "bearer": "worker",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "take annual leave",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(1)",
+          "quote": "is entitled to four weeks' annual leave"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "regulation 13 applies to the worker for the leave year",
+        "target": "reg13-A1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(A1)",
+          "quote": "This regulation applies to"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "four weeks'",
+          "duration": {
+            "numeric_duration": 4,
+            "unit_type": "week"
+          },
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(1)",
+            "quote": "four weeks' annual leave"
+          }
+        },
+        {
+          "kind": "recurring",
+          "paraphrase": "in each leave year",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "year"
+          },
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(1)",
+            "quote": "in each leave year"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(1)",
+        "quote": "Subject to paragraph (5), a worker is entitled to four weeks' annual leave in each leave year."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-9",
+      "modality": "permission",
+      "paraphrase": "may be taken",
+      "bearer": null,
+      "action": {
+        "text": "take the leave in instalments",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)",
+          "quote": "may be taken in instalments"
+        }
+      },
+      "object": {
+        "text": "leave to which a worker is entitled under this regulation",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)",
+          "quote": "Leave to which a worker is entitled under this regulation"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "regulation 13 applies to the worker for the leave year",
+        "target": "reg13-A1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(A1)",
+          "quote": "This regulation applies to"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(9)",
+        "quote": "Leave to which a worker is entitled under this regulation may be taken in instalments"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-9-a",
+      "modality": "prohibition",
+      "paraphrase": "may only be taken in",
+      "bearer": null,
+      "action": {
+        "text": "take the leave outside the leave year in respect of which it is due",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)(a)",
+          "quote": "it may only be taken in the leave year in respect of which it is due"
+        }
+      },
+      "object": {
+        "text": "leave to which a worker is entitled under this regulation",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)",
+          "quote": "Leave to which a worker is entitled under this regulation"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "regulation 13 applies to the worker for the leave year",
+        "target": "reg13-A1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(A1)",
+          "quote": "This regulation applies to"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(9)(a)",
+        "quote": "subject to the exceptions in paragraphs (14), (15) and (17) , it may only be taken in the leave year in respect of which it is due"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-9-b",
+      "modality": "prohibition",
+      "paraphrase": "may not be replaced by",
+      "bearer": null,
+      "action": {
+        "text": "replace the leave by a payment in lieu",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)(b)",
+          "quote": "it may not be replaced by a payment in lieu"
+        }
+      },
+      "object": {
+        "text": "leave to which a worker is entitled under this regulation",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(9)",
+          "quote": "Leave to which a worker is entitled under this regulation"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "regulation 13 applies to the worker for the leave year",
+            "target": "reg13-A1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(A1)",
+              "quote": "This regulation applies to"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the worker's employment is terminated",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                  "ref_id": "regulation 13(9)(b)",
+                  "quote": "except where the worker’s employment is terminated"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(9)(b)",
+        "quote": "it may not be replaced by a payment in lieu except where the worker’s employment is terminated."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-14",
+      "modality": "right",
+      "bearer": "worker",
+      "action": {
+        "text": "carry the untaken leave forward into the following leave year",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(14)",
+          "quote": "the worker is entitled to carry forward such untaken leave into the following leave year"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "regulation 13 applies to the worker for the leave year",
+            "target": "reg13-A1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(A1)",
+              "quote": "This regulation applies to"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the worker took a period of statutory leave in the leave year",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(14)",
+              "quote": "as a result of taking a period of statutory leave in any leave year"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "as a result, the worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(14)",
+              "quote": "a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "reg13-9-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(9)(a)",
+            "quote": "subject to the exceptions in paragraphs (14), (15) and (17)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(14)",
+        "quote": "Where, as a result of taking a period of statutory leave in any leave year, a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation, the worker is entitled to carry forward such untaken leave into the following leave year."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-15",
+      "modality": "right",
+      "bearer": "worker",
+      "action": {
+        "text": "carry the untaken leave forward into the following leave year",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(15)",
+          "quote": "the worker is entitled to carry forward such untaken leave into the following leave year"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "regulation 13 applies to the worker for the leave year",
+            "target": "reg13-A1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(A1)",
+              "quote": "This regulation applies to"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the worker took a period of sick leave in the leave year",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(15)",
+              "quote": "as a result of taking a period of sick leave in any leave year"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "as a result, the worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(15)",
+              "quote": "a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "until",
+          "paraphrase": "by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose",
+          "duration": {
+            "numeric_duration": 18,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the leave year in which the entitlement originally arose",
+          "conforms_to": "uk-interpretation-act-1978",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(15)",
+            "quote": "provided it is taken by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "reg13-9-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(9)(a)",
+            "quote": "subject to the exceptions in paragraphs (14), (15) and (17)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(15)",
+        "quote": "Where, as a result of taking a period of sick leave in any leave year, a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation, the worker is entitled to carry forward such untaken leave into the following leave year provided it is taken by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "reg13-17",
+      "modality": "right",
+      "bearer": "worker",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "carry forward leave that is untaken in that leave year, or taken but not paid in accordance with regulation 16",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+          "ref_id": "regulation 13(17)",
+          "quote": "the worker is entitled to carry forward any leave to which the worker is entitled under this regulation which is untaken in that leave year or has been taken but not paid in accordance with regulation 16"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "regulation 13 applies to the worker for the leave year",
+            "target": "reg13-A1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+              "ref_id": "regulation 13(A1)",
+              "quote": "This regulation applies to"
+            }
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "in the leave year, the employer failed to recognise the worker's right to annual leave under this regulation or to payment for that leave in accordance with regulation 16",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                  "ref_id": "regulation 13(16)(a)",
+                  "quote": "recognise a worker’s right to annual leave under this regulation or to payment for that leave in accordance with regulation 16"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "in the leave year, the employer failed to give the worker a reasonable opportunity to take the leave, or to encourage them to do so",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                  "ref_id": "regulation 13(16)(b)",
+                  "quote": "give the worker a reasonable opportunity to take the leave to which the worker is entitled under this regulation or encourage them to do so"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "in the leave year, the employer failed to inform the worker that leave not taken by the end of the leave year, which cannot be carried forward, will be lost",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+                  "ref_id": "regulation 13(16)(c)",
+                  "quote": "inform the worker that any leave not taken by the end of the leave year, which cannot be carried forward, will be lost"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "until",
+          "paraphrase": "beyond the end of the first full leave year in which paragraph (17) does not apply",
+          "duration": null,
+          "comment": "the limit is the end of a leave year fixed by an event (the first full leave year in which paragraph (17) does not apply), not a number",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(18)",
+            "quote": "cannot be carried forward beyond the end of the first full leave year in which paragraph (17) does not apply"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "reg13-9-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+            "ref_id": "regulation 13(9)(a)",
+            "quote": "subject to the exceptions in paragraphs (14), (15) and (17)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+        "ref_id": "regulation 13(17)",
+        "quote": "Where this paragraph applies and subject to paragraph (18), the worker is entitled to carry forward any leave to which the worker is entitled under this regulation which is untaken in that leave year or has been taken but not paid in accordance with regulation 16."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    }
+  ]
+}

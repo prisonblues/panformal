@@ -1,0 +1,1 @@
+a defeater (lrml:Defeater, @strength='defeater' or a Context or Association that applies the strength lrmlv:Defeater) has no model form: it blocks a conclusion without stating one

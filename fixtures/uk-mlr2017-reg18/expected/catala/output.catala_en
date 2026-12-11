@@ -1,0 +1,406 @@
+# The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017
+
+Source: http://www.legislation.gov.uk/id/uksi/2017/692, 2026-06-30, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- RelevantPerson  # id: "relevant_person"
+  # Defined in regulation 8(1): "the persons (“relevant persons”)"
+  -- CreditInstitution  # id: "credit_institution"
+  # Defined in regulation 10(1): "“credit institution” means"
+  -- FinancialInstitution  # id: "financial_institution"
+  # Defined in regulation 10(2)
+  -- SupervisoryAuthority  # id: "supervisory_authority"
+  # Defined in regulation 3(1)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- RelevantPerson: Absent
+    -- CreditInstitution: Present content RelevantPerson
+    -- FinancialInstitution: Present content RelevantPerson
+    -- SupervisoryAuthority: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “the capital requirements regulation” (id capital_requirements_regulation).
+# Defined in regulation 3(1): "“the capital requirements regulation” means Regulation (EU) No. 575/2013"
+# Used in regulation 10(1): "of the capital requirements regulation"
+# Term “credit institution (capital requirements regulation)” (id
+# crr_credit_institution).
+# Defined in Article 4.1(1) of http://www.legislation.gov.uk/european/regulation/2013/0575
+# Used in regulation 10(1): "a credit institution as defined in Article 4.1(1) of the capital requirements regulation"
+# Term “branch (capital requirements regulation)” (id crr_branch).
+# Defined in Article 4.1(17) of http://www.legislation.gov.uk/european/regulation/2013/0575
+# Used in regulation 10(1)(b): "a branch (as defined by Article 4.1(17) of that regulation)"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the person is acting in the course of business carried on by them in the United Kingdom"
+  ## From regulation 8(1): "acting in the course of business carried on by them in the United Kingdom"
+  input the_person_is_acting_in_the_course_of content Answer
+  ## A reference: decided by `reg10_1`, supplied here.
+  ## "the person is a credit institution"
+  ## From regulation 8(2)(a): "credit institutions"
+  input the_person_is_a_credit_institution content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the financial institutions"
+  ## From regulation 8(2)(b): "financial institutions"
+  input the_person_is_one_of_the_financial content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the auditors, insolvency practitioners, external accountants and tax advisers"
+  ## From regulation 8(2)(c): "auditors, insolvency practitioners, external accountants and tax advisers"
+  input the_person_is_one_of_the_auditors content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the independent legal professionals"
+  ## From regulation 8(2)(d): "independent legal professionals"
+  input the_person_is_one_of_the_independent content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the trust or company service providers"
+  ## From regulation 8(2)(e): "trust or company service providers"
+  input the_person_is_one_of_the_trust_or content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the estate agents and letting agents"
+  ## From regulation 8(2)(f): "estate agents and letting agents"
+  input the_person_is_one_of_the_estate_agents content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the high value dealers"
+  ## From regulation 8(2)(g): "high value dealers"
+  input the_person_is_one_of_the_high_value content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the casinos"
+  ## From regulation 8(2)(h): "casinos"
+  input the_person_is_one_of_the_casinos content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the art market participants"
+  ## From regulation 8(2)(i): "art market participants"
+  input the_person_is_one_of_the_art_market content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the cryptoasset exchange providers"
+  ## From regulation 8(2)(j): "cryptoasset exchange providers"
+  input the_person_is_one_of_the_cryptoasset content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person is one of the custodian wallet providers"
+  ## From regulation 8(2)(k): "custodian wallet providers"
+  input the_person_is_one_of_the_custodian content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/uksi/2017/692/regulation/15, supplied here.
+  ## "the person comes within the exclusions set out in regulation 15"
+  ## From regulation 8(1)(b): "do not come within the exclusions set out in regulation 15"
+  input the_person_comes_within_the_exclusions content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/european/regulation/2013/0575, supplied here.
+  ## "it is a credit institution as defined in Article 4.1(1) of the capital requirements regulation"
+  ## From regulation 10(1)(a): "a credit institution as defined in Article 4.1(1) of the capital requirements regulation"
+  input it_is_a_credit_institution_as_defined_in content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/european/regulation/2013/0575, supplied here.
+  ## "it is a branch (Article 4.1(17)) located in the United Kingdom of an institution within point (a), or of an equivalent institution whose head office is in a third country, wherever the head office is"
+  ## From regulation 10(1)(b): "a branch (as defined by Article 4.1(17) of that regulation) located in the United Kingdom of an institution falling within sub-paragraph (a) (or an equivalent institution whose head office is located in a third country) wherever the institution's head office is located"
+  input it_is_a_branch_article_4_1_17_located_in content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it accepts deposits or other repayable funds from the public or grants credits for its own account"
+  ## From regulation 10(1): "when it accepts deposits or other repayable funds from the public or grants credits for its own account"
+  input it_accepts_deposits_or_other_repayable content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it bids directly in auctions in accordance with the emission allowance auctioning regulation or the UK auctioning regulations on behalf of its clients"
+  ## From regulation 10(1): "when it bids directly in auctions in accordance with the emission allowance auctioning regulation or the UK auctioning regulations on behalf of its clients"
+  input it_bids_directly_in_auctions_in content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the steps are appropriate"
+  ## From regulation 18(1): "appropriate steps"
+  input the_steps_are_appropriate content Answer
+  ## A reference: decided by `reg18_1`, supplied here.
+  ## "the person is carrying out the risk assessment required under paragraph (1)"
+  ## From regulation 18(2): "In carrying out the risk assessment required under paragraph (1)"
+  input the_person_is_carrying_out_the_risk content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account information made available to it by the supervisory authority under regulations 17(9) and 47"
+  ## From regulation 18(2)(a): "information made available to them by the supervisory authority under regulations 17(9) and 47"
+  input it_takes_into_account_information_made content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "it takes into account risk factors, which include but are not limited to those listed"
+  ## From regulation 18(2)(b): "risk factors including factors relating to"
+  input it_takes_into_account_risk_factors_which content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account risk factors relating to its customers"
+  ## From regulation 18(2)(b)(i): "its customers"
+  input it_takes_into_account_risk_factors content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account risk factors relating to the countries or geographic areas in which it operates"
+  ## From regulation 18(2)(b)(ii): "the countries or geographic areas in which it operates"
+  input it_takes_into_account_risk_factors_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account risk factors relating to its products or services"
+  ## From regulation 18(2)(b)(iii): "its products or services"
+  input it_takes_into_account_risk_factors_3 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account risk factors relating to its transactions"
+  ## From regulation 18(2)(b)(iv): "its transactions"
+  input it_takes_into_account_risk_factors_4 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it takes into account risk factors relating to its delivery channels"
+  ## From regulation 18(2)(b)(v): "its delivery channels"
+  input it_takes_into_account_risk_factors_5 content Answer
+  ## A reference: decided by `reg18_1`, supplied here.
+  ## "the person is deciding what steps are appropriate under paragraph (1)"
+  ## From regulation 18(3): "In deciding what steps are appropriate under paragraph (1)"
+  input the_person_is_deciding_what_steps_are content Answer
+  ## A fact: a supplied fact decides it.
+  ## "its supervisory authority has notified it in writing that such a record is not required"
+  ## From regulation 18(4): "unless its supervisory authority notifies it in writing that such a record is not required"
+  input its_supervisory_authority_has_notified content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the authority considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood"
+  ## From regulation 18(5): "unless it considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood"
+  input the_authority_considers_that_the_risks content Answer
+  ## Whether "reg8" holds.
+  output reg8 content Answer
+  internal reg8_conditions content Answer
+  ## Whether "reg10-1" holds.
+  output reg10_1 content Answer
+  internal reg10_1_conditions content Answer
+  ## Whether "reg18-1" holds.
+  output reg18_1 content Answer
+  ## Whether what was done meets what "reg18-1" requires.
+  output reg18_1_requirements content Answer
+  output reg18_1_bearer content Party
+  ## Whether "reg18-2" holds.
+  output reg18_2 content Answer
+  internal reg18_2_conditions content Answer
+  ## Whether what was done meets what "reg18-2" requires.
+  output reg18_2_requirements content Answer
+  output reg18_2_bearer content Party
+  ## Whether "reg18-3" holds.
+  output reg18_3 content Answer
+  internal reg18_3_conditions content Answer
+  output reg18_3_bearer content Party
+  ## Whether "reg18-4" holds.
+  output reg18_4 content Answer
+  internal reg18_4_conditions content Answer
+  output reg18_4_bearer content Party
+  ## Whether "reg18-5" holds.
+  output reg18_5 content Answer
+  internal reg18_5_conditions content Answer
+  output reg18_5_bearer content Party
+```
+
+## regulation 8(1) (reg8)
+
+Parts 1 to 6 , 7A and 8 to 11 apply to the persons (“relevant persons”) acting in the course of business carried on by them in the United Kingdom, who—
+
+```catala
+# Constitutive rule: the person is a relevant person, to whom Parts 1 to 6, 7A and 8 to
+# 11 apply. `reg8` says whether it holds.
+# As drafted: “apply to the persons (“relevant persons”) ... who”.
+# Action from regulation 8(1): "apply to the persons (“relevant persons”)"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg8_conditions equals
+    all_of of [
+      the_person_is_acting_in_the_course_of;
+      (any_of of [
+        the_person_is_a_credit_institution;
+        the_person_is_one_of_the_financial;
+        the_person_is_one_of_the_auditors;
+        the_person_is_one_of_the_independent;
+        the_person_is_one_of_the_trust_or;
+        the_person_is_one_of_the_estate_agents;
+        the_person_is_one_of_the_high_value;
+        the_person_is_one_of_the_casinos;
+        the_person_is_one_of_the_art_market;
+        the_person_is_one_of_the_cryptoasset;
+        the_person_is_one_of_the_custodian
+      ]);
+      (negation of the_person_comes_within_the_exclusions)
+    ]
+
+  label reg8_holds definition reg8 equals reg8_conditions
+```
+
+## regulation 10(1) (reg10-1)
+
+In these Regulations, “credit institution” means—
+
+```catala
+# Constitutive rule: the undertaking is a credit institution for these Regulations.
+# `reg10_1` says whether it holds.
+# As drafted: “means”.
+# Action from regulation 10(1): "In these Regulations, “credit institution” means—"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg10_1_conditions equals
+    all_of of [
+      (any_of of [
+        it_is_a_credit_institution_as_defined_in;
+        it_is_a_branch_article_4_1_17_located_in
+      ]);
+      (any_of of [
+        it_accepts_deposits_or_other_repayable;
+        it_bids_directly_in_auctions_in
+      ])
+    ]
+
+  label reg10_1_holds definition reg10_1 equals reg10_1_conditions
+```
+
+## regulation 18(1) (reg18-1)
+
+A relevant person must take appropriate steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject.
+
+```catala
+# Obligation: the relevant person (RelevantPerson) must take steps to identify and
+# assess the risks of money laundering and terrorist financing to which its business is
+# subject. `reg18_1` says whether it holds.
+# Action from regulation 18(1): "take appropriate steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  label reg18_1_holds definition reg18_1 equals Yes
+
+  definition reg18_1_requirements equals the_steps_are_appropriate
+
+  definition reg18_1_bearer equals RelevantPerson
+```
+
+## regulation 18(2) (reg18-2)
+
+In carrying out the risk assessment required under paragraph (1), a relevant person must take into account—
+
+```catala
+# Obligation: the relevant person (RelevantPerson) must take into account the
+# information and risk factors listed. `reg18_2` says whether it holds.
+# Action from regulation 18(2): "a relevant person must take into account"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg18_2_conditions equals the_person_is_carrying_out_the_risk
+
+  label reg18_2_open definition reg18_2 equals Unknown
+
+  label reg18_2_holds exception reg18_2_open definition reg18_2
+    under condition reg18_2_conditions = Yes
+    consequence equals Yes
+
+  definition reg18_2_requirements equals
+    all_of of [
+      it_takes_into_account_information_made;
+      it_takes_into_account_risk_factors_which;
+      it_takes_into_account_risk_factors;
+      it_takes_into_account_risk_factors_2;
+      it_takes_into_account_risk_factors_3;
+      it_takes_into_account_risk_factors_4;
+      it_takes_into_account_risk_factors_5
+    ]
+
+  definition reg18_2_bearer equals RelevantPerson
+```
+
+## regulation 18(3) (reg18-3)
+
+In deciding what steps are appropriate under paragraph (1), the relevant person must take into account the size and nature of its business.
+
+```catala
+# Obligation: the relevant person (RelevantPerson) must take into account the size and
+# nature of its business in deciding what steps are appropriate. `reg18_3` says whether
+# it holds.
+# Action from regulation 18(3): "must take into account the size and nature of its business"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg18_3_conditions equals the_person_is_deciding_what_steps_are
+
+  label reg18_3_open definition reg18_3 equals Unknown
+
+  label reg18_3_holds exception reg18_3_open definition reg18_3
+    under condition reg18_3_conditions = Yes
+    consequence equals Yes
+
+  definition reg18_3_bearer equals RelevantPerson
+```
+
+## regulation 18(4) (reg18-4)
+
+A relevant person must keep an up-to-date record in writing of all the steps it has taken under paragraph (1), unless its supervisory authority notifies it in writing that such a record is not required.
+
+```catala
+# Obligation: the relevant person (RelevantPerson) must keep an up-to-date record in
+# writing of all the steps it has taken under paragraph (1). `reg18_4` says whether it
+# holds.
+# Action from regulation 18(4): "keep an up-to-date record in writing of all the steps it has taken under paragraph (1)"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg18_4_conditions equals
+    negation of its_supervisory_authority_has_notified
+
+  label reg18_4_holds definition reg18_4 equals reg18_4_conditions
+
+  definition reg18_4_bearer equals RelevantPerson
+```
+
+## regulation 18(5) (reg18-5)
+
+A supervisory authority may not give the notification referred to in paragraph (4) unless it considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood.
+
+```catala
+# Prohibition: the supervisory authority (SupervisoryAuthority) must not give the
+# notification referred to in paragraph (4). `reg18_5` says whether it holds.
+# As drafted: “may not ... unless”.
+# Action from regulation 18(5): "may not give the notification referred to in paragraph (4)"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition reg18_5_conditions equals
+    negation of the_authority_considers_that_the_risks
+
+  label reg18_5_holds definition reg18_5 equals reg18_5_conditions
+
+  definition reg18_5_bearer equals SupervisoryAuthority
+```

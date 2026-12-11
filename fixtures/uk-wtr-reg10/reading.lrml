@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-wtr-reg10/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="regulation 2(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="section 8" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/56"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="section 31" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/44"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="regulation 10(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="regulation 10(2)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="regulation 10(3)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-worker"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-young_worker"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-employer"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWS"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cyoung%20worker%22%20means%20a%20worker%20who%20has%20attained%20the%20age%20of%2015%20but%20not%20the%20age%20of%2018)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=compulsory%20school%20age%20%28construed%20in%20accordance%20with%20section%208%20of%20the%20Education%20Act%201996%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=school%20age%20%28construed%20in%20accordance%20with%20section%2031%20of%20the%20Education%20%28Scotland%29%20Act%201980%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg2-young-worker">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cyoung%20worker%22%20means%20a%20worker%20who%20has%20attained%20the%20age%20of%2015%20but%20not%20the%20age%20of%2018%20and%20who%2C%20as%20respects%20England%20and%20Wales%2C%20is%20over%20compulsory%20school%20age%20%28construed%20in%20accordance%20with%20section%208%20of%20the%20Education%20Act%201996%29%20and%2C%20as%20respects%20Scotland%2C%20is%20over%20school%20age%20%28construed%20in%20accordance%20with%20section%2031%20of%20the%20Education%20%28Scotland%29%20Act%201980%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=has%20attained%20the%20age%20of%2015)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=but%20not%20the%20age%20of%2018)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=as%20respects%20England%20and%20Wales)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=is%20over%20compulsory%20school%20age)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=as%20respects%20Scotland)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=is%20over%20school%20age)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-reg2-young-worker" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/2/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cyoung%20worker%22%20means%20a%20worker)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg10-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/1#selector(type=TextQuoteSelector,exact=A%20worker%20is%20entitled%20to%20a%20rest%20period%20of%20not%20less%20than%20eleven%20consecutive%20hours%20in%20each%2024-hour%20period%20during%20which%20he%20works%20for%20his%20employer.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/1#selector(type=TextQuoteSelector,exact=during%20which%20he%20works%20for%20his%20employer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/1#selector(type=TextQuoteSelector,exact=not%20less%20than%20eleven%20consecutive%20hours)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/1#selector(type=TextQuoteSelector,exact=in%20each%2024-hour%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/1#selector(type=TextQuoteSelector,exact=is%20entitled%20to%20a%20rest%20period)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg10-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg10-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=Subject%20to%20paragraph%20%283%29%2C%20a%20young%20worker%20is%20entitled%20to%20a%20rest%20period%20of%20not%20less%20than%20twelve%20consecutive%20hours%20in%20each%2024-hour%20period%20during%20which%20he%20works%20for%20his%20employer.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg10-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=during%20which%20he%20works%20for%20his%20employer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg10-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=not%20less%20than%20twelve%20consecutive%20hours)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg10-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=in%20each%2024-hour%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg10-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=is%20entitled%20to%20a%20rest%20period)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg10-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg10-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=The%20minimum%20rest%20period%20provided%20for%20in%20paragraph%20%282%29%20may%20be%20interrupted%20in%20the%20case%20of%20activities%20involving%20periods%20of%20work%20that%20are%20split%20up%20over%20the%20day%20or%20of%20short%20duration.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg10-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=activities%20involving%20periods%20of%20work%20that%20are%20split%20up%20over%20the%20day)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg10-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=or%20of%20short%20duration)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg10-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=may%20be%20interrupted)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg10-3" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=The%20minimum%20rest%20period%20provided%20for%20in%20paragraph%20%282%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg10-3-interrupted">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=The%20minimum%20rest%20period%20provided%20for%20in%20paragraph%20%282%29%20may%20be%20interrupted%20in%20the%20case%20of%20activities%20involving%20periods%20of%20work%20that%20are%20split%20up%20over%20the%20day%20or%20of%20short%20duration.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=during%20which%20he%20works%20for%20his%20employer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=activities%20involving%20periods%20of%20work%20that%20are%20split%20up%20over%20the%20day)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=or%20of%20short%20duration)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/3#selector(type=TextQuoteSelector,exact=The%20minimum%20rest%20period%20provided%20for%20in%20paragraph%20%282%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=in%20each%2024-hour%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=is%20entitled%20to%20a%20rest%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-reg10-3-interrupted" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/10/2#selector(type=TextQuoteSelector,exact=Subject%20to%20paragraph%20%283%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-young_worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-employer"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#tl-compulsory_school_age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#td-compulsory_school_age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-school_age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:toTarget keyref="#td-school_age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg2-young-worker">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-reg2-young-worker"/>
+          <lrml:toTarget keyref="#st-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.0-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.1.0-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.2.0.0-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.2.0.1-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-6-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.2.1.0-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-7-reg2-young-worker"/>
+          <lrml:toTarget keyref="#at-c.2.1.1-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-8-reg2-young-worker"/>
+          <lrml:toTarget keyref="#ac-reg2-young-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg10-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-reg10-1"/>
+          <lrml:toTarget keyref="#st-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg10-1"/>
+          <lrml:toTarget keyref="#at-c-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-3-reg10-1"/>
+          <lrml:toTarget keyref="#ti-0-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-4-reg10-1"/>
+          <lrml:toTarget keyref="#ti-1-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-5-reg10-1"/>
+          <lrml:toTarget keyref="#ac-reg10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg10-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-1-reg10-2"/>
+          <lrml:toTarget keyref="#st-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-reg10-2"/>
+          <lrml:toTarget keyref="#at-c-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-reg10-2"/>
+          <lrml:toTarget keyref="#ti-0-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-4-reg10-2"/>
+          <lrml:toTarget keyref="#ti-1-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-5-reg10-2"/>
+          <lrml:toTarget keyref="#ac-reg10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg10-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-1-reg10-3"/>
+          <lrml:toTarget keyref="#st-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-reg10-3"/>
+          <lrml:toTarget keyref="#at-c.0-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-3-reg10-3"/>
+          <lrml:toTarget keyref="#at-c.1-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-reg10-3"/>
+          <lrml:toTarget keyref="#ac-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-reg10-3"/>
+          <lrml:toTarget keyref="#ob-reg10-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg10-3-interrupted">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-1-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#st-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#at-c.0-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-3-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#at-c.1.0-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#at-c.1.1-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#ti-0-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-6-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#ti-1-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-7-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#ac-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-8-reg10-3-interrupted"/>
+          <lrml:toTarget keyref="#re-0-reg10-3-interrupted"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">The Working Time Regulations 1998</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2026-10-01</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-worker">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-worker"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">worker</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-young_worker">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-young_worker"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">young worker</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-young_worker"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-worker"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-employer">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-employer"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">employer</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-compulsory_school_age">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-compulsory_school_age">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#te-compulsory_school_age"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">compulsory school age</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-compulsory_school_age">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#te-compulsory_school_age"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/56"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-school_age">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-school_age">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#te-school_age"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">school age</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-school_age">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#te-school_age"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/44"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg2-young-worker">
+      <lrml:appliesAssociations keyref="#as-reg2-young-worker"/>
+      <lrml:inScope keyref="#st-reg2-young-worker"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg2-young-worker">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-reg2-young-worker">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg2-young-worker" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg2-young-worker">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg2-young-worker">
+                      <ruleml:op>
+                        <ruleml:Rel>the worker has attained the age of 15</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c.1-reg2-young-worker">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.1.0-reg2-young-worker">
+                          <ruleml:op>
+                            <ruleml:Rel>the worker has attained the age of 18</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Or key=":cn-c.2-reg2-young-worker">
+                      <ruleml:formula index="1">
+                        <ruleml:And key=":cn-c.2.0-reg2-young-worker">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.2.0.0-reg2-young-worker">
+                              <ruleml:op>
+                                <ruleml:Rel>the case is one as respects England and Wales</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-c.2.0.1-reg2-young-worker">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the worker is over compulsory school age</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/56/section/8"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:And key=":cn-c.2.1-reg2-young-worker">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.2.1.0-reg2-young-worker">
+                              <ruleml:op>
+                                <ruleml:Rel>the case is one as respects Scotland</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-c.2.1.1-reg2-young-worker">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the worker is over school age</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/44/section/31"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-reg2-young-worker">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>means</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the worker is a young worker</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg10-1">
+      <lrml:appliesAssociations keyref="#as-reg10-1"/>
+      <lrml:inScope keyref="#st-reg10-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg10-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg10-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg10-1">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-reg10-1">
+                  <ruleml:op>
+                    <ruleml:Rel>the 24-hour period is one during which the worker works for the employer</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg10-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-worker">worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-employer">employer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg10-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg10-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg10-1">
+                              <ruleml:op>
+                                <ruleml:Rel>have a daily rest period</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg10-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>not less than eleven consecutive hours</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">11</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-reg10-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in each 24-hour period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg10-2">
+      <lrml:appliesAssociations keyref="#as-reg10-2"/>
+      <lrml:inScope keyref="#st-reg10-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg10-2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg10-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg10-2">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-reg10-2">
+                  <ruleml:op>
+                    <ruleml:Rel>the 24-hour period is one during which the worker works for the employer</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg10-2">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-young_worker">young worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-employer">employer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg10-2">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg10-2">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg10-2">
+                              <ruleml:op>
+                                <ruleml:Rel>have a daily rest period</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg10-2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>not less than twelve consecutive hours</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-reg10-2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in each 24-hour period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg10-3">
+      <lrml:appliesAssociations keyref="#as-reg10-3"/>
+      <lrml:inScope keyref="#st-reg10-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg10-3">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg10-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg10-3">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-reg10-3">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg10-3">
+                      <ruleml:op>
+                        <ruleml:Rel>the activities involve periods of work that are split up over the day</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-reg10-3">
+                          <ruleml:op>
+                            <ruleml:Rel>the activities involve periods of work of short duration</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-reg10-3">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may be interrupted</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-reg10-3">
+                      <ruleml:op>
+                        <ruleml:Rel>interrupt the minimum rest period provided for in paragraph (2)</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-reg10-3">the minimum rest period provided for in paragraph (2)</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg10-3-interrupted">
+      <lrml:appliesAssociations keyref="#as-reg10-3-interrupted"/>
+      <lrml:inScope keyref="#st-reg10-3-interrupted"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg10-3-interrupted">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg10-3-interrupted">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg10-3-interrupted">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg10-3-interrupted">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg10-3-interrupted">
+                      <ruleml:op>
+                        <ruleml:Rel>the 24-hour period is one during which the worker works for the employer</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-c.1-reg10-3-interrupted">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1.0-reg10-3-interrupted">
+                          <ruleml:op>
+                            <ruleml:Rel>the activities involve periods of work that are split up over the day</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.1.1-reg10-3-interrupted">
+                              <ruleml:op>
+                                <ruleml:Rel>the activities involve periods of work of short duration</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg10-3-interrupted">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-young_worker">young worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg10/#pa-employer">employer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg10-3-interrupted">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg10-3-interrupted">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg10-3-interrupted">
+                              <ruleml:op>
+                                <ruleml:Rel>have a daily rest period, which may be interrupted</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg10-3-interrupted">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>not less than twelve hours in all, not necessarily consecutive</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-reg10-3-interrupted">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in each 24-hour period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">24</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-reg10-3-interrupted">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-reg10-3-interrupted" over="#st-reg10-3-interrupted" under="#st-reg10-2"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

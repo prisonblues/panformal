@@ -1,0 +1,392 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-limitation-act-s11/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+    "title": "Limitation Act 1980",
+    "version_date": "2026-06-29",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "court",
+      "label": "the court",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 33(7)"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "date_of_knowledge",
+      "label": "date of knowledge",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 14(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 11(4)",
+        "quote": "the date of knowledge (if later) of the person injured"
+      }
+    },
+    {
+      "key": "personal_injuries",
+      "label": "personal injuries",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 38(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 11(1)",
+        "quote": "damages in respect of personal injuries"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s2",
+      "modality": "prohibition",
+      "paraphrase": "shall not be brought",
+      "bearer": null,
+      "action": {
+        "text": "bring an action founded on tort",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 2",
+          "quote": "An action founded on tort shall not be brought"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the action is founded on tort",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 2",
+          "quote": "An action founded on tort"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "after the expiration of six years from the date on which the cause of action accrued",
+          "duration": {
+            "numeric_duration": 6,
+            "unit_type": "year"
+          },
+          "comparator": ">",
+          "has_beginning": "the date on which the cause of action accrued",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 2",
+            "quote": "after the expiration of six years from the date on which the cause of action accrued"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 2",
+        "quote": "An action founded on tort shall not be brought after the expiration of six years from the date on which the cause of action accrued."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s5",
+      "modality": "prohibition",
+      "paraphrase": "shall not be brought",
+      "bearer": null,
+      "action": {
+        "text": "bring an action founded on simple contract",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 5",
+          "quote": "An action founded on simple contract shall not be brought"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the action is founded on simple contract",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 5",
+          "quote": "An action founded on simple contract"
+        }
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "after the expiration of six years from the date on which the cause of action accrued",
+          "duration": {
+            "numeric_duration": 6,
+            "unit_type": "year"
+          },
+          "comparator": ">",
+          "has_beginning": "the date on which the cause of action accrued",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 5",
+            "quote": "after the expiration of six years from the date on which the cause of action accrued"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 5",
+        "quote": "An action founded on simple contract shall not be brought after the expiration of six years from the date on which the cause of action accrued."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s11-2",
+      "modality": null,
+      "paraphrase": "None of the time limits ... shall apply",
+      "bearer": null,
+      "action": {
+        "text": "the time limits in sections 2 to 10 do not apply to the action",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 11(2)",
+          "quote": "None of the time limits given in the preceding provisions of this Act shall apply"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the action is for damages for negligence, nuisance or breach of duty",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 11(1)",
+              "quote": "any action for damages for negligence, nuisance or breach of duty"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 11(1)",
+              "quote": "the damages claimed by the plaintiff for the negligence, nuisance or breach of duty consist of or include damages in respect of personal injuries to the plaintiff or any other person"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the action is brought for damages under section 3 of the Protection from Harassment Act 1997",
+                "target": "http://www.legislation.gov.uk/id/ukpga/1997/40/section/3",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+                  "ref_id": "section 11(1A)",
+                  "quote": "This section does not apply to any action brought for damages under section 3 of the Protection from Harassment Act 1997."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s2",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 11(2)",
+            "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."
+          }
+        },
+        {
+          "type": "override",
+          "target": "s5",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 11(2)",
+            "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 11(2)",
+        "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s11-3",
+      "modality": "prohibition",
+      "paraphrase": "shall not be brought",
+      "bearer": null,
+      "action": {
+        "text": "bring an action for damages that include damages for personal injuries",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 11(3)",
+          "quote": "An action to which this section applies shall not be brought"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the action is for damages for negligence, nuisance or breach of duty",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 11(1)",
+              "quote": "any action for damages for negligence, nuisance or breach of duty"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 11(1)",
+              "quote": "the damages claimed by the plaintiff for the negligence, nuisance or breach of duty consist of or include damages in respect of personal injuries to the plaintiff or any other person"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the action is brought for damages under section 3 of the Protection from Harassment Act 1997",
+                "target": "http://www.legislation.gov.uk/id/ukpga/1997/40/section/3",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+                  "ref_id": "section 11(1A)",
+                  "quote": "This section does not apply to any action brought for damages under section 3 of the Protection from Harassment Act 1997."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "three years from the date on which the cause of action accrued or the date of knowledge (if later) of the person injured",
+          "duration": {
+            "numeric_duration": 3,
+            "unit_type": "year"
+          },
+          "comparator": ">",
+          "has_beginning": "the later of the date on which the cause of action accrued and the date of knowledge of the person injured",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 11(4)",
+            "quote": "the period applicable is three years from—"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 11(3)",
+        "quote": "An action to which this section applies shall not be brought after the expiration of the period applicable in accordance with subsection (4) or (5) below."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s33-1",
+      "modality": "permission",
+      "bearer": "court",
+      "action": {
+        "text": "direct that section 11 shall not apply to the action, or to a specified cause of action to which it relates",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 33(1)",
+          "quote": "the court may direct that those provisions shall not apply to the action"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the action is one to which section 11 applies",
+            "target": "s11-2",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 33(1)",
+              "quote": "the provisions of section 11 , 11A, 11B or 12 of this Act prejudice the plaintiff"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+              "ref_id": "section 33(1)",
+              "quote": "If it appears to the court that it would be equitable to allow an action to proceed"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 33(1)",
+        "quote": "the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s33-1-direction",
+      "modality": null,
+      "paraphrase": "shall not apply",
+      "bearer": null,
+      "action": {
+        "text": "section 11 does not apply to the action",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 33(1)",
+          "quote": "those provisions shall not apply to the action"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the court has directed under section 33(1) that section 11 shall not apply to the action",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+          "ref_id": "section 33(1)",
+          "quote": "the court may direct that those provisions shall not apply to the action"
+        }
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s11-3",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+            "ref_id": "section 33(1)",
+            "quote": "the court may direct that those provisions shall not apply to the action"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
+        "ref_id": "section 33(1)",
+        "quote": "the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    }
+  ]
+}

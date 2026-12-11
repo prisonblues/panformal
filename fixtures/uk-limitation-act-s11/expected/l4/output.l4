@@ -1,0 +1,243 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Limitation Act 1980, http://www.legislation.gov.uk/id/ukpga/1980/58,
+-- 2026-06-29, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-limitation-act-s11/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/1980/58", "title": "Limitation Act 1980", "version_date": "2026-06-29", "language": "en"}, "roles": [{"key": "court", "label": "the court", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(7)"}}], "terms": [{"key": "date_of_knowledge", "label": "date of knowledge", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 14(1)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(4)", "quote": "the date of knowledge (if later) of the person injured"}}, {"key": "personal_injuries", "label": "personal injuries", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 38(1)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1)", "quote": "damages in respect of personal injuries"}}]}
+
+§ `Parties`
+
+-- the court is defined in section 33(7)
+DECLARE Party IS ONE OF
+    `the court`  -- id: court
+    `no stated bearer`  -- for a rule whose text names no bearer
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “date of knowledge” (id date_of_knowledge)
+  -- defined in section 14(1)
+  -- used in section 11(4): “the date of knowledge (if later) of the person injured”
+-- “personal injuries” (id personal_injuries)
+  -- defined in section 38(1)
+  -- used in section 11(1): “damages in respect of personal injuries”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `bring an action founded on tort`
+    `bring an action founded on simple contract`
+    `bring an action for damages that include damages for personal injuries`
+    `direct that section 11 shall not apply to the action, or to a specified cause of action to which it relates`
+
+§ `Inputs`
+
+-- section 2: “An action founded on tort”
+@desc fact: a supplied fact decides it
+ASSUME `the action is founded on tort` IS A BOOLEAN
+
+-- section 5: “An action founded on simple contract”
+@desc fact: a supplied fact decides it
+ASSUME `the action is founded on simple contract` IS A BOOLEAN
+
+-- section 11(1): “any action for damages for negligence, nuisance or breach of duty”
+@desc fact: a supplied fact decides it
+ASSUME `the action is for damages for negligence, nuisance or breach of duty` IS A BOOLEAN
+
+-- section 11(1): “the damages claimed by the plaintiff for the negligence, nuisance or
+-- breach of duty consist of or include damages in respect of personal injuries to the
+-- plaintiff or any other person”
+@desc fact: a supplied fact decides it
+ASSUME `the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person` IS A BOOLEAN
+
+-- section 11(1A): “This section does not apply to any action brought for damages under
+-- section 3 of the Protection from Harassment Act 1997.”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1997/40/section/3
+ASSUME `the action is brought for damages under section 3 of the Protection from Harassment Act 1997` IS A BOOLEAN
+
+-- section 33(1): “the provisions of section 11 , 11A, 11B or 12 of this Act prejudice
+-- the plaintiff”
+@desc reference: decided by `s11-2`
+ASSUME `the action is one to which section 11 applies` IS A BOOLEAN
+
+-- section 33(1): “If it appears to the court that it would be equitable to allow an
+-- action to proceed”
+@desc judgement: an open-textured standard a person decides
+ASSUME `it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction` IS A BOOLEAN
+
+-- section 33(1): “the court may direct that those provisions shall not apply to the
+-- action”
+@desc fact: a supplied fact decides it
+ASSUME `the court has directed under section 33(1) that section 11 shall not apply to the action` IS A BOOLEAN
+
+§ `s2`
+
+-- panformal-model: {"key": "s2", "modality": "prohibition", "paraphrase": "shall not be brought", "bearer": null, "action": {"text": "bring an action founded on tort", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 2", "quote": "An action founded on tort shall not be brought"}}, "if": {"op": "atom", "kind": "fact", "rel": "the action is founded on tort", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 2", "quote": "An action founded on tort"}}, "times": [{"kind": "period", "paraphrase": "after the expiration of six years from the date on which the cause of action accrued", "duration": {"numeric_duration": 6, "unit_type": "year"}, "comparator": ">", "has_beginning": "the date on which the cause of action accrued", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 2", "quote": "after the expiration of six years from the date on which the cause of action accrued"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 2", "quote": "An action founded on tort shall not be brought after the expiration of six years from the date on which the cause of action accrued."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 2: “An action founded on tort shall not be brought after the expiration of
+-- six years from the date on which the cause of action accrued.”
+-- Kind: prohibition, as drafted “shall not be brought”.
+-- The text names no bearer; `no stated bearer` stands in for one.
+-- Action from section 2: “An action founded on tort shall not be brought”
+-- Timing (period): “after the expiration of six years from the date on which the cause
+-- of action accrued”; bound > 6 years; runs from the date on which the cause of action
+-- accrued; from section 2: “after the expiration of six years from the date on which
+-- the cause of action accrued”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s2 applies` IF
+        (NOT `s11-2 applies`)
+    AND `the action is founded on tort`
+
+@ref section 2
+GIVETH A DEONTIC Party Action
+`s2` MEANS
+    IF `s11-2 applies`
+    THEN FULFILLED
+    ELSE IF `s2 applies`
+         THEN PARTY `no stated bearer`
+              SHANT `bring an action founded on tort`
+         ELSE REFUSE "s2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s5`
+
+-- panformal-model: {"key": "s5", "modality": "prohibition", "paraphrase": "shall not be brought", "bearer": null, "action": {"text": "bring an action founded on simple contract", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 5", "quote": "An action founded on simple contract shall not be brought"}}, "if": {"op": "atom", "kind": "fact", "rel": "the action is founded on simple contract", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 5", "quote": "An action founded on simple contract"}}, "times": [{"kind": "period", "paraphrase": "after the expiration of six years from the date on which the cause of action accrued", "duration": {"numeric_duration": 6, "unit_type": "year"}, "comparator": ">", "has_beginning": "the date on which the cause of action accrued", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 5", "quote": "after the expiration of six years from the date on which the cause of action accrued"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 5", "quote": "An action founded on simple contract shall not be brought after the expiration of six years from the date on which the cause of action accrued."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 5: “An action founded on simple contract shall not be brought after the
+-- expiration of six years from the date on which the cause of action accrued.”
+-- Kind: prohibition, as drafted “shall not be brought”.
+-- The text names no bearer; `no stated bearer` stands in for one.
+-- Action from section 5: “An action founded on simple contract shall not be brought”
+-- Timing (period): “after the expiration of six years from the date on which the cause
+-- of action accrued”; bound > 6 years; runs from the date on which the cause of action
+-- accrued; from section 5: “after the expiration of six years from the date on which
+-- the cause of action accrued”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s5 applies` IF
+        (NOT `s11-2 applies`)
+    AND `the action is founded on simple contract`
+
+@ref section 5
+GIVETH A DEONTIC Party Action
+`s5` MEANS
+    IF `s11-2 applies`
+    THEN FULFILLED
+    ELSE IF `s5 applies`
+         THEN PARTY `no stated bearer`
+              SHANT `bring an action founded on simple contract`
+         ELSE REFUSE "s5: its conditions are an open list, so when they fail it says nothing"
+
+§ `s11-2`
+
+-- panformal-model: {"key": "s11-2", "modality": null, "paraphrase": "None of the time limits ... shall apply", "bearer": null, "action": {"text": "the time limits in sections 2 to 10 do not apply to the action", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(2)", "quote": "None of the time limits given in the preceding provisions of this Act shall apply"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the action is for damages for negligence, nuisance or breach of duty", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1)", "quote": "any action for damages for negligence, nuisance or breach of duty"}}, {"op": "atom", "kind": "fact", "rel": "the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1)", "quote": "the damages claimed by the plaintiff for the negligence, nuisance or breach of duty consist of or include damages in respect of personal injuries to the plaintiff or any other person"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "holds", "rel": "the action is brought for damages under section 3 of the Protection from Harassment Act 1997", "target": "http://www.legislation.gov.uk/id/ukpga/1997/40/section/3", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1A)", "quote": "This section does not apply to any action brought for damages under section 3 of the Protection from Harassment Act 1997."}}]}]}, "relations": [{"type": "override", "target": "s2", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(2)", "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."}}, {"type": "override", "target": "s5", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(2)", "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(2)", "quote": "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 11(2): “None of the time limits given in the preceding provisions of this Act
+-- shall apply to an action to which this section applies.”
+-- Kind: constitutive, as drafted “None of the time limits ... shall apply”.
+-- Action from section 11(2): “None of the time limits given in the preceding provisions
+-- of this Act shall apply”
+-- Overrides `s2` (stated in the text): `s2 applies` is false whenever `s11-2 applies`
+-- is true. From section 11(2): “None of the time limits given in the preceding
+-- provisions of this Act shall apply to an action to which this section applies.”
+-- Overrides `s5` (stated in the text): `s5 applies` is false whenever `s11-2 applies`
+-- is true. From section 11(2): “None of the time limits given in the preceding
+-- provisions of this Act shall apply to an action to which this section applies.”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s11-2 applies` IF
+        `the action is for damages for negligence, nuisance or breach of duty`
+    AND `the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person`
+    AND (NOT `the action is brought for damages under section 3 of the Protection from Harassment Act 1997`)
+
+@ref section 11(2)
+GIVETH A BOOLEAN
+@nlg the time limits in sections 2 to 10 do not apply to the action
+DECIDE `s11-2` IS
+    IF `s11-2 applies`
+    THEN TRUE
+    ELSE REFUSE "s11-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s11-3`
+
+-- panformal-model: {"key": "s11-3", "modality": "prohibition", "paraphrase": "shall not be brought", "bearer": null, "action": {"text": "bring an action for damages that include damages for personal injuries", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(3)", "quote": "An action to which this section applies shall not be brought"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the action is for damages for negligence, nuisance or breach of duty", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1)", "quote": "any action for damages for negligence, nuisance or breach of duty"}}, {"op": "atom", "kind": "fact", "rel": "the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1)", "quote": "the damages claimed by the plaintiff for the negligence, nuisance or breach of duty consist of or include damages in respect of personal injuries to the plaintiff or any other person"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "holds", "rel": "the action is brought for damages under section 3 of the Protection from Harassment Act 1997", "target": "http://www.legislation.gov.uk/id/ukpga/1997/40/section/3", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(1A)", "quote": "This section does not apply to any action brought for damages under section 3 of the Protection from Harassment Act 1997."}}]}]}, "times": [{"kind": "period", "paraphrase": "three years from the date on which the cause of action accrued or the date of knowledge (if later) of the person injured", "duration": {"numeric_duration": 3, "unit_type": "year"}, "comparator": ">", "has_beginning": "the later of the date on which the cause of action accrued and the date of knowledge of the person injured", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(4)", "quote": "the period applicable is three years from\u2014"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 11(3)", "quote": "An action to which this section applies shall not be brought after the expiration of the period applicable in accordance with subsection (4) or (5) below."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 11(3): “An action to which this section applies shall not be brought after
+-- the expiration of the period applicable in accordance with subsection (4) or (5)
+-- below.”
+-- Kind: prohibition, as drafted “shall not be brought”.
+-- The text names no bearer; `no stated bearer` stands in for one.
+-- Action from section 11(3): “An action to which this section applies shall not be
+-- brought”
+-- Timing (period): “three years from the date on which the cause of action accrued or
+-- the date of knowledge (if later) of the person injured”; bound > 3 years; runs from
+-- the later of the date on which the cause of action accrued and the date of knowledge
+-- of the person injured; from section 11(4): “the period applicable is three years
+-- from—”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s11-3 applies` IF
+        (NOT `s33-1-direction applies`)
+    AND `the action is for damages for negligence, nuisance or breach of duty`
+    AND `the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person`
+    AND (NOT `the action is brought for damages under section 3 of the Protection from Harassment Act 1997`)
+
+@ref section 11(3)
+GIVETH A DEONTIC Party Action
+`s11-3` MEANS
+    IF `s33-1-direction applies`
+    THEN FULFILLED
+    ELSE IF `s11-3 applies`
+         THEN PARTY `no stated bearer`
+              SHANT `bring an action for damages that include damages for personal injuries`
+         ELSE REFUSE "s11-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `s33-1`
+
+-- panformal-model: {"key": "s33-1", "modality": "permission", "bearer": "court", "action": {"text": "direct that section 11 shall not apply to the action, or to a specified cause of action to which it relates", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the court may direct that those provisions shall not apply to the action"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the action is one to which section 11 applies", "target": "s11-2", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the provisions of section 11 , 11A, 11B or 12 of this Act prejudice the plaintiff"}}, {"op": "atom", "kind": "judgement", "rel": "it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "If it appears to the court that it would be equitable to allow an action to proceed"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 33(1): “the court may direct that those provisions shall not apply to the
+-- action, or shall not apply to any specified cause of action to which the action
+-- relates.”
+-- Action from section 33(1): “the court may direct that those provisions shall not
+-- apply to the action”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s33-1 applies` IF
+        `the action is one to which section 11 applies`
+    AND `it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction`
+
+@ref section 33(1)
+GIVETH A DEONTIC Party Action
+`s33-1` MEANS
+    IF `s33-1 applies`
+    THEN PARTY `the court`
+         MAY `direct that section 11 shall not apply to the action, or to a specified cause of action to which it relates`
+    ELSE REFUSE "s33-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s33-1-direction`
+
+-- panformal-model: {"key": "s33-1-direction", "modality": null, "paraphrase": "shall not apply", "bearer": null, "action": {"text": "section 11 does not apply to the action", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "those provisions shall not apply to the action"}}, "if": {"op": "atom", "kind": "fact", "rel": "the court has directed under section 33(1) that section 11 shall not apply to the action", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the court may direct that those provisions shall not apply to the action"}}, "relations": [{"type": "override", "target": "s11-3", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the court may direct that those provisions shall not apply to the action"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58", "ref_id": "section 33(1)", "quote": "the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 33(1): “the court may direct that those provisions shall not apply to the
+-- action, or shall not apply to any specified cause of action to which the action
+-- relates.”
+-- Kind: constitutive, as drafted “shall not apply”.
+-- Action from section 33(1): “those provisions shall not apply to the action”
+-- Overrides `s11-3` (stated in the text): `s11-3 applies` is false whenever
+-- `s33-1-direction applies` is true. From section 33(1): “the court may direct that
+-- those provisions shall not apply to the action”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s33-1-direction applies` IF
+    `the court has directed under section 33(1) that section 11 shall not apply to the action`
+
+@ref section 33(1)
+GIVETH A BOOLEAN
+@nlg section 11 does not apply to the action
+DECIDE `s33-1-direction` IS
+    IF `s33-1-direction applies`
+    THEN TRUE
+    ELSE REFUSE "s33-1-direction: its conditions are an open list, so when they fail it says nothing"

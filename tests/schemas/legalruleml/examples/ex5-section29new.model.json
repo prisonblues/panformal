@@ -1,0 +1,119 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+  },
+  "statements": [
+    {
+      "key": "ps1",
+      "modality": "prohibition",
+      "bearer": null,
+      "action": {
+        "text": "engageCreditActivity(X)"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "person(X)"
+      },
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    },
+    {
+      "key": "ps2",
+      "modality": "permission",
+      "bearer": null,
+      "action": {
+        "text": "engageCreditActivity(X)"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "hasLicence(X)"
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "ps1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    },
+    {
+      "key": "pen1",
+      "modality": "obligation",
+      "bearer": null,
+      "action": {
+        "text": "payCivilUnits(X, 2000)"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "ps1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    },
+    {
+      "key": "pen2",
+      "modality": "obligation",
+      "bearer": null,
+      "action": {
+        "text": "payPenalUnits(X, 200)"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "ps1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    },
+    {
+      "key": "pen2.2",
+      "modality": "obligation",
+      "bearer": null,
+      "action": {
+        "text": "imprisonment(X, 2 years)"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "pen2",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    },
+    {
+      "key": "pen2.3",
+      "modality": "obligation",
+      "bearer": null,
+      "action": {
+        "text": "payPebnalUnitPlusImprisonment(X, 200, 2 years)"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "pen2.2",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://www.comlaw.gov.au/Details/C2009A00134/Html/Text#param43"
+      }
+    }
+  ]
+}

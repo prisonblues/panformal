@@ -1,0 +1,304 @@
+# Equality Act 2010
+
+Source: http://www.legislation.gov.uk/id/ukpga/2010/15, 2026-10-30, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- EmployerA  # id: "employer"
+  -- PersonB  # id: "person_b"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- EmployerA: Absent
+    -- PersonB: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “discriminate” (id discriminate).
+# Defined in Part 2, Chapter 2
+# Used in section 39(1): "must not discriminate"
+# Term “equality clause” (id equality_clause).
+# Defined in section 212(1)
+# Used in section 39(6): "an equality clause or rule"
+# Term “equality rule” (id equality_rule).
+# Defined in section 212(1)
+# Used in section 39(6): "an equality clause or rule"
+
+declaration scope Reading:
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2, supplied here.
+  ## "A discriminates against B within Part 2, Chapter 2"
+  ## From section 39(1): "discriminate against a person (B)"
+  input a_discriminates_against_b_within_part_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "A discriminates in the arrangements A makes for deciding to whom to offer employment"
+  ## From section 39(1)(a): "in the arrangements A makes for deciding to whom to offer employment"
+  input a_discriminates_in_the_arrangements_a content Answer
+  ## A fact: a supplied fact decides it.
+  ## "A discriminates as to the terms on which A offers B employment"
+  ## From section 39(1)(b): "as to the terms on which A offers B employment"
+  input a_discriminates_as_to_the_terms_on_which content Answer
+  ## A fact: a supplied fact decides it.
+  ## "A discriminates by not offering B employment"
+  ## From section 39(1)(c): "by not offering B employment"
+  input a_discriminates_by_not_offering_b content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/2010/15/section/20, supplied here.
+  ## "the duty to make reasonable adjustments arises (section 20)"
+  ## From section 39(5): "A duty to make reasonable adjustments applies to an employer"
+  input the_duty_to_make_reasonable_adjustments content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the adjustments are reasonable"
+  ## From section 39(5): "reasonable adjustments"
+  input the_adjustments_are_reasonable content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the discrimination relates to sex or to pregnancy and maternity"
+  ## From section 39(6): "so far as relating to sex or pregnancy and maternity"
+  input the_discrimination_relates_to_sex_or_to content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the term relates to pay"
+  ## From section 39(6): "a term that relates to pay"
+  input the_term_relates_to_pay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "were B to accept the offer, an equality clause or rule would have effect in relation to the term"
+  ## From section 39(6)(a): "unless, were B to accept the offer, an equality clause or rule would have effect in relation to the term"
+  ## From section 39(6)(b): "if paragraph (a) does not apply"
+  input were_b_to_accept_the_offer_an_equality content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/2010/15/section/13, supplied here.
+  ## "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13"
+  ## From section 39(6)(b): "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+  input making_an_offer_on_terms_including_that content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/2010/15/section/14, supplied here.
+  ## "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 14"
+  ## From section 39(6)(b): "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+  input making_an_offer_on_terms_including_that_2 content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/2010/15/section/18, supplied here.
+  ## "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 18"
+  ## From section 39(6)(b): "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+  input making_an_offer_on_terms_including_that_3 content Answer
+  ## Whether "s39-1-a" holds.
+  output s39_1_a content Answer
+  ## Whether what was done meets what "s39-1-a" requires.
+  output s39_1_a_requirements content Answer
+  output s39_1_a_bearer content Party
+  output s39_1_a_counterparty content Party
+  ## Whether "s39-1-b" holds.
+  output s39_1_b content Answer
+  ## Whether what was done meets what "s39-1-b" requires.
+  output s39_1_b_requirements content Answer
+  output s39_1_b_bearer content Party
+  output s39_1_b_counterparty content Party
+  ## Whether "s39-1-c" holds.
+  output s39_1_c content Answer
+  ## Whether what was done meets what "s39-1-c" requires.
+  output s39_1_c_requirements content Answer
+  output s39_1_c_bearer content Party
+  output s39_1_c_counterparty content Party
+  ## Whether "s39-5" holds.
+  output s39_5 content Answer
+  internal s39_5_conditions content Answer
+  ## Whether what was done meets what "s39-5" requires.
+  output s39_5_requirements content Answer
+  output s39_5_bearer content Party
+  ## Whether "s39-6" holds.
+  output s39_6 content Answer
+  internal s39_6_conditions content Answer
+  internal s39_6_applies content Answer
+  output s39_6_bearer content Party
+  output s39_6_counterparty content Party
+```
+
+## section 39(1)(a) (s39-1-a)
+
+(a) in the arrangements A makes for deciding to whom to offer employment
+
+```catala
+# Prohibition: the employer (A) (EmployerA) must not discriminate against B. `s39_1_a`
+# says whether it holds.
+# Owed to the person (B) (PersonB).
+# Action from section 39(1): "must not discriminate against a person (B)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  label s39_1_a_holds definition s39_1_a equals Yes
+
+  definition s39_1_a_requirements equals
+    all_of of [
+      a_discriminates_against_b_within_part_2;
+      a_discriminates_in_the_arrangements_a
+    ]
+
+  definition s39_1_a_bearer equals EmployerA
+  definition s39_1_a_counterparty equals PersonB
+```
+
+## section 39(1)(b) (s39-1-b)
+
+(b) as to the terms on which A offers B employment
+
+```catala
+# Prohibition: the employer (A) (EmployerA) must not discriminate against B. `s39_1_b`
+# says whether it holds.
+# Owed to the person (B) (PersonB).
+# Action from section 39(1): "must not discriminate against a person (B)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  label s39_1_b_holds definition s39_1_b equals Yes
+
+  # Overridden by `s39_6`: No when an overrider surely applies.
+  label s39_1_b_overridden exception s39_1_b_holds definition s39_1_b
+    under condition s39_6_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s39_1_b_overridden exception s39_1_b_holds definition s39_1_b
+    under condition s39_6_applies = Unknown
+    consequence equals Unknown
+
+  definition s39_1_b_requirements equals
+    all_of of [
+      a_discriminates_against_b_within_part_2;
+      a_discriminates_as_to_the_terms_on_which
+    ]
+
+  definition s39_1_b_bearer equals EmployerA
+  definition s39_1_b_counterparty equals PersonB
+```
+
+## section 39(1)(c) (s39-1-c)
+
+(c) by not offering B employment
+
+```catala
+# Prohibition: the employer (A) (EmployerA) must not discriminate against B. `s39_1_c`
+# says whether it holds.
+# Owed to the person (B) (PersonB).
+# Action from section 39(1): "must not discriminate against a person (B)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  label s39_1_c_holds definition s39_1_c equals Yes
+
+  definition s39_1_c_requirements equals
+    all_of of [
+      a_discriminates_against_b_within_part_2;
+      a_discriminates_by_not_offering_b
+    ]
+
+  definition s39_1_c_bearer equals EmployerA
+  definition s39_1_c_counterparty equals PersonB
+```
+
+## section 39(5) (s39-5)
+
+A duty to make reasonable adjustments applies to an employer.
+
+```catala
+# Obligation: the employer (A) (EmployerA) must comply with the duty to make reasonable
+# adjustments. `s39_5` says whether it holds.
+# As drafted: “A duty ... applies to”.
+# Action from section 39(5): "A duty to make reasonable adjustments"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition s39_5_conditions equals the_duty_to_make_reasonable_adjustments
+
+  label s39_5_open definition s39_5 equals Unknown
+
+  label s39_5_holds exception s39_5_open definition s39_5
+    under condition s39_5_conditions = Yes
+    consequence equals Yes
+
+  definition s39_5_requirements equals the_adjustments_are_reasonable
+
+  definition s39_5_bearer equals EmployerA
+```
+
+## section 39(6) (s39-6)
+
+Subsection (1)(b), so far as relating to sex or pregnancy and maternity, does not apply to a term that relates to pay—
+
+```catala
+# Permission: the employer (A) (EmployerA) may offer B employment on terms that include
+# a term relating to pay, free of subsection (1)(b) so far as it relates to sex or
+# pregnancy and maternity. `s39_6` says whether it holds.
+# As drafted: “does not apply to”.
+# Owed to the person (B) (PersonB).
+# Action from section 39(6): "does not apply to a term that relates to pay"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s39_1_b` (stated in the text): an exception to `s39_1_b`, written in its
+# section.
+# Relation from section 39(6): "Subsection (1)(b), so far as relating to sex or pregnancy and maternity, does not apply to"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition s39_6_conditions equals
+    all_of of [
+      the_discrimination_relates_to_sex_or_to;
+      the_term_relates_to_pay;
+      (negation of (
+        any_of of [
+          were_b_to_accept_the_offer_an_equality;
+          (all_of of [
+            (negation of were_b_to_accept_the_offer_an_equality);
+            (any_of of [
+              making_an_offer_on_terms_including_that;
+              making_an_offer_on_terms_including_that_2;
+              making_an_offer_on_terms_including_that_3
+            ])
+          ])
+        ]
+      ))
+    ]
+
+  label s39_6_open definition s39_6 equals Unknown
+
+  label s39_6_holds exception s39_6_open definition s39_6
+    under condition s39_6_conditions = Yes
+    consequence equals Yes
+
+  definition s39_6_applies equals s39_6_conditions
+
+  definition s39_6_bearer equals EmployerA
+  definition s39_6_counterparty equals PersonB
+```

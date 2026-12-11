@@ -1,0 +1,96 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2016/679 (General Data Protection Regulation),
+-- http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/gdpr-art33-1/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2016/679/oj", "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)", "version_date": "2016-05-04", "language": "en"}, "roles": [{"key": "controller", "label": "controller"}, {"key": "supervisory_authority", "label": "supervisory authority"}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `controller`  -- id: controller
+    `supervisory authority`  -- id: supervisory_authority
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `notify the personal data breach to the competent supervisory authority`
+    `give reasons for the delay with the notification`
+
+§ `Inputs`
+
+-- Article 33(1): “In the case of a personal data breach”
+@desc fact: a supplied fact decides it
+ASSUME `there is a personal data breach` IS A BOOLEAN
+
+-- Article 33(1): “unless the personal data breach is unlikely to result in a risk to
+-- the rights and freedoms of natural persons”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the breach is unlikely to result in a risk to the rights and freedoms of natural persons` IS A BOOLEAN
+
+-- Article 33(1): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art33-1 is done without undue delay` IS A BOOLEAN
+
+-- Article 33(1): “Where the notification to the supervisory authority is not made
+-- within 72 hours”
+@desc fact: a supplied fact decides it
+ASSUME `the notification is not made within 72 hours` IS A BOOLEAN
+
+§ `art33-1`
+
+-- panformal-model: {"key": "art33-1", "description": "The controller tells the supervisory authority about a personal data breach, within 72 hours where it can, unless the breach is unlikely to put people at risk.", "modality": "obligation", "bearer": "controller", "auxiliary_party": "supervisory_authority", "action": {"text": "notify the personal data breach to the competent supervisory authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "notify the personal data breach to the supervisory authority competent in accordance with Article 55"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "there is a personal data breach", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "In the case of a personal data breach"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the breach is unlikely to result in a risk to the rights and freedoms of natural persons", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons"}}]}]}, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "without undue delay"}}, {"kind": "deadline", "paraphrase": "not later than 72 hours after having become aware of it", "duration": {"numeric_duration": 72, "unit_type": "hour"}, "comparator": "<=", "has_beginning": "having become aware of the personal data breach", "conforms_to": "eu-1182-71", "qualifier": "where feasible", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "where feasible, not later than 72 hours after having become aware of it"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "In the case of a personal data breach, the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority competent in accordance with Article 55, unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons."}}
+-- Article 33(1): “In the case of a personal data breach, the controller shall without
+-- undue delay and, where feasible, not later than 72 hours after having become aware of
+-- it, notify the personal data breach to the supervisory authority competent in
+-- accordance with Article 55, unless the personal data breach is unlikely to result in
+-- a risk to the rights and freedoms of natural persons.”
+-- Owed to `supervisory authority`. L4 rules have no counterparty.
+-- Action from Article 33(1): “notify the personal data breach to the supervisory
+-- authority competent in accordance with Article 55”
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 33(1): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+-- Timing (deadline): “not later than 72 hours after having become aware of it”; bound
+-- <= 72 hours; runs from having become aware of the personal data breach; counted under
+-- eu-1182-71; qualified by “where feasible”; from Article 33(1): “where feasible, not
+-- later than 72 hours after having become aware of it”; carried as WITHIN 72.
+
+GIVETH A BOOLEAN
+DECIDE `art33-1 applies` IF
+        `there is a personal data breach`
+    AND (NOT `the breach is unlikely to result in a risk to the rights and freedoms of natural persons`)
+
+@ref Article 33(1)
+@desc The controller tells the supervisory authority about a personal data breach, within 72 hours where it can, unless the breach is unlikely to put people at risk.
+GIVETH A DEONTIC Party Action
+`art33-1` MEANS
+    IF `art33-1 applies`
+    THEN PARTY `controller`
+         MUST `notify the personal data breach to the competent supervisory authority`
+         PROVIDED `art33-1 is done without undue delay`
+         WITHIN 72  -- 72 hours
+    ELSE REFUSE "art33-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `art33-1-reasons`
+
+-- panformal-model: {"key": "art33-1-reasons", "modality": "obligation", "paraphrase": "shall be accompanied by", "bearer": "controller", "auxiliary_party": "supervisory_authority", "action": {"text": "give reasons for the delay with the notification", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "it shall be accompanied by reasons for the delay"}}, "if": {"op": "atom", "kind": "fact", "rel": "the notification is not made within 72 hours", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "Where the notification to the supervisory authority is not made within 72 hours"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 33(1)", "quote": "Where the notification to the supervisory authority is not made within 72 hours, it shall be accompanied by reasons for the delay."}}
+-- Article 33(1): “Where the notification to the supervisory authority is not made
+-- within 72 hours, it shall be accompanied by reasons for the delay.”
+-- Kind: obligation, as drafted “shall be accompanied by”.
+-- Owed to `supervisory authority`. L4 rules have no counterparty.
+-- Action from Article 33(1): “it shall be accompanied by reasons for the delay”
+
+GIVETH A BOOLEAN
+DECIDE `art33-1-reasons applies` IF
+    `the notification is not made within 72 hours`
+
+@ref Article 33(1)
+GIVETH A DEONTIC Party Action
+`art33-1-reasons` MEANS
+    IF `art33-1-reasons applies`
+    THEN PARTY `controller`
+         MUST `give reasons for the delay with the notification`
+    ELSE REFUSE "art33-1-reasons: its conditions are an open list, so when they fail it says nothing"

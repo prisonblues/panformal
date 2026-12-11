@@ -1,0 +1,141 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EC) No 261/2004 (air passenger rights),
+-- http://data.europa.eu/eli/reg/2004/261/oj, 2004-02-17, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/eu261-art5-3/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2004/261/oj", "title": "Regulation (EC) No 261/2004 (air passenger rights)", "version_date": "2004-02-17", "language": "en"}, "roles": [{"key": "passenger", "label": "passenger"}, {"key": "air_carrier", "label": "air carrier", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 2(a)", "quote": "\"air carrier\" means an air transport undertaking with a valid operating licence"}}, {"key": "operating_air_carrier", "label": "operating air carrier", "sub_class_of": "air_carrier", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 2(b)", "quote": "\"operating air carrier\" means an air carrier that performs or intends to perform a flight under a contract with a passenger or on behalf of another person, legal or natural, having a contract with that passenger"}}], "terms": [{"key": "cancellation", "label": "cancellation", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 2(l)", "quote": "\"cancellation\" means the non-operation of a flight which was previously planned and on which at least one place was reserved"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)", "quote": "In case of cancellation of a flight"}}]}
+
+§ `Parties`
+
+-- air carrier is defined in Article 2(a): “"air carrier" means an air transport
+-- undertaking with a valid operating licence”
+-- operating air carrier is defined in Article 2(b): “"operating air carrier" means an
+-- air carrier that performs or intends to perform a flight under a contract with a
+-- passenger or on behalf of another person, legal or natural, having a contract with
+-- that passenger”
+DECLARE Party IS ONE OF
+    `passenger`  -- id: passenger
+    `air carrier`  -- id: air_carrier
+    `operating air carrier`  -- id: operating_air_carrier
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `operating air carrier` THEN JUST `air carrier`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “cancellation” (id cancellation)
+  -- defined in Article 2(l): “"cancellation" means the non-operation of a flight which
+  -- was previously planned and on which at least one place was reserved”
+  -- used in Article 5(1): “In case of cancellation of a flight”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `receive compensation: compensation by the operating air carrier in accordance with Article 7`
+    `not pay compensation in accordance with Article 7`
+
+§ `Inputs`
+
+-- Article 5(1): “In case of cancellation of a flight, the passengers concerned”
+@desc fact: a supplied fact decides it
+ASSUME `the passenger's flight is cancelled` IS A BOOLEAN
+
+-- Article 5(1)(c)(i): “they are informed of the cancellation at least two weeks before
+-- the scheduled time of departure”
+@desc fact: a supplied fact decides it
+ASSUME `they are informed of the cancellation at least two weeks before the scheduled time of departure` IS A BOOLEAN
+
+-- Article 5(1)(c)(ii): “they are informed of the cancellation between two weeks and
+-- seven days before the scheduled time of departure”
+@desc fact: a supplied fact decides it
+ASSUME `they are informed of the cancellation between two weeks and seven days before the scheduled time of departure` IS A BOOLEAN
+
+-- Article 5(1)(c)(ii): “are offered re-routing, allowing them to depart no more than
+-- two hours before the scheduled time of departure and to reach their final destination
+-- less than four hours after the scheduled time of arrival”
+@desc fact: a supplied fact decides it
+ASSUME `they are offered re-routing allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival` IS A BOOLEAN
+
+-- Article 5(1)(c)(iii): “they are informed of the cancellation less than seven days
+-- before the scheduled time of departure”
+@desc fact: a supplied fact decides it
+ASSUME `they are informed of the cancellation less than seven days before the scheduled time of departure` IS A BOOLEAN
+
+-- Article 5(1)(c)(iii): “are offered re-routing, allowing them to depart no more than
+-- one hour before the scheduled time of departure and to reach their final destination
+-- less than two hours after the scheduled time of arrival”
+@desc fact: a supplied fact decides it
+ASSUME `they are offered re-routing allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival` IS A BOOLEAN
+
+-- Article 5(3): “if it can prove that the cancellation is caused by extraordinary
+-- circumstances”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the carrier proves that the cancellation is caused by extraordinary circumstances` IS A BOOLEAN
+
+-- Article 5(3): “which could not have been avoided even if all reasonable measures had
+-- been taken”
+@desc judgement: an open-textured standard a person decides
+ASSUME `those circumstances could not have been avoided even if all reasonable measures had been taken` IS A BOOLEAN
+
+§ `art5-1-c`
+
+-- panformal-model: {"key": "art5-1-c", "modality": "right", "bearer": "passenger", "auxiliary_party": "operating_air_carrier", "action": {"text": "receive compensation", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)", "quote": "have the right to compensation"}}, "object": {"text": "compensation by the operating air carrier in accordance with Article 7", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)", "quote": "compensation by the operating air carrier in accordance with Article 7"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the passenger's flight is cancelled", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)", "quote": "In case of cancellation of a flight, the passengers concerned"}}, {"op": "neg", "formulas": [{"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "they are informed of the cancellation at least two weeks before the scheduled time of departure", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)(i)", "quote": "they are informed of the cancellation at least two weeks before the scheduled time of departure"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "they are informed of the cancellation between two weeks and seven days before the scheduled time of departure", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)(ii)", "quote": "they are informed of the cancellation between two weeks and seven days before the scheduled time of departure"}}, {"op": "atom", "kind": "fact", "rel": "they are offered re-routing allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)(ii)", "quote": "are offered re-routing, allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival"}}]}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "they are informed of the cancellation less than seven days before the scheduled time of departure", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)(iii)", "quote": "they are informed of the cancellation less than seven days before the scheduled time of departure"}}, {"op": "atom", "kind": "fact", "rel": "they are offered re-routing allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)(iii)", "quote": "are offered re-routing, allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival"}}]}]}]}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(1)(c)", "quote": "(c) have the right to compensation by the operating air carrier in accordance with Article 7, unless:"}}
+-- Article 5(1)(c): “(c) have the right to compensation by the operating air carrier in
+-- accordance with Article 7, unless:”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `operating air carrier`. L4 rules have no counterparty.
+-- Object: “compensation by the operating air carrier in accordance with Article 7”.
+-- Object from Article 5(1)(c): “compensation by the operating air carrier in accordance
+-- with Article 7”
+-- Action from Article 5(1)(c): “have the right to compensation”
+
+GIVETH A BOOLEAN
+DECIDE `art5-1-c applies` IF
+        (NOT `art5-3 applies`)
+    AND `the passenger's flight is cancelled`
+    AND (NOT (`they are informed of the cancellation at least two weeks before the scheduled time of departure` OR (`they are informed of the cancellation between two weeks and seven days before the scheduled time of departure` AND `they are offered re-routing allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival`) OR (`they are informed of the cancellation less than seven days before the scheduled time of departure` AND `they are offered re-routing allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival`)))
+
+@ref Article 5(1)(c)
+GIVETH A DEONTIC Party Action
+`art5-1-c` MEANS
+    IF `art5-3 applies`
+    THEN FULFILLED
+    ELSE IF `art5-1-c applies`
+         THEN PARTY `passenger`
+              MAY `receive compensation: compensation by the operating air carrier in accordance with Article 7`
+         ELSE REFUSE "art5-1-c: its conditions are an open list, so when they fail it says nothing"
+
+§ `art5-3`
+
+-- panformal-model: {"key": "art5-3", "modality": "permission", "paraphrase": "shall not be obliged", "bearer": "operating_air_carrier", "auxiliary_party": "passenger", "action": {"text": "not pay compensation in accordance with Article 7", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(3)", "quote": "shall not be obliged to pay compensation in accordance with Article 7"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the carrier proves that the cancellation is caused by extraordinary circumstances", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(3)", "quote": "if it can prove that the cancellation is caused by extraordinary circumstances"}}, {"op": "atom", "kind": "judgement", "rel": "those circumstances could not have been avoided even if all reasonable measures had been taken", "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(3)", "quote": "which could not have been avoided even if all reasonable measures had been taken"}}]}, "relations": [{"type": "override", "target": "art5-1-c", "inferred": true, "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(3)", "quote": "shall not be obliged to pay compensation in accordance with Article 7"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2004/261/oj", "ref_id": "Article 5(3)", "quote": "An operating air carrier shall not be obliged to pay compensation in accordance with Article 7, if it can prove that the cancellation is caused by extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken."}}
+-- Article 5(3): “An operating air carrier shall not be obliged to pay compensation in
+-- accordance with Article 7, if it can prove that the cancellation is caused by
+-- extraordinary circumstances which could not have been avoided even if all reasonable
+-- measures had been taken.”
+-- Kind: permission, as drafted “shall not be obliged”.
+-- Owed to `passenger`. L4 rules have no counterparty.
+-- Action from Article 5(3): “shall not be obliged to pay compensation in accordance
+-- with Article 7”
+-- Overrides `art5-1-c` (inferred by the reading): `art5-1-c applies` is false whenever
+-- `art5-3 applies` is true. From Article 5(3): “shall not be obliged to pay
+-- compensation in accordance with Article 7”
+
+GIVETH A BOOLEAN
+DECIDE `art5-3 applies` IF
+        `the carrier proves that the cancellation is caused by extraordinary circumstances`
+    AND `those circumstances could not have been avoided even if all reasonable measures had been taken`
+
+@ref Article 5(3)
+GIVETH A DEONTIC Party Action
+`art5-3` MEANS
+    IF `art5-3 applies`
+    THEN PARTY `operating air carrier`
+         MAY `not pay compensation in accordance with Article 7`
+    ELSE REFUSE "art5-3: its conditions are an open list, so when they fail it says nothing"

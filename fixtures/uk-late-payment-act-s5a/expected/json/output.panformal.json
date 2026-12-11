@@ -1,0 +1,363 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-late-payment-act-s5a/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+    "title": "Late Payment of Commercial Debts (Interest) Act 1998",
+    "version_date": "2025-02-24",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "supplier",
+      "label": "supplier"
+    },
+    {
+      "key": "purchaser",
+      "label": "purchaser"
+    }
+  ],
+  "terms": [
+    {
+      "key": "statutory_interest",
+      "label": "statutory interest",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 1(2)",
+        "quote": "(in this Act referred to as “statutory interest”)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 4(1)",
+        "quote": "Statutory interest runs in relation to a qualifying debt"
+      }
+    },
+    {
+      "key": "qualifying_debt",
+      "label": "qualifying debt",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 3(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 1(1)",
+        "quote": "any qualifying debt created by the contract"
+      }
+    },
+    {
+      "key": "relevant_day",
+      "label": "the relevant day for the debt",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 4(2A)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 4(2)",
+        "quote": "the day after the relevant day for the debt"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s1-1",
+      "modality": "obligation",
+      "paraphrase": "It is an implied term ... that any qualifying debt ... carries simple interest",
+      "bearer": "purchaser",
+      "auxiliary_party": "supplier",
+      "action": {
+        "text": "pay simple interest (statutory interest) on the debt",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 1(1)",
+          "quote": "carries simple interest subject to and in accordance with this Part"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the contract is one to which this Act applies",
+            "target": "http://www.legislation.gov.uk/id/ukpga/1998/20/section/2",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 1(1)",
+              "quote": "a contract to which this Act applies"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the debt is a qualifying debt created by the contract",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 1(1)",
+              "quote": "any qualifying debt created by the contract"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "from the day after the relevant day for the debt",
+          "duration": null,
+          "comment": "the relevant day is worked out under section 4(2A) to (2I), from an agreed payment day or a 30-day or 60-day period; the IR cannot compute it",
+          "has_beginning": "the relevant day for the debt",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+            "ref_id": "section 4(2)",
+            "quote": "Statutory interest starts to run on the day after the relevant day for the debt"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 1(1)",
+        "quote": "It is an implied term in a contract to which this Act applies that any qualifying debt created by the contract carries simple interest subject to and in accordance with this Part."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5-2",
+      "modality": null,
+      "paraphrase": "shall not run for that period",
+      "bearer": null,
+      "action": {
+        "text": "statutory interest does not run for that period",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5(2)",
+          "quote": "statutory interest shall not run for that period"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 5(1)",
+              "quote": "by reason of any conduct of the supplier"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the interests of justice require that the supplier should receive no statutory interest for a period",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 5(2)",
+              "quote": "If the interests of justice require that the supplier should receive no statutory interest for a period"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s1-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+            "ref_id": "section 4(1)",
+            "quote": "(unless section 5 applies)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5(2)",
+        "quote": "If the interests of justice require that the supplier should receive no statutory interest for a period, statutory interest shall not run for that period."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5-3",
+      "modality": null,
+      "paraphrase": "shall run at such rate as meets the justice of the case for that period",
+      "bearer": null,
+      "action": {
+        "text": "statutory interest runs, for that period, at such rate as meets the justice of the case",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5(3)",
+          "quote": "statutory interest shall run at such rate as meets the justice of the case for that period"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 5(1)",
+              "quote": "by reason of any conduct of the supplier"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+              "ref_id": "section 5(3)",
+              "quote": "If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s1-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+            "ref_id": "section 4(1)",
+            "quote": "(unless section 5 applies)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5(3)",
+        "quote": "If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period, statutory interest shall run at such rate as meets the justice of the case for that period."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5A-1",
+      "modality": "right",
+      "paraphrase": "shall be entitled",
+      "bearer": "supplier",
+      "auxiliary_party": "purchaser",
+      "action": {
+        "text": "receive a fixed sum, in addition to the statutory interest",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(1)",
+          "quote": "the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt)"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "statutory interest has begun to run on the debt (the relevant day for the debt has passed)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(1)",
+          "quote": "Once statutory interest begins to run in relation to a qualifying debt"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5A(1)",
+        "quote": "Once statutory interest begins to run in relation to a qualifying debt, the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt)."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5A-2-a",
+      "modality": null,
+      "paraphrase": "That sum shall be",
+      "bearer": null,
+      "action": {
+        "text": "the fixed sum is £40",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "the sum of £40"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the debt is less than £1000",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "for a debt less than £1000"
+        }
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5A(2)",
+        "quote": "for a debt less than £1000, the sum of £40;"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5A-2-b",
+      "modality": null,
+      "paraphrase": "That sum shall be",
+      "bearer": null,
+      "action": {
+        "text": "the fixed sum is £70",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "the sum of £70"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the debt is £1000 or more, but less than £10,000",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "for a debt of £1000 or more, but less than £10,000"
+        }
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5A(2)",
+        "quote": "for a debt of £1000 or more, but less than £10,000, the sum of £70;"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s5A-2-c",
+      "modality": null,
+      "paraphrase": "That sum shall be",
+      "bearer": null,
+      "action": {
+        "text": "the fixed sum is £100",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "the sum of £100"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the debt is £10,000 or more",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+          "ref_id": "section 5A(2)",
+          "quote": "for a debt of £10,000 or more"
+        }
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20",
+        "ref_id": "section 5A(2)",
+        "quote": "for a debt of £10,000 or more, the sum of £100."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    }
+  ]
+}

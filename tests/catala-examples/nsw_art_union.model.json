@@ -1,0 +1,66 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;8nUismknMNdRaq8iUOwjTbMs2PHhIeSEnhzslgDKCtg"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "artUnion.proceedsToBenefitingOrg >= artUnion.grossProceeds * 30%"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "artUnion.typeOrg with pattern BenefitingOrganisation.Charitable"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "artUnion.typeOrg with pattern BenefitingOrganisation.NonProfit"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "artUnion.typeOrg with pattern BenefitingOrganisation.ObjectOfPublicOrCharitableCharacter"
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "artUnion.totalValueOfThePrizes >= $30,000"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "artUnion.maxAmountMoneyAsSeparatePrize <= $30,000"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "artUnion.holdsAuthority"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;8nUismknMNdRaq8iUOwjTbMs2PHhIeSEnhzslgDKCtg",
+        "quote": "(d) the person conducting the activity holds an authority to do so that is in force\nand the activity is conducted in accordance with the authority"
+      }
+    }
+  ]
+}

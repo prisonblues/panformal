@@ -1,0 +1,192 @@
+{
+  "from": "model",
+  "to": "lean",
+  "panformal": "0.1.0",
+  "writer_version": "3",
+  "lost": [
+    {
+      "construct": "base",
+      "where": "base",
+      "detail": "Lean has no place for the reading's own IRI"
+    }
+  ],
+  "approximated": [
+    {
+      "construct": "association",
+      "where": "statements[0].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].relations[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].relations[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[3].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].relations[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    }
+  ],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 48
+    },
+    "write": {
+      "format": "lean",
+      "output_version": "3"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 48,
+    "carried": 30,
+    "approximated": 17,
+    "lost": 1,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 0,
+        "approximated": 0,
+        "lost": 1
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "external_rule": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 0,
+        "approximated": 17,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

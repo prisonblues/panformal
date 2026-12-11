@@ -1,0 +1,127 @@
+[
+  {
+    "level": "lost",
+    "construct": "lrml:appliesModality",
+    "detail": "a modality applied by a Context has no model form"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:appliesModality",
+    "detail": "a modality applied by a Context has no model form"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:FactualStatement",
+    "detail": "a statement of fact; the model holds rules, not facts"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Violation",
+    "detail": "the Violation names '#ps0', which is not in the document: no reparation is read, and the Violation is read as one fact in words"
+  },
+  {
+    "level": "lost",
+    "construct": "ruleml:Neg",
+    "detail": "the content is read as the words 'Neg(rel3(X))': only an atom, or an And of an atom and requirements, has a model form"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Violation",
+    "detail": "the Violation names '#ps0', which is not in the document: no reparation is read, and the Violation is read as one fact in words"
+  },
+  {
+    "level": "lost",
+    "construct": "ruleml:And",
+    "detail": "the content is read as the words 'And(Compliance ps101, Obligation: rel4(X))': only an atom, or an And of an atom and requirements, has a model form"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Reparation",
+    "detail": "an Override or Reparation that names no pair of rules"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Permission",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Permission",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Violation",
+    "detail": "a Violation inside a condition (not a conjunct of the antecedent) is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Permission",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Obligation",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Right",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Violation",
+    "detail": "a Violation inside a condition (not a conjunct of the antecedent) is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Permission",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Obligation",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Right",
+    "detail": "this condition has no model form: it is read as one fact in words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  }
+]

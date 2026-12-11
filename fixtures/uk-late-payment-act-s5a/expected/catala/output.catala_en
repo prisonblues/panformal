@@ -1,0 +1,317 @@
+# Late Payment of Commercial Debts (Interest) Act 1998
+
+Source: http://www.legislation.gov.uk/id/ukpga/1998/20, 2025-02-24, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Supplier  # id: "supplier"
+  -- Purchaser  # id: "purchaser"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Supplier: Absent
+    -- Purchaser: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “statutory interest” (id statutory_interest).
+# Defined in section 1(2): "(in this Act referred to as “statutory interest”)"
+# Used in section 4(1): "Statutory interest runs in relation to a qualifying debt"
+# Term “qualifying debt” (id qualifying_debt).
+# Defined in section 3(1)
+# Used in section 1(1): "any qualifying debt created by the contract"
+# Term “the relevant day for the debt” (id relevant_day).
+# Defined in section 4(2A)
+# Used in section 4(2): "the day after the relevant day for the debt"
+
+declaration scope Reading:
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/1998/20/section/2, supplied here.
+  ## "the contract is one to which this Act applies"
+  ## From section 1(1): "a contract to which this Act applies"
+  input the_contract_is_one_to_which_this_act content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debt is a qualifying debt created by the contract"
+  ## From section 1(1): "any qualifying debt created by the contract"
+  input the_debt_is_a_qualifying_debt_created_by content Answer
+  ## A fact: a supplied fact decides it.
+  ## "there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted"
+  ## From section 5(1): "by reason of any conduct of the supplier"
+  input there_is_conduct_of_the_supplier_by content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the interests of justice require that the supplier should receive no statutory interest for a period"
+  ## From section 5(2): "If the interests of justice require that the supplier should receive no statutory interest for a period"
+  input the_interests_of_justice_require_that content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period"
+  ## From section 5(3): "If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period"
+  input the_interests_of_justice_require_that_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "statutory interest has begun to run on the debt (the relevant day for the debt has passed)"
+  ## From section 5A(1): "Once statutory interest begins to run in relation to a qualifying debt"
+  input statutory_interest_has_begun_to_run_on content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debt is less than £1000"
+  ## From section 5A(2): "for a debt less than £1000"
+  input the_debt_is_less_than_1000 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debt is £1000 or more, but less than £10,000"
+  ## From section 5A(2): "for a debt of £1000 or more, but less than £10,000"
+  input the_debt_is_1000_or_more_but_less_than content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debt is £10,000 or more"
+  ## From section 5A(2): "for a debt of £10,000 or more"
+  input the_debt_is_10_000_or_more content Answer
+  ## Whether "s1-1" holds.
+  output s1_1 content Answer
+  internal s1_1_conditions content Answer
+  output s1_1_bearer content Party
+  output s1_1_counterparty content Party
+  ## Whether "s5-2" holds.
+  output s5_2 content Answer
+  internal s5_2_conditions content Answer
+  internal s5_2_applies content Answer
+  ## Whether "s5-3" holds.
+  output s5_3 content Answer
+  internal s5_3_conditions content Answer
+  internal s5_3_applies content Answer
+  ## Whether "s5A-1" holds.
+  output s5a_1 content Answer
+  internal s5a_1_conditions content Answer
+  output s5a_1_bearer content Party
+  output s5a_1_counterparty content Party
+  ## Whether "s5A-2-a" holds.
+  output s5a_2_a content Answer
+  internal s5a_2_a_conditions content Answer
+  ## Whether "s5A-2-b" holds.
+  output s5a_2_b content Answer
+  internal s5a_2_b_conditions content Answer
+  ## Whether "s5A-2-c" holds.
+  output s5a_2_c content Answer
+  internal s5a_2_c_conditions content Answer
+```
+
+## section 1(1) (s1-1)
+
+It is an implied term in a contract to which this Act applies that any qualifying debt created by the contract carries simple interest subject to and in accordance with this Part.
+
+```catala
+# Obligation: the purchaser (Purchaser) must pay simple interest (statutory interest) on
+# the debt. `s1_1` says whether it holds.
+# As drafted: “It is an implied term ... that any qualifying debt ... carries simple
+# interest”.
+# Owed to the supplier (Supplier).
+# Action from section 1(1): "carries simple interest subject to and in accordance with this Part"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “from the day after the relevant day for the debt”; no bound: the
+# relevant day is worked out under section 4(2A) to (2I), from an agreed payment day or
+# a 30-day or 60-day period; the IR cannot compute it; runs from “the relevant day for
+# the debt”; carried in this comment only.
+# Timing from section 4(2): "Statutory interest starts to run on the day after the relevant day for the debt"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s1_1_conditions equals
+    all_of of [
+      the_contract_is_one_to_which_this_act;
+      the_debt_is_a_qualifying_debt_created_by
+    ]
+
+  label s1_1_open definition s1_1 equals Unknown
+
+  label s1_1_holds exception s1_1_open definition s1_1
+    under condition s1_1_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s5_2`, `s5_3`: No when an overrider surely applies.
+  label s1_1_overridden exception s1_1_holds definition s1_1
+    under condition any_of of [s5_2_applies; s5_3_applies] = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s1_1_overridden exception s1_1_holds definition s1_1
+    under condition any_of of [s5_2_applies; s5_3_applies] = Unknown and
+      s1_1_conditions = Yes
+    consequence equals Unknown
+
+  definition s1_1_bearer equals Purchaser
+  definition s1_1_counterparty equals Supplier
+```
+
+## section 5(2) (s5-2)
+
+If the interests of justice require that the supplier should receive no statutory interest for a period, statutory interest shall not run for that period.
+
+```catala
+# Constitutive rule: statutory interest does not run for that period. `s5_2` says
+# whether it holds.
+# As drafted: “shall not run for that period”.
+# Action from section 5(2): "statutory interest shall not run for that period"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s1_1` (stated in the text): an exception to `s1_1`, written in its section.
+# Relation from section 4(1): "(unless section 5 applies)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5_2_conditions equals
+    all_of of [
+      there_is_conduct_of_the_supplier_by;
+      the_interests_of_justice_require_that
+    ]
+
+  label s5_2_open definition s5_2 equals Unknown
+
+  label s5_2_holds exception s5_2_open definition s5_2
+    under condition s5_2_conditions = Yes
+    consequence equals Yes
+
+  definition s5_2_applies equals s5_2_conditions
+```
+
+## section 5(3) (s5-3)
+
+If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period, statutory interest shall run at such rate as meets the justice of the case for that period.
+
+```catala
+# Constitutive rule: statutory interest runs, for that period, at such rate as meets the
+# justice of the case. `s5_3` says whether it holds.
+# As drafted: “shall run at such rate as meets the justice of the case for that period”.
+# Action from section 5(3): "statutory interest shall run at such rate as meets the justice of the case for that period"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s1_1` (stated in the text): an exception to `s1_1`, written in its section.
+# Relation from section 4(1): "(unless section 5 applies)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5_3_conditions equals
+    all_of of [
+      there_is_conduct_of_the_supplier_by;
+      the_interests_of_justice_require_that_2
+    ]
+
+  label s5_3_open definition s5_3 equals Unknown
+
+  label s5_3_holds exception s5_3_open definition s5_3
+    under condition s5_3_conditions = Yes
+    consequence equals Yes
+
+  definition s5_3_applies equals s5_3_conditions
+```
+
+## section 5A(1) (s5A-1)
+
+Once statutory interest begins to run in relation to a qualifying debt, the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt).
+
+```catala
+# Right: the supplier (Supplier) may receive a fixed sum, in addition to the statutory
+# interest. `s5a_1` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# As drafted: “shall be entitled”.
+# Owed to the purchaser (Purchaser).
+# Action from section 5A(1): "the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5a_1_conditions equals statutory_interest_has_begun_to_run_on
+
+  label s5a_1_open definition s5a_1 equals Unknown
+
+  label s5a_1_holds exception s5a_1_open definition s5a_1
+    under condition s5a_1_conditions = Yes
+    consequence equals Yes
+
+  definition s5a_1_bearer equals Supplier
+  definition s5a_1_counterparty equals Purchaser
+```
+
+## section 5A(2) (s5A-2-a)
+
+for a debt less than £1000, the sum of £40;
+
+```catala
+# Constitutive rule: the fixed sum is £40. `s5a_2_a` says whether it holds.
+# As drafted: “That sum shall be”.
+# Action from section 5A(2): "the sum of £40"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5a_2_a_conditions equals the_debt_is_less_than_1000
+
+  label s5a_2_a_holds definition s5a_2_a equals s5a_2_a_conditions
+```
+
+## section 5A(2) (s5A-2-b)
+
+for a debt of £1000 or more, but less than £10,000, the sum of £70;
+
+```catala
+# Constitutive rule: the fixed sum is £70. `s5a_2_b` says whether it holds.
+# As drafted: “That sum shall be”.
+# Action from section 5A(2): "the sum of £70"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5a_2_b_conditions equals the_debt_is_1000_or_more_but_less_than
+
+  label s5a_2_b_holds definition s5a_2_b equals s5a_2_b_conditions
+```
+
+## section 5A(2) (s5A-2-c)
+
+for a debt of £10,000 or more, the sum of £100.
+
+```catala
+# Constitutive rule: the fixed sum is £100. `s5a_2_c` says whether it holds.
+# As drafted: “That sum shall be”.
+# Action from section 5A(2): "the sum of £100"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s5a_2_c_conditions equals the_debt_is_10_000_or_more
+
+  label s5a_2_c_holds definition s5a_2_c equals s5a_2_c_conditions
+```

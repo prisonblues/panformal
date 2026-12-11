@@ -1,0 +1,614 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-employment-rights-act-s86/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+    "title": "Employment Rights Act 1996",
+    "version_date": "2026-10-30",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "contracting_party",
+      "label": "either party to a contract of employment"
+    },
+    {
+      "key": "employer",
+      "label": "employer",
+      "sub_class_of": "contracting_party",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 230"
+      }
+    },
+    {
+      "key": "employee",
+      "label": "employee",
+      "sub_class_of": "contracting_party",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 230"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "continuous_employment",
+      "label": "period of continuous employment",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "Part XIV, Chapter I"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(1)",
+        "quote": "his period of continuous employment is less than two years"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s86-1-a",
+      "modality": "obligation",
+      "paraphrase": "The notice required to be given by an employer ... is not less than",
+      "bearer": "employer",
+      "auxiliary_party": "employee",
+      "action": {
+        "text": "give at least the minimum notice to terminate the contract of employment",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(1)",
+          "quote": "The notice required to be given by an employer to terminate the contract of employment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employer terminates the contract of employment by notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "to terminate the contract of employment"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has been continuously employed for one month or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "a person who has been continuously employed for one month or more"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee's period of continuous employment is less than two years",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "if his period of continuous employment is less than two years"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "not less than one week’s notice",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "week"
+          },
+          "comparator": ">=",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(1)",
+            "quote": "is not less than one week’s notice if"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(1)",
+        "quote": "is not less than one week’s notice if his period of continuous employment is less than two years,"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-1-b",
+      "modality": "obligation",
+      "paraphrase": "The notice required to be given by an employer ... is not less than",
+      "bearer": "employer",
+      "auxiliary_party": "employee",
+      "action": {
+        "text": "give at least the minimum notice to terminate the contract of employment",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(1)",
+          "quote": "The notice required to be given by an employer to terminate the contract of employment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employer terminates the contract of employment by notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "to terminate the contract of employment"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has been continuously employed for one month or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "a person who has been continuously employed for one month or more"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee's period of continuous employment is two years or more but less than twelve years",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "if his period of continuous employment is two years or more but less than twelve years"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "not less than one week’s notice for each year of continuous employment",
+          "duration": null,
+          "comment": "one week for each year of continuous employment: the number of weeks is computed from the length of service, which the IR cannot express",
+          "comparator": ">=",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(1)",
+            "quote": "is not less than one week’s notice for each year of continuous employment if"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(1)",
+        "quote": "is not less than one week’s notice for each year of continuous employment if his period of continuous employment is two years or more but less than twelve years, and"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-1-c",
+      "modality": "obligation",
+      "paraphrase": "The notice required to be given by an employer ... is not less than",
+      "bearer": "employer",
+      "auxiliary_party": "employee",
+      "action": {
+        "text": "give at least the minimum notice to terminate the contract of employment",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(1)",
+          "quote": "The notice required to be given by an employer to terminate the contract of employment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employer terminates the contract of employment by notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "to terminate the contract of employment"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has been continuously employed for one month or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "a person who has been continuously employed for one month or more"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee's period of continuous employment is twelve years or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(1)",
+              "quote": "if his period of continuous employment is twelve years or more"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "not less than twelve weeks’ notice",
+          "duration": {
+            "numeric_duration": 12,
+            "unit_type": "week"
+          },
+          "comparator": ">=",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(1)",
+            "quote": "is not less than twelve weeks’ notice if"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(1)",
+        "quote": "is not less than twelve weeks’ notice if his period of continuous employment is twelve years or more."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-2",
+      "modality": "obligation",
+      "paraphrase": "The notice required to be given by an employee ... is not less than",
+      "bearer": "employee",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "give at least the minimum notice to terminate the contract of employment",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(2)",
+          "quote": "to terminate his contract of employment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee terminates the contract of employment by notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(2)",
+              "quote": "to terminate his contract of employment"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has been continuously employed for one month or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(2)",
+              "quote": "an employee who has been continuously employed for one month or more"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "not less than one week",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "week"
+          },
+          "comparator": ">=",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(2)",
+            "quote": "is not less than one week"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(2)",
+        "quote": "The notice required to be given by an employee who has been continuously employed for one month or more to terminate his contract of employment is not less than one week."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-3-employee",
+      "modality": "permission",
+      "paraphrase": "this section does not prevent",
+      "bearer": "employee",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "waive the right to notice on any occasion, or accept a payment in lieu of notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(3)",
+          "quote": "waiving his right to notice on any occasion or from accepting a payment in lieu of notice"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has waived the right to notice on this occasion",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(3)",
+              "quote": "waiving his right to notice on any occasion"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has accepted a payment in lieu of notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(3)",
+              "quote": "accepting a payment in lieu of notice"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s86-1-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(3)",
+            "quote": "this section does not prevent either party"
+          }
+        },
+        {
+          "type": "override",
+          "target": "s86-1-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(3)",
+            "quote": "this section does not prevent either party"
+          }
+        },
+        {
+          "type": "override",
+          "target": "s86-1-c",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(3)",
+            "quote": "this section does not prevent either party"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(3)",
+        "quote": "this section does not prevent either party from waiving his right to notice on any occasion or from accepting a payment in lieu of notice."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-3-employer",
+      "modality": "permission",
+      "paraphrase": "this section does not prevent",
+      "bearer": "employer",
+      "auxiliary_party": "employee",
+      "action": {
+        "text": "waive the right to notice on any occasion, or accept a payment in lieu of notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(3)",
+          "quote": "waiving his right to notice on any occasion or from accepting a payment in lieu of notice"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employer has waived the right to notice on this occasion",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(3)",
+              "quote": "waiving his right to notice on any occasion"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employer has accepted a payment in lieu of notice",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(3)",
+              "quote": "accepting a payment in lieu of notice"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s86-2",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(3)",
+            "quote": "this section does not prevent either party"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(3)",
+        "quote": "this section does not prevent either party from waiving his right to notice on any occasion or from accepting a payment in lieu of notice."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-4",
+      "modality": null,
+      "paraphrase": "shall have effect as if it were for an indefinite period",
+      "bearer": null,
+      "action": {
+        "text": "the contract has effect as if it were for an indefinite period, so the minimum notice periods apply to it",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(4)",
+          "quote": "shall have effect as if it were for an indefinite period"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the employee has been continuously employed for three months or more",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(4)",
+              "quote": "a person who has been continuously employed for three months or more"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is for a term certain of one month or less",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+              "ref_id": "section 86(4)",
+              "quote": "a contract for a term certain of one month or less"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(4)",
+        "quote": "Any contract of employment of a person who has been continuously employed for three months or more which is a contract for a term certain of one month or less shall have effect as if it were for an indefinite period; and, accordingly, subsections (1) and (2) apply to the contract."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-6-employer",
+      "modality": "right",
+      "paraphrase": "This section does not affect any right",
+      "bearer": "employer",
+      "auxiliary_party": "employee",
+      "action": {
+        "text": "treat the contract as terminable without notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(6)",
+          "quote": "to treat the contract as terminable without notice"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the employee's conduct is such that the employer may treat the contract as terminable without notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(6)",
+          "quote": "by reason of the conduct of the other party"
+        }
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s86-1-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(6)",
+            "quote": "This section does not affect any right of either party to a contract of employment"
+          }
+        },
+        {
+          "type": "override",
+          "target": "s86-1-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(6)",
+            "quote": "This section does not affect any right of either party to a contract of employment"
+          }
+        },
+        {
+          "type": "override",
+          "target": "s86-1-c",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(6)",
+            "quote": "This section does not affect any right of either party to a contract of employment"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(6)",
+        "quote": "This section does not affect any right of either party to a contract of employment to treat the contract as terminable without notice by reason of the conduct of the other party."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s86-6-employee",
+      "modality": "right",
+      "paraphrase": "This section does not affect any right",
+      "bearer": "employee",
+      "auxiliary_party": "employer",
+      "action": {
+        "text": "treat the contract as terminable without notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(6)",
+          "quote": "to treat the contract as terminable without notice"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the employer's conduct is such that the employee may treat the contract as terminable without notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+          "ref_id": "section 86(6)",
+          "quote": "by reason of the conduct of the other party"
+        }
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s86-2",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+            "ref_id": "section 86(6)",
+            "quote": "This section does not affect any right of either party to a contract of employment"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+        "ref_id": "section 86(6)",
+        "quote": "This section does not affect any right of either party to a contract of employment to treat the contract as terminable without notice by reason of the conduct of the other party."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    }
+  ]
+}

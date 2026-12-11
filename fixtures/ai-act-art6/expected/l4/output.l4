@@ -1,0 +1,359 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2024/1689 (Artificial Intelligence Act),
+-- http://data.europa.eu/eli/reg/2024/1689/oj, 2024-07-12, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/ai-act-art6/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2024/1689/oj", "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)", "version_date": "2024-07-12", "language": "en"}, "roles": [{"key": "provider", "label": "provider", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 3(3)", "quote": "\u2018provider\u2019 means a\u00a0natural or legal person, public authority, agency or other body that develops an AI system or a\u00a0general-purpose AI model or that has an AI system or a\u00a0general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge"}}, {"key": "national_competent_authority", "label": "national competent authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 3(48)", "quote": "\u2018national competent authority\u2019 means a\u00a0notifying authority or a\u00a0market surveillance authority"}}], "terms": [{"key": "ai_system", "label": "AI system", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 3(1)", "quote": "\u2018AI system\u2019 means a\u00a0machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)", "quote": "Irrespective of whether an AI system is placed on the market"}}, {"key": "safety_component", "label": "safety component", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 3(14)", "quote": "\u2018safety component\u2019 means a\u00a0component of a\u00a0product or of an AI system which fulfils a\u00a0safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)(a)", "quote": "the AI system is intended to be used as a\u00a0safety component of a\u00a0product"}}, {"key": "profiling", "label": "profiling", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 4(4)", "quote": "\u2018profiling\u2019 means any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 3(52)", "quote": "\u2018profiling\u2019 means profiling as defined in Article\u00a04, point (4), of Regulation (EU) 2016/679"}}]}
+
+§ `Parties`
+
+-- provider is defined in Article 3(3): “‘provider’ means a natural or legal person,
+-- public authority, agency or other body that develops an AI system or a
+-- general-purpose AI model or that has an AI system or a general-purpose AI model
+-- developed and places it on the market or puts the AI system into service under its
+-- own name or trademark, whether for payment or free of charge”
+-- national competent authority is defined in Article 3(48): “‘national competent
+-- authority’ means a notifying authority or a market surveillance authority”
+DECLARE Party IS ONE OF
+    `provider`  -- id: provider
+    `national competent authority`  -- id: national_competent_authority
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “AI system” (id ai_system)
+  -- defined in Article 3(1): “‘AI system’ means a machine-based system that is designed
+  -- to operate with varying levels of autonomy and that may exhibit adaptiveness after
+  -- deployment, and that, for explicit or implicit objectives, infers, from the input
+  -- it receives, how to generate outputs such as predictions, content, recommendations,
+  -- or decisions that can influence physical or virtual environments”
+  -- used in Article 6(1): “Irrespective of whether an AI system is placed on the
+  -- market”
+-- “safety component” (id safety_component)
+  -- defined in Article 3(14): “‘safety component’ means a component of a product or of
+  -- an AI system which fulfils a safety function for that product or AI system, or the
+  -- failure or malfunctioning of which endangers the health and safety of persons or
+  -- property”
+  -- used in Article 6(1)(a): “the AI system is intended to be used as a safety
+  -- component of a product”
+-- “profiling” (id profiling)
+  -- defined in Article 4(4) of http://data.europa.eu/eli/reg/2016/679/oj: “‘profiling’
+  -- means any form of automated processing of personal data consisting of the use of
+  -- personal data to evaluate certain personal aspects relating to a natural person”
+  -- used in Article 3(52): “‘profiling’ means profiling as defined in Article 4, point
+  -- (4), of Regulation (EU) 2016/679”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `document its assessment: its assessment that the AI system is not high-risk`
+    `comply with the registration obligation set out in Article 49(2)`
+    `provide the documentation of the assessment: the documentation of the assessment`
+
+§ `Inputs`
+
+-- Article 6(1)(a): “the AI system is intended to be used as a safety component of a
+-- product, or the AI system is itself a product, covered by the Union harmonisation
+-- legislation listed in Annex I”
+@desc reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_I
+ASSUME `the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I` IS A BOOLEAN
+
+-- Article 6(1)(b): “the product whose safety component pursuant to point (a) is the AI
+-- system, or the AI system itself as a product, is required to undergo a third-party
+-- conformity assessment, with a view to the placing on the market or the putting into
+-- service of that product pursuant to the Union harmonisation legislation listed in
+-- Annex I”
+@desc reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_I
+ASSUME `that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I` IS A BOOLEAN
+
+-- Article 6(2): “AI systems referred to in Annex III”
+-- Article 6(3): “an AI system referred to in Annex III”
+-- Article 6(3), third subparagraph: “an AI system referred to in Annex III”
+-- Article 6(4): “an AI system referred to in Annex III”
+@desc reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_III
+ASSUME `the AI system is referred to in Annex III` IS A BOOLEAN
+
+-- Article 6(3): “it does not pose a significant risk of harm to the health, safety or
+-- fundamental rights of natural persons, including by not materially influencing the
+-- outcome of decision making”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making` IS A BOOLEAN
+
+-- Article 6(3)(a): “the AI system is intended to perform a narrow procedural task”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system is intended to perform a narrow procedural task` IS A BOOLEAN
+
+-- Article 6(3)(b): “the AI system is intended to improve the result of a previously
+-- completed human activity”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system is intended to improve the result of a previously completed human activity` IS A BOOLEAN
+
+-- Article 6(3)(c): “the AI system is intended to detect decision-making patterns or
+-- deviations from prior decision-making patterns”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns` IS A BOOLEAN
+
+-- Article 6(3)(c): “is not meant to replace or influence the previously completed human
+-- assessment, without proper human review”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system is not meant to replace or influence the previously completed human assessment without proper human review` IS A BOOLEAN
+
+-- Article 6(3)(d): “the AI system is intended to perform a preparatory task to an
+-- assessment relevant for the purposes of the use cases listed in Annex III”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III` IS A BOOLEAN
+
+-- Article 6(3), third subparagraph: “the AI system performs profiling of natural
+-- persons”
+@desc fact: a supplied fact decides it
+ASSUME `the AI system performs profiling of natural persons` IS A BOOLEAN
+
+-- Article 6(4): “A provider who considers that an AI system referred to in Annex III is
+-- not high-risk”
+@desc fact: a supplied fact decides it
+ASSUME `the provider considers that the AI system is not high-risk` IS A BOOLEAN
+
+-- Article 6(4): “Upon request of national competent authorities”
+@desc fact: a supplied fact decides it
+ASSUME `national competent authorities request the documentation` IS A BOOLEAN
+
+§ `art6-1`
+
+-- panformal-model: {"key": "art6-1", "modality": null, "bearer": null, "action": {"text": "the AI system is high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)", "quote": "shall be considered to be high-risk"}}, "object": {"text": "an AI system, whether or not it is placed on the market or put into service independently of the products referred to in points (a) and (b)", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)", "quote": "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_I", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)(a)", "quote": "the AI system is intended to be used as a\u00a0safety component of a\u00a0product, or the AI system is itself a\u00a0product, covered by the Union harmonisation legislation listed in Annex\u00a0I"}}, {"op": "atom", "kind": "holds", "rel": "that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_I", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)(b)", "quote": "the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a\u00a0product, is required to undergo a\u00a0third-party conformity assessment, with a\u00a0view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex\u00a0I"}}]}, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2027", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2027-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, third paragraph, point (c)", "quote": "Article\u00a06(1) and the corresponding obligations in this Regulation shall apply from 2\u00a0August 2027"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(1)", "quote": "that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:"}}
+-- Article 6(1): “that AI system shall be considered to be high-risk where both of the
+-- following conditions are fulfilled:”
+-- Object: “an AI system, whether or not it is placed on the market or put into service
+-- independently of the products referred to in points (a) and (b)”.
+-- Object from Article 6(1): “Irrespective of whether an AI system is placed on the
+-- market or put into service independently of the products referred to in points (a)
+-- and (b), that AI system”
+-- Action from Article 6(1): “shall be considered to be high-risk”
+-- Timing (from_date): “applies from 2 August 2027”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2027-08-02; from Article 113, third paragraph,
+-- point (c): “Article 6(1) and the corresponding obligations in this Regulation shall
+-- apply from 2 August 2027”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art6-1 applies` IF
+        `the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I`
+    AND `that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I`
+
+@ref Article 6(1)
+GIVETH A BOOLEAN
+@nlg the AI system is high-risk
+DECIDE `art6-1` IS
+    IF `art6-1 applies`
+    THEN TRUE
+    ELSE REFUSE "art6-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-2`
+
+-- panformal-model: {"key": "art6-2", "modality": null, "bearer": null, "action": {"text": "the AI system is high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(2)", "quote": "shall be considered to be high-risk"}}, "object": {"text": "AI systems referred to in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(2)", "quote": "AI systems referred to in Annex\u00a0III"}}, "if": {"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(2)", "quote": "AI systems referred to in Annex\u00a0III"}}, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(2)", "quote": "In addition to the high-risk AI systems referred to in paragraph\u00a01, AI systems referred to in Annex\u00a0III shall be considered to be high-risk."}}
+-- Article 6(2): “In addition to the high-risk AI systems referred to in paragraph 1, AI
+-- systems referred to in Annex III shall be considered to be high-risk.”
+-- Object: “AI systems referred to in Annex III”.
+-- Object from Article 6(2): “AI systems referred to in Annex III”
+-- Action from Article 6(2): “shall be considered to be high-risk”
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art6-2 applies` IF
+        (NOT `art6-3 applies`)
+    AND `the AI system is referred to in Annex III`
+
+@ref Article 6(2)
+GIVETH A BOOLEAN
+@nlg the AI system is high-risk
+DECIDE `art6-2` IS
+    IF `art6-3 applies`
+    THEN FALSE
+    ELSE IF `art6-2 applies`
+         THEN TRUE
+         ELSE REFUSE "art6-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-3`
+
+-- panformal-model: {"key": "art6-3", "question": "Article 6(3): is 'does not pose a significant risk of harm' a test of its own, to be met as well as one of points (a) to (d), or do points (a) to (d) say when that test is met?", "alternatives": [{"primary": true, "answer": "a test of its own: the system must meet one of points (a) to (d) and, separately, must not pose a significant risk of harm", "statement": {"key": "art6-3.r1", "modality": null, "paraphrase": "shall not be considered to be high-risk", "bearer": null, "action": {"text": "the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "shall not be considered to be high-risk"}}, "object": {"text": "an AI system referred to in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "an AI system referred to in Annex\u00a0III", "prefix": "2, "}}, "scope": {"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "an AI system referred to in Annex\u00a0III", "prefix": "2, "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "it does not pose a\u00a0significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making"}}, {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the AI system is intended to perform a narrow procedural task", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(a)", "quote": "the AI system is intended to perform a\u00a0narrow procedural task"}}, {"op": "atom", "kind": "judgement", "rel": "the AI system is intended to improve the result of a previously completed human activity", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(b)", "quote": "the AI system is intended to improve the result of a\u00a0previously completed human activity"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(c)", "quote": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"}}, {"op": "atom", "kind": "judgement", "rel": "the AI system is not meant to replace or influence the previously completed human assessment without proper human review", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(c)", "quote": "is not meant to replace or influence the previously completed human assessment, without proper human review"}}]}, {"op": "atom", "kind": "judgement", "rel": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(d)", "quote": "the AI system is intended to perform a\u00a0preparatory task to an assessment relevant for the purposes of the use cases listed in Annex\u00a0III"}}]}]}, "closed": true, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "relations": [{"type": "override", "target": "art6-2", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "By derogation from paragraph\u00a02"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "By derogation from paragraph\u00a02, an AI system referred to in Annex\u00a0III shall not be considered to be high-risk where it does not pose a\u00a0significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."}}}, {"primary": false, "answer": "points (a) to (d) say when it is met: a system that meets any one of them is not high-risk", "statement": {"key": "art6-3.r2", "modality": null, "paraphrase": "shall not be considered to be high-risk", "bearer": null, "action": {"text": "the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "shall not be considered to be high-risk"}}, "object": {"text": "an AI system referred to in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "an AI system referred to in Annex\u00a0III", "prefix": "2, "}}, "scope": {"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "an AI system referred to in Annex\u00a0III", "prefix": "2, "}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the AI system is intended to perform a narrow procedural task", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(a)", "quote": "the AI system is intended to perform a\u00a0narrow procedural task"}}, {"op": "atom", "kind": "judgement", "rel": "the AI system is intended to improve the result of a previously completed human activity", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(b)", "quote": "the AI system is intended to improve the result of a\u00a0previously completed human activity"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(c)", "quote": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"}}, {"op": "atom", "kind": "judgement", "rel": "the AI system is not meant to replace or influence the previously completed human assessment without proper human review", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(c)", "quote": "is not meant to replace or influence the previously completed human assessment, without proper human review"}}]}, {"op": "atom", "kind": "judgement", "rel": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)(d)", "quote": "the AI system is intended to perform a\u00a0preparatory task to an assessment relevant for the purposes of the use cases listed in Annex\u00a0III"}}]}, "closed": true, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "relations": [{"type": "override", "target": "art6-2", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "By derogation from paragraph\u00a02"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "By derogation from paragraph\u00a02, an AI system referred to in Annex\u00a0III shall not be considered to be high-risk where it does not pose a\u00a0significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."}}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3)", "quote": "By derogation from paragraph\u00a02, an AI system referred to in Annex\u00a0III shall not be considered to be high-risk where it does not pose a\u00a0significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."}}
+-- Article 6(3): “By derogation from paragraph 2, an AI system referred to in Annex III
+-- shall not be considered to be high-risk where it does not pose a significant risk of
+-- harm to the health, safety or fundamental rights of natural persons, including by not
+-- materially influencing the outcome of decision making.”
+-- Kind: constitutive, as drafted “shall not be considered to be high-risk”.
+-- Object: “an AI system referred to in Annex III”.
+-- Object from Article 6(3): “an AI system referred to in Annex III”
+-- Action from Article 6(3): “shall not be considered to be high-risk”
+-- The text is ambiguous. Only the primary reading is written here.
+-- Reading r1 (written): Article 6(3): is 'does not pose a significant risk of harm' a
+-- test of its own, to be met as well as one of points (a) to (d), or do points (a) to
+-- (d) say when that test is met? a test of its own: the system must meet one of points
+-- (a) to (d) and, separately, must not pose a significant risk of harm
+-- Reading r2 (not carried): Article 6(3): is 'does not pose a significant risk of harm'
+-- a test of its own, to be met as well as one of points (a) to (d), or do points (a) to
+-- (d) say when that test is met? points (a) to (d) say when it is met: a system that
+-- meets any one of them is not high-risk
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+-- Overrides `art6-2` (stated in the text): `art6-2 applies` is false whenever `art6-3
+-- applies` is true. From Article 6(3): “By derogation from paragraph 2”
+
+GIVETH A BOOLEAN
+DECIDE `art6-3 in scope` IF
+    `the AI system is referred to in Annex III`
+
+GIVETH A BOOLEAN
+DECIDE `art6-3 applies` IF
+        (NOT `art6-3-profiling applies`)
+    AND `art6-3 in scope`
+    AND `the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making`
+    AND (`the AI system is intended to perform a narrow procedural task` OR `the AI system is intended to improve the result of a previously completed human activity` OR (`the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns` AND `the AI system is not meant to replace or influence the previously completed human assessment without proper human review`) OR `the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III`)
+
+@ref Article 6(3)
+GIVETH A BOOLEAN
+@nlg the AI system is not high-risk
+DECIDE `art6-3` IS
+    IF `art6-3-profiling applies`
+    THEN FALSE
+    ELSE IF NOT `art6-3 in scope`
+         THEN REFUSE "art6-3: outside its scope it says nothing"
+         ELSE IF `art6-3 applies`
+              THEN TRUE
+              ELSE FALSE
+
+§ `art6-3-profiling`
+
+-- panformal-model: {"key": "art6-3-profiling", "modality": null, "paraphrase": "shall always be considered to be high-risk", "bearer": null, "action": {"text": "the AI system is high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "shall always be considered to be high-risk"}}, "object": {"text": "an AI system referred to in Annex III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "Notwithstanding the first subparagraph, an AI system referred to in Annex\u00a0III"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "an AI system referred to in Annex\u00a0III", "prefix": "subparagraph, "}}, {"op": "atom", "kind": "fact", "rel": "the AI system performs profiling of natural persons", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "the AI system performs profiling of natural persons"}}]}, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "relations": [{"type": "override", "target": "art6-3", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "Notwithstanding the first subparagraph"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(3), third subparagraph", "quote": "Notwithstanding the first subparagraph, an AI system referred to in Annex\u00a0III shall always be considered to be high-risk where the AI system performs profiling of natural persons."}}
+-- Article 6(3), third subparagraph: “Notwithstanding the first subparagraph, an AI
+-- system referred to in Annex III shall always be considered to be high-risk where the
+-- AI system performs profiling of natural persons.”
+-- Kind: constitutive, as drafted “shall always be considered to be high-risk”.
+-- Object: “an AI system referred to in Annex III”.
+-- Object from Article 6(3), third subparagraph: “Notwithstanding the first
+-- subparagraph, an AI system referred to in Annex III”
+-- Action from Article 6(3), third subparagraph: “shall always be considered to be
+-- high-risk”
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+-- Overrides `art6-3` (stated in the text): `art6-3 applies` is false whenever
+-- `art6-3-profiling applies` is true. From Article 6(3), third subparagraph:
+-- “Notwithstanding the first subparagraph”
+
+GIVETH A BOOLEAN
+DECIDE `art6-3-profiling applies` IF
+        `the AI system is referred to in Annex III`
+    AND `the AI system performs profiling of natural persons`
+
+@ref Article 6(3), third subparagraph
+GIVETH A BOOLEAN
+@nlg the AI system is high-risk
+DECIDE `art6-3-profiling` IS
+    IF `art6-3-profiling applies`
+    THEN TRUE
+    ELSE REFUSE "art6-3-profiling: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-4-document`
+
+-- panformal-model: {"key": "art6-4-document", "modality": "obligation", "bearer": "provider", "action": {"text": "document its assessment", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "shall document its assessment"}}, "object": {"text": "its assessment that the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "its assessment"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "an AI system referred to in Annex\u00a0III"}}, {"op": "atom", "kind": "fact", "rel": "the provider considers that the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "A provider who considers that an AI system referred to in Annex\u00a0III is not high-risk"}}]}, "times": [{"kind": "deadline", "paraphrase": "before that system is placed on the market or put into service", "duration": null, "comment": "The text states no period: the assessment must be documented before an event.", "comparator": "<", "has_beginning": "that system is placed on the market or put into service", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "before that system is placed on the market or put into service"}}, {"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "A provider who considers that an AI system referred to in Annex\u00a0III is not high-risk shall document its assessment before that system is placed on the market or put into service."}}
+-- Article 6(4): “A provider who considers that an AI system referred to in Annex III is
+-- not high-risk shall document its assessment before that system is placed on the
+-- market or put into service.”
+-- Object: “its assessment that the AI system is not high-risk”.
+-- Object from Article 6(4): “its assessment”
+-- Action from Article 6(4): “shall document its assessment”
+-- Timing (deadline): “before that system is placed on the market or put into service”;
+-- no bound: The text states no period: the assessment must be documented before an
+-- event; runs from that system is placed on the market or put into service; from
+-- Article 6(4): “before that system is placed on the market or put into service”;
+-- carried in this comment only.
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art6-4-document applies` IF
+        `the AI system is referred to in Annex III`
+    AND `the provider considers that the AI system is not high-risk`
+
+@ref Article 6(4)
+GIVETH A DEONTIC Party Action
+`art6-4-document` MEANS
+    IF `art6-4-document applies`
+    THEN PARTY `provider`
+         MUST `document its assessment: its assessment that the AI system is not high-risk`
+    ELSE REFUSE "art6-4-document: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-4-register`
+
+-- panformal-model: {"key": "art6-4-register", "modality": "obligation", "paraphrase": "shall be subject to the registration obligation", "bearer": "provider", "action": {"text": "comply with the registration obligation set out in Article 49(2)", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "shall be subject to the registration obligation set out in Article\u00a049(2)"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "an AI system referred to in Annex\u00a0III"}}, {"op": "atom", "kind": "fact", "rel": "the provider considers that the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "A provider who considers that an AI system referred to in Annex\u00a0III is not high-risk"}}]}, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "Such provider shall be subject to the registration obligation set out in Article\u00a049(2)."}}
+-- Article 6(4): “Such provider shall be subject to the registration obligation set out
+-- in Article 49(2).”
+-- Kind: obligation, as drafted “shall be subject to the registration obligation”.
+-- Action from Article 6(4): “shall be subject to the registration obligation set out in
+-- Article 49(2)”
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art6-4-register applies` IF
+        `the AI system is referred to in Annex III`
+    AND `the provider considers that the AI system is not high-risk`
+
+@ref Article 6(4)
+GIVETH A DEONTIC Party Action
+`art6-4-register` MEANS
+    IF `art6-4-register applies`
+    THEN PARTY `provider`
+         MUST `comply with the registration obligation set out in Article 49(2)`
+    ELSE REFUSE "art6-4-register: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-4-provide`
+
+-- panformal-model: {"key": "art6-4-provide", "modality": "obligation", "bearer": "provider", "auxiliary_party": "national_competent_authority", "action": {"text": "provide the documentation of the assessment", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "shall provide the documentation of the assessment"}}, "object": {"text": "the documentation of the assessment", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "the documentation of the assessment"}}, "if": {"op": "and", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the AI system is referred to in Annex III", "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "an AI system referred to in Annex\u00a0III"}}, {"op": "atom", "kind": "fact", "rel": "the provider considers that the AI system is not high-risk", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "A provider who considers that an AI system referred to in Annex\u00a0III is not high-risk"}}]}, {"op": "atom", "kind": "fact", "rel": "national competent authorities request the documentation", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "Upon request of national competent authorities"}}]}, "times": [{"kind": "from_date", "paraphrase": "applies from 2 August 2026", "duration": null, "comment": "A calendar date, not a period: the date is in `date`.", "date": "2026-08-02", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, second paragraph", "quote": "It shall apply from 2\u00a0August 2026."}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 6(4)", "quote": "Upon request of national competent authorities, the provider shall provide the documentation of the assessment."}}
+-- Article 6(4): “Upon request of national competent authorities, the provider shall
+-- provide the documentation of the assessment.”
+-- Owed to `national competent authority`. L4 rules have no counterparty.
+-- Object: “the documentation of the assessment”.
+-- Object from Article 6(4): “the documentation of the assessment”
+-- Action from Article 6(4): “shall provide the documentation of the assessment”
+-- Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+-- period: the date is in `date`; date 2026-08-02; from Article 113, second paragraph:
+-- “It shall apply from 2 August 2026.”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art6-4-provide applies` IF
+        (`the AI system is referred to in Annex III` AND `the provider considers that the AI system is not high-risk`)
+    AND `national competent authorities request the documentation`
+
+@ref Article 6(4)
+GIVETH A DEONTIC Party Action
+`art6-4-provide` MEANS
+    IF `art6-4-provide applies`
+    THEN PARTY `provider`
+         MUST `provide the documentation of the assessment: the documentation of the assessment`
+    ELSE REFUSE "art6-4-provide: its conditions are an open list, so when they fail it says nothing"
+
+§ `art113`
+
+-- panformal-model: {"key": "art113", "modality": null, "bearer": null, "action": {"text": "this Regulation enters into force", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, first paragraph", "quote": "This Regulation shall enter into force"}}, "times": [{"kind": "from_date", "paraphrase": "on the twentieth day following that of its publication in the Official Journal of the European Union", "duration": {"numeric_duration": 20, "unit_type": "day"}, "has_beginning": "the day of its publication in the Official Journal of the European Union", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, first paragraph", "quote": "on the twentieth day following that of its publication in the Official Journal of the European Union"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2024/1689/oj", "ref_id": "Article 113, first paragraph", "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union."}}
+-- Article 113, first paragraph: “This Regulation shall enter into force on the
+-- twentieth day following that of its publication in the Official Journal of the
+-- European Union.”
+-- Action from Article 113, first paragraph: “This Regulation shall enter into force”
+-- Timing (from_date): “on the twentieth day following that of its publication in the
+-- Official Journal of the European Union”; 20 days; runs from the day of its
+-- publication in the Official Journal of the European Union; counted under eu-1182-71;
+-- from Article 113, first paragraph: “on the twentieth day following that of its
+-- publication in the Official Journal of the European Union”; carried in this comment
+-- only.
+
+@ref Article 113, first paragraph
+GIVETH A BOOLEAN
+@nlg this Regulation enters into force
+DECIDE `art113` IF
+    TRUE

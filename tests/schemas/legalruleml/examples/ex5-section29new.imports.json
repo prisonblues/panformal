@@ -1,0 +1,107 @@
+[
+  {
+    "level": "lost",
+    "construct": "lrml:toTarget",
+    "detail": "it names '#atom1', which is not in the document"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:toTarget",
+    "detail": "it names '#atom2', which is not in the document"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:toTarget",
+    "detail": "it names '#atom3', which is not in the document"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:appliesModality",
+    "detail": "a modality applied by a Context has no model form"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:appliesStrength",
+    "detail": "a strength applied by a Context: the model has no rule strength"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:DefeasibleStrength",
+    "detail": "the model has no strength: a defeasible rule is read as an ordinary statement, which yields only to statements that override it"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:DefeasibleStrength",
+    "detail": "the model has no strength: a defeasible rule is read as an ordinary statement, which yields only to statements that override it"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  }
+]

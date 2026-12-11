@@ -1,0 +1,270 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Consumer Rights Act 2015, http://www.legislation.gov.uk/id/ukpga/2015/15,
+-- 2026-10-29, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/2015/15", "title": "Consumer Rights Act 2015", "version_date": "2026-10-29", "language": "en"}, "roles": [{"key": "consumer", "label": "consumer", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 2(3)"}}, {"key": "trader", "label": "trader", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 2(2)"}}]}
+
+§ `Parties`
+
+-- consumer is defined in section 2(3)
+-- trader is defined in section 2(2)
+DECLARE Party IS ONE OF
+    `consumer`  -- id: consumer
+    `trader`  -- id: trader
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `supply goods whose quality is satisfactory`
+    `reject the goods and treat the contract as at an end`
+    `require the trader to repair or replace the goods`
+    `repair or replace the goods, as the consumer requires`
+    `decline the repair or the replacement that is impossible or disproportionate`
+    `exercise either the right to a price reduction or the final right to reject, not both`
+
+§ `Inputs`
+
+-- section 9(1): “contract to supply goods”
+@desc fact: a supplied fact decides it
+ASSUME `the contract is a contract to supply goods` IS A BOOLEAN
+
+-- section 9(1): “the quality of the goods is satisfactory”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the quality of the goods is satisfactory` IS A BOOLEAN
+
+-- section 19(3): “If the goods do not conform to the contract because of a breach of
+-- any of the terms described in sections 9, 10, 11, 13 and 14”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the goods do not conform to the contract because their quality is not satisfactory (section 9)` IS A BOOLEAN
+
+-- section 23(1): “This section applies if the consumer has the right to repair or
+-- replacement”
+@desc reference: decided by `s19-3-b`
+ASSUME `the consumer has the right to repair or replacement` IS A BOOLEAN
+
+-- section 23(2): “If the consumer requires the trader to repair or replace the goods”
+-- section 24(5): “the consumer has required the trader to repair or replace the goods”
+@desc fact: a supplied fact decides it
+ASSUME `the consumer requires the trader to repair or replace the goods` IS A BOOLEAN
+
+-- section 23(2): “without significant inconvenience to the consumer”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the repair or replacement causes no significant inconvenience to the consumer` IS A BOOLEAN
+
+-- section 23(2): “bear any necessary costs incurred in doing so (including in
+-- particular the cost of any labour, materials or postage)”
+@desc fact: a supplied fact decides it
+ASSUME `the trader bears the necessary costs of the repair or replacement` IS A BOOLEAN
+
+-- section 23(2): “within a reasonable time”
+@desc judgement: an open-textured standard a person decides
+ASSUME `s23-2 is done within a reasonable time` IS A BOOLEAN
+
+-- section 23(3): “is impossible”
+@desc fact: a supplied fact decides it
+ASSUME `that remedy is impossible` IS A BOOLEAN
+
+-- section 23(3): “is disproportionate compared to the other of those remedies”
+@desc judgement: an open-textured standard a person decides
+ASSUME `that remedy is disproportionate compared to the other` IS A BOOLEAN
+
+-- section 24(5): “after one repair or one replacement, the goods do not conform to the
+-- contract”
+@desc fact: a supplied fact decides it
+ASSUME `after one repair or one replacement, the goods do not conform to the contract` IS A BOOLEAN
+
+-- section 23(3): “is impossible”
+@desc fact: a supplied fact decides it
+ASSUME `repair is impossible` IS A BOOLEAN
+
+-- section 23(3): “is disproportionate compared to the other of those remedies”
+@desc judgement: an open-textured standard a person decides
+ASSUME `repair is disproportionate compared to replacement` IS A BOOLEAN
+
+-- section 23(3): “is impossible”
+@desc fact: a supplied fact decides it
+ASSUME `replacement is impossible` IS A BOOLEAN
+
+-- section 23(3): “is disproportionate compared to the other of those remedies”
+@desc judgement: an open-textured standard a person decides
+ASSUME `replacement is disproportionate compared to repair` IS A BOOLEAN
+
+-- section 24(5): “the trader is in breach of the requirement of section 23(2)(a) to do
+-- so within a reasonable time and without significant inconvenience to the consumer”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer` IS A BOOLEAN
+
+§ `s9-1`
+
+-- panformal-model: {"key": "s9-1", "modality": "obligation", "paraphrase": "is to be treated as including a term that", "bearer": "trader", "auxiliary_party": "consumer", "action": {"text": "supply goods whose quality is satisfactory", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 9(1)", "quote": "a term that the quality of the goods is satisfactory"}}, "if": {"op": "atom", "kind": "fact", "rel": "the contract is a contract to supply goods", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 9(1)", "quote": "contract to supply goods"}}, "requirements": {"op": "atom", "kind": "judgement", "rel": "the quality of the goods is satisfactory", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 9(1)", "quote": "the quality of the goods is satisfactory"}}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 9(1)", "quote": "Every contract to supply goods is to be treated as including a term that the quality of the goods is satisfactory."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 9(1): “Every contract to supply goods is to be treated as including a term
+-- that the quality of the goods is satisfactory.”
+-- Kind: obligation, as drafted “is to be treated as including a term that”.
+-- Owed to `consumer`. L4 rules have no counterparty.
+-- Action from section 9(1): “a term that the quality of the goods is satisfactory”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s9-1 applies` IF
+    `the contract is a contract to supply goods`
+
+@ref section 9(1)
+GIVETH A DEONTIC Party Action
+`s9-1` MEANS
+    IF `s9-1 applies`
+    THEN PARTY `trader`
+         MUST `supply goods whose quality is satisfactory`
+         PROVIDED `the quality of the goods is satisfactory`
+         LEST `s19-3-a` RAND `s19-3-b` RAND `s24-5`
+    ELSE REFUSE "s9-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s19-3-a`
+
+-- panformal-model: {"key": "s19-3-a", "modality": "right", "bearer": "consumer", "auxiliary_party": "trader", "action": {"text": "reject the goods and treat the contract as at an end", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 20(4)", "quote": "reject the goods and treat the contract as at an end"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the goods do not conform to the contract because their quality is not satisfactory (section 9)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"}}, "times": [{"kind": "deadline", "paraphrase": "the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation has been notified", "duration": {"numeric_duration": 30, "unit_type": "day"}, "comparator": "<=", "has_beginning": "the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified", "qualifier": "unless the trader and the consumer agree that it may be exercised later", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 22(3)", "quote": "is the end of 30 days beginning with the first day after these have all happened"}}], "relations": [{"type": "reparation", "target": "s9-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "the short-term right to reject (sections 20 and 22)"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 19(3): “the short-term right to reject (sections 20 and 22)”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `trader`. L4 rules have no counterparty.
+-- Action from section 20(4): “reject the goods and treat the contract as at an end”
+-- Timing (deadline): “the end of 30 days beginning with the first day after ownership
+-- (or possession) has been transferred, the goods have been delivered and any
+-- installation has been notified”; bound <= 30 days; runs from the first day after
+-- ownership or possession of the goods has been transferred to the consumer, the goods
+-- have been delivered, and any installation the contract requires has been notified;
+-- qualified by “unless the trader and the consumer agree that it may be exercised
+-- later”; from section 22(3): “is the end of 30 days beginning with the first day after
+-- these have all happened”; carried as WITHIN 30.
+-- Reparation for `s9-1` (stated in the text): it is the LEST of `s9-1`. From section
+-- 19(3): “If the goods do not conform to the contract because of a breach of any of the
+-- terms described in sections 9, 10, 11, 13 and 14”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s19-3-a applies` IF
+    `the goods do not conform to the contract because their quality is not satisfactory (section 9)`
+
+@ref section 19(3)
+GIVETH A DEONTIC Party Action
+`s19-3-a` MEANS
+    IF `s19-3-a applies`
+    THEN PARTY `consumer`
+         MAY `reject the goods and treat the contract as at an end`
+         WITHIN 30  -- 30 days
+    ELSE REFUSE "s19-3-a: its conditions are an open list, so when they fail it says nothing"
+
+§ `s19-3-b`
+
+-- panformal-model: {"key": "s19-3-b", "modality": "right", "bearer": "consumer", "auxiliary_party": "trader", "action": {"text": "require the trader to repair or replace the goods", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "the right to repair or replacement"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the goods do not conform to the contract because their quality is not satisfactory (section 9)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"}}, "relations": [{"type": "reparation", "target": "s9-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "the right to repair or replacement (section 23)"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 19(3): “the right to repair or replacement (section 23)”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `trader`. L4 rules have no counterparty.
+-- Action from section 19(3): “the right to repair or replacement”
+-- Reparation for `s9-1` (stated in the text): it is the LEST of `s9-1`. From section
+-- 19(3): “If the goods do not conform to the contract because of a breach of any of the
+-- terms described in sections 9, 10, 11, 13 and 14”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s19-3-b applies` IF
+    `the goods do not conform to the contract because their quality is not satisfactory (section 9)`
+
+@ref section 19(3)
+GIVETH A DEONTIC Party Action
+`s19-3-b` MEANS
+    IF `s19-3-b applies`
+    THEN PARTY `consumer`
+         MAY `require the trader to repair or replace the goods`
+    ELSE REFUSE "s19-3-b: its conditions are an open list, so when they fail it says nothing"
+
+§ `s23-2`
+
+-- panformal-model: {"key": "s23-2", "modality": "obligation", "bearer": "trader", "auxiliary_party": "consumer", "action": {"text": "repair or replace the goods, as the consumer requires", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "repair or replace the goods"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the consumer has the right to repair or replacement", "target": "s19-3-b", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(1)", "quote": "This section applies if the consumer has the right to repair or replacement"}}, {"op": "atom", "kind": "fact", "rel": "the consumer requires the trader to repair or replace the goods", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "If the consumer requires the trader to repair or replace the goods"}}]}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the repair or replacement causes no significant inconvenience to the consumer", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "without significant inconvenience to the consumer"}}, {"op": "atom", "kind": "fact", "rel": "the trader bears the necessary costs of the repair or replacement", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "bear any necessary costs incurred in doing so (including in particular the cost of any labour, materials or postage)"}}]}, "times": [{"kind": "standard", "paraphrase": "within a reasonable time", "duration": null, "comment": "a standard with no number; a person judges what is reasonable", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "within a reasonable time"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(2)", "quote": "If the consumer requires the trader to repair or replace the goods, the trader must\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 23(2): “If the consumer requires the trader to repair or replace the goods,
+-- the trader must—”
+-- Owed to `consumer`. L4 rules have no counterparty.
+-- Action from section 23(2): “repair or replace the goods”
+-- Timing (standard): “within a reasonable time”; no bound: a standard with no number; a
+-- person judges what is reasonable; from section 23(2): “within a reasonable time”;
+-- carried as a judgement input in PROVIDED.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s23-2 applies` IF
+        (NOT `s23-3 applies`)
+    AND `the consumer has the right to repair or replacement`
+    AND `the consumer requires the trader to repair or replace the goods`
+
+@ref section 23(2)
+GIVETH A DEONTIC Party Action
+`s23-2` MEANS
+    IF `s23-3 applies`
+    THEN FULFILLED
+    ELSE IF `s23-2 applies`
+         THEN PARTY `trader`
+              MUST `repair or replace the goods, as the consumer requires`
+              PROVIDED     (`the repair or replacement causes no significant inconvenience to the consumer` AND `the trader bears the necessary costs of the repair or replacement`)
+                       AND `s23-2 is done within a reasonable time`
+              LEST `s24-5`
+         ELSE REFUSE "s23-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s23-3`
+
+-- panformal-model: {"key": "s23-3", "modality": "permission", "paraphrase": "The consumer cannot require", "bearer": "trader", "auxiliary_party": "consumer", "action": {"text": "decline the repair or the replacement that is impossible or disproportionate", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "The consumer cannot require the trader to repair or replace the goods"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "that remedy is impossible", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is impossible"}}, {"op": "atom", "kind": "judgement", "rel": "that remedy is disproportionate compared to the other", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is disproportionate compared to the other of those remedies"}}]}, "relations": [{"type": "override", "target": "s23-2", "inferred": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "The consumer cannot require the trader to repair or replace the goods"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "The consumer cannot require the trader to repair or replace the goods if that remedy (the repair or the replacement)\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 23(3): “The consumer cannot require the trader to repair or replace the goods
+-- if that remedy (the repair or the replacement)—”
+-- Kind: permission, as drafted “The consumer cannot require”.
+-- Owed to `consumer`. L4 rules have no counterparty.
+-- Action from section 23(3): “The consumer cannot require the trader to repair or
+-- replace the goods”
+-- Overrides `s23-2` (inferred by the reading): `s23-2 applies` is false whenever `s23-3
+-- applies` is true. From section 23(3): “The consumer cannot require the trader to
+-- repair or replace the goods”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s23-3 applies` IF
+        `that remedy is impossible`
+    OR  `that remedy is disproportionate compared to the other`
+
+@ref section 23(3)
+GIVETH A DEONTIC Party Action
+`s23-3` MEANS
+    IF `s23-3 applies`
+    THEN PARTY `trader`
+         MAY `decline the repair or the replacement that is impossible or disproportionate`
+    ELSE REFUSE "s23-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `s24-5`
+
+-- panformal-model: {"key": "s24-5", "modality": "right", "paraphrase": "may only exercise one (not both), and may only do so in one of these situations", "bearer": "consumer", "auxiliary_party": "trader", "action": {"text": "exercise either the right to a price reduction or the final right to reject, not both", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "may only exercise one (not both)"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "after one repair or one replacement, the goods do not conform to the contract", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "after one repair or one replacement, the goods do not conform to the contract"}}, {"op": "and", "formulas": [{"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "repair is impossible", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is impossible"}}, {"op": "atom", "kind": "judgement", "rel": "repair is disproportionate compared to replacement", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is disproportionate compared to the other of those remedies"}}]}, {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "replacement is impossible", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is impossible"}}, {"op": "atom", "kind": "judgement", "rel": "replacement is disproportionate compared to repair", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 23(3)", "quote": "is disproportionate compared to the other of those remedies"}}]}]}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the consumer requires the trader to repair or replace the goods", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "the consumer has required the trader to repair or replace the goods"}}, {"op": "atom", "kind": "judgement", "rel": "the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"}}]}]}, "closed": true, "relations": [{"type": "reparation", "target": "s9-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 19(3)", "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"}}, {"type": "reparation", "target": "s23-2", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15", "ref_id": "section 24(5)", "quote": "A consumer who has the right to a price reduction and the final right to reject may only exercise one (not both), and may only do so in one of these situations\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 24(5): “A consumer who has the right to a price reduction and the final right
+-- to reject may only exercise one (not both), and may only do so in one of these
+-- situations—”
+-- Kind: right, as drafted “may only exercise one (not both), and may only do so in one
+-- of these situations”.
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `trader`. L4 rules have no counterparty.
+-- Action from section 24(5): “may only exercise one (not both)”
+-- Reparation for `s9-1` (stated in the text): it is the LEST of `s9-1`. From section
+-- 19(3): “If the goods do not conform to the contract because of a breach of any of the
+-- terms described in sections 9, 10, 11, 13 and 14”
+-- Reparation for `s23-2` (stated in the text): it is the LEST of `s23-2`. From section
+-- 24(5): “the trader is in breach of the requirement of section 23(2)(a) to do so
+-- within a reasonable time and without significant inconvenience to the consumer”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s24-5 applies` IF
+        `after one repair or one replacement, the goods do not conform to the contract`
+    OR  ((`repair is impossible` OR `repair is disproportionate compared to replacement`) AND (`replacement is impossible` OR `replacement is disproportionate compared to repair`))
+    OR  (`the consumer requires the trader to repair or replace the goods` AND `the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer`)
+
+@ref section 24(5)
+GIVETH A DEONTIC Party Action
+`s24-5` MEANS
+    IF `s24-5 applies`
+    THEN PARTY `consumer`
+         MAY `exercise either the right to a price reduction or the final right to reject, not both`
+    ELSE FULFILLED

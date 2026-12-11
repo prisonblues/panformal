@@ -1,0 +1,30 @@
+[
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #TRACE",
+    "where": "line 21",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #TRACE",
+    "where": "line 25",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #TRACE",
+    "where": "line 30",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #TRACE",
+    "where": "line 34",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  }
+]

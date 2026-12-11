@@ -1,0 +1,237 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2016/679 (General Data Protection Regulation),
+-- http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/gdpr-art17/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2016/679/oj", "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)", "version_date": "2016-05-04", "language": "en"}, "roles": [{"key": "controller", "label": "controller"}, {"key": "data_subject", "label": "data subject"}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `controller`  -- id: controller
+    `data subject`  -- id: data_subject
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `obtain from the controller the erasure of personal data concerning him or her: personal data concerning the data subject`
+    `erase personal data: personal data concerning the data subject`
+    `take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure of any links to, or copy or replication of, those personal data`
+    `not erase the personal data, and not inform other controllers, under paragraphs 1 and 2`
+
+§ `Inputs`
+
+-- Article 17(1): “the personal data are no longer necessary in relation to the purposes
+-- for which they were collected or otherwise processed”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the personal data are no longer necessary for the purposes for which they were collected or otherwise processed` IS A BOOLEAN
+
+-- Article 17(1): “the data subject withdraws consent on which the processing is based
+-- according to point (a) of Article 6(1), or point (a) of Article 9(2)”
+@desc fact: a supplied fact decides it
+ASSUME `the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)` IS A BOOLEAN
+
+-- Article 17(1): “there is no other legal ground for the processing”
+@desc judgement: an open-textured standard a person decides
+ASSUME `there is no other legal ground for the processing` IS A BOOLEAN
+
+-- Article 17(1): “the data subject objects to the processing pursuant to Article 21(1)”
+@desc fact: a supplied fact decides it
+ASSUME `the data subject objects to the processing under Article 21(1)` IS A BOOLEAN
+
+-- Article 17(1): “overriding legitimate grounds for the processing”
+@desc judgement: an open-textured standard a person decides
+ASSUME `there are overriding legitimate grounds for the processing` IS A BOOLEAN
+
+-- Article 17(1): “the data subject objects to the processing pursuant to Article 21(2)”
+@desc fact: a supplied fact decides it
+ASSUME `the data subject objects to the processing under Article 21(2)` IS A BOOLEAN
+
+-- Article 17(1): “the personal data have been unlawfully processed”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the personal data have been unlawfully processed` IS A BOOLEAN
+
+-- Article 17(1): “the personal data have to be erased for compliance with a legal
+-- obligation in Union or Member State law to which the controller is subject”
+@desc fact: a supplied fact decides it
+ASSUME `the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject` IS A BOOLEAN
+
+-- Article 17(1): “the personal data have been collected in relation to the offer of
+-- information society services referred to in Article 8(1)”
+@desc fact: a supplied fact decides it
+ASSUME `the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)` IS A BOOLEAN
+
+-- Article 17(1): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art17-1-right is done without undue delay` IS A BOOLEAN
+
+-- Article 17(1): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art17-1-duty is done without undue delay` IS A BOOLEAN
+
+-- Article 17(2): “the controller has made the personal data public”
+@desc fact: a supplied fact decides it
+ASSUME `the controller has made the personal data public` IS A BOOLEAN
+
+-- Article 17(2): “is obliged pursuant to paragraph 1 to erase the personal data”
+@desc reference: decided by `art17-1-duty`
+ASSUME `the controller is obliged under paragraph 1 to erase the personal data` IS A BOOLEAN
+
+-- Article 17(2): “taking account of available technology and the cost of
+-- implementation”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the steps are reasonable, taking account of available technology and the cost of implementation` IS A BOOLEAN
+
+-- Article 17(3): “for exercising the right of freedom of expression and information”
+@desc judgement: an open-textured standard a person decides
+ASSUME `processing is necessary for exercising the right of freedom of expression and information` IS A BOOLEAN
+
+-- Article 17(3): “for compliance with a legal obligation which requires processing by
+-- Union or Member State law to which the controller is subject or for the performance
+-- of a task carried out in the public interest or in the exercise of official authority
+-- vested in the controller”
+@desc judgement: an open-textured standard a person decides
+ASSUME `processing is necessary for compliance with a legal obligation under Union or Member State law to which the controller is subject, or for a task in the public interest or in the exercise of official authority vested in the controller` IS A BOOLEAN
+
+-- Article 17(3): “for reasons of public interest in the area of public health in
+-- accordance with points (h) and (i) of Article 9(2) as well as Article 9(3)”
+@desc judgement: an open-textured standard a person decides
+ASSUME `processing is necessary for reasons of public interest in the area of public health under points (h) and (i) of Article 9(2) and Article 9(3)` IS A BOOLEAN
+
+-- Article 17(3): “for archiving purposes in the public interest, scientific or
+-- historical research purposes or statistical purposes in accordance with Article
+-- 89(1)”
+@desc judgement: an open-textured standard a person decides
+ASSUME `processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes under Article 89(1)` IS A BOOLEAN
+
+-- Article 17(3): “in so far as the right referred to in paragraph 1 is likely to render
+-- impossible or seriously impair the achievement of the objectives of that processing”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the right in paragraph 1 is likely to render impossible or seriously impair the achievement of the objectives of that processing` IS A BOOLEAN
+
+-- Article 17(3): “for the establishment, exercise or defence of legal claims”
+@desc judgement: an open-textured standard a person decides
+ASSUME `processing is necessary for the establishment, exercise or defence of legal claims` IS A BOOLEAN
+
+§ `art17-1-right`
+
+-- panformal-model: {"key": "art17-1-right", "modality": "right", "bearer": "data_subject", "auxiliary_party": "controller", "action": {"text": "obtain from the controller the erasure of personal data concerning him or her", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her"}}, "object": {"text": "personal data concerning the data subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "personal data concerning him or her"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the personal data are no longer necessary for the purposes for which they were collected or otherwise processed", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject withdraws consent on which the processing is based according to point\u00a0(a) of Article 6(1), or point\u00a0(a) of Article 9(2)"}}, {"op": "atom", "kind": "judgement", "rel": "there is no other legal ground for the processing", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "there is no other legal ground for the processing"}}]}, {"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the data subject objects to the processing under Article 21(1)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject objects to the processing pursuant to Article 21(1)"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "judgement", "rel": "there are overriding legitimate grounds for the processing", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "overriding legitimate grounds for the processing"}}]}]}, {"op": "atom", "kind": "fact", "rel": "the data subject objects to the processing under Article 21(2)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject objects to the processing pursuant to Article 21(2)"}}]}, {"op": "atom", "kind": "judgement", "rel": "the personal data have been unlawfully processed", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have been unlawfully processed"}}, {"op": "atom", "kind": "fact", "rel": "the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have to be erased for compliance with a legal obligation in Union or Member\u00a0State law to which the controller is subject"}}, {"op": "atom", "kind": "fact", "rel": "the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have been collected in relation to the offer of information society services referred to in Article\u00a08(1)"}}]}, "closed": true, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "without undue delay", "prefix": "her "}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay"}}
+-- Article 17(1): “The data subject shall have the right to obtain from the controller
+-- the erasure of personal data concerning him or her without undue delay”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `controller`. L4 rules have no counterparty.
+-- Object: “personal data concerning the data subject”.
+-- Object from Article 17(1): “personal data concerning him or her”
+-- Action from Article 17(1): “The data subject shall have the right to obtain from the
+-- controller the erasure of personal data concerning him or her”
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 17(1): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art17-1-right applies` IF
+        (NOT `art17-3 applies`)
+    AND (`the personal data are no longer necessary for the purposes for which they were collected or otherwise processed` OR (`the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)` AND `there is no other legal ground for the processing`) OR ((`the data subject objects to the processing under Article 21(1)` AND (NOT `there are overriding legitimate grounds for the processing`)) OR `the data subject objects to the processing under Article 21(2)`) OR `the personal data have been unlawfully processed` OR `the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject` OR `the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)`)
+
+@ref Article 17(1)
+GIVETH A DEONTIC Party Action
+`art17-1-right` MEANS
+    IF `art17-1-right applies`
+    THEN PARTY `data subject`
+         MAY `obtain from the controller the erasure of personal data concerning him or her: personal data concerning the data subject`
+         PROVIDED `art17-1-right is done without undue delay`
+    ELSE FULFILLED
+
+§ `art17-1-duty`
+
+-- panformal-model: {"key": "art17-1-duty", "modality": "obligation", "bearer": "controller", "auxiliary_party": "data_subject", "action": {"text": "erase personal data", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the controller shall have the obligation to erase personal data"}}, "object": {"text": "personal data concerning the data subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "personal data concerning him or her"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the personal data are no longer necessary for the purposes for which they were collected or otherwise processed", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data are no longer necessary in relation to the purposes for which they were collected or otherwise processed"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject withdraws consent on which the processing is based according to point\u00a0(a) of Article 6(1), or point\u00a0(a) of Article 9(2)"}}, {"op": "atom", "kind": "judgement", "rel": "there is no other legal ground for the processing", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "there is no other legal ground for the processing"}}]}, {"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the data subject objects to the processing under Article 21(1)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject objects to the processing pursuant to Article 21(1)"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "judgement", "rel": "there are overriding legitimate grounds for the processing", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "overriding legitimate grounds for the processing"}}]}]}, {"op": "atom", "kind": "fact", "rel": "the data subject objects to the processing under Article 21(2)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the data subject objects to the processing pursuant to Article 21(2)"}}]}, {"op": "atom", "kind": "judgement", "rel": "the personal data have been unlawfully processed", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have been unlawfully processed"}}, {"op": "atom", "kind": "fact", "rel": "the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have to be erased for compliance with a legal obligation in Union or Member\u00a0State law to which the controller is subject"}}, {"op": "atom", "kind": "fact", "rel": "the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the personal data have been collected in relation to the offer of information society services referred to in Article\u00a08(1)"}}]}, "closed": true, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "without undue delay", "prefix": "data "}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(1)", "quote": "the controller shall have the obligation to erase personal data without undue delay where one of the following grounds applies:"}}
+-- Article 17(1): “the controller shall have the obligation to erase personal data
+-- without undue delay where one of the following grounds applies:”
+-- Owed to `data subject`. L4 rules have no counterparty.
+-- Object: “personal data concerning the data subject”.
+-- Object from Article 17(1): “personal data concerning him or her”
+-- Action from Article 17(1): “the controller shall have the obligation to erase
+-- personal data”
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 17(1): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art17-1-duty applies` IF
+        (NOT `art17-3 applies`)
+    AND (`the personal data are no longer necessary for the purposes for which they were collected or otherwise processed` OR (`the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)` AND `there is no other legal ground for the processing`) OR ((`the data subject objects to the processing under Article 21(1)` AND (NOT `there are overriding legitimate grounds for the processing`)) OR `the data subject objects to the processing under Article 21(2)`) OR `the personal data have been unlawfully processed` OR `the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject` OR `the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)`)
+
+@ref Article 17(1)
+GIVETH A DEONTIC Party Action
+`art17-1-duty` MEANS
+    IF `art17-1-duty applies`
+    THEN PARTY `controller`
+         MUST `erase personal data: personal data concerning the data subject`
+         PROVIDED `art17-1-duty is done without undue delay`
+    ELSE FULFILLED
+
+§ `art17-2`
+
+-- panformal-model: {"key": "art17-2", "modality": "obligation", "bearer": "controller", "action": {"text": "take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure of any links to, or copy or replication of, those personal data", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(2)", "quote": "shall take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure by such controllers of any links to, or copy or replication of, those personal data"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the controller has made the personal data public", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(2)", "quote": "the controller has made the personal data public"}}, {"op": "atom", "kind": "holds", "rel": "the controller is obliged under paragraph 1 to erase the personal data", "target": "art17-1-duty", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(2)", "quote": "is obliged pursuant to paragraph\u00a01 to erase the personal data"}}]}, "requirements": {"op": "atom", "kind": "judgement", "rel": "the steps are reasonable, taking account of available technology and the cost of implementation", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(2)", "quote": "taking account of available technology and the cost of implementation"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(2)", "quote": "Where the controller has made the personal data public and is obliged pursuant to paragraph\u00a01 to erase the personal data, the controller, taking account of available technology and the cost of implementation, shall take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure by such controllers of any links to, or copy or replication of, those personal data."}}
+-- Article 17(2): “Where the controller has made the personal data public and is obliged
+-- pursuant to paragraph 1 to erase the personal data, the controller, taking account of
+-- available technology and the cost of implementation, shall take reasonable steps,
+-- including technical measures, to inform controllers which are processing the personal
+-- data that the data subject has requested the erasure by such controllers of any links
+-- to, or copy or replication of, those personal data.”
+-- Action from Article 17(2): “shall take reasonable steps, including technical
+-- measures, to inform controllers which are processing the personal data that the data
+-- subject has requested the erasure by such controllers of any links to, or copy or
+-- replication of, those personal data”
+
+GIVETH A BOOLEAN
+DECIDE `art17-2 applies` IF
+        (NOT `art17-3 applies`)
+    AND `the controller has made the personal data public`
+    AND `the controller is obliged under paragraph 1 to erase the personal data`
+
+@ref Article 17(2)
+GIVETH A DEONTIC Party Action
+`art17-2` MEANS
+    IF `art17-3 applies`
+    THEN FULFILLED
+    ELSE IF `art17-2 applies`
+         THEN PARTY `controller`
+              MUST `take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure of any links to, or copy or replication of, those personal data`
+              PROVIDED `the steps are reasonable, taking account of available technology and the cost of implementation`
+         ELSE REFUSE "art17-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `art17-3`
+
+-- panformal-model: {"key": "art17-3", "modality": "permission", "paraphrase": "shall not apply", "bearer": "controller", "action": {"text": "not erase the personal data, and not inform other controllers, under paragraphs 1 and 2", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "Paragraphs 1 and 2 shall not apply"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "processing is necessary for exercising the right of freedom of expression and information", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "for exercising the right of freedom of expression and information"}}, {"op": "atom", "kind": "judgement", "rel": "processing is necessary for compliance with a legal obligation under Union or Member State law to which the controller is subject, or for a task in the public interest or in the exercise of official authority vested in the controller", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "for compliance with a legal obligation which requires processing by Union or Member\u00a0State law to which the controller is subject or for the performance of a task carried out in the public interest or in the exercise of official authority vested in the controller"}}, {"op": "atom", "kind": "judgement", "rel": "processing is necessary for reasons of public interest in the area of public health under points (h) and (i) of Article 9(2) and Article 9(3)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "for reasons of public interest in the area of public health in accordance with points\u00a0(h) and (i) of Article 9(2) as well as Article 9(3)"}}, {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes under Article 89(1)", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes in accordance with Article 89(1)"}}, {"op": "atom", "kind": "judgement", "rel": "the right in paragraph 1 is likely to render impossible or seriously impair the achievement of the objectives of that processing", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "in so far as the right referred to in paragraph\u00a01 is likely to render impossible or seriously impair the achievement of the objectives of that processing"}}]}, {"op": "atom", "kind": "judgement", "rel": "processing is necessary for the establishment, exercise or defence of legal claims", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "for the establishment, exercise or defence of legal claims"}}]}, "relations": [{"type": "override", "target": "art17-1-right", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"}}, {"type": "override", "target": "art17-1-duty", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"}}, {"type": "override", "target": "art17-2", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 17(3)", "quote": "Paragraphs 1 and 2 shall not apply to the extent that processing is necessary:"}}
+-- Article 17(3): “Paragraphs 1 and 2 shall not apply to the extent that processing is
+-- necessary:”
+-- Kind: permission, as drafted “shall not apply”.
+-- Action from Article 17(3): “Paragraphs 1 and 2 shall not apply”
+-- Overrides `art17-1-right` (stated in the text): `art17-1-right applies` is false
+-- whenever `art17-3 applies` is true. From Article 17(3): “Paragraphs 1 and 2 shall not
+-- apply to the extent that processing is necessary”
+-- Overrides `art17-1-duty` (stated in the text): `art17-1-duty applies` is false
+-- whenever `art17-3 applies` is true. From Article 17(3): “Paragraphs 1 and 2 shall not
+-- apply to the extent that processing is necessary”
+-- Overrides `art17-2` (stated in the text): `art17-2 applies` is false whenever
+-- `art17-3 applies` is true. From Article 17(3): “Paragraphs 1 and 2 shall not apply to
+-- the extent that processing is necessary”
+
+GIVETH A BOOLEAN
+DECIDE `art17-3 applies` IF
+        `processing is necessary for exercising the right of freedom of expression and information`
+    OR  `processing is necessary for compliance with a legal obligation under Union or Member State law to which the controller is subject, or for a task in the public interest or in the exercise of official authority vested in the controller`
+    OR  `processing is necessary for reasons of public interest in the area of public health under points (h) and (i) of Article 9(2) and Article 9(3)`
+    OR  (`processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes under Article 89(1)` AND `the right in paragraph 1 is likely to render impossible or seriously impair the achievement of the objectives of that processing`)
+    OR  `processing is necessary for the establishment, exercise or defence of legal claims`
+
+@ref Article 17(3)
+GIVETH A DEONTIC Party Action
+`art17-3` MEANS
+    IF `art17-3 applies`
+    THEN PARTY `controller`
+         MAY `not erase the personal data, and not inform other controllers, under paragraphs 1 and 2`
+    ELSE REFUSE "art17-3: its conditions are an open list, so when they fail it says nothing"

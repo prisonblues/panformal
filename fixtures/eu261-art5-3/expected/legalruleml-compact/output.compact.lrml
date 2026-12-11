@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/eu261-art5-3/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 2(a)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 2(b)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 5(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-4" refID="Article 2(l)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-5" refID="Article 5(1)(c)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-6" refID="Article 5(1)(c)(i)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-7" refID="Article 5(1)(c)(ii)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-8" refID="Article 5(1)(c)(iii)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+    <lrml:LegalReference refersTo="lr-9" refID="Article 5(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2004/261/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2004/261/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-passenger"/>
+    <lrml:Role key="pa-air_carrier"/>
+    <lrml:Role key="pa-operating_air_carrier"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=%22air%20carrier%22%20means%20an%20air%20transport%20undertaking%20with%20a%20valid%20operating%20licence)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=%22operating%20air%20carrier%22%20means%20an%20air%20carrier%20that%20performs%20or%20intends%20to%20perform%20a%20flight%20under%20a%20contract%20with%20a%20passenger%20or%20on%20behalf%20of%20another%20person%2C%20legal%20or%20natural%2C%20having%20a%20contract%20with%20that%20passenger)"/>
+    <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_1/oj#selector(type=TextQuoteSelector,exact=In%20case%20of%20cancellation%20of%20a%20flight)"/>
+    <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=%22cancellation%22%20means%20the%20non-operation%20of%20a%20flight%20which%20was%20previously%20planned%20and%20on%20which%20at%20least%20one%20place%20was%20reserved)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art5-1-c">
+    <lrml:LegalSource key="lq-1-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=%28c%29%20have%20the%20right%20to%20compensation%20by%20the%20operating%20air%20carrier%20in%20accordance%20with%20Article%207%2C%20unless%3A)"/>
+    <lrml:LegalSource key="lq-2-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_1/oj#selector(type=TextQuoteSelector,exact=In%20case%20of%20cancellation%20of%20a%20flight%2C%20the%20passengers%20concerned)"/>
+    <lrml:LegalSource key="lq-3-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=they%20are%20informed%20of%20the%20cancellation%20at%20least%20two%20weeks%20before%20the%20scheduled%20time%20of%20departure)"/>
+    <lrml:LegalSource key="lq-4-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=they%20are%20informed%20of%20the%20cancellation%20between%20two%20weeks%20and%20seven%20days%20before%20the%20scheduled%20time%20of%20departure)"/>
+    <lrml:LegalSource key="lq-5-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=are%20offered%20re-routing%2C%20allowing%20them%20to%20depart%20no%20more%20than%20two%20hours%20before%20the%20scheduled%20time%20of%20departure%20and%20to%20reach%20their%20final%20destination%20less%20than%20four%20hours%20after%20the%20scheduled%20time%20of%20arrival)"/>
+    <lrml:LegalSource key="lq-6-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=they%20are%20informed%20of%20the%20cancellation%20less%20than%20seven%20days%20before%20the%20scheduled%20time%20of%20departure)"/>
+    <lrml:LegalSource key="lq-7-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=are%20offered%20re-routing%2C%20allowing%20them%20to%20depart%20no%20more%20than%20one%20hour%20before%20the%20scheduled%20time%20of%20departure%20and%20to%20reach%20their%20final%20destination%20less%20than%20two%20hours%20after%20the%20scheduled%20time%20of%20arrival)"/>
+    <lrml:LegalSource key="lq-8-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=have%20the%20right%20to%20compensation)"/>
+    <lrml:LegalSource key="lq-9-art5-1-c" sameAs="http://data.europa.eu/eli/reg/2004/261/oj#selector(type=TextQuoteSelector,exact=compensation%20by%20the%20operating%20air%20carrier%20in%20accordance%20with%20Article%207)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art5-3">
+    <lrml:LegalSource key="lq-1-art5-3" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_3/oj#selector(type=TextQuoteSelector,exact=An%20operating%20air%20carrier%20shall%20not%20be%20obliged%20to%20pay%20compensation%20in%20accordance%20with%20Article%207%2C%20if%20it%20can%20prove%20that%20the%20cancellation%20is%20caused%20by%20extraordinary%20circumstances%20which%20could%20not%20have%20been%20avoided%20even%20if%20all%20reasonable%20measures%20had%20been%20taken.)"/>
+    <lrml:LegalSource key="lq-2-art5-3" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_3/oj#selector(type=TextQuoteSelector,exact=if%20it%20can%20prove%20that%20the%20cancellation%20is%20caused%20by%20extraordinary%20circumstances)"/>
+    <lrml:LegalSource key="lq-3-art5-3" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_3/oj#selector(type=TextQuoteSelector,exact=which%20could%20not%20have%20been%20avoided%20even%20if%20all%20reasonable%20measures%20had%20been%20taken)"/>
+    <lrml:LegalSource key="lq-4-art5-3" sameAs="http://data.europa.eu/eli/reg/2004/261/art_5/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20not%20be%20obliged%20to%20pay%20compensation%20in%20accordance%20with%20Article%207)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#pa-air_carrier"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#pa-operating_air_carrier"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-3"/>
+      <lrml:toTarget keyref="#tl-cancellation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-4"/>
+      <lrml:toTarget keyref="#td-cancellation"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art5-1-c">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-1-art5-1-c"/>
+      <lrml:toTarget keyref="#st-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.0-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.1.0.0-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.1.0.1.0-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-5-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.1.0.1.1-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-6-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.1.0.2.0-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-7-art5-1-c"/>
+      <lrml:toTarget keyref="#at-c.1.0.2.1-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-8-art5-1-c"/>
+      <lrml:toTarget keyref="#ac-art5-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-9-art5-1-c"/>
+      <lrml:toTarget keyref="#ob-art5-1-c"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art5-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-1-art5-3"/>
+      <lrml:toTarget keyref="#st-art5-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-2-art5-3"/>
+      <lrml:toTarget keyref="#at-c.0-art5-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-3-art5-3"/>
+      <lrml:toTarget keyref="#at-c.1-art5-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-art5-3"/>
+      <lrml:toTarget keyref="#ac-art5-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-art5-3"/>
+      <lrml:toTarget keyref="#re-0-art5-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2004/261/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EC) No 261/2004 (air passenger rights)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2004/261/oj"/>
+            <ruleml:Data xsi:type="xs:date">2004-02-17</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2004/261/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-passenger">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-passenger"/>
+          <ruleml:Data xsi:type="xs:string">passenger</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-air_carrier">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-air_carrier"/>
+          <ruleml:Data xsi:type="xs:string">air carrier</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-operating_air_carrier">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-operating_air_carrier"/>
+            <ruleml:Data xsi:type="xs:string">operating air carrier</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-operating_air_carrier"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-air_carrier"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-cancellation">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-cancellation">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#te-cancellation"/>
+            <ruleml:Data xsi:type="xs:string">cancellation</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-cancellation">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#te-cancellation"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2004/261/oj"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art5-1-c">
+    <lrml:appliesAssociations keyref="#as-art5-1-c"/>
+    <lrml:inScope keyref="#st-art5-1-c"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art5-1-c">
+    <lrml:PrescriptiveStatement key="st-art5-1-c">
+      <ruleml:Rule key=":ru-art5-1-c">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art5-1-c">
+            <ruleml:Atom key=":at-c.0-art5-1-c">
+              <ruleml:Rel>the passenger's flight is cancelled</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.1-art5-1-c">
+              <ruleml:Or key=":cn-c.1.0-art5-1-c">
+                <ruleml:Atom key=":at-c.1.0.0-art5-1-c">
+                  <ruleml:Rel>they are informed of the cancellation at least two weeks before the scheduled time of departure</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:And key=":cn-c.1.0.1-art5-1-c">
+                  <ruleml:Atom key=":at-c.1.0.1.0-art5-1-c">
+                    <ruleml:Rel>they are informed of the cancellation between two weeks and seven days before the scheduled time of departure</ruleml:Rel>
+                  </ruleml:Atom>
+                  <ruleml:Atom key=":at-c.1.0.1.1-art5-1-c">
+                    <ruleml:Rel>they are offered re-routing allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:And>
+                <ruleml:And key=":cn-c.1.0.2-art5-1-c">
+                  <ruleml:Atom key=":at-c.1.0.2.0-art5-1-c">
+                    <ruleml:Rel>they are informed of the cancellation less than seven days before the scheduled time of departure</ruleml:Rel>
+                  </ruleml:Atom>
+                  <ruleml:Atom key=":at-c.1.0.2.1-art5-1-c">
+                    <ruleml:Rel>they are offered re-routing allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:And>
+              </ruleml:Or>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Right key="dn-art5-1-c">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-passenger">passenger</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-operating_air_carrier">operating air carrier</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art5-1-c">
+              <ruleml:Rel>receive compensation</ruleml:Rel>
+              <ruleml:Ind key=":ob-art5-1-c">compensation by the operating air carrier in accordance with Article 7</ruleml:Ind>
+            </ruleml:Atom>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art5-3">
+    <lrml:appliesAssociations keyref="#as-art5-3"/>
+    <lrml:inScope keyref="#st-art5-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art5-3">
+    <lrml:PrescriptiveStatement key="st-art5-3">
+      <ruleml:Rule key=":ru-art5-3">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art5-3">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art5-3">
+                <ruleml:Rel>the carrier proves that the cancellation is caused by extraordinary circumstances</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art5-3">
+                <ruleml:Rel>those circumstances could not have been avoided even if all reasonable measures had been taken</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art5-3">
+            <lrml:Paraphrase>shall not be obliged</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-operating_air_carrier">operating air carrier</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/eu261-art5-3/#pa-passenger">passenger</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art5-3">
+              <ruleml:Rel>not pay compensation in accordance with Article 7</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-art5-3">
+      <lrml:Override key="re-0-art5-3" over="#st-art5-3" under="#st-art5-1-c" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

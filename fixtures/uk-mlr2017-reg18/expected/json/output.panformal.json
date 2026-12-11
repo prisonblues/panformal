@@ -1,0 +1,574 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-mlr2017-reg18/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/uksi/2017/692",
+    "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017",
+    "version_date": "2026-06-30",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "relevant_person",
+      "label": "relevant person",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 8(1)",
+        "quote": "the persons (“relevant persons”)"
+      }
+    },
+    {
+      "key": "credit_institution",
+      "label": "credit institution",
+      "sub_class_of": "relevant_person",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(1)",
+        "quote": "“credit institution” means"
+      }
+    },
+    {
+      "key": "financial_institution",
+      "label": "financial institution",
+      "sub_class_of": "relevant_person",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(2)"
+      }
+    },
+    {
+      "key": "supervisory_authority",
+      "label": "supervisory authority",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 3(1)"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "capital_requirements_regulation",
+      "label": "the capital requirements regulation",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 3(1)",
+        "quote": "“the capital requirements regulation” means Regulation (EU) No. 575/2013"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(1)",
+        "quote": "of the capital requirements regulation",
+        "prefix": "4.1(1) "
+      }
+    },
+    {
+      "key": "crr_credit_institution",
+      "label": "credit institution (capital requirements regulation)",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/european/regulation/2013/0575",
+        "ref_id": "Article 4.1(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(1)",
+        "quote": "a credit institution as defined in Article 4.1(1) of the capital requirements regulation"
+      }
+    },
+    {
+      "key": "crr_branch",
+      "label": "branch (capital requirements regulation)",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/european/regulation/2013/0575",
+        "ref_id": "Article 4.1(17)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(1)(b)",
+        "quote": "a branch (as defined by Article 4.1(17) of that regulation)"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "reg8",
+      "modality": null,
+      "paraphrase": "apply to the persons (“relevant persons”) ... who",
+      "bearer": null,
+      "action": {
+        "text": "the person is a relevant person, to whom Parts 1 to 6, 7A and 8 to 11 apply",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 8(1)",
+          "quote": "apply to the persons (“relevant persons”)"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the person is acting in the course of business carried on by them in the United Kingdom",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 8(1)",
+              "quote": "acting in the course of business carried on by them in the United Kingdom"
+            }
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the person is a credit institution",
+                "target": "reg10-1",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(a)",
+                  "quote": "credit institutions"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the financial institutions",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(b)",
+                  "quote": "financial institutions"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the auditors, insolvency practitioners, external accountants and tax advisers",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(c)",
+                  "quote": "auditors, insolvency practitioners, external accountants and tax advisers"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the independent legal professionals",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(d)",
+                  "quote": "independent legal professionals"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the trust or company service providers",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(e)",
+                  "quote": "trust or company service providers"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the estate agents and letting agents",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(f)",
+                  "quote": "estate agents and letting agents"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the high value dealers",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(g)",
+                  "quote": "high value dealers"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the casinos",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(h)",
+                  "quote": "casinos"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the art market participants",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(i)",
+                  "quote": "art market participants"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the cryptoasset exchange providers",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(j)",
+                  "quote": "cryptoasset exchange providers"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the person is one of the custodian wallet providers",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(2)(k)",
+                  "quote": "custodian wallet providers"
+                }
+              }
+            ]
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the person comes within the exclusions set out in regulation 15",
+                "target": "http://www.legislation.gov.uk/id/uksi/2017/692/regulation/15",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 8(1)(b)",
+                  "quote": "do not come within the exclusions set out in regulation 15"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 8(1)",
+        "quote": "Parts 1 to 6 , 7A and 8 to 11 apply to the persons (“relevant persons”) acting in the course of business carried on by them in the United Kingdom, who—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg10-1",
+      "modality": null,
+      "paraphrase": "means",
+      "bearer": null,
+      "action": {
+        "text": "the undertaking is a credit institution for these Regulations",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 10(1)",
+          "quote": "In these Regulations, “credit institution” means—"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "it is a credit institution as defined in Article 4.1(1) of the capital requirements regulation",
+                "target": "http://www.legislation.gov.uk/european/regulation/2013/0575",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 10(1)(a)",
+                  "quote": "a credit institution as defined in Article 4.1(1) of the capital requirements regulation"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "it is a branch (Article 4.1(17)) located in the United Kingdom of an institution within point (a), or of an equivalent institution whose head office is in a third country, wherever the head office is",
+                "target": "http://www.legislation.gov.uk/european/regulation/2013/0575",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 10(1)(b)",
+                  "quote": "a branch (as defined by Article 4.1(17) of that regulation) located in the United Kingdom of an institution falling within sub-paragraph (a) (or an equivalent institution whose head office is located in a third country) wherever the institution's head office is located"
+                }
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "it accepts deposits or other repayable funds from the public or grants credits for its own account",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 10(1)",
+                  "quote": "when it accepts deposits or other repayable funds from the public or grants credits for its own account"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "it bids directly in auctions in accordance with the emission allowance auctioning regulation or the UK auctioning regulations on behalf of its clients",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+                  "ref_id": "regulation 10(1)",
+                  "quote": "when it bids directly in auctions in accordance with the emission allowance auctioning regulation or the UK auctioning regulations on behalf of its clients"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 10(1)",
+        "quote": "In these Regulations, “credit institution” means—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg18-1",
+      "modality": "obligation",
+      "bearer": "relevant_person",
+      "action": {
+        "text": "take steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(1)",
+          "quote": "take appropriate steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the steps are appropriate",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(1)",
+          "quote": "appropriate steps"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 18(1)",
+        "quote": "A relevant person must take appropriate steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg18-2",
+      "modality": "obligation",
+      "bearer": "relevant_person",
+      "action": {
+        "text": "take into account the information and risk factors listed",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(2)",
+          "quote": "a relevant person must take into account"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the person is carrying out the risk assessment required under paragraph (1)",
+        "target": "reg18-1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(2)",
+          "quote": "In carrying out the risk assessment required under paragraph (1)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account information made available to it by the supervisory authority under regulations 17(9) and 47",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(a)",
+              "quote": "information made available to them by the supervisory authority under regulations 17(9) and 47"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "it takes into account risk factors, which include but are not limited to those listed",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)",
+              "quote": "risk factors including factors relating to"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account risk factors relating to its customers",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)(i)",
+              "quote": "its customers"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account risk factors relating to the countries or geographic areas in which it operates",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)(ii)",
+              "quote": "the countries or geographic areas in which it operates"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account risk factors relating to its products or services",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)(iii)",
+              "quote": "its products or services"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account risk factors relating to its transactions",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)(iv)",
+              "quote": "its transactions"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it takes into account risk factors relating to its delivery channels",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(2)(b)(v)",
+              "quote": "its delivery channels"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 18(2)",
+        "quote": "In carrying out the risk assessment required under paragraph (1), a relevant person must take into account—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg18-3",
+      "modality": "obligation",
+      "bearer": "relevant_person",
+      "action": {
+        "text": "take into account the size and nature of its business in deciding what steps are appropriate",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(3)",
+          "quote": "must take into account the size and nature of its business"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the person is deciding what steps are appropriate under paragraph (1)",
+        "target": "reg18-1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(3)",
+          "quote": "In deciding what steps are appropriate under paragraph (1)"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 18(3)",
+        "quote": "In deciding what steps are appropriate under paragraph (1), the relevant person must take into account the size and nature of its business."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg18-4",
+      "modality": "obligation",
+      "bearer": "relevant_person",
+      "action": {
+        "text": "keep an up-to-date record in writing of all the steps it has taken under paragraph (1)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(4)",
+          "quote": "keep an up-to-date record in writing of all the steps it has taken under paragraph (1)"
+        }
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "its supervisory authority has notified it in writing that such a record is not required",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(4)",
+              "quote": "unless its supervisory authority notifies it in writing that such a record is not required"
+            }
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 18(4)",
+        "quote": "A relevant person must keep an up-to-date record in writing of all the steps it has taken under paragraph (1), unless its supervisory authority notifies it in writing that such a record is not required."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "reg18-5",
+      "modality": "prohibition",
+      "paraphrase": "may not ... unless",
+      "bearer": "supervisory_authority",
+      "action": {
+        "text": "give the notification referred to in paragraph (4)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+          "ref_id": "regulation 18(5)",
+          "quote": "may not give the notification referred to in paragraph (4)"
+        }
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the authority considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+              "ref_id": "regulation 18(5)",
+              "quote": "unless it considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood"
+            }
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/uksi/2017/692",
+        "ref_id": "regulation 18(5)",
+        "quote": "A supervisory authority may not give the notification referred to in paragraph (4) unless it considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    }
+  ]
+}

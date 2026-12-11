@@ -1,0 +1,444 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k"
+  },
+  "roles": [
+    {
+      "key": "s_2025_c_8_a_State_agency",
+      "label": "s 2025(c)(8) a State agency"
+    },
+    {
+      "key": "s_2025_c_8_the_Secretary",
+      "label": "s 2025(c)(8) the Secretary"
+    },
+    {
+      "key": "s_2025_c_8_the_administrative_law_judge",
+      "label": "s 2025(c)(8) the administrative law judge"
+    },
+    {
+      "key": "s_2025_k_the_Secretary",
+      "label": "s 2025(k) the Secretary"
+    },
+    {
+      "key": "s_2025_k_the_Secretary_of_Health_and_Human_Services",
+      "label": "s 2025(k) the Secretary of Health and Human Services"
+    },
+    {
+      "key": "s_2025_k_the_State",
+      "label": "s 2025(k) the State"
+    },
+    {
+      "key": "s_2025_k_the_administrative_law_judge",
+      "label": "s 2025(k) the administrative law judge"
+    },
+    {
+      "key": "s_2025_k_the_Departmental_Appeals_Board",
+      "label": "s 2025(k) the Departmental Appeals Board"
+    },
+    {
+      "key": "s_2028_b_the_Commonwealth",
+      "label": "s 2028(b) the Commonwealth"
+    },
+    {
+      "key": "s_2028_b_the_Secretary",
+      "label": "s 2028(b) the Secretary"
+    }
+  ],
+  "statements": [
+    {
+      "key": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.1",
+      "description": "Breach by s 2025(c)(8) a State agency because no notice of appeal within 10 days of receiving a notice of the claim or liability amount",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_a_State_agency",
+      "action": {
+        "text": "s 2025(c)(8)(D)(i) submit a notice of appeal"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 10",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(D) to (G) a State agency appeals a payment claim (src:2027-2034)"
+      }
+    },
+    {
+      "key": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2",
+      "description": "Breach by s 2025(c)(8) a State agency because no evidence in support of the appeal within 60 days of receiving a notice of the claim or liability amount",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_a_State_agency",
+      "action": {
+        "text": "s 2025(c)(8)(D)(ii) submit evidence in support of the appeal"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(D) to (G) a State agency appeals a payment claim (src:2027-2034)"
+      }
+    },
+    {
+      "key": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence",
+      "description": "Breach by s 2025(c)(8) the Secretary because no responsive evidence within 60 days after the State agency submitted evidence in support of the appeal",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_the_Secretary",
+      "action": {
+        "text": "s 2025(c)(8)(E) submit responsive evidence"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2 is fulfilled",
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(D) to (G) a State agency appeals a payment claim (src:2027-2034)"
+      }
+    },
+    {
+      "key": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence",
+      "description": "Breach by s 2025(c)(8) a State agency because no rebuttal evidence within 30 days after the Secretary submitted responsive evidence",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_a_State_agency",
+      "action": {
+        "text": "s 2025(c)(8)(F) submit rebuttal evidence"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence is fulfilled",
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 30",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(D) to (G) a State agency appeals a payment claim (src:2027-2034)"
+      }
+    },
+    {
+      "key": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence.hence",
+      "description": "Breach by s 2025(c)(8) the administrative law judge because no decision within 60 days after receipt of rebuttal evidence",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_the_administrative_law_judge",
+      "action": {
+        "text": "s 2025(c)(8)(G) decide the appeal"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence is fulfilled",
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(D) to (G) a State agency appeals a payment claim (src:2027-2034)"
+      }
+    },
+    {
+      "key": "s_2025_c_8_G_ii_the_administrative_law_judge_decides_when_no_rebuttal_evidence_is_submitted",
+      "description": "Breach by s 2025(c)(8) the administrative law judge because no decision within 90 days after the State agency submitted the notice of appeal and evidence in support of the appeal",
+      "modality": "obligation",
+      "bearer": "s_2025_c_8_the_administrative_law_judge",
+      "action": {
+        "text": "s 2025(c)(8)(G) decide the appeal"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 90",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(c)(8)(G)(ii) no rebuttal evidence: 90 days after the notice and evidence (src:2034)"
+      }
+    },
+    {
+      "key": "s_2025_k_2_the_Secretary_of_Health_and_Human_Services_makes_the_determinations",
+      "description": "Breach by s 2025(k) the Secretary of Health and Human Services because the determinations were not made within 180 days after June 23, 1998",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_Secretary_of_Health_and_Human_Services",
+      "action": {
+        "text": "s 2025(k)(2) make the determinations"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 180",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(2) the determinations within 180 days after June 23, 1998 (src:2340)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_A_the_Secretary_notifies_the_chief_executive_officer_of_the_State",
+      "description": "Breach by s 2025(k) the Secretary because the chief executive officer of the State was not notified within 5 days after the determination",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_Secretary",
+      "action": {
+        "text": "s 2025(k)(4)(A) notify the chief executive officer of the State of the determination"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 5",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(A) the Secretary notifies the chief executive officer within 5 days (src:2352)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_B_i_the_State_appeals_to_an_administrative_law_judge",
+      "modality": "permission",
+      "bearer": "s_2025_k_the_State",
+      "action": {
+        "text": "s 2025(k)(4)(B)(i) appeal the determination to an administrative law judge"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(B)(i) the State may appeal within 60 days of notice (src:2355)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_B_iv_the_administrative_law_judge_decides_and_notifies.1",
+      "description": "Breach by s 2025(k) the administrative law judge because no final decision within 60 days after the record was closed",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_administrative_law_judge",
+      "action": {
+        "text": "s 2025(k)(4)(B)(iv)(I) make a final decision on the appeal"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(B)(iv) the judge decides and notifies within 60 days after the record is closed (src:2361-2363)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_B_iv_the_administrative_law_judge_decides_and_notifies.2",
+      "description": "Breach by s 2025(k) the administrative law judge because the chief executive officer of the State was not notified within 60 days after the record was closed",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_administrative_law_judge",
+      "action": {
+        "text": "s 2025(k)(4)(B)(iv)(II) notify the chief executive officer of the State of the decision"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(B)(iv) the judge decides and notifies within 60 days after the record is closed (src:2361-2363)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_C_i_the_State_appeals_to_the_Departmental_Appeals_Board",
+      "modality": "permission",
+      "bearer": "s_2025_k_the_State",
+      "action": {
+        "text": "s 2025(k)(4)(C)(i) appeal the decision to the Departmental Appeals Board"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 30",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(C)(i) the State may appeal to the Board within 30 days (src:2366)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_C_iii_the_Board_decides_and_notifies.1",
+      "description": "Breach by s 2025(k) the Departmental Appeals Board because no final decision within 60 days after the appeal was filed",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_Departmental_Appeals_Board",
+      "action": {
+        "text": "s 2025(k)(4)(C)(iii)(I) make a final decision on the appeal to the Board"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(C)(iii) the Board decides and notifies within 60 days after the appeal is filed (src:2370-2372)"
+      }
+    },
+    {
+      "key": "s_2025_k_4_C_iii_the_Board_decides_and_notifies.2",
+      "description": "Breach by s 2025(k) the Departmental Appeals Board because the chief executive officer of the State was not notified within 60 days after the appeal was filed",
+      "modality": "obligation",
+      "bearer": "s_2025_k_the_Departmental_Appeals_Board",
+      "action": {
+        "text": "s 2025(k)(4)(C)(iii)(II) notify the chief executive officer of the State of the Board decision"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 60",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2025(k)(4)(C)(iii) the Board decides and notifies within 60 days after the appeal is filed (src:2370-2372)"
+      }
+    },
+    {
+      "key": "s_2028_b_1_A_the_Commonwealth_submits_a_plan",
+      "description": "Breach by s 2028(b) the Commonwealth because no plan was submitted by July 1",
+      "modality": "obligation",
+      "bearer": "s_2028_b_the_Commonwealth",
+      "action": {
+        "text": "s 2028(b)(1)(A) submit a plan"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN `days from the start to July 1`",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2028(b)(1)(A) the plan by July 1 (src:2760)"
+      }
+    },
+    {
+      "key": "s_2028_b_1_B_i_the_Secretary_approves_or_disapproves_the_plan",
+      "description": "Breach by s 2028(b) the Secretary because the plan was neither approved nor disapproved by August 1",
+      "modality": "obligation",
+      "bearer": "s_2028_b_the_Secretary",
+      "action": {
+        "text": "s 2028(b)(1)(B)(i) approve or disapprove the plan"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN `days from the start to August 1`",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2028(b)(1)(B)(i) approve or disapprove no later than August 1 (src:2767)"
+      }
+    },
+    {
+      "key": "s_2028_b_2_A_the_Commonwealth_reports_the_findings_of_the_audit",
+      "description": "Breach by s 2028(b) the Commonwealth because the findings of the audit were not reported within 120 days of the end of the fiscal year",
+      "modality": "obligation",
+      "bearer": "s_2028_b_the_Commonwealth",
+      "action": {
+        "text": "s 2028(b)(2)(A) report the findings of the audit to the Secretary"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 120",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2028(b)(2)(A) report the audit findings within 120 days of the end of the fiscal year (src:2770)"
+      }
+    },
+    {
+      "key": "s_2028_b_2_B_the_Commonwealth_provides_the_Secretary_with_a_statement",
+      "description": "Breach by s 2028(b) the Commonwealth because no statement was provided within 120 days of the end of the fiscal year",
+      "modality": "obligation",
+      "bearer": "s_2028_b_the_Commonwealth",
+      "action": {
+        "text": "s 2028(b)(2)(B) provide the Secretary with a statement"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 120",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;QMA6v1i5dmgDzKoAZlgOVsY6PRPalbz1g43g0IIis1k",
+        "ref_id": "s 2028(b)(2)(B) the statement within 120 days of the end of the fiscal year (src:2771)"
+      }
+    }
+  ]
+}

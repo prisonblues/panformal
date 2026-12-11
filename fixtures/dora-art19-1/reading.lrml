@@ -1,0 +1,1394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/dora-art19-1/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 2(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 3, point (31)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 6(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2013/1024/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 46" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 4(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2013/36/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Article 46, point (a)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 4(1), point (1)" refIDSystemSource="http://data.europa.eu/eli/reg/2013/575/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 19(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 3, point (10)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 19(1), first subparagraph" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="Article 19(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="Article 19(1), second subparagraph" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="Article 19(1), third subparagraph" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-financial_entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-credit_institution"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-significant_credit_institution"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-member_state"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-competent_authority"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-national_competent_authority"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-ecb"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_2/par_2/oj#selector(type=TextQuoteSelector,exact=entities%20referred%20to%20in%20paragraph%201%2C%20points%20%28a%29%20to%20%28t%29%2C%20shall%20collectively%20be%20referred%20to%20as%20%E2%80%98financial%20entities%E2%80%99)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=%E2%80%98credit%20institution%E2%80%99%20means%20a%20credit%20institution%20as%20defined%20in%20Article%204%281%29%2C%20point%20%281%29%2C%20of%20Regulation%20%28EU%29%20No%20575%2F2013)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/reg/2013/1024/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=a%20credit%20institution%20or%20financial%20holding%20company%20or%20mixed%20financial%20holding%20company%20shall%20not%20be%20considered%20less%20significant%2C%20unless%20justified%20by%20particular%20circumstances%20to%20be%20specified%20in%20the%20methodology%2C%20if%20any%20of%20the%20following%20conditions%20is%20met)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_46/oj#selector(type=TextQuoteSelector,exact=compliance%20with%20this%20Regulation%20shall%20be%20ensured%20by%20the%20following%20competent%20authorities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2013/36/art_4/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20designate%20competent%20authorities%20that%20carry%20out%20the%20functions%20and%20duties%20provided%20for%20in%20this%20Directive%20and%20in%20Regulation%20%28EU%29%20No%20575%2F2013)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=for%20credit%20institutions%20classified%20as%20significant%20in%20accordance%20with%20Article%206%284%29%20of%20Regulation%20%28EU%29%20No%201024%2F2013%2C%20the%20ECB%20in%20accordance%20with%20the%20powers%20and%20tasks%20conferred%20by%20that%20Regulation)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-7" sameAs="http://data.europa.eu/eli/reg/2013/575/oj#selector(type=TextQuoteSelector,exact=%E2%80%A7credit%20institution%E2%80%A7%20means%20an%20undertaking%20the%20business%20of%20which%20is%20to%20take%20deposits%20or%20other%20repayable%20funds%20from%20the%20public%20and%20to%20grant%20credits%20for%20its%20own%20account)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-8" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=Financial%20entities%20shall%20report%20major%20ICT-related%20incidents)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-9" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=report%20major%20ICT-related%20incidents,prefix=entities%20shall%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-10" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=%E2%80%98major%20ICT-related%20incident%E2%80%99%20means%20an%20ICT-related%20incident%20that%20has%20a%20high%20adverse%20impact%20on%20the%20network%20and%20information%20systems%20that%20support%20critical%20or%20important%20functions%20of%20the%20financial%20entity)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-first">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=Financial%20entities%20shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20competent%20authority%20as%20referred%20to%20in%20Article%2046%20in%20accordance%20with%20paragraph%204%20of%20this%20Article.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=ICT-related%20incidents,prefix=entities%20shall%20report%20major%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=major%20ICT-related%20incidents,prefix=entities%20shall%20report%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_4/oj#selector(type=TextQuoteSelector,exact=within%20the%20time%20limits%20to%20be%20laid%20down%20in%20accordance%20with%20Article%2020%2C%20first%20paragraph%2C%20point%20%28a%29%2C%20point%20%28ii%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20competent%20authority%20as%20referred%20to%20in%20Article%2046)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art19-1-first" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=in%20accordance%20with%20paragraph%204%20of%20this%20Article)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-second">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-second" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=Where%20a%20financial%20entity%20is%20subject%20to%20supervision%20by%20more%20than%20one%20national%20competent%20authority%20referred%20to%20in%20Article%2046%2C%20Member%20States%20shall%20designate%20a%20single%20competent%20authority%20as%20the%20relevant%20competent%20authority%20responsible%20for%20carrying%20out%20the%20functions%20and%20duties%20provided%20for%20in%20this%20Article.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art19-1-second" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20a%20financial%20entity%20is%20subject%20to%20supervision%20by%20more%20than%20one%20national%20competent%20authority%20referred%20to%20in%20Article%2046)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art19-1-second" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20designate%20a%20single%20competent%20authority%20as%20the%20relevant%20competent%20authority%20responsible%20for%20carrying%20out%20the%20functions%20and%20duties%20provided%20for%20in%20this%20Article)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-third">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-third" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=Credit%20institutions%20classified%20as%20significant%2C%20in%20accordance%20with%20Article%206%284%29%20of%20Regulation%20%28EU%29%20No%201024%2F2013%2C%20shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-third.r1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=Credit%20institutions%20classified%20as%20significant%2C%20in%20accordance%20with%20Article%206%284%29%20of%20Regulation%20%28EU%29%20No%201024%2F2013%2C%20shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=ICT-related%20incidents,prefix=1024%2F2013%2C%20shall%20report%20major%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=major%20ICT-related%20incidents,prefix=1024%2F2013%2C%20shall%20report%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_4/oj#selector(type=TextQuoteSelector,exact=within%20the%20time%20limits%20to%20be%20laid%20down%20in%20accordance%20with%20Article%2020%2C%20first%20paragraph%2C%20point%20%28a%29%2C%20point%20%28ii%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=in%20accordance%20with%20paragraph%204%20of%20this%20Article)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art19-1-third.r1" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=Credit%20institutions%20classified%20as%20significant%2C%20in%20accordance%20with%20Article%206%284%29%20of%20Regulation%20%28EU%29%20No%201024%2F2013%2C%20shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-third.r2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=Credit%20institutions%20classified%20as%20significant%2C%20in%20accordance%20with%20Article%206%284%29%20of%20Regulation%20%28EU%29%20No%201024%2F2013%2C%20shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=ICT-related%20incidents,prefix=1024%2F2013%2C%20shall%20report%20major%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=major%20ICT-related%20incidents,prefix=1024%2F2013%2C%20shall%20report%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_4/oj#selector(type=TextQuoteSelector,exact=within%20the%20time%20limits%20to%20be%20laid%20down%20in%20accordance%20with%20Article%2020%2C%20first%20paragraph%2C%20point%20%28a%29%2C%20point%20%28ii%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20report%20major%20ICT-related%20incidents%20to%20the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art19-1-third.r2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=in%20accordance%20with%20paragraph%204%20of%20this%20Article)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art19-1-third-ecb">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art19-1-third-ecb" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj#selector(type=TextQuoteSelector,exact=the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU%2C%20which%20shall%20immediately%20transmit%20that%20report%20to%20the%20ECB.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art19-1-third-ecb" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=the%20relevant%20national%20competent%20authority%20designated%20in%20accordance%20with%20Article%204%20of%20Directive%202013%2F36%2FEU%2C%20which%20shall%20immediately%20transmit%20that%20report)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art19-1-third-ecb" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=which%20shall%20immediately%20transmit%20that%20report%20to%20the%20ECB)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art19-1-third-ecb" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=transmit%20that%20report%20to%20the%20ECB)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art19-1-third-ecb" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_19/par_1/oj#selector(type=TextQuoteSelector,exact=that%20report)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-financial_entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#pa-credit_institution"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#pa-significant_credit_institution"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#pa-competent_authority"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#pa-national_competent_authority"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#pa-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#tl-credit_institution"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#rq-7"/>
+          <lrml:toTarget keyref="#td-credit_institution"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#rq-8"/>
+          <lrml:toTarget keyref="#tl-financial_entities"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#td-financial_entities"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#rq-9"/>
+          <lrml:toTarget keyref="#tl-major_ict_related_incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#rq-10"/>
+          <lrml:toTarget keyref="#td-major_ict_related_incident"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-first">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-first"/>
+          <lrml:toTarget keyref="#st-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art19-1-first"/>
+          <lrml:toTarget keyref="#at-c.0-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-first"/>
+          <lrml:toTarget keyref="#at-c.1-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art19-1-first"/>
+          <lrml:toTarget keyref="#ti-0-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-5-art19-1-first"/>
+          <lrml:toTarget keyref="#ac-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-first"/>
+          <lrml:toTarget keyref="#ob-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art19-1-first"/>
+          <lrml:toTarget keyref="#at-q-art19-1-first"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-second">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-second"/>
+          <lrml:toTarget keyref="#st-art19-1-second"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art19-1-second"/>
+          <lrml:toTarget keyref="#at-c-art19-1-second"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-second"/>
+          <lrml:toTarget keyref="#ac-art19-1-second"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-third">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-third"/>
+          <lrml:toTarget keyref="#al-art19-1-third"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-third.r1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#st-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#at-c.0-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#at-c.1-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#ti-0-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-5-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#ac-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#ob-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#at-q-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-7-art19-1-third.r1"/>
+          <lrml:toTarget keyref="#re-0-art19-1-third.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-third.r2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#st-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#at-c.0-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#at-c.1-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#ti-0-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-5-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#ac-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#ob-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art19-1-third.r2"/>
+          <lrml:toTarget keyref="#at-q-art19-1-third.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art19-1-third-ecb">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art19-1-third-ecb"/>
+          <lrml:toTarget keyref="#st-art19-1-third-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art19-1-third-ecb"/>
+          <lrml:toTarget keyref="#at-c-art19-1-third-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art19-1-third-ecb"/>
+          <lrml:toTarget keyref="#ti-0-art19-1-third-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-4-art19-1-third-ecb"/>
+          <lrml:toTarget keyref="#ac-art19-1-third-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-5-art19-1-third-ecb"/>
+          <lrml:toTarget keyref="#ob-art19-1-third-ecb"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Regulation (EU) 2022/2554 (Digital Operational Resilience Act)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2022-12-27</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-financial_entity">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-financial_entity"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">financial entity</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-credit_institution">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">credit institution</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-financial_entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-significant_credit_institution">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-significant_credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">credit institution classified as significant</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-significant_credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-credit_institution"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-member_state">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-member_state"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">Member State</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-competent_authority">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-competent_authority"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">relevant competent authority as referred to in Article 46</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-national_competent_authority">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-national_competent_authority"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-national_competent_authority"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-competent_authority"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-ecb">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-ecb"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">ECB</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-ecb"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-competent_authority"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-credit_institution">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-credit_institution">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">credit institution</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-credit_institution">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-credit_institution"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2013/575/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-financial_entities">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-financial_entities">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-financial_entities"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">financial entities</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-financial_entities">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-financial_entities"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-major_ict_related_incident">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-major_ict_related_incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-major_ict_related_incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">major ICT-related incident</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-major_ict_related_incident">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#te-major_ict_related_incident"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-first">
+      <lrml:appliesAssociations keyref="#as-art19-1-first"/>
+      <lrml:inScope keyref="#st-art19-1-first"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art19-1-first">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art19-1-first">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art19-1-first">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art19-1-first">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art19-1-first">
+                      <ruleml:op>
+                        <ruleml:Rel>an ICT-related incident has occurred at the financial entity</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art19-1-first">
+                          <ruleml:op>
+                            <ruleml:Rel>the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the financial entity</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art19-1-first">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-financial_entity">financial entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-competent_authority">relevant competent authority as referred to in Article 46</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art19-1-first">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art19-1-first">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art19-1-first">
+                              <ruleml:op>
+                                <ruleml:Rel>report to the relevant competent authority as referred to in Article 46</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art19-1-first">major ICT-related incidents</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art19-1-first">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art19-1-first">
+                              <lrml:hasComment>
+                                <lrml:Comment>The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-second">
+      <lrml:appliesAssociations keyref="#as-art19-1-second"/>
+      <lrml:inScope keyref="#st-art19-1-second"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art19-1-second">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art19-1-second">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art19-1-second">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art19-1-second">
+                  <ruleml:op>
+                    <ruleml:Rel>a financial entity is subject to supervision by more than one national competent authority referred to in Article 46</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art19-1-second">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art19-1-second">
+                      <ruleml:op>
+                        <ruleml:Rel>designate a single competent authority as the relevant competent authority responsible for carrying out the functions and duties provided for in Article 19</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasAlternatives>
+    <lrml:Alternatives key="al-art19-1-third">
+      <lrml:hasComment>
+        <lrml:Comment>Does the third subparagraph displace the first for credit institutions classified as significant, so that they report to the national competent authority instead of to the ECB?</lrml:Comment>
+      </lrml:hasComment>
+      <lrml:hasAlternative keyref="#st-art19-1-third.r1"/>
+      <lrml:hasAlternative keyref="#st-art19-1-third.r2"/>
+    </lrml:Alternatives>
+  </lrml:hasAlternatives>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-third">
+      <lrml:appliesAssociations keyref="#as-art19-1-third"/>
+      <lrml:appliesAlternatives keyref="#al-art19-1-third"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-third.r1">
+      <lrml:appliesAssociations keyref="#as-art19-1-third.r1"/>
+      <lrml:inScope keyref="#st-art19-1-third.r1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art19-1-third.r1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art19-1-third.r1" type="https://w3id.org/panformal/ns/profile#PrimaryReading">
+          <lrml:hasComment>
+            <lrml:Comment>yes: they report to the national competent authority, which transmits the report to the ECB</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art19-1-third.r1">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art19-1-third.r1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art19-1-third.r1">
+                      <ruleml:op>
+                        <ruleml:Rel>an ICT-related incident has occurred at the credit institution</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art19-1-third.r1">
+                          <ruleml:op>
+                            <ruleml:Rel>the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art19-1-third.r1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-significant_credit_institution">credit institution classified as significant</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-national_competent_authority">national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art19-1-third.r1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art19-1-third.r1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art19-1-third.r1">
+                              <ruleml:op>
+                                <ruleml:Rel>report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art19-1-third.r1">major ICT-related incidents</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art19-1-third.r1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art19-1-third.r1">
+                              <lrml:hasComment>
+                                <lrml:Comment>The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art19-1-third.r1">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art19-1-third.r1" over="#st-art19-1-third.r1" under="#st-art19-1-first" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-third.r2">
+      <lrml:appliesAssociations keyref="#as-art19-1-third.r2"/>
+      <lrml:inScope keyref="#st-art19-1-third.r2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art19-1-third.r2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art19-1-third.r2">
+          <lrml:hasComment>
+            <lrml:Comment>no: both duties apply, so they report to the national competent authority and also to the ECB as their competent authority under Article 46</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art19-1-third.r2">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art19-1-third.r2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art19-1-third.r2">
+                      <ruleml:op>
+                        <ruleml:Rel>an ICT-related incident has occurred at the credit institution</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art19-1-third.r2">
+                          <ruleml:op>
+                            <ruleml:Rel>the incident is major: it has a high adverse impact on the network and information systems that support critical or important functions of the credit institution</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art19-1-third.r2">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-significant_credit_institution">credit institution classified as significant</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-national_competent_authority">national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art19-1-third.r2">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art19-1-third.r2">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art19-1-third.r2">
+                              <ruleml:op>
+                                <ruleml:Rel>report to the relevant national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art19-1-third.r2">major ICT-related incidents</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art19-1-third.r2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the report is made in accordance with Article 19(4): an initial notification, an intermediate report and a final report</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj#art_19.4"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art19-1-third.r2">
+                              <lrml:hasComment>
+                                <lrml:Comment>The text states no number. The time limits are to be laid down in an act adopted under Article 20, not in this Regulation.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art19-1-third-ecb">
+      <lrml:appliesAssociations keyref="#as-art19-1-third-ecb"/>
+      <lrml:inScope keyref="#st-art19-1-third-ecb"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art19-1-third-ecb">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art19-1-third-ecb">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art19-1-third-ecb">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art19-1-third-ecb">
+                  <ruleml:op>
+                    <ruleml:Rel>a credit institution classified as significant has reported a major ICT-related incident to the national competent authority under the third subparagraph</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art19-1-third-ecb">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-national_competent_authority">national competent authority designated in accordance with Article 4 of Directive 2013/36/EU</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art19-1/#pa-ecb">ECB</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art19-1-third-ecb">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art19-1-third-ecb">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art19-1-third-ecb">
+                              <ruleml:op>
+                                <ruleml:Rel>transmit that report to the ECB</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art19-1-third-ecb">the report of a major ICT-related incident made by a credit institution classified as significant</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art19-1-third-ecb">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>A time standard: the text states no number, and whether a transmission was immediate is a judgement.</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">immediately</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

@@ -1,0 +1,185 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Theft Act 1968, http://www.legislation.gov.uk/id/ukpga/1968/60, 2013-05-28,
+-- en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-theft-act-s1-s4/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/1968/60", "title": "Theft Act 1968", "version_date": "2013-05-28", "language": "en"}, "terms": [{"key": "steal", "label": "steal", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "\u201cthief\u201d and \u201csteal\u201d shall be construed accordingly"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "cannot steal"}}, {"key": "property", "label": "property", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "\u201cProperty\u201d includes"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "appropriates property"}}, {"key": "appropriates", "label": "appropriates", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 3"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "appropriates property"}}, {"key": "land", "label": "land", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "\u201cland\u201d does not include incorporeal hereditaments"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "cannot steal land"}}, {"key": "tenancy", "label": "tenancy", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "\u201ctenancy\u201d means a tenancy for years or any less period and includes an agreement for such a tenancy"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "under a tenancy"}}]}
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “steal” (id steal)
+  -- defined in section 1(1): ““thief” and “steal” shall be construed accordingly”
+  -- used in section 4(2): “cannot steal”
+-- “property” (id property)
+  -- defined in section 4(1): ““Property” includes”
+  -- used in section 1(1): “appropriates property”
+-- “appropriates” (id appropriates)
+  -- defined in section 3
+  -- used in section 1(1): “appropriates property”
+-- “land” (id land)
+  -- defined in section 4(2): ““land” does not include incorporeal hereditaments”
+  -- used in section 4(2): “cannot steal land”
+-- “tenancy” (id tenancy)
+  -- defined in section 4(2): ““tenancy” means a tenancy for years or any less period
+  -- and includes an agreement for such a tenancy”
+  -- used in section 4(2): “under a tenancy”
+
+§ `Inputs`
+
+-- section 1(1): “dishonestly”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the person acts dishonestly (section 2)` IS A BOOLEAN
+
+-- section 1(1): “appropriates property”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1968/60/section/3
+ASSUME `the person appropriates the thing (section 3)` IS A BOOLEAN
+
+-- section 1(1): “property”
+@desc reference: decided by `s4-1`
+ASSUME `the thing is property (section 4)` IS A BOOLEAN
+
+-- section 1(1): “belonging to another”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1968/60/section/5
+ASSUME `the property belongs to another (section 5)` IS A BOOLEAN
+
+-- section 1(1): “with the intention of permanently depriving the other of it”
+@desc fact: a supplied fact decides it
+ASSUME `the person intends to deprive the other of it permanently (section 6)` IS A BOOLEAN
+
+-- section 4(1): “money”
+@desc fact: a supplied fact decides it
+ASSUME `the thing is money` IS A BOOLEAN
+
+-- section 4(1): “all other property, real or personal”
+@desc fact: a supplied fact decides it
+ASSUME `the thing is other property, real or personal` IS A BOOLEAN
+
+-- section 4(1): “things in action”
+@desc fact: a supplied fact decides it
+ASSUME `the thing is a thing in action` IS A BOOLEAN
+
+-- section 4(1): “other intangible property”
+@desc fact: a supplied fact decides it
+ASSUME `the thing is other intangible property` IS A BOOLEAN
+
+-- section 4(2): “land, or things forming part of land and severed from it by him or by
+-- his directions”
+@desc fact: a supplied fact decides it
+ASSUME `the thing is land, or a thing forming part of land and severed from it by the person or by the person's directions` IS A BOOLEAN
+
+-- section 4(2)(a): “when he is a trustee or personal representative, or is authorised
+-- by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose
+-- of land belonging to another”
+@desc fact: a supplied fact decides it
+ASSUME `he is a trustee or personal representative, or is authorised by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose of land belonging to another` IS A BOOLEAN
+
+-- section 4(2)(a): “he appropriates the land or anything forming part of it by dealing
+-- with it in breach of the confidence reposed in him”
+@desc judgement: an open-textured standard a person decides
+ASSUME `he appropriates the land or anything forming part of it by dealing with it in breach of the confidence reposed in him` IS A BOOLEAN
+
+-- section 4(2)(b): “when he is not in possession of the land”
+@desc fact: a supplied fact decides it
+ASSUME `he is not in possession of the land` IS A BOOLEAN
+
+-- section 4(2)(b): “appropriates anything forming part of the land by severing it or
+-- causing it to be severed, or after it has been severed”
+@desc fact: a supplied fact decides it
+ASSUME `he appropriates anything forming part of the land by severing it or causing it to be severed, or after it has been severed` IS A BOOLEAN
+
+-- section 4(2)(c): “being in possession of the land under a tenancy”
+@desc fact: a supplied fact decides it
+ASSUME `he is in possession of the land under a tenancy` IS A BOOLEAN
+
+-- section 4(2)(c): “he appropriates the whole or part of any fixture or structure let
+-- to be used with the land”
+@desc fact: a supplied fact decides it
+ASSUME `he appropriates the whole or part of any fixture or structure let to be used with the land` IS A BOOLEAN
+
+§ `s1-1`
+
+-- panformal-model: {"key": "s1-1", "description": "The definition of theft: dishonestly appropriating another's property, intending to deprive them of it permanently.\nSections 2 to 6 explain each part.", "modality": null, "paraphrase": "is guilty of theft if", "bearer": null, "action": {"text": "the person is guilty of theft", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "A person is guilty of theft"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the person acts dishonestly (section 2)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "dishonestly"}}, {"op": "atom", "kind": "holds", "rel": "the person appropriates the thing (section 3)", "target": "http://www.legislation.gov.uk/id/ukpga/1968/60/section/3", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "appropriates property"}}, {"op": "atom", "kind": "holds", "rel": "the thing is property (section 4)", "target": "s4-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "property"}}, {"op": "atom", "kind": "holds", "rel": "the property belongs to another (section 5)", "target": "http://www.legislation.gov.uk/id/ukpga/1968/60/section/5", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "belonging to another"}}, {"op": "atom", "kind": "fact", "rel": "the person intends to deprive the other of it permanently (section 6)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "with the intention of permanently depriving the other of it"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(1)", "quote": "A person is guilty of theft if he dishonestly appropriates property belonging to another with the intention of permanently depriving the other of it"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 1(1): “A person is guilty of theft if he dishonestly appropriates property
+-- belonging to another with the intention of permanently depriving the other of it”
+-- Kind: constitutive, as drafted “is guilty of theft if”.
+-- Action from section 1(1): “A person is guilty of theft”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s1-1 applies` IF
+        (NOT `s4-2 applies`)
+    AND `the person acts dishonestly (section 2)`
+    AND `the person appropriates the thing (section 3)`
+    AND `the thing is property (section 4)`
+    AND `the property belongs to another (section 5)`
+    AND `the person intends to deprive the other of it permanently (section 6)`
+
+@ref section 1(1)
+@desc The definition of theft: dishonestly appropriating another's property, intending to deprive them of it permanently.
+@desc Sections 2 to 6 explain each part.
+GIVETH A BOOLEAN
+@nlg the person is guilty of theft
+DECIDE `s1-1` IS
+    IF `s4-2 applies`
+    THEN FALSE
+    ELSE IF `s1-1 applies`
+         THEN TRUE
+         ELSE REFUSE "s1-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s4-1`
+
+-- panformal-model: {"key": "s4-1", "modality": null, "paraphrase": "includes", "bearer": null, "action": {"text": "the thing is property", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "\u201cProperty\u201d includes"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the thing is money", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "money"}}, {"op": "atom", "kind": "fact", "rel": "the thing is other property, real or personal", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "all other property, real or personal"}}, {"op": "atom", "kind": "fact", "rel": "the thing is a thing in action", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "things in action"}}, {"op": "atom", "kind": "fact", "rel": "the thing is other intangible property", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "other intangible property"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(1)", "quote": "\u201cProperty\u201d includes money and all other property, real or personal, including things in action and other intangible property."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 4(1): ““Property” includes money and all other property, real or personal,
+-- including things in action and other intangible property.”
+-- Kind: constitutive, as drafted “includes”.
+-- Action from section 4(1): ““Property” includes”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s4-1 applies` IF
+        `the thing is money`
+    OR  `the thing is other property, real or personal`
+    OR  `the thing is a thing in action`
+    OR  `the thing is other intangible property`
+
+@ref section 4(1)
+GIVETH A BOOLEAN
+@nlg the thing is property
+DECIDE `s4-1` IS
+    IF `s4-1 applies`
+    THEN TRUE
+    ELSE REFUSE "s4-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s4-2`
+
+-- panformal-model: {"key": "s4-2", "modality": null, "paraphrase": "cannot steal ... except in the following cases", "bearer": null, "action": {"text": "the person cannot steal the land or the thing severed from it", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "A person cannot steal land"}}, "scope": {"op": "atom", "kind": "fact", "rel": "the thing is land, or a thing forming part of land and severed from it by the person or by the person's directions", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "land, or things forming part of land and severed from it by him or by his directions"}}, "if": {"op": "neg", "formulas": [{"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "he is a trustee or personal representative, or is authorised by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose of land belonging to another", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(a)", "quote": "when he is a trustee or personal representative, or is authorised by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose of land belonging to another"}}, {"op": "atom", "kind": "judgement", "rel": "he appropriates the land or anything forming part of it by dealing with it in breach of the confidence reposed in him", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(a)", "quote": "he appropriates the land or anything forming part of it by dealing with it in breach of the confidence reposed in him"}}]}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "he is not in possession of the land", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(b)", "quote": "when he is not in possession of the land"}}, {"op": "atom", "kind": "fact", "rel": "he appropriates anything forming part of the land by severing it or causing it to be severed, or after it has been severed", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(b)", "quote": "appropriates anything forming part of the land by severing it or causing it to be severed, or after it has been severed"}}]}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "he is in possession of the land under a tenancy", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(c)", "quote": "being in possession of the land under a tenancy"}}, {"op": "atom", "kind": "fact", "rel": "he appropriates the whole or part of any fixture or structure let to be used with the land", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)(c)", "quote": "he appropriates the whole or part of any fixture or structure let to be used with the land"}}]}]}]}, "closed": true, "relations": [{"type": "override", "target": "s1-1", "inferred": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 1(3)", "quote": "The five following sections of this Act shall have effect as regards the interpretation and operation of this section"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1968/60", "ref_id": "section 4(2)", "quote": "A person cannot steal land, or things forming part of land and severed from it by him or by his directions, except in the following cases, that is to say\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"}
+-- section 4(2): “A person cannot steal land, or things forming part of land and severed
+-- from it by him or by his directions, except in the following cases, that is to say—”
+-- Kind: constitutive, as drafted “cannot steal ... except in the following cases”.
+-- Action from section 4(2): “A person cannot steal land”
+-- Overrides `s1-1` (inferred by the reading): `s1-1 applies` is false whenever `s4-2
+-- applies` is true. From section 1(3): “The five following sections of this Act shall
+-- have effect as regards the interpretation and operation of this section”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+
+GIVETH A BOOLEAN
+DECIDE `s4-2 in scope` IF
+    `the thing is land, or a thing forming part of land and severed from it by the person or by the person's directions`
+
+GIVETH A BOOLEAN
+DECIDE `s4-2 applies` IF
+        `s4-2 in scope`
+    AND (NOT ((`he is a trustee or personal representative, or is authorised by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose of land belonging to another` AND `he appropriates the land or anything forming part of it by dealing with it in breach of the confidence reposed in him`) OR (`he is not in possession of the land` AND `he appropriates anything forming part of the land by severing it or causing it to be severed, or after it has been severed`) OR (`he is in possession of the land under a tenancy` AND `he appropriates the whole or part of any fixture or structure let to be used with the land`)))
+
+@ref section 4(2)
+GIVETH A BOOLEAN
+@nlg the person cannot steal the land or the thing severed from it
+DECIDE `s4-2` IS
+    IF NOT `s4-2 in scope`
+    THEN REFUSE "s4-2: outside its scope it says nothing"
+    ELSE IF `s4-2 applies`
+         THEN TRUE
+         ELSE FALSE

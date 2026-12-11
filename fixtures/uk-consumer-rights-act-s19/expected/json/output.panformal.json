@@ -1,0 +1,454 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+    "title": "Consumer Rights Act 2015",
+    "version_date": "2026-10-29",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "consumer",
+      "label": "consumer",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 2(3)"
+      }
+    },
+    {
+      "key": "trader",
+      "label": "trader",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 2(2)"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s9-1",
+      "modality": "obligation",
+      "paraphrase": "is to be treated as including a term that",
+      "bearer": "trader",
+      "auxiliary_party": "consumer",
+      "action": {
+        "text": "supply goods whose quality is satisfactory",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 9(1)",
+          "quote": "a term that the quality of the goods is satisfactory"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the contract is a contract to supply goods",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 9(1)",
+          "quote": "contract to supply goods"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the quality of the goods is satisfactory",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 9(1)",
+          "quote": "the quality of the goods is satisfactory"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 9(1)",
+        "quote": "Every contract to supply goods is to be treated as including a term that the quality of the goods is satisfactory."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s19-3-a",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "reject the goods and treat the contract as at an end",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 20(4)",
+          "quote": "reject the goods and treat the contract as at an end"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the goods do not conform to the contract because their quality is not satisfactory (section 9)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 19(3)",
+          "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation has been notified",
+          "duration": {
+            "numeric_duration": 30,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified",
+          "qualifier": "unless the trader and the consumer agree that it may be exercised later",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 22(3)",
+            "quote": "is the end of 30 days beginning with the first day after these have all happened"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "s9-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 19(3)",
+            "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 19(3)",
+        "quote": "the short-term right to reject (sections 20 and 22)"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s19-3-b",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "require the trader to repair or replace the goods",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 19(3)",
+          "quote": "the right to repair or replacement"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the goods do not conform to the contract because their quality is not satisfactory (section 9)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 19(3)",
+          "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+        }
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "s9-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 19(3)",
+            "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 19(3)",
+        "quote": "the right to repair or replacement (section 23)"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s23-2",
+      "modality": "obligation",
+      "bearer": "trader",
+      "auxiliary_party": "consumer",
+      "action": {
+        "text": "repair or replace the goods, as the consumer requires",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 23(2)",
+          "quote": "repair or replace the goods"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the consumer has the right to repair or replacement",
+            "target": "s19-3-b",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(1)",
+              "quote": "This section applies if the consumer has the right to repair or replacement"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the consumer requires the trader to repair or replace the goods",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(2)",
+              "quote": "If the consumer requires the trader to repair or replace the goods"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the repair or replacement causes no significant inconvenience to the consumer",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(2)",
+              "quote": "without significant inconvenience to the consumer"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trader bears the necessary costs of the repair or replacement",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(2)",
+              "quote": "bear any necessary costs incurred in doing so (including in particular the cost of any labour, materials or postage)"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "within a reasonable time",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is reasonable",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 23(2)",
+            "quote": "within a reasonable time"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 23(2)",
+        "quote": "If the consumer requires the trader to repair or replace the goods, the trader must—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s23-3",
+      "modality": "permission",
+      "paraphrase": "The consumer cannot require",
+      "bearer": "trader",
+      "auxiliary_party": "consumer",
+      "action": {
+        "text": "decline the repair or the replacement that is impossible or disproportionate",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 23(3)",
+          "quote": "The consumer cannot require the trader to repair or replace the goods"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "that remedy is impossible",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(3)",
+              "quote": "is impossible"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "that remedy is disproportionate compared to the other",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 23(3)",
+              "quote": "is disproportionate compared to the other of those remedies"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s23-2",
+          "inferred": true,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 23(3)",
+            "quote": "The consumer cannot require the trader to repair or replace the goods"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 23(3)",
+        "quote": "The consumer cannot require the trader to repair or replace the goods if that remedy (the repair or the replacement)—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s24-5",
+      "modality": "right",
+      "paraphrase": "may only exercise one (not both), and may only do so in one of these situations",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "exercise either the right to a price reduction or the final right to reject, not both",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+          "ref_id": "section 24(5)",
+          "quote": "may only exercise one (not both)"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "after one repair or one replacement, the goods do not conform to the contract",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+              "ref_id": "section 24(5)",
+              "quote": "after one repair or one replacement, the goods do not conform to the contract"
+            }
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "repair is impossible",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                      "ref_id": "section 23(3)",
+                      "quote": "is impossible"
+                    }
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "judgement",
+                    "rel": "repair is disproportionate compared to replacement",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                      "ref_id": "section 23(3)",
+                      "quote": "is disproportionate compared to the other of those remedies"
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "replacement is impossible",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                      "ref_id": "section 23(3)",
+                      "quote": "is impossible"
+                    }
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "judgement",
+                    "rel": "replacement is disproportionate compared to repair",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                      "ref_id": "section 23(3)",
+                      "quote": "is disproportionate compared to the other of those remedies"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the consumer requires the trader to repair or replace the goods",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                  "ref_id": "section 24(5)",
+                  "quote": "the consumer has required the trader to repair or replace the goods"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+                  "ref_id": "section 24(5)",
+                  "quote": "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "s9-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 19(3)",
+            "quote": "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+          }
+        },
+        {
+          "type": "reparation",
+          "target": "s23-2",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+            "ref_id": "section 24(5)",
+            "quote": "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
+        "ref_id": "section 24(5)",
+        "quote": "A consumer who has the right to a price reduction and the final right to reject may only exercise one (not both), and may only do so in one of these situations—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    }
+  ]
+}

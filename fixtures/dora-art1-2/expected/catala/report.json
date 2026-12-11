@@ -1,0 +1,282 @@
+{
+  "from": "model",
+  "to": "catala",
+  "panformal": "0.1.0",
+  "writer_version": "5",
+  "lost": [
+    {
+      "construct": "base",
+      "where": "base",
+      "detail": "Catala has no place for the reading's own IRI"
+    }
+  ],
+  "approximated": [
+    {
+      "construct": "legal_source",
+      "where": "primary_source",
+      "detail": "the Markdown title and a line of prose under it"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[0].paraphrase",
+      "detail": "a comment"
+    },
+    {
+      "construct": "no_bearer",
+      "where": "statements[0].bearer",
+      "detail": "no bearer output, and a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[0].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[1].paraphrase",
+      "detail": "a comment"
+    },
+    {
+      "construct": "no_bearer",
+      "where": "statements[1].bearer",
+      "detail": "no bearer output, and a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[1].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "holds",
+      "where": "statements[1].if.formulas[0]",
+      "detail": "an `input` of type Answer whose doc comment names the provision; not linked"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "override",
+      "where": "statements[1].relations[0]",
+      "detail": "a Catala exception to the overridden statement: No when the overriding statement applies (its conditions are met and nothing overrides it), Unknown when that is Unknown. In a cycle of overrides, an overrider that applies but that something in the cycle could override is a definition of equal priority, so Catala stops with a conflict error (Belnap both). In a cycle of four or more, or in cycles that share statements, that can happen where the text has an answer. A target outside the document, or an override from a reading that is not the primary one, is a comment"
+    },
+    {
+      "construct": "external_rule",
+      "where": "statements[1].relations[0].target",
+      "detail": "a comment; a scope cannot name another document's rule"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].relations[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "override",
+      "where": "statements[1].relations[1]",
+      "detail": "a Catala exception to the overridden statement: No when the overriding statement applies (its conditions are met and nothing overrides it), Unknown when that is Unknown. In a cycle of overrides, an overrider that applies but that something in the cycle could override is a definition of equal priority, so Catala stops with a conflict error (Belnap both). In a cycle of four or more, or in cycles that share statements, that can happen where the text has an answer. A target outside the document, or an override from a reading that is not the primary one, is a comment"
+    },
+    {
+      "construct": "external_rule",
+      "where": "statements[1].relations[1].target",
+      "detail": "a comment; a scope cannot name another document's rule"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].relations[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[2].paraphrase",
+      "detail": "a comment"
+    },
+    {
+      "construct": "no_bearer",
+      "where": "statements[2].bearer",
+      "detail": "no bearer output, and a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[2].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "holds",
+      "where": "statements[2].if.formulas[0]",
+      "detail": "an `input` of type Answer whose doc comment names the provision; not linked"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[3].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "override",
+      "where": "statements[2].relations[0]",
+      "detail": "a Catala exception to the overridden statement: No when the overriding statement applies (its conditions are met and nothing overrides it), Unknown when that is Unknown. In a cycle of overrides, an overrider that applies but that something in the cycle could override is a definition of equal priority, so Catala stops with a conflict error (Belnap both). In a cycle of four or more, or in cycles that share statements, that can happen where the text has an answer. A target outside the document, or an override from a reading that is not the primary one, is a comment"
+    },
+    {
+      "construct": "external_rule",
+      "where": "statements[2].relations[0].target",
+      "detail": "a comment; a scope cannot name another document's rule"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].relations[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    }
+  ],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 48
+    },
+    "write": {
+      "format": "catala",
+      "output_version": "5"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 48,
+    "carried": 12,
+    "approximated": 35,
+    "lost": 1,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 0,
+        "approximated": 0,
+        "lost": 1
+      },
+      "legal_source": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      },
+      "action": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "override": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      },
+      "external_rule": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      },
+      "association": {
+        "carried": 0,
+        "approximated": 17,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

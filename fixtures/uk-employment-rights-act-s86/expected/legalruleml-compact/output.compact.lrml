@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="section 230" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-2" refID="section 86(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Part XIV, Chapter I" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-4" refID="section 86(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-5" refID="section 86(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-6" refID="section 86(4)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+    <lrml:LegalReference refersTo="lr-7" refID="section 86(6)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-contracting_party"/>
+    <lrml:Role key="pa-employer"/>
+    <lrml:Role key="pa-employee"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWS"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=his%20period%20of%20continuous%20employment%20is%20less%20than%20two%20years)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-1-a">
+    <lrml:LegalSource key="lq-1-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20one%20week%E2%80%99s%20notice%20if%20his%20period%20of%20continuous%20employment%20is%20less%20than%20two%20years%2C)"/>
+    <lrml:LegalSource key="lq-2-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=to%20terminate%20the%20contract%20of%20employment)"/>
+    <lrml:LegalSource key="lq-3-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=a%20person%20who%20has%20been%20continuously%20employed%20for%20one%20month%20or%20more)"/>
+    <lrml:LegalSource key="lq-4-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=if%20his%20period%20of%20continuous%20employment%20is%20less%20than%20two%20years)"/>
+    <lrml:LegalSource key="lq-5-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20one%20week%E2%80%99s%20notice%20if)"/>
+    <lrml:LegalSource key="lq-6-s86-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=The%20notice%20required%20to%20be%20given%20by%20an%20employer%20to%20terminate%20the%20contract%20of%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-1-b">
+    <lrml:LegalSource key="lq-1-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20one%20week%E2%80%99s%20notice%20for%20each%20year%20of%20continuous%20employment%20if%20his%20period%20of%20continuous%20employment%20is%20two%20years%20or%20more%20but%20less%20than%20twelve%20years%2C%20and)"/>
+    <lrml:LegalSource key="lq-2-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=to%20terminate%20the%20contract%20of%20employment)"/>
+    <lrml:LegalSource key="lq-3-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=a%20person%20who%20has%20been%20continuously%20employed%20for%20one%20month%20or%20more)"/>
+    <lrml:LegalSource key="lq-4-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=if%20his%20period%20of%20continuous%20employment%20is%20two%20years%20or%20more%20but%20less%20than%20twelve%20years)"/>
+    <lrml:LegalSource key="lq-5-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20one%20week%E2%80%99s%20notice%20for%20each%20year%20of%20continuous%20employment%20if)"/>
+    <lrml:LegalSource key="lq-6-s86-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=The%20notice%20required%20to%20be%20given%20by%20an%20employer%20to%20terminate%20the%20contract%20of%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-1-c">
+    <lrml:LegalSource key="lq-1-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20twelve%20weeks%E2%80%99%20notice%20if%20his%20period%20of%20continuous%20employment%20is%20twelve%20years%20or%20more.)"/>
+    <lrml:LegalSource key="lq-2-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=to%20terminate%20the%20contract%20of%20employment)"/>
+    <lrml:LegalSource key="lq-3-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=a%20person%20who%20has%20been%20continuously%20employed%20for%20one%20month%20or%20more)"/>
+    <lrml:LegalSource key="lq-4-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=if%20his%20period%20of%20continuous%20employment%20is%20twelve%20years%20or%20more)"/>
+    <lrml:LegalSource key="lq-5-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20twelve%20weeks%E2%80%99%20notice%20if)"/>
+    <lrml:LegalSource key="lq-6-s86-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/1#selector(type=TextQuoteSelector,exact=The%20notice%20required%20to%20be%20given%20by%20an%20employer%20to%20terminate%20the%20contract%20of%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-2">
+    <lrml:LegalSource key="lq-1-s86-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/2#selector(type=TextQuoteSelector,exact=The%20notice%20required%20to%20be%20given%20by%20an%20employee%20who%20has%20been%20continuously%20employed%20for%20one%20month%20or%20more%20to%20terminate%20his%20contract%20of%20employment%20is%20not%20less%20than%20one%20week.)"/>
+    <lrml:LegalSource key="lq-2-s86-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/2#selector(type=TextQuoteSelector,exact=to%20terminate%20his%20contract%20of%20employment)"/>
+    <lrml:LegalSource key="lq-3-s86-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/2#selector(type=TextQuoteSelector,exact=an%20employee%20who%20has%20been%20continuously%20employed%20for%20one%20month%20or%20more)"/>
+    <lrml:LegalSource key="lq-4-s86-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/2#selector(type=TextQuoteSelector,exact=is%20not%20less%20than%20one%20week)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-3-employee">
+    <lrml:LegalSource key="lq-1-s86-3-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=this%20section%20does%20not%20prevent%20either%20party%20from%20waiving%20his%20right%20to%20notice%20on%20any%20occasion%20or%20from%20accepting%20a%20payment%20in%20lieu%20of%20notice.)"/>
+    <lrml:LegalSource key="lq-2-s86-3-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=waiving%20his%20right%20to%20notice%20on%20any%20occasion)"/>
+    <lrml:LegalSource key="lq-3-s86-3-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=accepting%20a%20payment%20in%20lieu%20of%20notice)"/>
+    <lrml:LegalSource key="lq-4-s86-3-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=waiving%20his%20right%20to%20notice%20on%20any%20occasion%20or%20from%20accepting%20a%20payment%20in%20lieu%20of%20notice)"/>
+    <lrml:LegalSource key="lq-5-s86-3-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=this%20section%20does%20not%20prevent%20either%20party)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-3-employer">
+    <lrml:LegalSource key="lq-1-s86-3-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=this%20section%20does%20not%20prevent%20either%20party%20from%20waiving%20his%20right%20to%20notice%20on%20any%20occasion%20or%20from%20accepting%20a%20payment%20in%20lieu%20of%20notice.)"/>
+    <lrml:LegalSource key="lq-2-s86-3-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=waiving%20his%20right%20to%20notice%20on%20any%20occasion)"/>
+    <lrml:LegalSource key="lq-3-s86-3-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=accepting%20a%20payment%20in%20lieu%20of%20notice)"/>
+    <lrml:LegalSource key="lq-4-s86-3-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=waiving%20his%20right%20to%20notice%20on%20any%20occasion%20or%20from%20accepting%20a%20payment%20in%20lieu%20of%20notice)"/>
+    <lrml:LegalSource key="lq-5-s86-3-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/3#selector(type=TextQuoteSelector,exact=this%20section%20does%20not%20prevent%20either%20party)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-4">
+    <lrml:LegalSource key="lq-1-s86-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/4#selector(type=TextQuoteSelector,exact=Any%20contract%20of%20employment%20of%20a%20person%20who%20has%20been%20continuously%20employed%20for%20three%20months%20or%20more%20which%20is%20a%20contract%20for%20a%20term%20certain%20of%20one%20month%20or%20less%20shall%20have%20effect%20as%20if%20it%20were%20for%20an%20indefinite%20period%3B%20and%2C%20accordingly%2C%20subsections%20%281%29%20and%20%282%29%20apply%20to%20the%20contract.)"/>
+    <lrml:LegalSource key="lq-2-s86-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/4#selector(type=TextQuoteSelector,exact=a%20person%20who%20has%20been%20continuously%20employed%20for%20three%20months%20or%20more)"/>
+    <lrml:LegalSource key="lq-3-s86-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/4#selector(type=TextQuoteSelector,exact=a%20contract%20for%20a%20term%20certain%20of%20one%20month%20or%20less)"/>
+    <lrml:LegalSource key="lq-4-s86-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/4#selector(type=TextQuoteSelector,exact=shall%20have%20effect%20as%20if%20it%20were%20for%20an%20indefinite%20period)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-6-employer">
+    <lrml:LegalSource key="lq-1-s86-6-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20affect%20any%20right%20of%20either%20party%20to%20a%20contract%20of%20employment%20to%20treat%20the%20contract%20as%20terminable%20without%20notice%20by%20reason%20of%20the%20conduct%20of%20the%20other%20party.)"/>
+    <lrml:LegalSource key="lq-2-s86-6-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=by%20reason%20of%20the%20conduct%20of%20the%20other%20party)"/>
+    <lrml:LegalSource key="lq-3-s86-6-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=to%20treat%20the%20contract%20as%20terminable%20without%20notice)"/>
+    <lrml:LegalSource key="lq-4-s86-6-employer" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20affect%20any%20right%20of%20either%20party%20to%20a%20contract%20of%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s86-6-employee">
+    <lrml:LegalSource key="lq-1-s86-6-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20affect%20any%20right%20of%20either%20party%20to%20a%20contract%20of%20employment%20to%20treat%20the%20contract%20as%20terminable%20without%20notice%20by%20reason%20of%20the%20conduct%20of%20the%20other%20party.)"/>
+    <lrml:LegalSource key="lq-2-s86-6-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=by%20reason%20of%20the%20conduct%20of%20the%20other%20party)"/>
+    <lrml:LegalSource key="lq-3-s86-6-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=to%20treat%20the%20contract%20as%20terminable%20without%20notice)"/>
+    <lrml:LegalSource key="lq-4-s86-6-employee" sameAs="http://www.legislation.gov.uk/id/ukpga/1996/18/section/86/6#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20affect%20any%20right%20of%20either%20party%20to%20a%20contract%20of%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:toTarget keyref="#pa-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:toTarget keyref="#pa-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#tl-continuous_employment"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:toTarget keyref="#td-continuous_employment"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-1-a">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-s86-1-a"/>
+      <lrml:toTarget keyref="#st-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-s86-1-a"/>
+      <lrml:toTarget keyref="#at-c.0-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s86-1-a"/>
+      <lrml:toTarget keyref="#at-c.1-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-s86-1-a"/>
+      <lrml:toTarget keyref="#at-c.2-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-s86-1-a"/>
+      <lrml:toTarget keyref="#ti-0-s86-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-6-s86-1-a"/>
+      <lrml:toTarget keyref="#ac-s86-1-a"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-1-b">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-s86-1-b"/>
+      <lrml:toTarget keyref="#st-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-s86-1-b"/>
+      <lrml:toTarget keyref="#at-c.0-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s86-1-b"/>
+      <lrml:toTarget keyref="#at-c.1-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-s86-1-b"/>
+      <lrml:toTarget keyref="#at-c.2-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-s86-1-b"/>
+      <lrml:toTarget keyref="#ti-0-s86-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-6-s86-1-b"/>
+      <lrml:toTarget keyref="#ac-s86-1-b"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-1-c">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-s86-1-c"/>
+      <lrml:toTarget keyref="#st-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-s86-1-c"/>
+      <lrml:toTarget keyref="#at-c.0-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s86-1-c"/>
+      <lrml:toTarget keyref="#at-c.1-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-s86-1-c"/>
+      <lrml:toTarget keyref="#at-c.2-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-s86-1-c"/>
+      <lrml:toTarget keyref="#ti-0-s86-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-6-s86-1-c"/>
+      <lrml:toTarget keyref="#ac-s86-1-c"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-1-s86-2"/>
+      <lrml:toTarget keyref="#st-s86-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-s86-2"/>
+      <lrml:toTarget keyref="#at-c.0-s86-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-s86-2"/>
+      <lrml:toTarget keyref="#at-c.1-s86-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-4-s86-2"/>
+      <lrml:toTarget keyref="#ti-0-s86-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-s86-2"/>
+      <lrml:toTarget keyref="#ac-s86-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-3-employee">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-1-s86-3-employee"/>
+      <lrml:toTarget keyref="#st-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-2-s86-3-employee"/>
+      <lrml:toTarget keyref="#at-c.0-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-3-s86-3-employee"/>
+      <lrml:toTarget keyref="#at-c.1-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-4-s86-3-employee"/>
+      <lrml:toTarget keyref="#ac-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-5-s86-3-employee"/>
+      <lrml:toTarget keyref="#re-0-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-5-s86-3-employee"/>
+      <lrml:toTarget keyref="#re-1-s86-3-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-5-s86-3-employee"/>
+      <lrml:toTarget keyref="#re-2-s86-3-employee"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-3-employer">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-1-s86-3-employer"/>
+      <lrml:toTarget keyref="#st-s86-3-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-3-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-2-s86-3-employer"/>
+      <lrml:toTarget keyref="#at-c.0-s86-3-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-3-s86-3-employer"/>
+      <lrml:toTarget keyref="#at-c.1-s86-3-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-4-s86-3-employer"/>
+      <lrml:toTarget keyref="#ac-s86-3-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-5-s86-3-employer"/>
+      <lrml:toTarget keyref="#re-0-s86-3-employer"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-4">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-s86-4"/>
+      <lrml:toTarget keyref="#st-s86-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-2-s86-4"/>
+      <lrml:toTarget keyref="#at-c.0-s86-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-s86-4"/>
+      <lrml:toTarget keyref="#at-c.1-s86-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-4-s86-4"/>
+      <lrml:toTarget keyref="#ac-s86-4"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-6-employer">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s86-6-employer"/>
+      <lrml:toTarget keyref="#st-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-s86-6-employer"/>
+      <lrml:toTarget keyref="#at-c-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-3-s86-6-employer"/>
+      <lrml:toTarget keyref="#ac-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s86-6-employer"/>
+      <lrml:toTarget keyref="#re-0-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s86-6-employer"/>
+      <lrml:toTarget keyref="#re-1-s86-6-employer"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s86-6-employer"/>
+      <lrml:toTarget keyref="#re-2-s86-6-employer"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s86-6-employee">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s86-6-employee"/>
+      <lrml:toTarget keyref="#st-s86-6-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s86-6-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-s86-6-employee"/>
+      <lrml:toTarget keyref="#at-c-s86-6-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-3-s86-6-employee"/>
+      <lrml:toTarget keyref="#ac-s86-6-employee"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s86-6-employee"/>
+      <lrml:toTarget keyref="#re-0-s86-6-employee"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+            <ruleml:Data xsi:type="xs:string">Employment Rights Act 1996</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+            <ruleml:Data xsi:type="xs:date">2026-10-30</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-contracting_party">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-contracting_party"/>
+          <ruleml:Data xsi:type="xs:string">either party to a contract of employment</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-employer">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer"/>
+            <ruleml:Data xsi:type="xs:string">employer</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-contracting_party"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-employee">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee"/>
+            <ruleml:Data xsi:type="xs:string">employee</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-contracting_party"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-continuous_employment">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-continuous_employment">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#te-continuous_employment"/>
+            <ruleml:Data xsi:type="xs:string">period of continuous employment</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-continuous_employment">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#te-continuous_employment"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1996/18"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-1-a">
+    <lrml:appliesAssociations keyref="#as-s86-1-a"/>
+    <lrml:inScope keyref="#st-s86-1-a"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-1-a">
+    <lrml:PrescriptiveStatement key="st-s86-1-a">
+      <ruleml:Rule key=":ru-s86-1-a">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s86-1-a">
+            <ruleml:Atom key=":at-c.0-s86-1-a">
+              <ruleml:Rel>the employer terminates the contract of employment by notice</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-1-a">
+              <ruleml:Rel>the employee has been continuously employed for one month or more</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-s86-1-a">
+              <ruleml:Rel>the employee's period of continuous employment is less than two years</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s86-1-a">
+            <lrml:Paraphrase>The notice required to be given by an employer ... is not less than</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s86-1-a">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s86-1-a">
+                <ruleml:Atom key=":ac-s86-1-a">
+                  <ruleml:Rel>give at least the minimum notice to terminate the contract of employment</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s86-1-a">
+                  <lrml:Paraphrase>not less than one week’s notice</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitWeek"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-1-b">
+    <lrml:appliesAssociations keyref="#as-s86-1-b"/>
+    <lrml:inScope keyref="#st-s86-1-b"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-1-b">
+    <lrml:PrescriptiveStatement key="st-s86-1-b">
+      <ruleml:Rule key=":ru-s86-1-b">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s86-1-b">
+            <ruleml:Atom key=":at-c.0-s86-1-b">
+              <ruleml:Rel>the employer terminates the contract of employment by notice</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-1-b">
+              <ruleml:Rel>the employee has been continuously employed for one month or more</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-s86-1-b">
+              <ruleml:Rel>the employee's period of continuous employment is two years or more but less than twelve years</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s86-1-b">
+            <lrml:Paraphrase>The notice required to be given by an employer ... is not less than</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s86-1-b">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s86-1-b">
+                <ruleml:Atom key=":ac-s86-1-b">
+                  <ruleml:Rel>give at least the minimum notice to terminate the contract of employment</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s86-1-b">
+                  <lrml:Comment>one week for each year of continuous employment: the number of weeks is computed from the length of service, which the IR cannot express</lrml:Comment>
+                  <lrml:Paraphrase>not less than one week’s notice for each year of continuous employment</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-1-c">
+    <lrml:appliesAssociations keyref="#as-s86-1-c"/>
+    <lrml:inScope keyref="#st-s86-1-c"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-1-c">
+    <lrml:PrescriptiveStatement key="st-s86-1-c">
+      <ruleml:Rule key=":ru-s86-1-c">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s86-1-c">
+            <ruleml:Atom key=":at-c.0-s86-1-c">
+              <ruleml:Rel>the employer terminates the contract of employment by notice</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-1-c">
+              <ruleml:Rel>the employee has been continuously employed for one month or more</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-s86-1-c">
+              <ruleml:Rel>the employee's period of continuous employment is twelve years or more</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s86-1-c">
+            <lrml:Paraphrase>The notice required to be given by an employer ... is not less than</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s86-1-c">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s86-1-c">
+                <ruleml:Atom key=":ac-s86-1-c">
+                  <ruleml:Rel>give at least the minimum notice to terminate the contract of employment</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s86-1-c">
+                  <lrml:Paraphrase>not less than twelve weeks’ notice</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitWeek"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-2">
+    <lrml:appliesAssociations keyref="#as-s86-2"/>
+    <lrml:inScope keyref="#st-s86-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-2">
+    <lrml:PrescriptiveStatement key="st-s86-2">
+      <ruleml:Rule key=":ru-s86-2">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s86-2">
+            <ruleml:Atom key=":at-c.0-s86-2">
+              <ruleml:Rel>the employee terminates the contract of employment by notice</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-2">
+              <ruleml:Rel>the employee has been continuously employed for one month or more</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s86-2">
+            <lrml:Paraphrase>The notice required to be given by an employee ... is not less than</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s86-2">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s86-2">
+                <ruleml:Atom key=":ac-s86-2">
+                  <ruleml:Rel>give at least the minimum notice to terminate the contract of employment</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s86-2">
+                  <lrml:Paraphrase>not less than one week</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitWeek"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;=</ruleml:Data>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-3-employee">
+    <lrml:appliesAssociations keyref="#as-s86-3-employee"/>
+    <lrml:inScope keyref="#st-s86-3-employee"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-3-employee">
+    <lrml:PrescriptiveStatement key="st-s86-3-employee">
+      <ruleml:Rule key=":ru-s86-3-employee">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-s86-3-employee">
+            <ruleml:Atom key=":at-c.0-s86-3-employee">
+              <ruleml:Rel>the employee has waived the right to notice on this occasion</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-3-employee">
+              <ruleml:Rel>the employee has accepted a payment in lieu of notice</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s86-3-employee">
+            <lrml:Paraphrase>this section does not prevent</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s86-3-employee">
+              <ruleml:Rel>waive the right to notice on any occasion, or accept a payment in lieu of notice</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s86-3-employee">
+      <lrml:Override key="re-0-s86-3-employee" over="#st-s86-3-employee" under="#st-s86-1-a"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-1-s86-3-employee">
+      <lrml:Override key="re-1-s86-3-employee" over="#st-s86-3-employee" under="#st-s86-1-b"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-2-s86-3-employee">
+      <lrml:Override key="re-2-s86-3-employee" over="#st-s86-3-employee" under="#st-s86-1-c"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-3-employer">
+    <lrml:appliesAssociations keyref="#as-s86-3-employer"/>
+    <lrml:inScope keyref="#st-s86-3-employer"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-3-employer">
+    <lrml:PrescriptiveStatement key="st-s86-3-employer">
+      <ruleml:Rule key=":ru-s86-3-employer">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-s86-3-employer">
+            <ruleml:Atom key=":at-c.0-s86-3-employer">
+              <ruleml:Rel>the employer has waived the right to notice on this occasion</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-3-employer">
+              <ruleml:Rel>the employer has accepted a payment in lieu of notice</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s86-3-employer">
+            <lrml:Paraphrase>this section does not prevent</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s86-3-employer">
+              <ruleml:Rel>waive the right to notice on any occasion, or accept a payment in lieu of notice</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s86-3-employer">
+      <lrml:Override key="re-0-s86-3-employer" over="#st-s86-3-employer" under="#st-s86-2"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-4">
+    <lrml:appliesAssociations keyref="#as-s86-4"/>
+    <lrml:inScope keyref="#st-s86-4"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-4">
+    <lrml:ConstitutiveStatement key="st-s86-4">
+      <ruleml:Rule key=":ru-s86-4">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s86-4">
+            <ruleml:Atom key=":at-c.0-s86-4">
+              <ruleml:Rel>the employee has been continuously employed for three months or more</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s86-4">
+              <ruleml:Rel>the contract is for a term certain of one month or less</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s86-4">
+            <lrml:Paraphrase>shall have effect as if it were for an indefinite period</lrml:Paraphrase>
+            <ruleml:Rel>the contract has effect as if it were for an indefinite period, so the minimum notice periods apply to it</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-6-employer">
+    <lrml:appliesAssociations keyref="#as-s86-6-employer"/>
+    <lrml:inScope keyref="#st-s86-6-employer"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-6-employer">
+    <lrml:PrescriptiveStatement key="st-s86-6-employer">
+      <ruleml:Rule key=":ru-s86-6-employer">
+        <ruleml:if>
+          <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+            <ruleml:Atom key=":at-c-s86-6-employer">
+              <ruleml:Rel>the employee's conduct is such that the employer may treat the contract as terminable without notice</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Operation>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Right key="dn-s86-6-employer">
+            <lrml:Paraphrase>This section does not affect any right</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s86-6-employer">
+              <ruleml:Rel>treat the contract as terminable without notice</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s86-6-employer">
+      <lrml:Override key="re-0-s86-6-employer" over="#st-s86-6-employer" under="#st-s86-1-a"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-1-s86-6-employer">
+      <lrml:Override key="re-1-s86-6-employer" over="#st-s86-6-employer" under="#st-s86-1-b"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-2-s86-6-employer">
+      <lrml:Override key="re-2-s86-6-employer" over="#st-s86-6-employer" under="#st-s86-1-c"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s86-6-employee">
+    <lrml:appliesAssociations keyref="#as-s86-6-employee"/>
+    <lrml:inScope keyref="#st-s86-6-employee"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s86-6-employee">
+    <lrml:PrescriptiveStatement key="st-s86-6-employee">
+      <ruleml:Rule key=":ru-s86-6-employee">
+        <ruleml:if>
+          <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+            <ruleml:Atom key=":at-c-s86-6-employee">
+              <ruleml:Rel>the employer's conduct is such that the employee may treat the contract as terminable without notice</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Operation>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Right key="dn-s86-6-employee">
+            <lrml:Paraphrase>This section does not affect any right</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employee">employee</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-employment-rights-act-s86/#pa-employer">employer</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s86-6-employee">
+              <ruleml:Rel>treat the contract as terminable without notice</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s86-6-employee">
+      <lrml:Override key="re-0-s86-6-employee" over="#st-s86-6-employee" under="#st-s86-2"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

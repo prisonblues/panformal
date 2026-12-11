@@ -1,0 +1,5 @@
+# Third-party files vendored byte for byte (their READMEs give source and checksum).
+# Some use CRLF line endings; git must not convert them.
+tests/schemas/legalruleml/**/*.lrml -text
+tests/schemas/legalruleml/**/*.xsd -text
+src/panformal/formats/legalruleml/xsd/** -text

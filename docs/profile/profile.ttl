@@ -1,0 +1,187 @@
+# The panformal profile of LegalRuleML, version 0.1: its vocabulary.
+# Defined in prose in docs/PROFILE.md, section 12. Every term is used through a
+# mechanism LegalRuleML or RuleML already provides (named in skos:scopeNote).
+# Not yet published at its namespace.
+
+@prefix pf:      <https://w3id.org/panformal/ns/profile#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix time:    <http://www.w3.org/2006/time#> .
+@prefix lrmlmm:  <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#> .
+
+<https://w3id.org/panformal/ns/profile>
+    a owl:Ontology ;
+    dcterms:title "The panformal profile of LegalRuleML"@en ;
+    owl:versionIRI <https://w3id.org/panformal/ns/profile/0.1> ;
+    owl:versionInfo "0.1" ;
+    rdfs:comment "Terms that mark a LegalRuleML Core 1.0 document as a panformal reading and say what LegalRuleML has no element for. A document that uses them stays valid against the OASIS schemas."@en .
+
+# Classes, used as the value of @type (LegalRuleML 5.13, metamodel refinement).
+
+pf:Document
+    a owl:Class ;
+    rdfs:subClassOf lrmlmm:LegalRuleMLDocument ;
+    rdfs:label "panformal profile document"@en ;
+    rdfs:comment "A LegalRuleML document that claims conformance to the panformal profile. Its version is the object of dcterms:conformsTo in the document's register."@en ;
+    skos:scopeNote "@type on lrml:LegalRuleML."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:PrimarySource
+    a owl:Class ;
+    rdfs:subClassOf lrmlmm:LegalSource ;
+    rdfs:label "primary source"@en ;
+    rdfs:comment "The legal source that the document is a reading of. A document has exactly one."@en ;
+    skos:scopeNote "@type on lrml:LegalSource."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:PrimaryReading
+    a owl:Class ;
+    rdfs:subClassOf lrmlmm:Statement ;
+    rdfs:label "primary reading"@en ;
+    rdfs:comment "The member of an lrml:Alternatives that the reading's author prefers. A tool that can carry only one reading carries this one. Each Alternatives has exactly one."@en ;
+    skos:scopeNote "@type on a Statement that is a member of an lrml:Alternatives."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:Inferred
+    a owl:Class ;
+    rdfs:label "inferred relation"@en ;
+    rdfs:comment "An Override or reparation that the reading's author inferred and the text does not state. One without this type is stated by the text and has a source association that quotes the words."@en ;
+    skos:scopeNote "@type on lrml:Override, on the lrml:Violation that states a reparation in a remedy's antecedent, or on the native lrml:Reparation that repeats it."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:Judgement
+    a owl:Class ;
+    rdfs:label "judgement"@en ;
+    rdfs:comment "A generic operation over exactly one formula: a person decides whether the formula holds, applying an open-textured standard. Until a person decides, its value is unknown. It is never evaluated as a fact, a default or a free boolean."@en ;
+    skos:scopeNote "@type on ruleml:Operation, the generic node of LegalRuleML 5.6."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+# A semantic profile for ruleml:Rule (@style, LegalRuleML 5.6).
+
+pf:closed
+    a owl:NamedIndividual ;
+    rdfs:label "closed conditions"@en ;
+    rdfs:comment "The rule's if-part is necessary as well as sufficient ('only if', a 'means' definition): when the if-part is false, the then-part is false, not unknown. Without this style the if-part is an open list."@en ;
+    skos:scopeNote "@style on ruleml:Rule."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:closedInScope
+    a owl:NamedIndividual ;
+    rdfs:label "closed within the scope"@en ;
+    rdfs:comment "The rule's antecedent is an And keyed cn-a-<s> whose first formula is the scope and whose second is the rest. Where the scope holds, the rest is necessary as well as sufficient: when the scope is true and the rest false, the then-part is false. Where the scope is false or unknown, the rule says nothing."@en ;
+    skos:scopeNote "@style on ruleml:Rule whose antecedent has a scope."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+# Relations, used as the @iri of ruleml:Rel.
+
+pf:holds
+    a rdf:Property ;
+    rdfs:label "holds"@en ;
+    rdfs:comment "Unary. pf:holds(s) is true when the statement or provision s holds: its conditions are met and, for a prescriptive statement, its deontic specification is in force. s is the IRI of a statement in this document (base IRI, '#', key) or of a provision elsewhere. It marks a condition that another provision decides."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:standard
+    a rdf:Property ;
+    rdfs:label "time standard"@en ;
+    rdfs:comment "A time word with no number, such as 'without undue delay'. Its arguments are the occurrence of the action (the Var bound by the content's ruleml:Exists) and the words. It appears only as the formula of a pf:Judgement operation."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:deadline
+    a rdf:Property ;
+    rdfs:label "deadline"@en ;
+    rdfs:comment "Its one argument is an occurrence of the action (the Var bound by the content's ruleml:Exists): that occurrence falls within this time limit. Described by slots: time:hasDuration, pf:comparator, time:hasBeginning, dcterms:conformsTo, pf:qualifier, time:inXSDDate."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:period
+    a rdf:Property ;
+    rdfs:label "period"@en ;
+    rdfs:comment "Its one argument is an occurrence of the action: that occurrence falls in, or lasts for, this period. Same slots as pf:deadline."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:recurring
+    a rdf:Property ;
+    rdfs:label "recurring"@en ;
+    rdfs:comment "Its one argument is an occurrence of the action: occurrences repeat at an interval, time:hasDuration. Same slots as pf:deadline."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:fromDate
+    a rdf:Property ;
+    rdfs:label "from"@en ;
+    rdfs:comment "Its one argument is an occurrence of the action: that occurrence is on or after a point that the text gives as an event or a bound, not as a calendar date alone. A from-point that is only a calendar date is an lrml:TemporalCharacteristic instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:until
+    a rdf:Property ;
+    rdfs:label "until"@en ;
+    rdfs:comment "Its one argument is an occurrence of the action: that occurrence is before a point that the text gives as an event or a bound, not as a calendar date alone. An end that is only a calendar date is an lrml:TemporalCharacteristic instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:derivedBase
+    a rdf:Property ;
+    rdfs:label "derived base"@en ;
+    rdfs:comment "Unary, in the register. The document's xml:base was derived from its content (an RFC 6920 ni:///sha-256; IRI); the reading itself states no base."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+# Slot keys (RuleML slot design pattern, LegalRuleML 5.10.5).
+
+pf:comparator
+    a rdf:Property ;
+    rdfs:label "comparator"@en ;
+    rdfs:comment "How the time of the act compares with the bound: one of the strings '<=', '<', '>=', '>'."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:qualifier
+    a rdf:Property ;
+    rdfs:label "qualifier"@en ;
+    rdfs:comment "Words that limit a time item, such as 'where feasible', kept as words because the profile does not model them."@en ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:bearer
+    a rdf:Property ;
+    rdfs:label "bearer of a constitutive statement"@en ;
+    rdfs:comment "The party a constitutive statement is addressed to. lrmlmm:Bearer has the domain lrmlmm:DeonticSpecification, so a constitutive atom cannot use it without being inferred to be one."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:auxiliaryParty
+    a rdf:Property ;
+    rdfs:label "auxiliary party of a constitutive statement"@en ;
+    rdfs:comment "The party a constitutive statement is related to, as lrmlmm:AuxiliaryParty is for a deontic specification."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+# A temporal unit that OWL-Time does not have.
+
+pf:unitWorkingDay
+    a time:TemporalUnit , owl:NamedIndividual ;
+    rdfs:label "working day"@en ;
+    rdfs:comment "A day that counts as a working day under the counting convention named by dcterms:conformsTo on the same time item. Without one, which days count is not stated."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+# Territorial extents of UK legislation. legislation.gov.uk writes them only as strings
+# ("E+W"), so the profile names the ones it needs (lrml:Jurisdiction/@sameAs).
+
+pf:extentEW
+    a lrmlmm:Jurisdiction , owl:NamedIndividual ;
+    rdfs:label "E+W"@en ;
+    rdfs:comment "A provision that extends to England and Wales."@en ;
+    skos:scopeNote "@sameAs on lrml:Jurisdiction."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:extentEWS
+    a lrmlmm:Jurisdiction , owl:NamedIndividual ;
+    rdfs:label "E+W+S"@en ;
+    rdfs:comment "A provision that extends to England, Wales and Scotland."@en ;
+    skos:scopeNote "@sameAs on lrml:Jurisdiction."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:extentEWSNI
+    a lrmlmm:Jurisdiction , owl:NamedIndividual ;
+    rdfs:label "E+W+S+N.I."@en ;
+    rdfs:comment "A provision that extends to the whole United Kingdom: England, Wales, Scotland and Northern Ireland."@en ;
+    skos:scopeNote "@sameAs on lrml:Jurisdiction."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .

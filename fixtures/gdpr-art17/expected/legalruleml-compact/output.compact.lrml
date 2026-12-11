@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/gdpr-art17/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 17(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 17(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 17(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-controller"/>
+    <lrml:Role key="pa-data_subject"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="lq-art17-1-right">
+    <lrml:LegalSource key="lq-1-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=The%20data%20subject%20shall%20have%20the%20right%20to%20obtain%20from%20the%20controller%20the%20erasure%20of%20personal%20data%20concerning%20him%20or%20her%20without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-2-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20are%20no%20longer%20necessary%20in%20relation%20to%20the%20purposes%20for%20which%20they%20were%20collected%20or%20otherwise%20processed)"/>
+    <lrml:LegalSource key="lq-3-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20withdraws%20consent%20on%20which%20the%20processing%20is%20based%20according%20to%20point%C2%A0%28a%29%20of%20Article%206%281%29%2C%20or%20point%C2%A0%28a%29%20of%20Article%209%282%29)"/>
+    <lrml:LegalSource key="lq-4-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=there%20is%20no%20other%20legal%20ground%20for%20the%20processing)"/>
+    <lrml:LegalSource key="lq-5-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20objects%20to%20the%20processing%20pursuant%20to%20Article%2021%281%29)"/>
+    <lrml:LegalSource key="lq-6-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=overriding%20legitimate%20grounds%20for%20the%20processing)"/>
+    <lrml:LegalSource key="lq-7-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20objects%20to%20the%20processing%20pursuant%20to%20Article%2021%282%29)"/>
+    <lrml:LegalSource key="lq-8-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20been%20unlawfully%20processed)"/>
+    <lrml:LegalSource key="lq-9-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20to%20be%20erased%20for%20compliance%20with%20a%20legal%20obligation%20in%20Union%20or%20Member%C2%A0State%20law%20to%20which%20the%20controller%20is%20subject)"/>
+    <lrml:LegalSource key="lq-10-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20been%20collected%20in%20relation%20to%20the%20offer%20of%20information%20society%20services%20referred%20to%20in%20Article%C2%A08%281%29)"/>
+    <lrml:LegalSource key="lq-11-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay,prefix=her%20)"/>
+    <lrml:LegalSource key="lq-12-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=The%20data%20subject%20shall%20have%20the%20right%20to%20obtain%20from%20the%20controller%20the%20erasure%20of%20personal%20data%20concerning%20him%20or%20her)"/>
+    <lrml:LegalSource key="lq-13-art17-1-right" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=personal%20data%20concerning%20him%20or%20her)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art17-1-duty">
+    <lrml:LegalSource key="lq-1-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20controller%20shall%20have%20the%20obligation%20to%20erase%20personal%20data%20without%20undue%20delay%20where%20one%20of%20the%20following%20grounds%20applies%3A)"/>
+    <lrml:LegalSource key="lq-2-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20are%20no%20longer%20necessary%20in%20relation%20to%20the%20purposes%20for%20which%20they%20were%20collected%20or%20otherwise%20processed)"/>
+    <lrml:LegalSource key="lq-3-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20withdraws%20consent%20on%20which%20the%20processing%20is%20based%20according%20to%20point%C2%A0%28a%29%20of%20Article%206%281%29%2C%20or%20point%C2%A0%28a%29%20of%20Article%209%282%29)"/>
+    <lrml:LegalSource key="lq-4-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=there%20is%20no%20other%20legal%20ground%20for%20the%20processing)"/>
+    <lrml:LegalSource key="lq-5-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20objects%20to%20the%20processing%20pursuant%20to%20Article%2021%281%29)"/>
+    <lrml:LegalSource key="lq-6-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=overriding%20legitimate%20grounds%20for%20the%20processing)"/>
+    <lrml:LegalSource key="lq-7-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20data%20subject%20objects%20to%20the%20processing%20pursuant%20to%20Article%2021%282%29)"/>
+    <lrml:LegalSource key="lq-8-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20been%20unlawfully%20processed)"/>
+    <lrml:LegalSource key="lq-9-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20to%20be%20erased%20for%20compliance%20with%20a%20legal%20obligation%20in%20Union%20or%20Member%C2%A0State%20law%20to%20which%20the%20controller%20is%20subject)"/>
+    <lrml:LegalSource key="lq-10-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20personal%20data%20have%20been%20collected%20in%20relation%20to%20the%20offer%20of%20information%20society%20services%20referred%20to%20in%20Article%C2%A08%281%29)"/>
+    <lrml:LegalSource key="lq-11-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay,prefix=data%20)"/>
+    <lrml:LegalSource key="lq-12-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=the%20controller%20shall%20have%20the%20obligation%20to%20erase%20personal%20data)"/>
+    <lrml:LegalSource key="lq-13-art17-1-duty" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_1/oj#selector(type=TextQuoteSelector,exact=personal%20data%20concerning%20him%20or%20her)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art17-2">
+    <lrml:LegalSource key="lq-1-art17-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_2/oj#selector(type=TextQuoteSelector,exact=Where%20the%20controller%20has%20made%20the%20personal%20data%20public%20and%20is%20obliged%20pursuant%20to%20paragraph%C2%A01%20to%20erase%20the%20personal%20data%2C%20the%20controller%2C%20taking%20account%20of%20available%20technology%20and%20the%20cost%20of%20implementation%2C%20shall%20take%20reasonable%20steps%2C%20including%20technical%20measures%2C%20to%20inform%20controllers%20which%20are%20processing%20the%20personal%20data%20that%20the%20data%20subject%20has%20requested%20the%20erasure%20by%20such%20controllers%20of%20any%20links%20to%2C%20or%20copy%20or%20replication%20of%2C%20those%20personal%20data.)"/>
+    <lrml:LegalSource key="lq-2-art17-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_2/oj#selector(type=TextQuoteSelector,exact=the%20controller%20has%20made%20the%20personal%20data%20public)"/>
+    <lrml:LegalSource key="lq-3-art17-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_2/oj#selector(type=TextQuoteSelector,exact=is%20obliged%20pursuant%20to%20paragraph%C2%A01%20to%20erase%20the%20personal%20data)"/>
+    <lrml:LegalSource key="lq-4-art17-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20take%20reasonable%20steps%2C%20including%20technical%20measures%2C%20to%20inform%20controllers%20which%20are%20processing%20the%20personal%20data%20that%20the%20data%20subject%20has%20requested%20the%20erasure%20by%20such%20controllers%20of%20any%20links%20to%2C%20or%20copy%20or%20replication%20of%2C%20those%20personal%20data)"/>
+    <lrml:LegalSource key="lq-5-art17-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_2/oj#selector(type=TextQuoteSelector,exact=taking%20account%20of%20available%20technology%20and%20the%20cost%20of%20implementation)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art17-3">
+    <lrml:LegalSource key="lq-1-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=Paragraphs%201%20and%202%20shall%20not%20apply%20to%20the%20extent%20that%20processing%20is%20necessary%3A)"/>
+    <lrml:LegalSource key="lq-2-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=for%20exercising%20the%20right%20of%20freedom%20of%20expression%20and%20information)"/>
+    <lrml:LegalSource key="lq-3-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=for%20compliance%20with%20a%20legal%20obligation%20which%20requires%20processing%20by%20Union%20or%20Member%C2%A0State%20law%20to%20which%20the%20controller%20is%20subject%20or%20for%20the%20performance%20of%20a%20task%20carried%20out%20in%20the%20public%20interest%20or%20in%20the%20exercise%20of%20official%20authority%20vested%20in%20the%20controller)"/>
+    <lrml:LegalSource key="lq-4-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=for%20reasons%20of%20public%20interest%20in%20the%20area%20of%20public%20health%20in%20accordance%20with%20points%C2%A0%28h%29%20and%20%28i%29%20of%20Article%209%282%29%20as%20well%20as%20Article%209%283%29)"/>
+    <lrml:LegalSource key="lq-5-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=for%20archiving%20purposes%20in%20the%20public%20interest%2C%20scientific%20or%20historical%20research%20purposes%20or%20statistical%20purposes%20in%20accordance%20with%20Article%2089%281%29)"/>
+    <lrml:LegalSource key="lq-6-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=in%20so%20far%20as%20the%20right%20referred%20to%20in%20paragraph%C2%A01%20is%20likely%20to%20render%20impossible%20or%20seriously%20impair%20the%20achievement%20of%20the%20objectives%20of%20that%20processing)"/>
+    <lrml:LegalSource key="lq-7-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=for%20the%20establishment%2C%20exercise%20or%20defence%20of%20legal%20claims)"/>
+    <lrml:LegalSource key="lq-8-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=Paragraphs%201%20and%202%20shall%20not%20apply)"/>
+    <lrml:LegalSource key="lq-9-art17-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_17/par_3/oj#selector(type=TextQuoteSelector,exact=Paragraphs%201%20and%202%20shall%20not%20apply%20to%20the%20extent%20that%20processing%20is%20necessary)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="as-art17-1-right">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art17-1-right"/>
+      <lrml:toTarget keyref="#st-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.0-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.1.0-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.1.1-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-5-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.2.0.0-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-6-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.0-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-7-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.2.1-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-8-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.3-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-9-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.4-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-10-art17-1-right"/>
+      <lrml:toTarget keyref="#at-c.5-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-11-art17-1-right"/>
+      <lrml:toTarget keyref="#ti-0-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-12-art17-1-right"/>
+      <lrml:toTarget keyref="#ac-art17-1-right"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-13-art17-1-right"/>
+      <lrml:toTarget keyref="#ob-art17-1-right"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art17-1-duty">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art17-1-duty"/>
+      <lrml:toTarget keyref="#st-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.0-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.1.0-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.1.1-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-5-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.2.0.0-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-6-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.0-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-7-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.2.1-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-8-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.3-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-9-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.4-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-10-art17-1-duty"/>
+      <lrml:toTarget keyref="#at-c.5-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-11-art17-1-duty"/>
+      <lrml:toTarget keyref="#ti-0-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-12-art17-1-duty"/>
+      <lrml:toTarget keyref="#ac-art17-1-duty"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-13-art17-1-duty"/>
+      <lrml:toTarget keyref="#ob-art17-1-duty"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art17-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art17-2"/>
+      <lrml:toTarget keyref="#st-art17-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-art17-2"/>
+      <lrml:toTarget keyref="#at-c.0-art17-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-art17-2"/>
+      <lrml:toTarget keyref="#at-c.1-art17-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-art17-2"/>
+      <lrml:toTarget keyref="#ac-art17-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-art17-2"/>
+      <lrml:toTarget keyref="#at-q-art17-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art17-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art17-3"/>
+      <lrml:toTarget keyref="#st-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art17-3"/>
+      <lrml:toTarget keyref="#at-c.0-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art17-3"/>
+      <lrml:toTarget keyref="#at-c.1-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art17-3"/>
+      <lrml:toTarget keyref="#at-c.2-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art17-3"/>
+      <lrml:toTarget keyref="#at-c.3.0-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-6-art17-3"/>
+      <lrml:toTarget keyref="#at-c.3.1-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-7-art17-3"/>
+      <lrml:toTarget keyref="#at-c.4-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-8-art17-3"/>
+      <lrml:toTarget keyref="#ac-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-9-art17-3"/>
+      <lrml:toTarget keyref="#re-0-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-9-art17-3"/>
+      <lrml:toTarget keyref="#re-1-art17-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-9-art17-3"/>
+      <lrml:toTarget keyref="#re-2-art17-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EU) 2016/679 (General Data Protection Regulation)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:date">2016-05-04</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-controller">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-controller"/>
+          <ruleml:Data xsi:type="xs:string">controller</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-data_subject">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-data_subject"/>
+          <ruleml:Data xsi:type="xs:string">data subject</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art17-1-right">
+    <lrml:appliesAssociations keyref="#as-art17-1-right"/>
+    <lrml:inScope keyref="#st-art17-1-right"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art17-1-right">
+    <lrml:PrescriptiveStatement key="st-art17-1-right">
+      <ruleml:Rule key=":ru-art17-1-right" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art17-1-right">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art17-1-right">
+                <ruleml:Rel>the personal data are no longer necessary for the purposes for which they were collected or otherwise processed</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:And key=":cn-c.1-art17-1-right">
+              <ruleml:Atom key=":at-c.1.0-art17-1-right">
+                <ruleml:Rel>the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.1.1-art17-1-right">
+                  <ruleml:Rel>there is no other legal ground for the processing</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+            <ruleml:Or key=":cn-c.2-art17-1-right">
+              <ruleml:And key=":cn-c.2.0-art17-1-right">
+                <ruleml:Atom key=":at-c.2.0.0-art17-1-right">
+                  <ruleml:Rel>the data subject objects to the processing under Article 21(1)</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Neg key=":cn-c.2.0.1-art17-1-right">
+                  <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                    <ruleml:Atom key=":at-c.2.0.1.0-art17-1-right">
+                      <ruleml:Rel>there are overriding legitimate grounds for the processing</ruleml:Rel>
+                    </ruleml:Atom>
+                  </ruleml:Operation>
+                </ruleml:Neg>
+              </ruleml:And>
+              <ruleml:Atom key=":at-c.2.1-art17-1-right">
+                <ruleml:Rel>the data subject objects to the processing under Article 21(2)</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.3-art17-1-right">
+                <ruleml:Rel>the personal data have been unlawfully processed</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Atom key=":at-c.4-art17-1-right">
+              <ruleml:Rel>the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.5-art17-1-right">
+              <ruleml:Rel>the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Right key="dn-art17-1-right">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-data_subject">data subject</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art17-1-right">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art17-1-right">
+                <ruleml:Atom key=":ac-art17-1-right">
+                  <ruleml:Rel>obtain from the controller the erasure of personal data concerning him or her</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:Ind key=":ob-art17-1-right">personal data concerning the data subject</ruleml:Ind>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art17-1-right">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art17-1-duty">
+    <lrml:appliesAssociations keyref="#as-art17-1-duty"/>
+    <lrml:inScope keyref="#st-art17-1-duty"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art17-1-duty">
+    <lrml:PrescriptiveStatement key="st-art17-1-duty">
+      <ruleml:Rule key=":ru-art17-1-duty" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art17-1-duty">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art17-1-duty">
+                <ruleml:Rel>the personal data are no longer necessary for the purposes for which they were collected or otherwise processed</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:And key=":cn-c.1-art17-1-duty">
+              <ruleml:Atom key=":at-c.1.0-art17-1-duty">
+                <ruleml:Rel>the data subject withdraws consent on which the processing is based under point (a) of Article 6(1) or point (a) of Article 9(2)</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.1.1-art17-1-duty">
+                  <ruleml:Rel>there is no other legal ground for the processing</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+            <ruleml:Or key=":cn-c.2-art17-1-duty">
+              <ruleml:And key=":cn-c.2.0-art17-1-duty">
+                <ruleml:Atom key=":at-c.2.0.0-art17-1-duty">
+                  <ruleml:Rel>the data subject objects to the processing under Article 21(1)</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Neg key=":cn-c.2.0.1-art17-1-duty">
+                  <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                    <ruleml:Atom key=":at-c.2.0.1.0-art17-1-duty">
+                      <ruleml:Rel>there are overriding legitimate grounds for the processing</ruleml:Rel>
+                    </ruleml:Atom>
+                  </ruleml:Operation>
+                </ruleml:Neg>
+              </ruleml:And>
+              <ruleml:Atom key=":at-c.2.1-art17-1-duty">
+                <ruleml:Rel>the data subject objects to the processing under Article 21(2)</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.3-art17-1-duty">
+                <ruleml:Rel>the personal data have been unlawfully processed</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Atom key=":at-c.4-art17-1-duty">
+              <ruleml:Rel>the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.5-art17-1-duty">
+              <ruleml:Rel>the personal data have been collected in relation to the offer of information society services referred to in Article 8(1)</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art17-1-duty">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-data_subject">data subject</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art17-1-duty">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art17-1-duty">
+                <ruleml:Atom key=":ac-art17-1-duty">
+                  <ruleml:Rel>erase personal data</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:Ind key=":ob-art17-1-duty">personal data concerning the data subject</ruleml:Ind>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art17-1-duty">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art17-2">
+    <lrml:appliesAssociations keyref="#as-art17-2"/>
+    <lrml:inScope keyref="#st-art17-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art17-2">
+    <lrml:PrescriptiveStatement key="st-art17-2">
+      <ruleml:Rule key=":ru-art17-2">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art17-2">
+            <ruleml:Atom key=":at-c.0-art17-2">
+              <ruleml:Rel>the controller has made the personal data public</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art17-2">
+              <lrml:Paraphrase>the controller is obliged under paragraph 1 to erase the personal data</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#st-art17-1-duty"/>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art17-2">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-art17-2">
+              <ruleml:Atom key=":ac-art17-2">
+                <ruleml:Rel>take reasonable steps, including technical measures, to inform controllers which are processing the personal data that the data subject has requested the erasure of any links to, or copy or replication of, those personal data</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-q-art17-2">
+                  <ruleml:Rel>the steps are reasonable, taking account of available technology and the cost of implementation</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art17-3">
+    <lrml:appliesAssociations keyref="#as-art17-3"/>
+    <lrml:inScope keyref="#st-art17-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art17-3">
+    <lrml:PrescriptiveStatement key="st-art17-3">
+      <ruleml:Rule key=":ru-art17-3">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art17-3">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art17-3">
+                <ruleml:Rel>processing is necessary for exercising the right of freedom of expression and information</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art17-3">
+                <ruleml:Rel>processing is necessary for compliance with a legal obligation under Union or Member State law to which the controller is subject, or for a task in the public interest or in the exercise of official authority vested in the controller</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.2-art17-3">
+                <ruleml:Rel>processing is necessary for reasons of public interest in the area of public health under points (h) and (i) of Article 9(2) and Article 9(3)</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:And key=":cn-c.3-art17-3">
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.3.0-art17-3">
+                  <ruleml:Rel>processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes under Article 89(1)</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.3.1-art17-3">
+                  <ruleml:Rel>the right in paragraph 1 is likely to render impossible or seriously impair the achievement of the objectives of that processing</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.4-art17-3">
+                <ruleml:Rel>processing is necessary for the establishment, exercise or defence of legal claims</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art17-3">
+            <lrml:Paraphrase>shall not apply</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art17/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art17-3">
+              <ruleml:Rel>not erase the personal data, and not inform other controllers, under paragraphs 1 and 2</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-art17-3">
+      <lrml:Override key="re-0-art17-3" over="#st-art17-3" under="#st-art17-1-right"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-1-art17-3">
+      <lrml:Override key="re-1-art17-3" over="#st-art17-3" under="#st-art17-1-duty"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-2-art17-3">
+      <lrml:Override key="re-2-art17-3" over="#st-art17-3" under="#st-art17-2"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

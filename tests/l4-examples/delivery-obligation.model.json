@@ -1,0 +1,38 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;ugXZkZfbfvYwqw88JrO_gsWJWwre8P8Uh-n3aKC6mmA"
+  },
+  "roles": [
+    {
+      "key": "the_seller",
+      "label": "the seller"
+    },
+    {
+      "key": "the_buyer",
+      "label": "the buyer"
+    }
+  ],
+  "statements": [
+    {
+      "key": "the_delivery_obligation",
+      "description": "Breach by the seller because did not deliver within 14 days",
+      "modality": "obligation",
+      "bearer": "the_seller",
+      "action": {
+        "text": "deliver the goods"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 14",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;ugXZkZfbfvYwqw88JrO_gsWJWwre8P8Uh-n3aKC6mmA"
+      }
+    }
+  ]
+}

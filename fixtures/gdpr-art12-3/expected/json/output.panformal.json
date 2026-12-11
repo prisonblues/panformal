@@ -1,0 +1,435 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/gdpr-art12-3/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2016/679/oj",
+    "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+    "version_date": "2016-05-04",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "controller",
+      "label": "controller"
+    },
+    {
+      "key": "data_subject",
+      "label": "data subject"
+    }
+  ],
+  "statements": [
+    {
+      "key": "art12-3",
+      "modality": "obligation",
+      "bearer": "controller",
+      "auxiliary_party": "data_subject",
+      "action": {
+        "text": "provide information on action taken on the request to the data subject",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject"
+        }
+      },
+      "object": {
+        "text": "information on action taken on the request",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "information on action taken on a request under Articles 15 to 22"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the data subject has made a request under Articles 15 to 22",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "a request under Articles 15 to 22"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "without undue delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event within one month of receipt of the request",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "receipt of the request",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "in any event within one month of receipt of the request"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request."
+      }
+    },
+    {
+      "key": "art12-3-extend",
+      "modality": "permission",
+      "paraphrase": "may be extended",
+      "bearer": "controller",
+      "action": {
+        "text": "extend the one-month period by two further months",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "That period may be extended by two further months"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "an extension is necessary, taking into account the complexity and number of the requests",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "where necessary, taking into account the complexity and number of the requests"
+        }
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "That period may be extended by two further months where necessary, taking into account the complexity and number of the requests."
+      }
+    },
+    {
+      "key": "art12-3-extended",
+      "modality": "obligation",
+      "bearer": "controller",
+      "auxiliary_party": "data_subject",
+      "action": {
+        "text": "provide information on action taken on the request to the data subject",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject"
+        }
+      },
+      "object": {
+        "text": "information on action taken on the request",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "information on action taken on a request under Articles 15 to 22"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the data subject has made a request under Articles 15 to 22",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "a request under Articles 15 to 22"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "an extension is necessary, taking into account the complexity and number of the requests",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "where necessary, taking into account the complexity and number of the requests"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the controller has extended the period by two further months",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "extended by two further months"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "without undue delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "two further months",
+          "duration": {
+            "numeric_duration": 2,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the one-month period in the first sentence",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "two further months"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art12-3",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "That period may be extended"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "That period may be extended by two further months where necessary, taking into account the complexity and number of the requests."
+      }
+    },
+    {
+      "key": "art12-3-inform",
+      "modality": "obligation",
+      "bearer": "controller",
+      "auxiliary_party": "data_subject",
+      "action": {
+        "text": "inform the data subject of the extension, together with the reasons for the delay",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The controller shall inform the data subject of any such extension"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the controller has extended the period by two further months",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "any such extension"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the information gives the reasons for the delay",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "together with the reasons for the delay"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "within one month of receipt of the request",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "receipt of the request",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(3)",
+            "quote": "of any such extension within one month of receipt of the request"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "The controller shall inform the data subject of any such extension within one month of receipt of the request, together with the reasons for the delay."
+      }
+    },
+    {
+      "key": "art12-3-electronic",
+      "modality": "obligation",
+      "paraphrase": "shall be provided",
+      "bearer": "controller",
+      "auxiliary_party": "data_subject",
+      "action": {
+        "text": "provide the information by electronic means",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "the information shall be provided by electronic means"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the data subject made the request by electronic means",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "Where the data subject makes the request by electronic form means"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "providing the information by electronic means is possible",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "where possible"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the data subject has requested otherwise",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+                  "ref_id": "Article 12(3)",
+                  "quote": "unless otherwise requested by the data subject"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "Where the data subject makes the request by electronic form means, the information shall be provided by electronic means where possible, unless otherwise requested by the data subject."
+      }
+    },
+    {
+      "key": "art12-4",
+      "modality": "obligation",
+      "bearer": "controller",
+      "auxiliary_party": "data_subject",
+      "action": {
+        "text": "inform the data subject of the reasons for not taking action and of the possibility of lodging a complaint and seeking a judicial remedy",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "ref_id": "Article 12(4)",
+          "quote": "the controller shall inform the data subject"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the data subject has made a request under Articles 15 to 22",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "the request of the data subject"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the controller does not take action on the request",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "If the controller does not take action on the request of the data subject"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information gives the reasons for not taking action",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "the reasons for not taking action"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information covers the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is delay",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(4)",
+            "quote": "without delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "at the latest within one month of receipt of the request",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "receipt of the request",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+            "ref_id": "Article 12(4)",
+            "quote": "at the latest within one month of receipt of the request"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 12(4)",
+        "quote": "If the controller does not take action on the request of the data subject, the controller shall inform the data subject without delay and at the latest within one month of receipt of the request of the reasons for not taking action and on the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy."
+      }
+    }
+  ]
+}

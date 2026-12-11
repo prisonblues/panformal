@@ -1,0 +1,331 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Companies Act 2006, http://www.legislation.gov.uk/id/ukpga/2006/46,
+-- 2026-11-27, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-companies-act-s442/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/2006/46", "title": "Companies Act 2006", "version_date": "2026-11-27", "language": "en"}, "roles": [{"key": "company", "label": "company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 1"}}, {"key": "private_company", "label": "private company", "sub_class_of": "company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 4"}}, {"key": "public_company", "label": "public company", "sub_class_of": "company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 4"}}, {"key": "director", "label": "director", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 250"}}, {"key": "registrar", "label": "the registrar", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 1060"}}, {"key": "secretary_of_state", "label": "the Secretary of State"}], "terms": [{"key": "period_for_filing", "label": "period for filing", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "\u201cperiod for filing\u201d"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "the period for filing those accounts and reports"}}, {"key": "relevant_accounting_reference_period", "label": "the relevant accounting reference period", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(7)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "nine months after the end of the relevant accounting reference period"}}]}
+
+§ `Parties`
+
+-- company is defined in section 1
+-- private company is defined in section 4
+-- public company is defined in section 4
+-- director is defined in section 250
+-- the registrar is defined in section 1060
+DECLARE Party IS ONE OF
+    `company`  -- id: company
+    `private company`  -- id: private_company
+    `public company`  -- id: public_company
+    `director`  -- id: director
+    `the registrar`  -- id: registrar
+    `the Secretary of State`  -- id: secretary_of_state
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `private company` THEN JUST `company`
+    WHEN `public company` THEN JUST `company`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “period for filing” (id period_for_filing)
+  -- defined in section 442(1): ““period for filing””
+  -- used in section 451(1): “the period for filing those accounts and reports”
+-- “the relevant accounting reference period” (id relevant_accounting_reference_period)
+  -- defined in section 442(7)
+  -- used in section 442(2): “nine months after the end of the relevant accounting
+  -- reference period”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `deliver to the registrar the accounts and reports required for the financial year: the accounts and reports required by sections 443A to 447, which depend on the kind of company`
+    `deliver the accounts and reports for the financial year to the registrar`
+    `extend the period for filing, by notice in writing to the company, by a further period specified in the notice`
+
+§ `Inputs`
+
+-- section 442(1): “their obligation under section 441”
+@desc reference: decided by `s441-1`
+ASSUME `the directors are under the section 441 duty for the financial year` IS A BOOLEAN
+
+-- section 442(2): “for a private company”
+@desc fact: a supplied fact decides it
+ASSUME `the company is a private company` IS A BOOLEAN
+
+-- section 442(2): “for a public company”
+@desc fact: a supplied fact decides it
+ASSUME `the company is a public company` IS A BOOLEAN
+
+-- section 442(5): “if for any special reason the Secretary of State thinks fit”
+@desc judgement: an open-textured standard a person decides
+ASSUME `for a special reason the Secretary of State thinks fit` IS A BOOLEAN
+
+-- section 442(5): “on an application made before the expiry of the period otherwise
+-- allowed”
+@desc fact: a supplied fact decides it
+ASSUME `the company applied before the period otherwise allowed expired` IS A BOOLEAN
+
+-- section 442(5A): “Any such extension must not have the effect of extending the period
+-- for filing”
+@desc fact: a supplied fact decides it
+ASSUME `the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period` IS A BOOLEAN
+
+-- section 442(5): “by notice in writing to a company extend that period”
+@desc fact: a supplied fact decides it
+ASSUME `the Secretary of State has extended the period for filing by notice in writing under section 442(5)` IS A BOOLEAN
+
+-- section 451(1): “If the requirements of section 441 (duty to file accounts and
+-- reports) are not complied with”
+-- section 453(1): “Where the requirements of section 441 are not complied with”
+@desc fact: a supplied fact decides it
+ASSUME `the accounts and reports for the financial year were not delivered before the end of the period for filing` IS A BOOLEAN
+
+-- section 451(1): “every person who immediately before the end of that period was a
+-- director of the company”
+@desc fact: a supplied fact decides it
+ASSUME `the person was a director of the company immediately before the end of that period` IS A BOOLEAN
+
+-- section 451(2): “he took all reasonable steps for securing that those requirements
+-- would be complied with before the end of that period”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing` IS A BOOLEAN
+
+§ `s441-1`
+
+-- panformal-model: {"key": "s441-1", "modality": "obligation", "bearer": "director", "auxiliary_party": "registrar", "action": {"text": "deliver to the registrar the accounts and reports required for the financial year", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 441(1)", "quote": "must deliver to the registrar for each financial year the accounts and reports"}}, "object": {"text": "the accounts and reports required by sections 443A to 447, which depend on the kind of company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 441(1)", "quote": "the accounts and reports required by"}}, "times": [{"kind": "recurring", "paraphrase": "for each financial year", "duration": null, "comment": "a financial year is set by the company's accounting reference period and need not be twelve months long", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 441(1)", "quote": "for each financial year"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 441(1)", "quote": "The directors of a company must deliver to the registrar for each financial year the accounts and reports required by\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 441(1): “The directors of a company must deliver to the registrar for each
+-- financial year the accounts and reports required by—”
+-- Owed to `the registrar`. L4 rules have no counterparty.
+-- Object: “the accounts and reports required by sections 443A to 447, which depend on
+-- the kind of company”.
+-- Object from section 441(1): “the accounts and reports required by”
+-- Action from section 441(1): “must deliver to the registrar for each financial year
+-- the accounts and reports”
+-- Timing (recurring): “for each financial year”; no bound: a financial year is set by
+-- the company's accounting reference period and need not be twelve months long; from
+-- section 441(1): “for each financial year”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+@ref section 441(1)
+GIVETH A DEONTIC Party Action
+`s441-1` MEANS
+    PARTY `director`
+    MUST `deliver to the registrar the accounts and reports required for the financial year: the accounts and reports required by sections 443A to 447, which depend on the kind of company`
+
+§ `s442-2-a`
+
+-- panformal-model: {"key": "s442-2-a", "modality": "obligation", "paraphrase": "The period is", "bearer": "director", "auxiliary_party": "registrar", "action": {"text": "deliver the accounts and reports for the financial year to the registrar", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "to deliver accounts and reports for a financial year to the registrar"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the directors are under the section 441 duty for the financial year", "target": "s441-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "their obligation under section 441"}}, {"op": "atom", "kind": "fact", "rel": "the company is a private company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "for a private company"}}]}, "times": [{"kind": "deadline", "paraphrase": "nine months after the end of the relevant accounting reference period", "duration": {"numeric_duration": 9, "unit_type": "month"}, "comparator": "<=", "has_beginning": "the end of the relevant accounting reference period", "conforms_to": "uk-interpretation-act-1978", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "nine months after the end of the relevant accounting reference period"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "for a private company, nine months after the end of the relevant accounting reference period, and"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 442(2): “for a private company, nine months after the end of the relevant
+-- accounting reference period, and”
+-- Kind: obligation, as drafted “The period is”.
+-- Owed to `the registrar`. L4 rules have no counterparty.
+-- Action from section 442(1): “to deliver accounts and reports for a financial year to
+-- the registrar”
+-- Timing (deadline): “nine months after the end of the relevant accounting reference
+-- period”; bound <= 9 months; runs from the end of the relevant accounting reference
+-- period; counted under uk-interpretation-act-1978; from section 442(2): “nine months
+-- after the end of the relevant accounting reference period”; carried as WITHIN 9.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s442-2-a applies` IF
+        (NOT `s442-5-extended applies`)
+    AND `the directors are under the section 441 duty for the financial year`
+    AND `the company is a private company`
+
+@ref section 442(2)
+GIVETH A DEONTIC Party Action
+`s442-2-a` MEANS
+    IF `s442-5-extended applies`
+    THEN FULFILLED
+    ELSE IF `s442-2-a applies`
+         THEN PARTY `director`
+              MUST `deliver the accounts and reports for the financial year to the registrar`
+              WITHIN 9  -- 9 months
+         ELSE REFUSE "s442-2-a: its conditions are an open list, so when they fail it says nothing"
+
+§ `s442-2-b`
+
+-- panformal-model: {"key": "s442-2-b", "modality": "obligation", "paraphrase": "The period is", "bearer": "director", "auxiliary_party": "registrar", "action": {"text": "deliver the accounts and reports for the financial year to the registrar", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "to deliver accounts and reports for a financial year to the registrar"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the directors are under the section 441 duty for the financial year", "target": "s441-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "their obligation under section 441"}}, {"op": "atom", "kind": "fact", "rel": "the company is a public company", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "for a public company"}}]}, "times": [{"kind": "deadline", "paraphrase": "six months after the end of that period", "duration": {"numeric_duration": 6, "unit_type": "month"}, "comparator": "<=", "has_beginning": "the end of the relevant accounting reference period", "conforms_to": "uk-interpretation-act-1978", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "six months after the end of that period"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "for a public company, six months after the end of that period."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 442(2): “for a public company, six months after the end of that period.”
+-- Kind: obligation, as drafted “The period is”.
+-- Owed to `the registrar`. L4 rules have no counterparty.
+-- Action from section 442(1): “to deliver accounts and reports for a financial year to
+-- the registrar”
+-- Timing (deadline): “six months after the end of that period”; bound <= 6 months; runs
+-- from the end of the relevant accounting reference period; counted under
+-- uk-interpretation-act-1978; from section 442(2): “six months after the end of that
+-- period”; carried as WITHIN 6.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s442-2-b applies` IF
+        (NOT `s442-5-extended applies`)
+    AND `the directors are under the section 441 duty for the financial year`
+    AND `the company is a public company`
+
+@ref section 442(2)
+GIVETH A DEONTIC Party Action
+`s442-2-b` MEANS
+    IF `s442-5-extended applies`
+    THEN FULFILLED
+    ELSE IF `s442-2-b applies`
+         THEN PARTY `director`
+              MUST `deliver the accounts and reports for the financial year to the registrar`
+              WITHIN 6  -- 6 months
+         ELSE REFUSE "s442-2-b: its conditions are an open list, so when they fail it says nothing"
+
+§ `s442-5`
+
+-- panformal-model: {"key": "s442-5", "modality": "permission", "bearer": "secretary_of_state", "action": {"text": "extend the period for filing, by notice in writing to the company, by a further period specified in the notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "by notice in writing to a company extend that period by such further period as may be specified in the notice"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "for a special reason the Secretary of State thinks fit", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "if for any special reason the Secretary of State thinks fit"}}, {"op": "atom", "kind": "fact", "rel": "the company applied before the period otherwise allowed expired", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "on an application made before the expiry of the period otherwise allowed"}}]}, "requirements": {"op": "atom", "kind": "fact", "rel": "the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5A)", "quote": "Any such extension must not have the effect of extending the period for filing"}}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 442(5): “Subject to subsection (5A), if for any special reason the Secretary
+-- of State thinks fit he may, on an application made before the expiry of the period
+-- otherwise allowed, by notice in writing to a company extend that period by such
+-- further period as may be specified in the notice.”
+-- Action from section 442(5): “by notice in writing to a company extend that period by
+-- such further period as may be specified in the notice”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s442-5 applies` IF
+        `for a special reason the Secretary of State thinks fit`
+    AND `the company applied before the period otherwise allowed expired`
+
+@ref section 442(5)
+GIVETH A DEONTIC Party Action
+`s442-5` MEANS
+    IF `s442-5 applies`
+    THEN PARTY `the Secretary of State`
+         MAY `extend the period for filing, by notice in writing to the company, by a further period specified in the notice`
+         PROVIDED `the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period`
+    ELSE REFUSE "s442-5: its conditions are an open list, so when they fail it says nothing"
+
+§ `s442-5-extended`
+
+-- panformal-model: {"key": "s442-5-extended", "modality": "obligation", "bearer": "director", "auxiliary_party": "registrar", "action": {"text": "deliver the accounts and reports for the financial year to the registrar", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "to deliver accounts and reports for a financial year to the registrar"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the directors are under the section 441 duty for the financial year", "target": "s441-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(1)", "quote": "their obligation under section 441"}}, {"op": "atom", "kind": "fact", "rel": "the Secretary of State has extended the period for filing by notice in writing under section 442(5)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "by notice in writing to a company extend that period"}}]}, "times": [{"kind": "deadline", "paraphrase": "the end of the further period specified in the notice", "duration": null, "comment": "the notice specifies the further period; the text gives no number", "has_beginning": "the end of the period otherwise allowed", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "such further period as may be specified in the notice"}}, {"kind": "deadline", "paraphrase": "no more than twelve months after the end of the relevant accounting reference period", "duration": {"numeric_duration": 12, "unit_type": "month"}, "comparator": "<=", "has_beginning": "the end of the relevant accounting reference period", "conforms_to": "uk-interpretation-act-1978", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5A)", "quote": "more than twelve months after the end of the relevant accounting reference period"}}], "relations": [{"type": "override", "target": "s442-2-a", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "This is subject to the following provisions of this section."}}, {"type": "override", "target": "s442-2-b", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(2)", "quote": "This is subject to the following provisions of this section."}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 442(5)", "quote": "Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 442(5): “Subject to subsection (5A), if for any special reason the Secretary
+-- of State thinks fit he may, on an application made before the expiry of the period
+-- otherwise allowed, by notice in writing to a company extend that period by such
+-- further period as may be specified in the notice.”
+-- Owed to `the registrar`. L4 rules have no counterparty.
+-- Action from section 442(1): “to deliver accounts and reports for a financial year to
+-- the registrar”
+-- Timing (deadline): “the end of the further period specified in the notice”; no bound:
+-- the notice specifies the further period; the text gives no number; runs from the end
+-- of the period otherwise allowed; from section 442(5): “such further period as may be
+-- specified in the notice”; carried in this comment only.
+-- Timing (deadline): “no more than twelve months after the end of the relevant
+-- accounting reference period”; bound <= 12 months; runs from the end of the relevant
+-- accounting reference period; counted under uk-interpretation-act-1978; from section
+-- 442(5A): “more than twelve months after the end of the relevant accounting reference
+-- period”; carried as WITHIN 12.
+-- Overrides `s442-2-a` (stated in the text): `s442-2-a applies` is false whenever
+-- `s442-5-extended applies` is true. From section 442(2): “This is subject to the
+-- following provisions of this section.”
+-- Overrides `s442-2-b` (stated in the text): `s442-2-b applies` is false whenever
+-- `s442-5-extended applies` is true. From section 442(2): “This is subject to the
+-- following provisions of this section.”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s442-5-extended applies` IF
+        `the directors are under the section 441 duty for the financial year`
+    AND `the Secretary of State has extended the period for filing by notice in writing under section 442(5)`
+
+@ref section 442(5)
+GIVETH A DEONTIC Party Action
+`s442-5-extended` MEANS
+    IF `s442-5-extended applies`
+    THEN PARTY `director`
+         MUST `deliver the accounts and reports for the financial year to the registrar`
+         WITHIN 12  -- 12 months
+    ELSE REFUSE "s442-5-extended: its conditions are an open list, so when they fail it says nothing"
+
+§ `s451-1`
+
+-- panformal-model: {"key": "s451-1", "modality": null, "paraphrase": "commits an offence", "bearer": null, "action": {"text": "the person commits an offence", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "commits an offence"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the accounts and reports for the financial year were not delivered before the end of the period for filing", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with"}}, {"op": "atom", "kind": "fact", "rel": "the person was a director of the company immediately before the end of that period", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "every person who immediately before the end of that period was a director of the company"}}]}, "relations": [{"type": "reparation", "target": "s441-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(1)", "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, every person who immediately before the end of that period was a director of the company commits an offence."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 451(1): “If the requirements of section 441 (duty to file accounts and
+-- reports) are not complied with in relation to a company's accounts and reports for a
+-- financial year before the end of the period for filing those accounts and reports,
+-- every person who immediately before the end of that period was a director of the
+-- company commits an offence.”
+-- Kind: constitutive, as drafted “commits an offence”.
+-- Action from section 451(1): “commits an offence”
+-- Reparation for `s441-1` (stated in the text): a LEST names a regulative rule and
+-- `s451-1` is not one, so none carries it. From section 451(1): “If the requirements of
+-- section 441 (duty to file accounts and reports) are not complied with”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s451-1 applies` IF
+        (NOT `s451-2 applies`)
+    AND `the accounts and reports for the financial year were not delivered before the end of the period for filing`
+    AND `the person was a director of the company immediately before the end of that period`
+
+@ref section 451(1)
+GIVETH A BOOLEAN
+@nlg the person commits an offence
+DECIDE `s451-1` IS
+    IF `s451-2 applies`
+    THEN FALSE
+    ELSE IF `s451-1 applies`
+         THEN TRUE
+         ELSE REFUSE "s451-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s451-2`
+
+-- panformal-model: {"key": "s451-2", "modality": null, "paraphrase": "It is a defence ... to prove that", "bearer": null, "action": {"text": "the person has a defence to the offence", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(2)", "quote": "It is a defence for a person charged with such an offence"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(2)", "quote": "he took all reasonable steps for securing that those requirements would be complied with before the end of that period"}}, "relations": [{"type": "override", "target": "s451-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(2)", "quote": "It is a defence for a person charged with such an offence"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 451(2)", "quote": "It is a defence for a person charged with such an offence to prove that he took all reasonable steps for securing that those requirements would be complied with before the end of that period."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 451(2): “It is a defence for a person charged with such an offence to prove
+-- that he took all reasonable steps for securing that those requirements would be
+-- complied with before the end of that period.”
+-- Kind: constitutive, as drafted “It is a defence ... to prove that”.
+-- Action from section 451(2): “It is a defence for a person charged with such an
+-- offence”
+-- Overrides `s451-1` (stated in the text): `s451-1 applies` is false whenever `s451-2
+-- applies` is true. From section 451(2): “It is a defence for a person charged with
+-- such an offence”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s451-2 applies` IF
+    `the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing`
+
+@ref section 451(2)
+GIVETH A BOOLEAN
+@nlg the person has a defence to the offence
+DECIDE `s451-2` IS
+    IF `s451-2 applies`
+    THEN TRUE
+    ELSE REFUSE "s451-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s453-1`
+
+-- panformal-model: {"key": "s453-1", "modality": null, "bearer": "company", "action": {"text": "the company is liable to a civil penalty", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 453(1)", "quote": "the company is liable to a civil penalty"}}, "if": {"op": "atom", "kind": "fact", "rel": "the accounts and reports for the financial year were not delivered before the end of the period for filing", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 453(1)", "quote": "Where the requirements of section 441 are not complied with"}}, "relations": [{"type": "reparation", "target": "s441-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 453(1)", "quote": "Where the requirements of section 441 are not complied with"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46", "ref_id": "section 453(1)", "quote": "Where the requirements of section 441 are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, the company is liable to a civil penalty."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 453(1): “Where the requirements of section 441 are not complied with in
+-- relation to a company's accounts and reports for a financial year before the end of
+-- the period for filing those accounts and reports, the company is liable to a civil
+-- penalty.”
+-- Bearer: `company`.
+-- Action from section 453(1): “the company is liable to a civil penalty”
+-- Reparation for `s441-1` (stated in the text): a LEST names a regulative rule and
+-- `s453-1` is not one, so none carries it. From section 453(1): “Where the requirements
+-- of section 441 are not complied with”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s453-1 applies` IF
+    `the accounts and reports for the financial year were not delivered before the end of the period for filing`
+
+@ref section 453(1)
+GIVETH A BOOLEAN
+@nlg the company is liable to a civil penalty
+DECIDE `s453-1` IS
+    IF `s453-1 applies`
+    THEN TRUE
+    ELSE REFUSE "s453-1: its conditions are an open list, so when they fail it says nothing"

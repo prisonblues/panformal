@@ -1,0 +1,2115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/ai-act-art6/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 3(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 3(48)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 6(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 3(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 6(1)(a)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Article 3(14)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 3(52)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 4(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 6(1)(b)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 113, third paragraph, point (c)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="Article 6(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="Article 113, second paragraph" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="Article 6(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-14" refID="Article 6(3)(a)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-15" refID="Article 6(3)(b)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-16" refID="Article 6(3)(c)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-17" refID="Article 6(3)(d)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-18" refID="Article 6(3), third subparagraph" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-19" refID="Article 6(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-20" refID="Article 113, first paragraph" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-provider"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-national_competent_authority"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=%E2%80%98provider%E2%80%99%20means%20a%C2%A0natural%20or%20legal%20person%2C%20public%20authority%2C%20agency%20or%20other%20body%20that%20develops%20an%20AI%20system%20or%20a%C2%A0general-purpose%20AI%20model%20or%20that%20has%20an%20AI%20system%20or%20a%C2%A0general-purpose%20AI%20model%20developed%20and%20places%20it%20on%20the%20market%20or%20puts%20the%20AI%20system%20into%20service%20under%20its%20own%20name%20or%20trademark%2C%20whether%20for%20payment%20or%20free%20of%20charge)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_3/par_48/oj#selector(type=TextQuoteSelector,exact=%E2%80%98national%20competent%20authority%E2%80%99%20means%20a%C2%A0notifying%20authority%20or%20a%C2%A0market%20surveillance%20authority)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=Irrespective%20of%20whether%20an%20AI%20system%20is%20placed%20on%20the%20market)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=%E2%80%98AI%20system%E2%80%99%20means%20a%C2%A0machine-based%20system%20that%20is%20designed%20to%20operate%20with%20varying%20levels%20of%20autonomy%20and%20that%20may%20exhibit%20adaptiveness%20after%20deployment%2C%20and%20that%2C%20for%20explicit%20or%20implicit%20objectives%2C%20infers%2C%20from%20the%20input%20it%20receives%2C%20how%20to%20generate%20outputs%20such%20as%20predictions%2C%20content%2C%20recommendations%2C%20or%20decisions%20that%20can%20influence%20physical%20or%20virtual%20environments)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20be%20used%20as%20a%C2%A0safety%20component%20of%20a%C2%A0product)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_3/par_14/oj#selector(type=TextQuoteSelector,exact=%E2%80%98safety%20component%E2%80%99%20means%20a%C2%A0component%20of%20a%C2%A0product%20or%20of%20an%20AI%20system%20which%20fulfils%20a%C2%A0safety%20function%20for%20that%20product%20or%20AI%20system%2C%20or%20the%20failure%20or%20malfunctioning%20of%20which%20endangers%20the%20health%20and%20safety%20of%20persons%20or%20property)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-7" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_3/par_52/oj#selector(type=TextQuoteSelector,exact=%E2%80%98profiling%E2%80%99%20means%20profiling%20as%20defined%20in%20Article%C2%A04%2C%20point%20%284%29%2C%20of%20Regulation%20%28EU%29%202016%2F679)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-8" sameAs="http://data.europa.eu/eli/reg/2016/679/art_4/par_4/oj#selector(type=TextQuoteSelector,exact=%E2%80%98profiling%E2%80%99%20means%20any%20form%20of%20automated%20processing%20of%20personal%20data%20consisting%20of%20the%20use%20of%20personal%20data%20to%20evaluate%20certain%20personal%20aspects%20relating%20to%20a%20natural%20person)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=that%20AI%20system%20shall%20be%20considered%20to%20be%20high-risk%20where%20both%20of%20the%20following%20conditions%20are%20fulfilled%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20be%20used%20as%20a%C2%A0safety%20component%20of%20a%C2%A0product%2C%20or%20the%20AI%20system%20is%20itself%20a%C2%A0product%2C%20covered%20by%20the%20Union%20harmonisation%20legislation%20listed%20in%20Annex%C2%A0I)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20product%20whose%20safety%20component%20pursuant%20to%20point%20%28a%29%20is%20the%20AI%20system%2C%20or%20the%20AI%20system%20itself%20as%20a%C2%A0product%2C%20is%20required%20to%20undergo%20a%C2%A0third-party%20conformity%20assessment%2C%20with%20a%C2%A0view%20to%20the%20placing%20on%20the%20market%20or%20the%20putting%20into%20service%20of%20that%20product%20pursuant%20to%20the%20Union%20harmonisation%20legislation%20listed%20in%20Annex%C2%A0I)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=Article%C2%A06%281%29%20and%20the%20corresponding%20obligations%20in%20this%20Regulation%20shall%20apply%20from%202%C2%A0August%202027)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20be%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=Irrespective%20of%20whether%20an%20AI%20system%20is%20placed%20on%20the%20market%20or%20put%20into%20service%20independently%20of%20the%20products%20referred%20to%20in%20points%20%28a%29%20and%20%28b%29%2C%20that%20AI%20system)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-1">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-1">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2027-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-1">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-1">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2027</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-1"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_2/oj#selector(type=TextQuoteSelector,exact=In%20addition%20to%20the%20high-risk%20AI%20systems%20referred%20to%20in%20paragraph%C2%A01%2C%20AI%20systems%20referred%20to%20in%20Annex%C2%A0III%20shall%20be%20considered%20to%20be%20high-risk.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_2/oj#selector(type=TextQuoteSelector,exact=AI%20systems%20referred%20to%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20be%20high-risk)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-2">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-2">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-2">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-2">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-2"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-3" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=By%20derogation%20from%20paragraph%C2%A02%2C%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20shall%20not%20be%20considered%20to%20be%20high-risk%20where%20it%20does%20not%20pose%20a%C2%A0significant%20risk%20of%20harm%20to%20the%20health%2C%20safety%20or%20fundamental%20rights%20of%20natural%20persons%2C%20including%20by%20not%20materially%20influencing%20the%20outcome%20of%20decision%20making.)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-3.r1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=By%20derogation%20from%20paragraph%C2%A02%2C%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20shall%20not%20be%20considered%20to%20be%20high-risk%20where%20it%20does%20not%20pose%20a%C2%A0significant%20risk%20of%20harm%20to%20the%20health%2C%20safety%20or%20fundamental%20rights%20of%20natural%20persons%2C%20including%20by%20not%20materially%20influencing%20the%20outcome%20of%20decision%20making.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=it%20does%20not%20pose%20a%C2%A0significant%20risk%20of%20harm%20to%20the%20health%2C%20safety%20or%20fundamental%20rights%20of%20natural%20persons%2C%20including%20by%20not%20materially%20influencing%20the%20outcome%20of%20decision%20making)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20perform%20a%C2%A0narrow%20procedural%20task)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20improve%20the%20result%20of%20a%C2%A0previously%20completed%20human%20activity)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20detect%20decision-making%20patterns%20or%20deviations%20from%20prior%20decision-making%20patterns)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=is%20not%20meant%20to%20replace%20or%20influence%20the%20previously%20completed%20human%20assessment%2C%20without%20proper%20human%20review)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20perform%20a%C2%A0preparatory%20task%20to%20an%20assessment%20relevant%20for%20the%20purposes%20of%20the%20use%20cases%20listed%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III,prefix=2%2C%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-10-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20not%20be%20considered%20to%20be%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-11-art6-3.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=By%20derogation%20from%20paragraph%C2%A02)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-3.r1">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-3.r1">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-3.r1">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-3.r1">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-3.r1"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-3.r2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=By%20derogation%20from%20paragraph%C2%A02%2C%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20shall%20not%20be%20considered%20to%20be%20high-risk%20where%20it%20does%20not%20pose%20a%C2%A0significant%20risk%20of%20harm%20to%20the%20health%2C%20safety%20or%20fundamental%20rights%20of%20natural%20persons%2C%20including%20by%20not%20materially%20influencing%20the%20outcome%20of%20decision%20making.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20perform%20a%C2%A0narrow%20procedural%20task)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20improve%20the%20result%20of%20a%C2%A0previously%20completed%20human%20activity)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20detect%20decision-making%20patterns%20or%20deviations%20from%20prior%20decision-making%20patterns)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=is%20not%20meant%20to%20replace%20or%20influence%20the%20previously%20completed%20human%20assessment%2C%20without%20proper%20human%20review)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20is%20intended%20to%20perform%20a%C2%A0preparatory%20task%20to%20an%20assessment%20relevant%20for%20the%20purposes%20of%20the%20use%20cases%20listed%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III,prefix=2%2C%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20not%20be%20considered%20to%20be%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-10-art6-3.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_3/oj#selector(type=TextQuoteSelector,exact=By%20derogation%20from%20paragraph%C2%A02)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-3.r2">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-3.r2">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-3.r2">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-3.r2">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-3.r2"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-3-profiling">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=Notwithstanding%20the%20first%20subparagraph%2C%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20shall%20always%20be%20considered%20to%20be%20high-risk%20where%20the%20AI%20system%20performs%20profiling%20of%20natural%20persons.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III,prefix=subparagraph%2C%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=the%20AI%20system%20performs%20profiling%20of%20natural%20persons)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=shall%20always%20be%20considered%20to%20be%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=Notwithstanding%20the%20first%20subparagraph%2C%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-3-profiling" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=Notwithstanding%20the%20first%20subparagraph)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-3-profiling">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-3-profiling">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-3-profiling">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-3-profiling">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-3-profiling"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-4-document">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=A%20provider%20who%20considers%20that%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20is%20not%20high-risk%20shall%20document%20its%20assessment%20before%20that%20system%20is%20placed%20on%20the%20market%20or%20put%20into%20service.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=A%20provider%20who%20considers%20that%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20is%20not%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=before%20that%20system%20is%20placed%20on%20the%20market%20or%20put%20into%20service)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20document%20its%20assessment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-4-document" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=its%20assessment)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-4-document">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-1-art6-4-document">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-4-document">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-1-art6-4-document">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-1-art6-4-document"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-4-register">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-4-register" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=Such%20provider%20shall%20be%20subject%20to%20the%20registration%20obligation%20set%20out%20in%20Article%C2%A049%282%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-4-register" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-4-register" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=A%20provider%20who%20considers%20that%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20is%20not%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-4-register" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-4-register" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20be%20subject%20to%20the%20registration%20obligation%20set%20out%20in%20Article%C2%A049%282%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-4-register">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-4-register">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-4-register">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-4-register">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-4-register"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-4-provide">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=Upon%20request%20of%20national%20competent%20authorities%2C%20the%20provider%20shall%20provide%20the%20documentation%20of%20the%20assessment.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=A%20provider%20who%20considers%20that%20an%20AI%20system%20referred%20to%20in%20Annex%C2%A0III%20is%20not%20high-risk)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=Upon%20request%20of%20national%20competent%20authorities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=It%20shall%20apply%20from%202%C2%A0August%202026.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20provide%20the%20documentation%20of%20the%20assessment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-4-provide" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_6/par_4/oj#selector(type=TextQuoteSelector,exact=the%20documentation%20of%20the%20assessment)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art6-4-provide">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art6-4-provide">
+          <lrml:hasComment>
+            <lrml:Comment>A calendar date, not a period: the date is in `date`.</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2026-08-02</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art6-4-provide">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art6-4-provide">
+          <lrml:hasComment>
+            <lrml:Comment>applies from 2 August 2026</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts"/>
+          <lrml:atTime keyref="#tm-0-art6-4-provide"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art113">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art113" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=This%20Regulation%20shall%20enter%20into%20force%20on%20the%20twentieth%20day%20following%20that%20of%20its%20publication%20in%20the%20Official%20Journal%20of%20the%20European%20Union.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art113" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=on%20the%20twentieth%20day%20following%20that%20of%20its%20publication%20in%20the%20Official%20Journal%20of%20the%20European%20Union)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art113" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj#selector(type=TextQuoteSelector,exact=This%20Regulation%20shall%20enter%20into%20force)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-provider"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#pa-national_competent_authority"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-ai_system"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#td-ai_system"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#tl-safety_component"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#td-safety_component"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#rq-7"/>
+          <lrml:toTarget keyref="#tl-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#rq-8"/>
+          <lrml:toTarget keyref="#td-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art6-1"/>
+          <lrml:toTarget keyref="#st-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-art6-1"/>
+          <lrml:toTarget keyref="#at-c.0-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-art6-1"/>
+          <lrml:toTarget keyref="#at-c.1-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-art6-1"/>
+          <lrml:toTarget keyref="#tc-0-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-1"/>
+          <lrml:toTarget keyref="#st-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art6-1"/>
+          <lrml:toTarget keyref="#ac-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-art6-1"/>
+          <lrml:toTarget keyref="#ob-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-1-art6-2"/>
+          <lrml:toTarget keyref="#st-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-2-art6-2"/>
+          <lrml:toTarget keyref="#at-c-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-3-art6-2"/>
+          <lrml:toTarget keyref="#tc-0-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-2"/>
+          <lrml:toTarget keyref="#st-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art6-2"/>
+          <lrml:toTarget keyref="#ac-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-2-art6-2"/>
+          <lrml:toTarget keyref="#ob-art6-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art6-3"/>
+          <lrml:toTarget keyref="#al-art6-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-3.r1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art6-3.r1"/>
+          <lrml:toTarget keyref="#st-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.0-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-3-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1.0-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-4-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1.1-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-5-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1.2.0-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-6-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1.2.1-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-7-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1.3-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-8-art6-3.r1"/>
+          <lrml:toTarget keyref="#at-s-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-9-art6-3.r1"/>
+          <lrml:toTarget keyref="#tc-0-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-3.r1"/>
+          <lrml:toTarget keyref="#st-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-10-art6-3.r1"/>
+          <lrml:toTarget keyref="#ac-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-8-art6-3.r1"/>
+          <lrml:toTarget keyref="#ob-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-11-art6-3.r1"/>
+          <lrml:toTarget keyref="#re-0-art6-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-3.r2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art6-3.r2"/>
+          <lrml:toTarget keyref="#st-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-2-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-c.0-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-3-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-c.1-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-4-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-c.2.0-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-5-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-c.2.1-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-6-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-c.3-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-7-art6-3.r2"/>
+          <lrml:toTarget keyref="#at-s-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-8-art6-3.r2"/>
+          <lrml:toTarget keyref="#tc-0-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-3.r2"/>
+          <lrml:toTarget keyref="#st-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-9-art6-3.r2"/>
+          <lrml:toTarget keyref="#ac-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-7-art6-3.r2"/>
+          <lrml:toTarget keyref="#ob-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-10-art6-3.r2"/>
+          <lrml:toTarget keyref="#re-0-art6-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-3-profiling">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-1-art6-3-profiling"/>
+          <lrml:toTarget keyref="#st-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-2-art6-3-profiling"/>
+          <lrml:toTarget keyref="#at-c.0-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-3-art6-3-profiling"/>
+          <lrml:toTarget keyref="#at-c.1-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-4-art6-3-profiling"/>
+          <lrml:toTarget keyref="#tc-0-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-3-profiling"/>
+          <lrml:toTarget keyref="#st-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-5-art6-3-profiling"/>
+          <lrml:toTarget keyref="#ac-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-6-art6-3-profiling"/>
+          <lrml:toTarget keyref="#ob-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-7-art6-3-profiling"/>
+          <lrml:toTarget keyref="#re-0.0-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-7-art6-3-profiling"/>
+          <lrml:toTarget keyref="#re-0.1-art6-3-profiling"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-4-document">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art6-4-document"/>
+          <lrml:toTarget keyref="#st-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-2-art6-4-document"/>
+          <lrml:toTarget keyref="#at-c.0-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art6-4-document"/>
+          <lrml:toTarget keyref="#at-c.1-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-4-art6-4-document"/>
+          <lrml:toTarget keyref="#ti-0-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-5-art6-4-document"/>
+          <lrml:toTarget keyref="#tc-1-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-1-art6-4-document"/>
+          <lrml:toTarget keyref="#st-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-6-art6-4-document"/>
+          <lrml:toTarget keyref="#ac-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-7-art6-4-document"/>
+          <lrml:toTarget keyref="#ob-art6-4-document"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-4-register">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art6-4-register"/>
+          <lrml:toTarget keyref="#st-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-2-art6-4-register"/>
+          <lrml:toTarget keyref="#at-c.0-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art6-4-register"/>
+          <lrml:toTarget keyref="#at-c.1-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-4-art6-4-register"/>
+          <lrml:toTarget keyref="#tc-0-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-4-register"/>
+          <lrml:toTarget keyref="#st-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-5-art6-4-register"/>
+          <lrml:toTarget keyref="#ac-art6-4-register"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-4-provide">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art6-4-provide"/>
+          <lrml:toTarget keyref="#st-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-2-art6-4-provide"/>
+          <lrml:toTarget keyref="#at-c.0.0-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art6-4-provide"/>
+          <lrml:toTarget keyref="#at-c.0.1-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-4-art6-4-provide"/>
+          <lrml:toTarget keyref="#at-c.1-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-5-art6-4-provide"/>
+          <lrml:toTarget keyref="#tc-0-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art6-4-provide"/>
+          <lrml:toTarget keyref="#st-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-6-art6-4-provide"/>
+          <lrml:toTarget keyref="#ac-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-7-art6-4-provide"/>
+          <lrml:toTarget keyref="#ob-art6-4-provide"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art113">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-1-art113"/>
+          <lrml:toTarget keyref="#st-art113"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-2-art113"/>
+          <lrml:toTarget keyref="#ti-0-art113"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-3-art113"/>
+          <lrml:toTarget keyref="#ac-art113"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Regulation (EU) 2024/1689 (Artificial Intelligence Act)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2024-07-12</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-provider">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-provider"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">provider</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-national_competent_authority">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-national_competent_authority"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">national competent authority</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-ai_system">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-ai_system">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-ai_system"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">AI system</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-ai_system">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-ai_system"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-safety_component">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-safety_component">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-safety_component"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">safety component</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-safety_component">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-safety_component"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-profiling">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-profiling">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-profiling"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">profiling</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-profiling">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#te-profiling"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-1">
+      <lrml:appliesAssociations keyref="#as-art6-1"/>
+      <lrml:inScope keyref="#st-art6-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art6-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_I"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_I"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art6-1">
+                  <ruleml:op>
+                    <ruleml:Rel>the AI system is high-risk</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind key=":ob-art6-1">an AI system, whether or not it is placed on the market or put into service independently of the products referred to in points (a) and (b)</ruleml:Ind>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-2">
+      <lrml:appliesAssociations keyref="#as-art6-2"/>
+      <lrml:inScope keyref="#st-art6-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art6-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-2">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art6-2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art6-2">
+                  <ruleml:op>
+                    <ruleml:Rel>the AI system is high-risk</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind key=":ob-art6-2">AI systems referred to in Annex III</ruleml:Ind>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasAlternatives>
+    <lrml:Alternatives key="al-art6-3">
+      <lrml:hasComment>
+        <lrml:Comment>Article 6(3): is 'does not pose a significant risk of harm' a test of its own, to be met as well as one of points (a) to (d), or do points (a) to (d) say when that test is met?</lrml:Comment>
+      </lrml:hasComment>
+      <lrml:hasAlternative keyref="#st-art6-3.r1"/>
+      <lrml:hasAlternative keyref="#st-art6-3.r2"/>
+    </lrml:Alternatives>
+  </lrml:hasAlternatives>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-3">
+      <lrml:appliesAssociations keyref="#as-art6-3"/>
+      <lrml:appliesAlternatives keyref="#al-art6-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-3.r1">
+      <lrml:appliesAssociations keyref="#as-art6-3.r1"/>
+      <lrml:inScope keyref="#st-art6-3.r1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-3.r1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art6-3.r1" type="https://w3id.org/panformal/ns/profile#PrimaryReading">
+          <lrml:hasComment>
+            <lrml:Comment>a test of its own: the system must meet one of points (a) to (d) and, separately, must not pose a significant risk of harm</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-3.r1" style="https://w3id.org/panformal/ns/profile#closedInScope">
+              <ruleml:if>
+                <ruleml:And key=":cn-a-art6-3.r1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-s-art6-3.r1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:And key=":cn-c-art6-3.r1">
+                      <ruleml:formula index="1">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.0-art6-3.r1">
+                              <ruleml:op>
+                                <ruleml:Rel>the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Or key=":cn-c.1-art6-3.r1">
+                          <ruleml:formula index="1">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.1.0-art6-3.r1">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the AI system is intended to perform a narrow procedural task</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.1.1-art6-3.r1">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the AI system is intended to improve the result of a previously completed human activity</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:And key=":cn-c.1.2-art6-3.r1">
+                              <ruleml:formula index="1">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-c.1.2.0-art6-3.r1">
+                                      <ruleml:op>
+                                        <ruleml:Rel>the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-c.1.2.1-art6-3.r1">
+                                      <ruleml:op>
+                                        <ruleml:Rel>the AI system is not meant to replace or influence the previously completed human assessment without proper human review</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.1.3-art6-3.r1">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:Or>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art6-3.r1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall not be considered to be high-risk</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the AI system is not high-risk</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind key=":ob-art6-3.r1">an AI system referred to in Annex III</ruleml:Ind>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art6-3.r1">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art6-3.r1" over="#st-art6-3.r1" under="#st-art6-2"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-3.r2">
+      <lrml:appliesAssociations keyref="#as-art6-3.r2"/>
+      <lrml:inScope keyref="#st-art6-3.r2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-3.r2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art6-3.r2">
+          <lrml:hasComment>
+            <lrml:Comment>points (a) to (d) say when it is met: a system that meets any one of them is not high-risk</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-3.r2" style="https://w3id.org/panformal/ns/profile#closedInScope">
+              <ruleml:if>
+                <ruleml:And key=":cn-a-art6-3.r2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-s-art6-3.r2">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-c-art6-3.r2">
+                      <ruleml:formula index="1">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.0-art6-3.r2">
+                              <ruleml:op>
+                                <ruleml:Rel>the AI system is intended to perform a narrow procedural task</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.1-art6-3.r2">
+                              <ruleml:op>
+                                <ruleml:Rel>the AI system is intended to improve the result of a previously completed human activity</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:And key=":cn-c.2-art6-3.r2">
+                          <ruleml:formula index="1">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.2.0-art6-3.r2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.2.1-art6-3.r2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the AI system is not meant to replace or influence the previously completed human assessment without proper human review</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                      <ruleml:formula index="4">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.3-art6-3.r2">
+                              <ruleml:op>
+                                <ruleml:Rel>the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art6-3.r2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall not be considered to be high-risk</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the AI system is not high-risk</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind key=":ob-art6-3.r2">an AI system referred to in Annex III</ruleml:Ind>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art6-3.r2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art6-3.r2" over="#st-art6-3.r2" under="#st-art6-2"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-3-profiling">
+      <lrml:appliesAssociations keyref="#as-art6-3-profiling"/>
+      <lrml:inScope keyref="#st-art6-3-profiling"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-3-profiling">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art6-3-profiling">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-3-profiling">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-3-profiling">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-3-profiling">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-3-profiling">
+                      <ruleml:op>
+                        <ruleml:Rel>the AI system performs profiling of natural persons</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art6-3-profiling">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall always be considered to be high-risk</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the AI system is high-risk</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind key=":ob-art6-3-profiling">an AI system referred to in Annex III</ruleml:Ind>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0.0-art6-3-profiling">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0.0-art6-3-profiling" over="#st-art6-3-profiling" under="#st-art6-3.r1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0.1-art6-3-profiling">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0.1-art6-3-profiling" over="#st-art6-3-profiling" under="#st-art6-3.r2"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-4-document">
+      <lrml:appliesAssociations keyref="#as-art6-4-document"/>
+      <lrml:inScope keyref="#st-art6-4-document"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-4-document">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-4-document">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-4-document">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-4-document">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-4-document">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-4-document">
+                      <ruleml:op>
+                        <ruleml:Rel>the provider considers that the AI system is not high-risk</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art6-4-document">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-provider">provider</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art6-4-document">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art6-4-document">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art6-4-document">
+                              <ruleml:op>
+                                <ruleml:Rel>document its assessment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art6-4-document">its assessment that the AI system is not high-risk</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art6-4-document">
+                              <lrml:hasComment>
+                                <lrml:Comment>The text states no period: the assessment must be documented before an event.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>before that system is placed on the market or put into service</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>that system is placed on the market or put into service</ruleml:Ind>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-4-register">
+      <lrml:appliesAssociations keyref="#as-art6-4-register"/>
+      <lrml:inScope keyref="#st-art6-4-register"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-4-register">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-4-register">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-4-register">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-4-register">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-4-register">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-4-register">
+                      <ruleml:op>
+                        <ruleml:Rel>the provider considers that the AI system is not high-risk</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art6-4-register">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall be subject to the registration obligation</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-provider">provider</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art6-4-register">
+                      <ruleml:op>
+                        <ruleml:Rel>comply with the registration obligation set out in Article 49(2)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-4-provide">
+      <lrml:appliesAssociations keyref="#as-art6-4-provide"/>
+      <lrml:inScope keyref="#st-art6-4-provide"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-4-provide">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-4-provide">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-4-provide">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-4-provide">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c.0-art6-4-provide">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0.0-art6-4-provide">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the AI system is referred to in Annex III</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj#anx_III"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.0.1-art6-4-provide">
+                          <ruleml:op>
+                            <ruleml:Rel>the provider considers that the AI system is not high-risk</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-4-provide">
+                      <ruleml:op>
+                        <ruleml:Rel>national competent authorities request the documentation</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art6-4-provide">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-provider">provider</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art6/#pa-national_competent_authority">national competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art6-4-provide">
+                      <ruleml:op>
+                        <ruleml:Rel>provide the documentation of the assessment</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-art6-4-provide">the documentation of the assessment</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art113">
+      <lrml:appliesAssociations keyref="#as-art113"/>
+      <lrml:inScope keyref="#st-art113"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art113">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art113">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art113">
+              <ruleml:then>
+                <ruleml:Exists key=":ex-art113">
+                  <ruleml:declare>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                  </ruleml:declare>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art113">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art113">
+                          <ruleml:op>
+                            <ruleml:Rel>this Regulation enters into force</ruleml:Rel>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":ti-0-art113">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>on the twentieth day following that of its publication in the Official Journal of the European Union</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#fromDate"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                            <ruleml:Expr>
+                              <ruleml:op>
+                                <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                              </ruleml:op>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                <ruleml:Data xsi:type="xs:decimal">20</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                              </ruleml:slot>
+                            </ruleml:Expr>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                            <ruleml:Ind>the day of its publication in the Official Journal of the European Union</ruleml:Ind>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                          </ruleml:slot>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Exists>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

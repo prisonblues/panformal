@@ -1,0 +1,379 @@
+# Regulation (EU) 2016/679 (General Data Protection Regulation)
+
+Source: http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Controller  # id: "controller"
+  -- DataSubject  # id: "data_subject"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Controller: Absent
+    -- DataSubject: Absent
+```
+
+```catala
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the data subject has made a request under Articles 15 to 22"
+  ## From Article 12(3): "a request under Articles\u00a015 to\u00a022"
+  ## From Article 12(4): "the request of the data subject"
+  input the_data_subject_has_made_a_request content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art12-3 is done without undue delay"
+  ## From Article 12(3): "without undue delay"
+  input art12_3_is_done_without_undue_delay content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "an extension is necessary, taking into account the complexity and number of the requests"
+  ## From Article 12(3): "where necessary, taking into account the complexity and number of the requests"
+  input an_extension_is_necessary_taking_into content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the controller has extended the period by two further months"
+  ## From Article 12(3): "extended by two further months"
+  ## From Article 12(3): "any such extension"
+  input the_controller_has_extended_the_period content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art12-3-extended is done without undue delay"
+  ## From Article 12(3): "without undue delay"
+  input art12_3_extended_is_done_without_undue content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information gives the reasons for the delay"
+  ## From Article 12(3): "together with the reasons for the delay"
+  input the_information_gives_the_reasons_for content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the data subject made the request by electronic means"
+  ## From Article 12(3): "Where the data subject makes the request by electronic form means"
+  input the_data_subject_made_the_request_by content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "providing the information by electronic means is possible"
+  ## From Article 12(3): "where possible"
+  input providing_the_information_by_electronic content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the data subject has requested otherwise"
+  ## From Article 12(3): "unless otherwise requested by the data subject"
+  input the_data_subject_has_requested_otherwise content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the controller does not take action on the request"
+  ## From Article 12(4): "If the controller does not take action on the request of the data subject"
+  input the_controller_does_not_take_action_on content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information gives the reasons for not taking action"
+  ## From Article 12(4): "the reasons for not taking action"
+  input the_information_gives_the_reasons_for_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information covers the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy"
+  ## From Article 12(4): "the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy"
+  input the_information_covers_the_possibility content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art12-4 is done without delay"
+  ## From Article 12(4): "without delay"
+  input art12_4_is_done_without_delay content Answer
+  ## Whether "art12-3" holds.
+  output art12_3 content Answer
+  internal art12_3_conditions content Answer
+  ## Whether what was done meets what "art12-3" requires.
+  output art12_3_requirements content Answer
+  output art12_3_bearer content Party
+  output art12_3_counterparty content Party
+  output art12_3_deadline content duration
+  ## Whether "art12-3-extend" holds.
+  output art12_3_extend content Answer
+  internal art12_3_extend_conditions content Answer
+  output art12_3_extend_bearer content Party
+  ## Whether "art12-3-extended" holds.
+  output art12_3_extended content Answer
+  internal art12_3_extended_conditions content Answer
+  internal art12_3_extended_applies content Answer
+  ## Whether what was done meets what "art12-3-extended" requires.
+  output art12_3_extended_requirements content Answer
+  output art12_3_extended_bearer content Party
+  output art12_3_extended_counterparty content Party
+  output art12_3_extended_deadline content duration
+  ## Whether "art12-3-inform" holds.
+  output art12_3_inform content Answer
+  internal art12_3_inform_conditions content Answer
+  ## Whether what was done meets what "art12-3-inform" requires.
+  output art12_3_inform_requirements content Answer
+  output art12_3_inform_bearer content Party
+  output art12_3_inform_counterparty content Party
+  output art12_3_inform_deadline content duration
+  ## Whether "art12-3-electronic" holds.
+  output art12_3_electronic content Answer
+  internal art12_3_electronic_conditions content Answer
+  output art12_3_electronic_bearer content Party
+  output art12_3_electronic_counterparty content Party
+  ## Whether "art12-4" holds.
+  output art12_4 content Answer
+  internal art12_4_conditions content Answer
+  ## Whether what was done meets what "art12-4" requires.
+  output art12_4_requirements content Answer
+  output art12_4_bearer content Party
+  output art12_4_counterparty content Party
+  output art12_4_deadline content duration
+```
+
+## Article 12(3) (art12-3)
+
+The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request.
+
+```catala
+# Obligation: the controller (Controller) must provide information on action taken on
+# the request to the data subject. `art12_3` says whether it holds.
+# Owed to the data subject (DataSubject).
+# Object: “information on action taken on the request”.
+# Action from Article 12(3): "The controller shall provide information on action taken on a request under Articles\u00a015 to\u00a022 to the data subject"
+# Object from Article 12(3): "information on action taken on a request under Articles\u00a015 to\u00a022"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in `art12_3_requirements`.
+# Timing from Article 12(3): "without undue delay"
+# Timing (deadline): “in any event within one month of receipt of the request”; bound <=
+# 1 month; runs from “receipt of the request”; counted under eu-1182-71; carried as
+# `art12_3_deadline`.
+# Timing from Article 12(3): "in any event within one month of receipt of the request"
+scope Reading:
+  definition art12_3_conditions equals the_data_subject_has_made_a_request
+
+  label art12_3_open definition art12_3 equals Unknown
+
+  label art12_3_holds exception art12_3_open definition art12_3
+    under condition art12_3_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art12_3_extended`: No when an overrider surely applies.
+  label art12_3_overridden exception art12_3_holds definition art12_3
+    under condition art12_3_extended_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art12_3_overridden exception art12_3_holds definition art12_3
+    under condition art12_3_extended_applies = Unknown and art12_3_conditions = Yes
+    consequence equals Unknown
+
+  definition art12_3_requirements equals art12_3_is_done_without_undue_delay
+
+  definition art12_3_bearer equals Controller
+  definition art12_3_counterparty equals DataSubject
+
+  definition art12_3_deadline equals 1 month
+```
+
+## Article 12(3) (art12-3-extend)
+
+That period may be extended by two further months where necessary, taking into account the complexity and number of the requests.
+
+```catala
+# Permission: the controller (Controller) may extend the one-month period by two further
+# months. `art12_3_extend` says whether it holds.
+# As drafted: “may be extended”.
+# Action from Article 12(3): "That period may be extended by two further months"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_extend_conditions equals an_extension_is_necessary_taking_into
+
+  label art12_3_extend_open definition art12_3_extend equals Unknown
+
+  label art12_3_extend_holds exception art12_3_extend_open definition art12_3_extend
+    under condition art12_3_extend_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_extend_bearer equals Controller
+```
+
+## Article 12(3) (art12-3-extended)
+
+That period may be extended by two further months where necessary, taking into account the complexity and number of the requests.
+
+```catala
+# Obligation: the controller (Controller) must provide information on action taken on
+# the request to the data subject. `art12_3_extended` says whether it holds.
+# Owed to the data subject (DataSubject).
+# Object: “information on action taken on the request”.
+# Action from Article 12(3): "The controller shall provide information on action taken on a request under Articles\u00a015 to\u00a022 to the data subject"
+# Object from Article 12(3): "information on action taken on a request under Articles\u00a015 to\u00a022"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art12_3_extended_requirements`.
+# Timing from Article 12(3): "without undue delay"
+# Timing (deadline): “two further months”; bound <= 2 months; runs from “the end of the
+# one-month period in the first sentence”; counted under eu-1182-71; carried as
+# `art12_3_extended_deadline`.
+# Timing from Article 12(3): "two further months"
+# Overrides `art12_3` (stated in the text): an exception to `art12_3`, written in its
+# section.
+# Relation from Article 12(3): "That period may be extended"
+scope Reading:
+  definition art12_3_extended_conditions equals
+    all_of of [
+      the_data_subject_has_made_a_request;
+      an_extension_is_necessary_taking_into;
+      the_controller_has_extended_the_period
+    ]
+
+  label art12_3_extended_open definition art12_3_extended equals Unknown
+
+  label art12_3_extended_holds exception art12_3_extended_open definition art12_3_extended
+    under condition art12_3_extended_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_extended_applies equals art12_3_extended_conditions
+
+  definition art12_3_extended_requirements equals art12_3_extended_is_done_without_undue
+
+  definition art12_3_extended_bearer equals Controller
+  definition art12_3_extended_counterparty equals DataSubject
+
+  definition art12_3_extended_deadline equals 2 month
+```
+
+## Article 12(3) (art12-3-inform)
+
+The controller shall inform the data subject of any such extension within one month of receipt of the request, together with the reasons for the delay.
+
+```catala
+# Obligation: the controller (Controller) must inform the data subject of the extension,
+# together with the reasons for the delay. `art12_3_inform` says whether it holds.
+# Owed to the data subject (DataSubject).
+# Action from Article 12(3): "The controller shall inform the data subject of any such extension"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “within one month of receipt of the request”; bound <= 1 month;
+# runs from “receipt of the request”; counted under eu-1182-71; carried as
+# `art12_3_inform_deadline`.
+# Timing from Article 12(3): "of any such extension within one month of receipt of the request"
+scope Reading:
+  definition art12_3_inform_conditions equals the_controller_has_extended_the_period
+
+  label art12_3_inform_open definition art12_3_inform equals Unknown
+
+  label art12_3_inform_holds exception art12_3_inform_open definition art12_3_inform
+    under condition art12_3_inform_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_inform_requirements equals the_information_gives_the_reasons_for
+
+  definition art12_3_inform_bearer equals Controller
+  definition art12_3_inform_counterparty equals DataSubject
+
+  definition art12_3_inform_deadline equals 1 month
+```
+
+## Article 12(3) (art12-3-electronic)
+
+Where the data subject makes the request by electronic form means, the information shall be provided by electronic means where possible, unless otherwise requested by the data subject.
+
+```catala
+# Obligation: the controller (Controller) must provide the information by electronic
+# means. `art12_3_electronic` says whether it holds.
+# As drafted: “shall be provided”.
+# Owed to the data subject (DataSubject).
+# Action from Article 12(3): "the information shall be provided by electronic means"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_electronic_conditions equals
+    all_of of [
+      the_data_subject_made_the_request_by;
+      providing_the_information_by_electronic;
+      (negation of the_data_subject_has_requested_otherwise)
+    ]
+
+  label art12_3_electronic_open definition art12_3_electronic equals Unknown
+
+  label art12_3_electronic_holds exception art12_3_electronic_open definition art12_3_electronic
+    under condition art12_3_electronic_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_electronic_bearer equals Controller
+  definition art12_3_electronic_counterparty equals DataSubject
+```
+
+## Article 12(4) (art12-4)
+
+If the controller does not take action on the request of the data subject, the controller shall inform the data subject without delay and at the latest within one month of receipt of the request of the reasons for not taking action and on the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy.
+
+```catala
+# Obligation: the controller (Controller) must inform the data subject of the reasons
+# for not taking action and of the possibility of lodging a complaint and seeking a
+# judicial remedy. `art12_4` says whether it holds.
+# Owed to the data subject (DataSubject).
+# Action from Article 12(4): "the controller shall inform the data subject"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without delay”; no bound: a standard with no number; a person
+# judges what is delay; carried as a judgement input in `art12_4_requirements`.
+# Timing from Article 12(4): "without delay"
+# Timing (deadline): “at the latest within one month of receipt of the request”; bound
+# <= 1 month; runs from “receipt of the request”; counted under eu-1182-71; carried as
+# `art12_4_deadline`.
+# Timing from Article 12(4): "at the latest within one month of receipt of the request"
+scope Reading:
+  definition art12_4_conditions equals
+    all_of of [
+      the_data_subject_has_made_a_request;
+      the_controller_does_not_take_action_on
+    ]
+
+  label art12_4_open definition art12_4 equals Unknown
+
+  label art12_4_holds exception art12_4_open definition art12_4
+    under condition art12_4_conditions = Yes
+    consequence equals Yes
+
+  definition art12_4_requirements equals
+    all_of of [
+      (all_of of [
+        the_information_gives_the_reasons_for_2;
+        the_information_covers_the_possibility
+      ]);
+      art12_4_is_done_without_delay
+    ]
+
+  definition art12_4_bearer equals Controller
+  definition art12_4_counterparty equals DataSubject
+
+  definition art12_4_deadline equals 1 month
+```

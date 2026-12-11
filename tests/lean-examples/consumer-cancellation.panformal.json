@@ -1,0 +1,134 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/uksi/2013/3134",
+    "title": "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013"
+  },
+  "roles": [
+    {
+      "key": "consumer",
+      "label": "consumer"
+    },
+    {
+      "key": "trader",
+      "label": "trader"
+    }
+  ],
+  "statements": [
+    {
+      "key": "reg29",
+      "description": "The right to cancel.",
+      "modality": "right",
+      "bearer": "consumer",
+      "auxiliary_party": "trader",
+      "action": {
+        "text": "cancel the contract without giving any reason"
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is a distance contract"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the contract is an off-premises contract"
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "period",
+          "paraphrase": "the cancellation period",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/2013/3134"
+      }
+    },
+    {
+      "key": "reg34",
+      "question": "Do delivery costs include a premium delivery the consumer chose?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "yes: every delivery cost is reimbursed",
+          "statement": {
+            "key": "reg34.r1",
+            "description": "Refund on cancellation, delivery costs included (the reading I prefer).",
+            "modality": "obligation",
+            "bearer": "trader",
+            "auxiliary_party": "consumer",
+            "action": {
+              "text": "reimburse all payments received from the consumer, including delivery costs"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "holds",
+              "rel": "the consumer has cancelled the contract",
+              "target": "reg29"
+            },
+            "times": [
+              {
+                "kind": "deadline",
+                "paraphrase": "without undue delay, and in any event within 14 days",
+                "duration": {
+                  "numeric_duration": 14,
+                  "unit_type": "day"
+                },
+                "comparator": "<="
+              }
+            ],
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/uksi/2013/3134"
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "no: only up to the least expensive standard delivery",
+          "statement": {
+            "key": "reg34.r2",
+            "description": "Narrower reading: only the cost of the least expensive standard delivery.",
+            "modality": "obligation",
+            "bearer": "trader",
+            "auxiliary_party": "consumer",
+            "action": {
+              "text": "reimburse all payments, with delivery costs up to the least expensive standard delivery"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "holds",
+              "rel": "the consumer has cancelled the contract",
+              "target": "reg29"
+            },
+            "times": [
+              {
+                "kind": "deadline",
+                "paraphrase": "without undue delay, and in any event within 14 days",
+                "duration": {
+                  "numeric_duration": 14,
+                  "unit_type": "day"
+                },
+                "comparator": "<="
+              }
+            ],
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/uksi/2013/3134"
+            }
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/uksi/2013/3134"
+      }
+    }
+  ]
+}

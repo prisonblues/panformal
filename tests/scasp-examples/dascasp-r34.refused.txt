@@ -1,0 +1,1 @@
+s(CASP) line 35: arithmetic or a comparison (\=) is outside the rule-shaped subset panformal reads (D17)

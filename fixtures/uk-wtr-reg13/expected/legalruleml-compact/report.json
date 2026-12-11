@@ -1,0 +1,185 @@
+{
+  "from": "model",
+  "to": "legalruleml-compact",
+  "panformal": "0.1.0",
+  "writer_version": "7",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 134
+    },
+    "write": {
+      "format": "legalruleml-compact",
+      "output_version": "7"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 134,
+    "carried": 134,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role.source": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "prohibition": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "permission": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "right": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 8,
+        "approximated": 0,
+        "lost": 0
+      },
+      "object": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 8,
+        "approximated": 0,
+        "lost": 0
+      },
+      "neg": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 9,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 8,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.closed": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.period": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.recurring": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.until": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.duration": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.has_beginning": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.conforms_to": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 44,
+        "approximated": 0,
+        "lost": 0
+      },
+      "jurisdiction": {
+        "carried": 8,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

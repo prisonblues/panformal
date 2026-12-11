@@ -1,0 +1,286 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://example.org/external-legal-statement"
+  },
+  "roles": [
+    {
+      "key": "prohibsub1",
+      "label": "Y"
+    },
+    {
+      "key": "obligsub1",
+      "label": "Y"
+    }
+  ],
+  "statements": [
+    {
+      "key": "cs1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "rel3"
+      },
+      "object": {
+        "text": "X"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "rel1(X)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Permission: rel2(X)"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "cs2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "rel103"
+      },
+      "object": {
+        "text": "X"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "rel1(X)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Permission: rel2(X)"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "ps1",
+      "modality": "prohibition",
+      "bearer": "prohibsub1",
+      "action": {
+        "text": "Neg(rel3(X))"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Violation ps0"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Permission: rel1(X)"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Obligation: rel2(X)"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Right: rel2(X)"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "ps2",
+      "modality": "prohibition",
+      "bearer": "prohibsub1",
+      "action": {
+        "text": "rel3"
+      },
+      "object": {
+        "text": "X"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Violation ps0"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Permission: rel1(X)"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Obligation: rel2(X)"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Right: rel2(X)"
+              }
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "ps1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "ps2.2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "And(Compliance ps101, Obligation: rel4(X))"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Violation ps0"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "Permission: rel1(X)"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Obligation: rel2(X)"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "Right: rel2(X)"
+              }
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "ps2",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "pen1",
+      "modality": "obligation",
+      "bearer": "obligsub1",
+      "action": {
+        "text": "rel3"
+      },
+      "object": {
+        "text": "X"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "ps1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "pen2",
+      "modality": "obligation",
+      "bearer": "obligsub1",
+      "action": {
+        "text": "rel3"
+      },
+      "object": {
+        "text": "X"
+      },
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "pen2.2",
+      "modality": "obligation",
+      "bearer": "obligsub1",
+      "action": {
+        "text": "rel4"
+      },
+      "object": {
+        "text": "X"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "pen2",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    },
+    {
+      "key": "ps3",
+      "modality": "obligation",
+      "bearer": "obligsub1",
+      "action": {
+        "text": "rel5"
+      },
+      "object": {
+        "text": "JohnDoe"
+      },
+      "source": {
+        "system_source": "http://example.org/external-legal-statement"
+      }
+    }
+  ]
+}

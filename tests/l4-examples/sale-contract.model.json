@@ -1,0 +1,80 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;6QM2OQwA5yFFUTgCTaqDHV_sRiMNtguFvt1bwHGcKDk"
+  },
+  "roles": [
+    {
+      "key": "the_seller",
+      "label": "the seller"
+    },
+    {
+      "key": "the_buyer",
+      "label": "the buyer"
+    }
+  ],
+  "statements": [
+    {
+      "key": "the_sale_contract",
+      "modality": "obligation",
+      "bearer": "the_seller",
+      "action": {
+        "text": "deliver the goods"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 14",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;6QM2OQwA5yFFUTgCTaqDHV_sRiMNtguFvt1bwHGcKDk"
+      }
+    },
+    {
+      "key": "the_sale_contract.hence",
+      "modality": "obligation",
+      "bearer": "the_buyer",
+      "action": {
+        "text": "pay the invoice"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the_sale_contract is fulfilled",
+        "target": "the_sale_contract"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 30",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;6QM2OQwA5yFFUTgCTaqDHV_sRiMNtguFvt1bwHGcKDk"
+      }
+    },
+    {
+      "key": "the_sale_contract.lest",
+      "modality": "permission",
+      "bearer": "the_seller",
+      "action": {
+        "text": "cancel the order"
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "the_sale_contract",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;6QM2OQwA5yFFUTgCTaqDHV_sRiMNtguFvt1bwHGcKDk"
+      }
+    }
+  ]
+}

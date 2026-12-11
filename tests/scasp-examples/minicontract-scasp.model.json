@@ -1,0 +1,138 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+  },
+  "statements": [
+    {
+      "key": "source_lang",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "source_lang(en)"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "is_a_valid_contract",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "A is a valid contract"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "A is signed by the service provider",
+            "target": "is_signed_by_the_service_provider"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "A is also signed by the service recipient",
+            "target": "is_also_signed_by_the_service_recipient"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "The_terms_of_the_contract_are_met",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "The terms of the contract are met"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the service is delivered before 1654423200.0",
+            "target": "the_service_is_delivered_before"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the service recipient maintains all communication within the confines of domain",
+            "target": "the_service_recipient_maintains_all_communication_within_the_confines_of"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the service recipient delivers requested information before 1654077600.0",
+            "target": "the_service_recipient_delivers_requested_information_before"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "the_service_is_delivered_before",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the service is delivered before 1654423200.0"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "the_service_recipient_maintains_all_communication_within_the_confines_of",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the service recipient maintains all communication within the confines of domain"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "the_service_recipient_delivers_requested_information_before",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the service recipient delivers requested information before 1654077600.0"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "is_signed_by_the_service_provider",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the_contract is signed by the service provider"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    },
+    {
+      "key": "is_also_signed_by_the_service_recipient",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the_contract is also signed by the service recipient"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;I1NQMOPO3uyHqCtN3kHNA8GWkLTSuHqPN4qszwbKGFI"
+      }
+    }
+  ]
+}

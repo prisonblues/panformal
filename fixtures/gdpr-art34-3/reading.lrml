@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/gdpr-art34-3/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 34(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 34(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 34(3)(a)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 34(3)(b)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 34(3)(c)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-controller"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-data_subject"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art34-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art34-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_1/oj#selector(type=TextQuoteSelector,exact=When%20the%20personal%20data%20breach%20is%20likely%20to%20result%20in%20a%20high%20risk%20to%20the%20rights%20and%20freedoms%20of%20natural%20persons%2C%20the%20controller%20shall%20communicate%20the%20personal%20data%20breach%20to%20the%20data%20subject%20without%20undue%20delay.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art34-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_1/oj#selector(type=TextQuoteSelector,exact=When%20the%20personal%20data%20breach%20is%20likely%20to%20result%20in%20a%20high%20risk%20to%20the%20rights%20and%20freedoms%20of%20natural%20persons)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art34-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_1/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art34-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_1/oj#selector(type=TextQuoteSelector,exact=the%20controller%20shall%20communicate%20the%20personal%20data%20breach%20to%20the%20data%20subject)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art34-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art34-3" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_3/oj#selector(type=TextQuoteSelector,exact=The%20communication%20to%20the%20data%20subject%20referred%20to%20in%20paragraph%201%20shall%20not%20be%20required%20if%20any%20of%20the%20following%20conditions%20are%20met)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art34-3.r1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_3/oj#selector(type=TextQuoteSelector,exact=The%20communication%20to%20the%20data%20subject%20referred%20to%20in%20paragraph%201%20shall%20not%20be%20required%20if%20any%20of%20the%20following%20conditions%20are%20met)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=the%20controller%20has%20implemented%20appropriate%20technical%20and%20organisational%20protection%20measures)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=those%20measures%20were%20applied%20to%20the%20personal%20data%20affected%20by%20the%20personal%20data%20breach)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=the%20controller%20has%20taken%20subsequent%20measures%20which%20ensure%20that%20the%20high%20risk%20to%20the%20rights%20and%20freedoms%20of%20data%20subjects%20referred%20to%20in%20paragraph%201%20is%20no%20longer%20likely%20to%20materialise)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=it%20would%20involve%20disproportionate%20effort)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art34-3.r1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_3/oj#selector(type=TextQuoteSelector,exact=The%20communication%20to%20the%20data%20subject%20referred%20to%20in%20paragraph%201%20shall%20not%20be%20required)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art34-3.r2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_3/oj#selector(type=TextQuoteSelector,exact=The%20communication%20to%20the%20data%20subject%20referred%20to%20in%20paragraph%201%20shall%20not%20be%20required%20if%20any%20of%20the%20following%20conditions%20are%20met)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=the%20controller%20has%20implemented%20appropriate%20technical%20and%20organisational%20protection%20measures)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=those%20measures%20were%20applied%20to%20the%20personal%20data%20affected%20by%20the%20personal%20data%20breach)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=render%20the%20personal%20data%20unintelligible%20to%20any%20person%20who%20is%20not%20authorised%20to%20access%20it)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=the%20controller%20has%20taken%20subsequent%20measures%20which%20ensure%20that%20the%20high%20risk%20to%20the%20rights%20and%20freedoms%20of%20data%20subjects%20referred%20to%20in%20paragraph%201%20is%20no%20longer%20likely%20to%20materialise)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=it%20would%20involve%20disproportionate%20effort)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art34-3.r2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_34/par_3/oj#selector(type=TextQuoteSelector,exact=The%20communication%20to%20the%20data%20subject%20referred%20to%20in%20paragraph%201%20shall%20not%20be%20required)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art34-3-c-public">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art34-3-c-public" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=In%20such%20a%20case%2C%20there%20shall%20instead%20be%20a%20public%20communication%20or%20similar%20measure%20whereby%20the%20data%20subjects%20are%20informed%20in%20an%20equally%20effective%20manner.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art34-3-c-public" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=In%20such%20a%20case)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art34-3-c-public" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=it%20would%20involve%20disproportionate%20effort)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art34-3-c-public" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=there%20shall%20instead%20be%20a%20public%20communication%20or%20similar%20measure%20whereby%20the%20data%20subjects%20are%20informed%20in%20an%20equally%20effective%20manner)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art34-3-c-public" sameAs="http://data.europa.eu/eli/reg/2016/679/oj#selector(type=TextQuoteSelector,exact=the%20data%20subjects%20are%20informed%20in%20an%20equally%20effective%20manner)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art34-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art34-1"/>
+          <lrml:toTarget keyref="#st-art34-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art34-1"/>
+          <lrml:toTarget keyref="#at-c-art34-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art34-1"/>
+          <lrml:toTarget keyref="#ti-0-art34-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-4-art34-1"/>
+          <lrml:toTarget keyref="#ac-art34-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art34-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3"/>
+          <lrml:toTarget keyref="#al-art34-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art34-3.r1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3.r1"/>
+          <lrml:toTarget keyref="#st-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art34-3.r1"/>
+          <lrml:toTarget keyref="#at-c.0.0-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art34-3.r1"/>
+          <lrml:toTarget keyref="#at-c.0.1-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-4-art34-3.r1"/>
+          <lrml:toTarget keyref="#at-c.1-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-5-art34-3.r1"/>
+          <lrml:toTarget keyref="#at-c.2-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-6-art34-3.r1"/>
+          <lrml:toTarget keyref="#ac-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3.r1"/>
+          <lrml:toTarget keyref="#re-0-art34-3.r1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art34-3.r2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3.r2"/>
+          <lrml:toTarget keyref="#st-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art34-3.r2"/>
+          <lrml:toTarget keyref="#at-c.0.0-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art34-3.r2"/>
+          <lrml:toTarget keyref="#at-c.0.1-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art34-3.r2"/>
+          <lrml:toTarget keyref="#at-c.0.2-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-5-art34-3.r2"/>
+          <lrml:toTarget keyref="#at-c.1-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-6-art34-3.r2"/>
+          <lrml:toTarget keyref="#at-c.2-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-7-art34-3.r2"/>
+          <lrml:toTarget keyref="#ac-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3.r2"/>
+          <lrml:toTarget keyref="#re-0-art34-3.r2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art34-3-c-public">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-1-art34-3-c-public"/>
+          <lrml:toTarget keyref="#st-art34-3-c-public"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-art34-3-c-public"/>
+          <lrml:toTarget keyref="#at-c.0-art34-3-c-public"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-art34-3-c-public"/>
+          <lrml:toTarget keyref="#at-c.1-art34-3-c-public"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-4-art34-3-c-public"/>
+          <lrml:toTarget keyref="#ac-art34-3-c-public"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-5-art34-3-c-public"/>
+          <lrml:toTarget keyref="#at-q-art34-3-c-public"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Regulation (EU) 2016/679 (General Data Protection Regulation)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2016-05-04</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-controller">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-controller"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">controller</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-data_subject">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-data_subject"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">data subject</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art34-1">
+      <lrml:appliesAssociations keyref="#as-art34-1"/>
+      <lrml:inScope keyref="#st-art34-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art34-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art34-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art34-1">
+              <ruleml:if>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-art34-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the breach is likely to result in a high risk to the rights and freedoms of natural persons</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Operation>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art34-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art34-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art34-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art34-1">
+                              <ruleml:op>
+                                <ruleml:Rel>communicate the personal data breach to the data subject</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art34-1">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasAlternatives>
+    <lrml:Alternatives key="al-art34-3">
+      <lrml:hasComment>
+        <lrml:Comment>In point (a), do 'in particular those that render the personal data unintelligible' and 'such as encryption' only illustrate appropriate measures?</lrml:Comment>
+      </lrml:hasComment>
+      <lrml:hasAlternative keyref="#st-art34-3.r1"/>
+      <lrml:hasAlternative keyref="#st-art34-3.r2"/>
+    </lrml:Alternatives>
+  </lrml:hasAlternatives>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art34-3">
+      <lrml:appliesAssociations keyref="#as-art34-3"/>
+      <lrml:appliesAlternatives keyref="#al-art34-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art34-3.r1">
+      <lrml:appliesAssociations keyref="#as-art34-3.r1"/>
+      <lrml:inScope keyref="#st-art34-3.r1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art34-3.r1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art34-3.r1" type="https://w3id.org/panformal/ns/profile#PrimaryReading">
+          <lrml:hasComment>
+            <lrml:Comment>yes: any appropriate measures that were applied meet point (a)</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art34-3.r1">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art34-3.r1">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c.0-art34-3.r1">
+                      <ruleml:formula index="1">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.0.0-art34-3.r1">
+                              <ruleml:op>
+                                <ruleml:Rel>the controller has implemented appropriate technical and organisational protection measures</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.0.1-art34-3.r1">
+                          <ruleml:op>
+                            <ruleml:Rel>those measures were applied to the personal data affected by the breach</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art34-3.r1">
+                          <ruleml:op>
+                            <ruleml:Rel>the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.2-art34-3.r1">
+                          <ruleml:op>
+                            <ruleml:Rel>communicating to each data subject would involve disproportionate effort</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-art34-3.r1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall not be required</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art34-3.r1">
+                      <ruleml:op>
+                        <ruleml:Rel>not communicate the personal data breach to the data subject</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art34-3.r1">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art34-3.r1" over="#st-art34-3.r1" under="#st-art34-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art34-3.r2">
+      <lrml:appliesAssociations keyref="#as-art34-3.r2"/>
+      <lrml:inScope keyref="#st-art34-3.r2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art34-3.r2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art34-3.r2">
+          <lrml:hasComment>
+            <lrml:Comment>no: point (a) is met only by measures that render the data unintelligible</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art34-3.r2">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art34-3.r2">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c.0-art34-3.r2">
+                      <ruleml:formula index="1">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.0.0-art34-3.r2">
+                              <ruleml:op>
+                                <ruleml:Rel>the controller has implemented appropriate technical and organisational protection measures</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.0.1-art34-3.r2">
+                          <ruleml:op>
+                            <ruleml:Rel>those measures were applied to the personal data affected by the breach</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Atom key=":at-c.0.2-art34-3.r2">
+                          <ruleml:op>
+                            <ruleml:Rel>the measures render the personal data unintelligible to anyone not authorised to access it</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art34-3.r2">
+                          <ruleml:op>
+                            <ruleml:Rel>the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.2-art34-3.r2">
+                          <ruleml:op>
+                            <ruleml:Rel>communicating to each data subject would involve disproportionate effort</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-art34-3.r2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall not be required</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art34-3.r2">
+                      <ruleml:op>
+                        <ruleml:Rel>not communicate the personal data breach to the data subject</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art34-3.r2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art34-3.r2" over="#st-art34-3.r2" under="#st-art34-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art34-3-c-public">
+      <lrml:appliesAssociations keyref="#as-art34-3-c-public"/>
+      <lrml:inScope keyref="#st-art34-3-c-public"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art34-3-c-public">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art34-3-c-public">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art34-3-c-public">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art34-3-c-public">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art34-3-c-public">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the controller relies on point (c) of paragraph 3</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#al-art34-3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art34-3-c-public">
+                          <ruleml:op>
+                            <ruleml:Rel>communicating to each data subject would involve disproportionate effort</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art34-3-c-public">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>there shall instead be</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art34-3/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art34-3-c-public">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art34-3-c-public">
+                          <ruleml:op>
+                            <ruleml:Rel>make a public communication or similar measure informing the data subjects</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-q-art34-3-c-public">
+                              <ruleml:op>
+                                <ruleml:Rel>the data subjects are informed in an equally effective manner</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

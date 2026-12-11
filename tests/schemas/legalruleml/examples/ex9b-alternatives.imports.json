@@ -1,0 +1,17 @@
+[
+  {
+    "level": "lost",
+    "construct": "lrml:appliesSource",
+    "detail": "it names '#ls1', which is no LegalSource, Source or LegalReference of the document that gives an IRI or a citation"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:appliesSource",
+    "detail": "it names '#ls2', which is no LegalSource, Source or LegalReference of the document that gives an IRI or a citation"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Alternatives",
+    "detail": "LegalRuleML has no preferred alternative: the first is read as the primary reading, and the question and answers are made from the keys"
+  }
+]

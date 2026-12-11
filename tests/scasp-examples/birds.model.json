@@ -1,0 +1,310 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+  },
+  "statements": [
+    {
+      "key": "penguin",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "sam is a penguin"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "wounded_bird",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "john is a wounded bird"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "bird.1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "tweety is a bird"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "bird.2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X is a bird"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "X is a penguin",
+        "target": "penguin"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "bird.3",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X is a bird"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "X is a wounded bird",
+        "target": "wounded_bird"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "ab.1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X is abnormal"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "X is a penguin",
+        "target": "penguin"
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "flies",
+          "inferred": true
+        },
+        {
+          "type": "override",
+          "target": "neg_ab",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "ab.2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X is abnormal"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "X is a wounded bird",
+        "target": "wounded_bird"
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "flies",
+          "inferred": true
+        },
+        {
+          "type": "override",
+          "target": "neg_ab",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "flies",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X can fly"
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is a bird",
+            "target": "bird.1"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is a bird",
+            "target": "bird.2"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is a bird",
+            "target": "bird.3"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_flies.1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X can not fly"
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is abnormal",
+            "target": "ab.1"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is abnormal",
+            "target": "ab.2"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_flies.2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "X can not fly"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "-bird(X)",
+        "target": "neg_bird"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_wounded_bird",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "-wounded_bird(X)"
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is a wounded bird",
+            "target": "wounded_bird"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_bird",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "-bird(X)"
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "X is a bird",
+                "target": "bird.1"
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "X is a bird",
+                "target": "bird.2"
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "X is a bird",
+                "target": "bird.3"
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_penguin",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "-penguin(X)"
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "X is a penguin",
+            "target": "penguin"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    },
+    {
+      "key": "neg_ab",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "-ab(X)"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;XfhEwlECGVIZu1y1SDT-3ih8JDAJCaNFFJoI2QSiSyQ"
+      }
+    }
+  ]
+}

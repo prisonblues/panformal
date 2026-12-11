@@ -1,0 +1,255 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2017/1129 (Prospectus Regulation),
+-- http://data.europa.eu/eli/reg/2017/1129/oj, 2017-06-30, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/prospectus-art20-2/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2017/1129/oj", "title": "Regulation (EU) 2017/1129 (Prospectus Regulation)", "version_date": "2017-06-30", "language": "en"}, "roles": [{"key": "competent_authority", "label": "competent authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 2(o)", "quote": "\u2018competent authority\u2019 means the authority designated by each Member\u00a0State in accordance with Article\u00a031, unless otherwise specified in this Regulation"}}, {"key": "applicant", "label": "the issuer, the offeror or the person asking for admission to trading on a regulated market"}, {"key": "esma", "label": "ESMA", "source": {"system_source": "http://data.europa.eu/eli/reg/2010/1095/oj", "ref_id": "Article 1(1)", "quote": "This Regulation establishes a European Supervisory Authority (European Securities and Markets Authority)"}}], "terms": [{"key": "issuer", "label": "issuer", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 2(h)", "quote": "\u2018issuer\u2019 means a legal entity which issues or proposes to issue securities"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "The competent authority shall notify the issuer"}}, {"key": "offeror", "label": "offeror", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 2(i)", "quote": "\u2018offeror\u2019 means a legal entity or individual which offers securities to the public"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "the offeror or the person asking for admission to trading", "prefix": "notify the issuer, "}}, {"key": "regulated_market", "label": "regulated market", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2014/65/oj", "ref_id": "Article 4(1)(21)", "quote": "\u2018regulated market\u2019 means a multilateral system operated and/or managed by a market operator, which brings together or facilitates the bringing together of multiple third-party buying and selling interests in financial instruments \u2013 in the system and in accordance with its non-discretionary rules \u2013 in a way that results in a contract, in respect of the financial instruments admitted to trading under its rules and/or systems, and which is authorised and functions regularly and in accordance with Title III of this Directive"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 2(j)", "quote": "\u2018regulated market\u2019 means a regulated market as defined in point (21) of Article\u00a04(1) of Directive\u00a02014/65/EU"}}]}
+
+§ `Parties`
+
+-- competent authority is defined in Article 2(o): “‘competent authority’ means the
+-- authority designated by each Member State in accordance with Article 31, unless
+-- otherwise specified in this Regulation”
+-- ESMA is defined in Article 1(1) of http://data.europa.eu/eli/reg/2010/1095/oj: “This
+-- Regulation establishes a European Supervisory Authority (European Securities and
+-- Markets Authority)”
+DECLARE Party IS ONE OF
+    `competent authority`  -- id: competent_authority
+    `the issuer, the offeror or the person asking for admission to trading on a regulated market`  -- id: applicant
+    `ESMA`  -- id: esma
+    `no stated bearer`  -- for a rule whose text names no bearer
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “issuer” (id issuer)
+  -- defined in Article 2(h): “‘issuer’ means a legal entity which issues or proposes to
+  -- issue securities”
+  -- used in Article 20(2): “The competent authority shall notify the issuer”
+-- “offeror” (id offeror)
+  -- defined in Article 2(i): “‘offeror’ means a legal entity or individual which offers
+  -- securities to the public”
+  -- used in Article 20(2): “the offeror or the person asking for admission to trading”
+-- “regulated market” (id regulated_market)
+  -- defined in Article 4(1)(21) of http://data.europa.eu/eli/dir/2014/65/oj:
+  -- “‘regulated market’ means a multilateral system operated and/or managed by a market
+  -- operator, which brings together or facilitates the bringing together of multiple
+  -- third-party buying and selling interests in financial instruments – in the system
+  -- and in accordance with its non-discretionary rules – in a way that results in a
+  -- contract, in respect of the financial instruments admitted to trading under its
+  -- rules and/or systems, and which is authorised and functions regularly and in
+  -- accordance with Title III of this Directive”
+  -- used in Article 2(j): “‘regulated market’ means a regulated market as defined in
+  -- point (21) of Article 4(1) of Directive 2014/65/EU”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `publish a prospectus: a prospectus`
+    `notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus: its decision regarding the approval of the prospectus`
+    `notify ESMA of the approval of the prospectus and any supplement thereto: the approval of the prospectus and any supplement thereto`
+
+§ `Inputs`
+
+-- Article 20(1): “the relevant competent authority has approved it”
+@desc fact: a supplied fact decides it
+ASSUME `the relevant competent authority has approved the prospectus` IS A BOOLEAN
+
+-- Article 20(1): “or all of its constituent parts in accordance with Article 10”
+@desc fact: a supplied fact decides it
+ASSUME `the relevant competent authority has approved all of the prospectus's constituent parts in accordance with Article 10` IS A BOOLEAN
+
+-- Article 20(2): “the submission of the draft prospectus”
+@desc fact: a supplied fact decides it
+ASSUME `a draft prospectus has been submitted to the competent authority` IS A BOOLEAN
+
+-- Article 20(2), second subparagraph: “the competent authority fails to take a decision
+-- on the prospectus within the time limits laid down in the first subparagraph of this
+-- paragraph and paragraphs 3 and 6”
+@desc fact: a supplied fact decides it
+ASSUME `the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of paragraph 2 and in paragraphs 3 and 6` IS A BOOLEAN
+
+-- Article 20(2), third subparagraph: “the approval of the prospectus and any supplement
+-- thereto”
+@desc fact: a supplied fact decides it
+ASSUME `the competent authority has approved the prospectus or a supplement to it` IS A BOOLEAN
+
+-- Article 20(2), third subparagraph: “as soon as possible”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art20-2-notify-esma is done as soon as possible` IS A BOOLEAN
+
+-- Article 20(3): “the offer to the public involves securities issued by an issuer that
+-- does not have any securities admitted to trading on a regulated market”
+@desc fact: a supplied fact decides it
+ASSUME `the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market` IS A BOOLEAN
+
+-- Article 20(3): “that has not previously offered securities to the public”
+@desc fact: a supplied fact decides it
+ASSUME `that issuer has not previously offered securities to the public` IS A BOOLEAN
+
+-- Article 20(3), second subparagraph: “The time limit of 20 working days shall only be
+-- applicable for the initial submission of the draft prospectus.”
+@desc fact: a supplied fact decides it
+ASSUME `the submission is the initial submission of the draft prospectus` IS A BOOLEAN
+
+§ `art20-1`
+
+-- panformal-model: {"key": "art20-1", "modality": "prohibition", "bearer": null, "action": {"text": "publish a prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(1)", "quote": "shall not be published"}}, "object": {"text": "a prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(1)", "quote": "A prospectus"}}, "if": {"op": "neg", "formulas": [{"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the relevant competent authority has approved the prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(1)", "quote": "the relevant competent authority has approved it"}}, {"op": "atom", "kind": "fact", "rel": "the relevant competent authority has approved all of the prospectus's constituent parts in accordance with Article 10", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(1)", "quote": "or all of its constituent parts in accordance with Article\u00a010"}}]}]}, "closed": true, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(1)", "quote": "A prospectus shall not be published unless the relevant competent authority has approved it, or all of its constituent parts in accordance with Article\u00a010."}}
+-- Article 20(1): “A prospectus shall not be published unless the relevant competent
+-- authority has approved it, or all of its constituent parts in accordance with Article
+-- 10.”
+-- The text names no bearer; `no stated bearer` stands in for one.
+-- Object: “a prospectus”.
+-- Object from Article 20(1): “A prospectus”
+-- Action from Article 20(1): “shall not be published”
+
+GIVETH A BOOLEAN
+DECIDE `art20-1 applies` IF
+    (NOT (`the relevant competent authority has approved the prospectus` OR `the relevant competent authority has approved all of the prospectus's constituent parts in accordance with Article 10`))
+
+@ref Article 20(1)
+GIVETH A DEONTIC Party Action
+`art20-1` MEANS
+    IF `art20-1 applies`
+    THEN PARTY `no stated bearer`
+         SHANT `publish a prospectus: a prospectus`
+    ELSE FULFILLED
+
+§ `art20-2`
+
+-- panformal-model: {"key": "art20-2", "modality": "obligation", "bearer": "competent_authority", "auxiliary_party": "applicant", "action": {"text": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"}}, "object": {"text": "its decision regarding the approval of the prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "its decision regarding the approval of the prospectus"}}, "if": {"op": "atom", "kind": "fact", "rel": "a draft prospectus has been submitted to the competent authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "the submission of the draft prospectus"}}, "times": [{"kind": "deadline", "paraphrase": "within 10 working days of the submission of the draft prospectus", "duration": {"numeric_duration": 10, "unit_type": "working_day"}, "comparator": "<=", "has_beginning": "the submission of the draft prospectus", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "within\u00a010 working days of the submission of the draft prospectus"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "The competent authority shall notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus within\u00a010 working days of the submission of the draft prospectus."}}
+-- Article 20(2): “The competent authority shall notify the issuer, the offeror or the
+-- person asking for admission to trading on a regulated market of its decision
+-- regarding the approval of the prospectus within 10 working days of the submission of
+-- the draft prospectus.”
+-- Owed to `the issuer, the offeror or the person asking for admission to trading on a
+-- regulated market`. L4 rules have no counterparty.
+-- Object: “its decision regarding the approval of the prospectus”.
+-- Object from Article 20(2): “its decision regarding the approval of the prospectus”
+-- Action from Article 20(2): “notify the issuer, the offeror or the person asking for
+-- admission to trading on a regulated market of its decision regarding the approval of
+-- the prospectus”
+-- Timing (deadline): “within 10 working days of the submission of the draft
+-- prospectus”; bound <= 10 working days; runs from the submission of the draft
+-- prospectus; counted under eu-1182-71; from Article 20(2): “within 10 working days of
+-- the submission of the draft prospectus”; carried as WITHIN 10.
+
+GIVETH A BOOLEAN
+DECIDE `art20-2 applies` IF
+        (NOT `art20-3 applies`)
+    AND `a draft prospectus has been submitted to the competent authority`
+
+@ref Article 20(2)
+GIVETH A DEONTIC Party Action
+`art20-2` MEANS
+    IF `art20-3 applies`
+    THEN FULFILLED
+    ELSE IF `art20-2 applies`
+         THEN PARTY `competent authority`
+              MUST `notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus: its decision regarding the approval of the prospectus`
+              WITHIN 10  -- 10 working days
+         ELSE REFUSE "art20-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `art20-2-no-tacit-approval`
+
+-- panformal-model: {"key": "art20-2-no-tacit-approval", "modality": null, "paraphrase": "shall not be deemed to constitute approval", "bearer": null, "action": {"text": "the failure to take a decision in time is not approval of the application", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), second subparagraph", "quote": "such failure shall not be deemed to constitute approval of the application"}}, "object": {"text": "the application", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), second subparagraph", "quote": "the application"}}, "if": {"op": "atom", "kind": "fact", "rel": "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of paragraph 2 and in paragraphs 3 and 6", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), second subparagraph", "quote": "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs\u00a03 and\u00a06"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), second subparagraph", "quote": "Where the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs\u00a03 and\u00a06, such failure shall not be deemed to constitute approval of the application."}}
+-- Article 20(2), second subparagraph: “Where the competent authority fails to take a
+-- decision on the prospectus within the time limits laid down in the first subparagraph
+-- of this paragraph and paragraphs 3 and 6, such failure shall not be deemed to
+-- constitute approval of the application.”
+-- Kind: constitutive, as drafted “shall not be deemed to constitute approval”.
+-- Object: “the application”.
+-- Object from Article 20(2), second subparagraph: “the application”
+-- Action from Article 20(2), second subparagraph: “such failure shall not be deemed to
+-- constitute approval of the application”
+
+GIVETH A BOOLEAN
+DECIDE `art20-2-no-tacit-approval applies` IF
+    `the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of paragraph 2 and in paragraphs 3 and 6`
+
+@ref Article 20(2), second subparagraph
+GIVETH A BOOLEAN
+@nlg the failure to take a decision in time is not approval of the application
+DECIDE `art20-2-no-tacit-approval` IS
+    IF `art20-2-no-tacit-approval applies`
+    THEN TRUE
+    ELSE REFUSE "art20-2-no-tacit-approval: its conditions are an open list, so when they fail it says nothing"
+
+§ `art20-2-notify-esma`
+
+-- panformal-model: {"key": "art20-2-notify-esma", "modality": "obligation", "bearer": "competent_authority", "auxiliary_party": "esma", "action": {"text": "notify ESMA of the approval of the prospectus and any supplement thereto", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "notify ESMA of the approval of the prospectus and any supplement thereto"}}, "object": {"text": "the approval of the prospectus and any supplement thereto", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "the approval of the prospectus and any supplement thereto"}}, "if": {"op": "atom", "kind": "fact", "rel": "the competent authority has approved the prospectus or a supplement to it", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "the approval of the prospectus and any supplement thereto"}}, "times": [{"kind": "standard", "paraphrase": "as soon as possible", "duration": null, "comment": "A time standard: the text states no number, and how soon is possible is a judgement.", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "as soon as possible"}}, {"kind": "deadline", "paraphrase": "in any event by no later than the end of the first working day after that approval is notified", "duration": {"numeric_duration": 1, "unit_type": "working_day"}, "comparator": "<=", "has_beginning": "that approval is notified to the issuer, the offeror or the person asking for admission to trading on a regulated market", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "in any event by no later than the end of the first working day after that approval is notified"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2), third subparagraph", "quote": "The competent authority shall notify ESMA of the approval of the prospectus and any supplement thereto as soon as possible and in any event by no later than the end of the first working day after that approval is notified to the issuer, the offeror or the person asking for admission to trading on a regulated market."}}
+-- Article 20(2), third subparagraph: “The competent authority shall notify ESMA of the
+-- approval of the prospectus and any supplement thereto as soon as possible and in any
+-- event by no later than the end of the first working day after that approval is
+-- notified to the issuer, the offeror or the person asking for admission to trading on
+-- a regulated market.”
+-- Owed to `ESMA`. L4 rules have no counterparty.
+-- Object: “the approval of the prospectus and any supplement thereto”.
+-- Object from Article 20(2), third subparagraph: “the approval of the prospectus and
+-- any supplement thereto”
+-- Action from Article 20(2), third subparagraph: “notify ESMA of the approval of the
+-- prospectus and any supplement thereto”
+-- Timing (standard): “as soon as possible”; no bound: A time standard: the text states
+-- no number, and how soon is possible is a judgement; from Article 20(2), third
+-- subparagraph: “as soon as possible”; carried as a judgement input in PROVIDED.
+-- Timing (deadline): “in any event by no later than the end of the first working day
+-- after that approval is notified”; bound <= 1 working day; runs from that approval is
+-- notified to the issuer, the offeror or the person asking for admission to trading on
+-- a regulated market; counted under eu-1182-71; from Article 20(2), third subparagraph:
+-- “in any event by no later than the end of the first working day after that approval
+-- is notified”; carried as WITHIN 1.
+
+GIVETH A BOOLEAN
+DECIDE `art20-2-notify-esma applies` IF
+    `the competent authority has approved the prospectus or a supplement to it`
+
+@ref Article 20(2), third subparagraph
+GIVETH A DEONTIC Party Action
+`art20-2-notify-esma` MEANS
+    IF `art20-2-notify-esma applies`
+    THEN PARTY `competent authority`
+         MUST `notify ESMA of the approval of the prospectus and any supplement thereto: the approval of the prospectus and any supplement thereto`
+         PROVIDED `art20-2-notify-esma is done as soon as possible`
+         WITHIN 1  -- 1 working day
+    ELSE REFUSE "art20-2-notify-esma: its conditions are an open list, so when they fail it says nothing"
+
+§ `art20-3`
+
+-- panformal-model: {"key": "art20-3", "modality": "obligation", "paraphrase": "shall be extended to 20 working days", "bearer": "competent_authority", "auxiliary_party": "applicant", "action": {"text": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"}}, "object": {"text": "its decision regarding the approval of the prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "its decision regarding the approval of the prospectus"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "a draft prospectus has been submitted to the competent authority", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(2)", "quote": "the submission of the draft prospectus"}}, {"op": "atom", "kind": "fact", "rel": "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3)", "quote": "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market"}}, {"op": "atom", "kind": "fact", "rel": "that issuer has not previously offered securities to the public", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3)", "quote": "that has not previously offered securities to the public"}}, {"op": "atom", "kind": "fact", "rel": "the submission is the initial submission of the draft prospectus", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3), second subparagraph", "quote": "The time limit of\u00a020 working days shall only be applicable for the initial submission of the draft prospectus."}}]}, "times": [{"kind": "deadline", "paraphrase": "20 working days of the submission of the draft prospectus (the time limit of paragraph 2, first subparagraph, extended)", "duration": {"numeric_duration": 20, "unit_type": "working_day"}, "comparator": "<=", "has_beginning": "the submission of the draft prospectus", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3)", "quote": "shall be extended to\u00a020 working days"}}], "relations": [{"type": "override", "target": "art20-2", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3)", "quote": "The time limit set out in the first subparagraph of paragraph\u00a02 shall be extended to\u00a020 working days"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2017/1129/oj", "ref_id": "Article 20(3)", "quote": "The time limit set out in the first subparagraph of paragraph\u00a02 shall be extended to\u00a020 working days where the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market and that has not previously offered securities to the public."}}
+-- Article 20(3): “The time limit set out in the first subparagraph of paragraph 2 shall
+-- be extended to 20 working days where the offer to the public involves securities
+-- issued by an issuer that does not have any securities admitted to trading on a
+-- regulated market and that has not previously offered securities to the public.”
+-- Kind: obligation, as drafted “shall be extended to 20 working days”.
+-- Owed to `the issuer, the offeror or the person asking for admission to trading on a
+-- regulated market`. L4 rules have no counterparty.
+-- Object: “its decision regarding the approval of the prospectus”.
+-- Object from Article 20(2): “its decision regarding the approval of the prospectus”
+-- Action from Article 20(2): “notify the issuer, the offeror or the person asking for
+-- admission to trading on a regulated market of its decision regarding the approval of
+-- the prospectus”
+-- Timing (deadline): “20 working days of the submission of the draft prospectus (the
+-- time limit of paragraph 2, first subparagraph, extended)”; bound <= 20 working days;
+-- runs from the submission of the draft prospectus; counted under eu-1182-71; from
+-- Article 20(3): “shall be extended to 20 working days”; carried as WITHIN 20.
+-- Overrides `art20-2` (stated in the text): `art20-2 applies` is false whenever
+-- `art20-3 applies` is true. From Article 20(3): “The time limit set out in the first
+-- subparagraph of paragraph 2 shall be extended to 20 working days”
+
+GIVETH A BOOLEAN
+DECIDE `art20-3 applies` IF
+        `a draft prospectus has been submitted to the competent authority`
+    AND `the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market`
+    AND `that issuer has not previously offered securities to the public`
+    AND `the submission is the initial submission of the draft prospectus`
+
+@ref Article 20(3)
+GIVETH A DEONTIC Party Action
+`art20-3` MEANS
+    IF `art20-3 applies`
+    THEN PARTY `competent authority`
+         MUST `notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus: its decision regarding the approval of the prospectus`
+         WITHIN 20  -- 20 working days
+    ELSE REFUSE "art20-3: its conditions are an open list, so when they fail it says nothing"

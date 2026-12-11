@@ -1,0 +1,339 @@
+# Freedom of Information Act 2000
+
+Source: http://www.legislation.gov.uk/id/ukpga/2000/36, 2026-10-08, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- PersonMakingARequestForInformation  # id: "applicant"
+  # Defined in section 1(1): "Any person making a request for information to a public authority"
+  -- PublicAuthority  # id: "public_authority"
+  # Defined in section 3(1)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- PersonMakingARequestForInformation: Absent
+    -- PublicAuthority: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “working day” (id working_day).
+# Defined in section 10(6): "“working day” means"
+# Used in section 10(1): "the twentieth working day"
+# Term “the date of receipt” (id date_of_receipt).
+# Defined in section 10(6): "“the date of receipt” means"
+# Used in section 10(1): "following the date of receipt"
+# Term “bank holiday” (id bank_holiday).
+# Defined in http://www.legislation.gov.uk/id/ukpga/1971/80
+# Used in section 10(6): "a bank holiday under the Banking and Financial Dealings Act 1971"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the person has made a request for information to a public authority"
+  ## From section 1(1): "Any person making a request for information to a public authority"
+  input the_person_has_made_a_request_for content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the authority informs the person in writing whether it holds information of the description specified in the request"
+  ## From section 1(1)(a): "to be informed in writing by the public authority whether it holds information of the description specified in the request"
+  input the_authority_informs_the_person_in content Answer
+  ## A fact: a supplied fact decides it.
+  ## "if the authority holds the information, it communicates the information to the person"
+  ## From section 1(1)(b): "if that is the case, to have that information communicated to him"
+  input if_the_authority_holds_the_information content Answer
+  ## A reference: decided by `s1_1`, supplied here.
+  ## "a request has been made to which section 1(1) applies"
+  ## From section 10(1): "comply with section 1(1)"
+  input a_request_has_been_made_to_which_section content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "s10-1 is done promptly"
+  ## From section 10(1): "promptly"
+  input s10_1_is_done_promptly content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied"
+  ## From section 10(3)(a): "section 1(1)(a) would not apply if the condition in section 2(1)(b) were satisfied"
+  input an_exemption_in_part_ii_to_which_section content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied"
+  ## From section 10(3)(b): "section 1(1)(b) would not apply if the condition in section 2(2)(b) were satisfied"
+  input an_exemption_in_part_ii_to_which_section_2 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "s10-3-deferred is done until such time as is reasonable in the circumstances"
+  ## From section 10(3): "until such time as is reasonable in the circumstances"
+  input s10_3_deferred_is_done_until_such_time content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the day is a Saturday"
+  ## From section 10(6): "a Saturday"
+  input the_day_is_a_saturday content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the day is a Sunday"
+  ## From section 10(6): "a Sunday"
+  input the_day_is_a_sunday content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the day is Christmas Day"
+  ## From section 10(6): "Christmas Day"
+  input the_day_is_christmas_day content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the day is Good Friday"
+  ## From section 10(6): "Good Friday"
+  input the_day_is_good_friday content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/1971/80, supplied here.
+  ## "the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom"
+  ## From section 10(6): "a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom"
+  input the_day_is_a_bank_holiday_under_the content Answer
+  ## Whether "s1-1" holds.
+  output s1_1 content Answer
+  internal s1_1_conditions content Answer
+  ## Whether what was done meets what "s1-1" requires.
+  output s1_1_requirements content Answer
+  output s1_1_bearer content Party
+  output s1_1_counterparty content Party
+  ## Whether "s10-1" holds.
+  output s10_1 content Answer
+  internal s10_1_conditions content Answer
+  ## Whether what was done meets what "s10-1" requires.
+  output s10_1_requirements content Answer
+  output s10_1_bearer content Party
+  output s10_1_counterparty content Party
+  ## Whether "s10-3" holds.
+  output s10_3 content Answer
+  internal s10_3_conditions content Answer
+  output s10_3_bearer content Party
+  ## Whether "s10-3-deferred" holds.
+  ## "Where a qualified exemption is engaged, compliance with section 1(1) is due within a reasonable time instead of the twenty working days."
+  output s10_3_deferred content Answer
+  internal s10_3_deferred_conditions content Answer
+  internal s10_3_deferred_applies content Answer
+  ## Whether what was done meets what "s10-3-deferred" requires.
+  output s10_3_deferred_requirements content Answer
+  output s10_3_deferred_bearer content Party
+  output s10_3_deferred_counterparty content Party
+  ## Whether "s10-6-working-day" holds.
+  output s10_6_working_day content Answer
+  internal s10_6_working_day_conditions content Answer
+```
+
+## section 1(1) (s1-1)
+
+Any person making a request for information to a public authority is entitled—
+
+```catala
+# Right: the person making a request for information
+# (PersonMakingARequestForInformation) may be told in writing whether the authority
+# holds the information and, if it does, have it communicated. `s1_1` says whether it
+# holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the public authority (PublicAuthority).
+# Object: “information of the description specified in the request”.
+# Action from section 1(1): "is entitled"
+# Object from section 1(1): "information of the description specified in the request"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s1_1_conditions equals the_person_has_made_a_request_for
+
+  label s1_1_open definition s1_1 equals Unknown
+
+  label s1_1_holds exception s1_1_open definition s1_1
+    under condition s1_1_conditions = Yes
+    consequence equals Yes
+
+  definition s1_1_requirements equals
+    all_of of [
+      the_authority_informs_the_person_in;
+      if_the_authority_holds_the_information
+    ]
+
+  definition s1_1_bearer equals PersonMakingARequestForInformation
+  definition s1_1_counterparty equals PublicAuthority
+```
+
+## section 10(1) (s10-1)
+
+Subject to subsections (2) and (3), a public authority must comply with section 1(1) promptly and in any event not later than the twentieth working day following the date of receipt.
+
+```catala
+# Obligation: the public authority (PublicAuthority) must comply with section 1(1).
+# `s10_1` says whether it holds.
+# Owed to the person making a request for information
+# (PersonMakingARequestForInformation).
+# Action from section 10(1): "comply with section 1(1)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “promptly”; no bound: a standard with no number; a person judges
+# what is prompt; carried as a judgement input in `s10_1_requirements`.
+# Timing from section 10(1): "promptly"
+# Timing (deadline): “not later than the twentieth working day following the date of
+# receipt”; bound <= 20 working days; runs from “the date of receipt”; not a duration
+# output, as Catala has no working days; carried in this comment only.
+# Timing from section 10(1): "in any event not later than the twentieth working day following the date of receipt"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s10_1_conditions equals a_request_has_been_made_to_which_section
+
+  label s10_1_open definition s10_1 equals Unknown
+
+  label s10_1_holds exception s10_1_open definition s10_1
+    under condition s10_1_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s10_3_deferred`: No when an overrider surely applies.
+  label s10_1_overridden exception s10_1_holds definition s10_1
+    under condition s10_3_deferred_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s10_1_overridden exception s10_1_holds definition s10_1
+    under condition s10_3_deferred_applies = Unknown and s10_1_conditions = Yes
+    consequence equals Unknown
+
+  definition s10_1_requirements equals s10_1_is_done_promptly
+
+  definition s10_1_bearer equals PublicAuthority
+  definition s10_1_counterparty equals PersonMakingARequestForInformation
+```
+
+## section 10(3) (s10-3)
+
+the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances; but this subsection does not affect the time by which any notice under section 17(1) must be given.
+
+```catala
+# Permission: the public authority (PublicAuthority) may put off complying with section
+# 1(1)(a) or (b), to the extent of the condition. `s10_3` says whether it holds.
+# As drafted: “need not comply ... until”.
+# Action from section 10(3): "need not comply with section 1(1)(a) or (b)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (until): “until such time as is reasonable in the circumstances”; no bound: a
+# judgement ('reasonable in the circumstances'), not a number; carried in this comment
+# only.
+# Timing from section 10(3): "until such time as is reasonable in the circumstances"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s10_3_conditions equals
+    any_of of [
+      an_exemption_in_part_ii_to_which_section;
+      an_exemption_in_part_ii_to_which_section_2
+    ]
+
+  label s10_3_open definition s10_3 equals Unknown
+
+  label s10_3_holds exception s10_3_open definition s10_3
+    under condition s10_3_conditions = Yes
+    consequence equals Yes
+
+  definition s10_3_bearer equals PublicAuthority
+```
+
+## section 10(3) (s10-3-deferred)
+
+the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances
+
+```catala
+# Obligation: the public authority (PublicAuthority) must comply with section 1(1)(a) or
+# (b), so far as the condition relates to it. `s10_3_deferred` says whether it holds.
+# As drafted: “need not comply ... until such time as is reasonable in the
+# circumstances”.
+# Owed to the person making a request for information
+# (PersonMakingARequestForInformation).
+# Action from section 10(3): "comply with section 1(1)(a) or (b)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “until such time as is reasonable in the circumstances”; no bound:
+# a judgement ('reasonable in the circumstances'), not a number; carried as a judgement
+# input in `s10_3_deferred_requirements`.
+# Timing from section 10(3): "until such time as is reasonable in the circumstances"
+# Overrides `s10_1` (stated in the text): an exception to `s10_1`, written in its
+# section.
+# Relation from section 10(1): "Subject to subsections (2) and (3)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s10_3_deferred_conditions equals
+    all_of of [
+      a_request_has_been_made_to_which_section;
+      (any_of of [
+        an_exemption_in_part_ii_to_which_section;
+        an_exemption_in_part_ii_to_which_section_2
+      ])
+    ]
+
+  label s10_3_deferred_open definition s10_3_deferred equals Unknown
+
+  label s10_3_deferred_holds exception s10_3_deferred_open definition s10_3_deferred
+    under condition s10_3_deferred_conditions = Yes
+    consequence equals Yes
+
+  definition s10_3_deferred_applies equals s10_3_deferred_conditions
+
+  definition s10_3_deferred_requirements equals s10_3_deferred_is_done_until_such_time
+
+  definition s10_3_deferred_bearer equals PublicAuthority
+  definition s10_3_deferred_counterparty equals PersonMakingARequestForInformation
+```
+
+## section 10(6) (s10-6-working-day)
+
+“working day” means any day other than a Saturday, a Sunday, Christmas Day, Good Friday or a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom.
+
+```catala
+# Constitutive rule: the day is a working day. `s10_6_working_day` says whether it
+# holds.
+# As drafted: “means”.
+# Action from section 10(6): "“working day” means any day other than"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s10_6_working_day_conditions equals
+    negation of (
+      any_of of [
+        the_day_is_a_saturday;
+        the_day_is_a_sunday;
+        the_day_is_christmas_day;
+        the_day_is_good_friday;
+        the_day_is_a_bank_holiday_under_the
+      ]
+    )
+
+  label s10_6_working_day_holds definition s10_6_working_day equals s10_6_working_day_conditions
+```

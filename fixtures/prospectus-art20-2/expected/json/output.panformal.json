@@ -1,0 +1,399 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/prospectus-art20-2/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2017/1129/oj",
+    "title": "Regulation (EU) 2017/1129 (Prospectus Regulation)",
+    "version_date": "2017-06-30",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "competent_authority",
+      "label": "competent authority",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 2(o)",
+        "quote": "‘competent authority’ means the authority designated by each Member State in accordance with Article 31, unless otherwise specified in this Regulation"
+      }
+    },
+    {
+      "key": "applicant",
+      "label": "the issuer, the offeror or the person asking for admission to trading on a regulated market"
+    },
+    {
+      "key": "esma",
+      "label": "ESMA",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2010/1095/oj",
+        "ref_id": "Article 1(1)",
+        "quote": "This Regulation establishes a European Supervisory Authority (European Securities and Markets Authority)"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "issuer",
+      "label": "issuer",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 2(h)",
+        "quote": "‘issuer’ means a legal entity which issues or proposes to issue securities"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(2)",
+        "quote": "The competent authority shall notify the issuer"
+      }
+    },
+    {
+      "key": "offeror",
+      "label": "offeror",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 2(i)",
+        "quote": "‘offeror’ means a legal entity or individual which offers securities to the public"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(2)",
+        "quote": "the offeror or the person asking for admission to trading",
+        "prefix": "notify the issuer, "
+      }
+    },
+    {
+      "key": "regulated_market",
+      "label": "regulated market",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2014/65/oj",
+        "ref_id": "Article 4(1)(21)",
+        "quote": "‘regulated market’ means a multilateral system operated and/or managed by a market operator, which brings together or facilitates the bringing together of multiple third-party buying and selling interests in financial instruments – in the system and in accordance with its non-discretionary rules – in a way that results in a contract, in respect of the financial instruments admitted to trading under its rules and/or systems, and which is authorised and functions regularly and in accordance with Title III of this Directive"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 2(j)",
+        "quote": "‘regulated market’ means a regulated market as defined in point (21) of Article 4(1) of Directive 2014/65/EU"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art20-1",
+      "modality": "prohibition",
+      "bearer": null,
+      "action": {
+        "text": "publish a prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(1)",
+          "quote": "shall not be published"
+        }
+      },
+      "object": {
+        "text": "a prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(1)",
+          "quote": "A prospectus"
+        }
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the relevant competent authority has approved the prospectus",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+                  "ref_id": "Article 20(1)",
+                  "quote": "the relevant competent authority has approved it"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the relevant competent authority has approved all of the prospectus's constituent parts in accordance with Article 10",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+                  "ref_id": "Article 20(1)",
+                  "quote": "or all of its constituent parts in accordance with Article 10"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(1)",
+        "quote": "A prospectus shall not be published unless the relevant competent authority has approved it, or all of its constituent parts in accordance with Article 10."
+      }
+    },
+    {
+      "key": "art20-2",
+      "modality": "obligation",
+      "bearer": "competent_authority",
+      "auxiliary_party": "applicant",
+      "action": {
+        "text": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2)",
+          "quote": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"
+        }
+      },
+      "object": {
+        "text": "its decision regarding the approval of the prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2)",
+          "quote": "its decision regarding the approval of the prospectus"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "a draft prospectus has been submitted to the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2)",
+          "quote": "the submission of the draft prospectus"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "within 10 working days of the submission of the draft prospectus",
+          "duration": {
+            "numeric_duration": 10,
+            "unit_type": "working_day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the submission of the draft prospectus",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+            "ref_id": "Article 20(2)",
+            "quote": "within 10 working days of the submission of the draft prospectus"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(2)",
+        "quote": "The competent authority shall notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus within 10 working days of the submission of the draft prospectus."
+      }
+    },
+    {
+      "key": "art20-2-no-tacit-approval",
+      "modality": null,
+      "paraphrase": "shall not be deemed to constitute approval",
+      "bearer": null,
+      "action": {
+        "text": "the failure to take a decision in time is not approval of the application",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), second subparagraph",
+          "quote": "such failure shall not be deemed to constitute approval of the application"
+        }
+      },
+      "object": {
+        "text": "the application",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), second subparagraph",
+          "quote": "the application"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of paragraph 2 and in paragraphs 3 and 6",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), second subparagraph",
+          "quote": "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs 3 and 6"
+        }
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(2), second subparagraph",
+        "quote": "Where the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs 3 and 6, such failure shall not be deemed to constitute approval of the application."
+      }
+    },
+    {
+      "key": "art20-2-notify-esma",
+      "modality": "obligation",
+      "bearer": "competent_authority",
+      "auxiliary_party": "esma",
+      "action": {
+        "text": "notify ESMA of the approval of the prospectus and any supplement thereto",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), third subparagraph",
+          "quote": "notify ESMA of the approval of the prospectus and any supplement thereto"
+        }
+      },
+      "object": {
+        "text": "the approval of the prospectus and any supplement thereto",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), third subparagraph",
+          "quote": "the approval of the prospectus and any supplement thereto"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the competent authority has approved the prospectus or a supplement to it",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2), third subparagraph",
+          "quote": "the approval of the prospectus and any supplement thereto"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "as soon as possible",
+          "duration": null,
+          "comment": "A time standard: the text states no number, and how soon is possible is a judgement.",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+            "ref_id": "Article 20(2), third subparagraph",
+            "quote": "as soon as possible"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event by no later than the end of the first working day after that approval is notified",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "working_day"
+          },
+          "comparator": "<=",
+          "has_beginning": "that approval is notified to the issuer, the offeror or the person asking for admission to trading on a regulated market",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+            "ref_id": "Article 20(2), third subparagraph",
+            "quote": "in any event by no later than the end of the first working day after that approval is notified"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(2), third subparagraph",
+        "quote": "The competent authority shall notify ESMA of the approval of the prospectus and any supplement thereto as soon as possible and in any event by no later than the end of the first working day after that approval is notified to the issuer, the offeror or the person asking for admission to trading on a regulated market."
+      }
+    },
+    {
+      "key": "art20-3",
+      "modality": "obligation",
+      "paraphrase": "shall be extended to 20 working days",
+      "bearer": "competent_authority",
+      "auxiliary_party": "applicant",
+      "action": {
+        "text": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2)",
+          "quote": "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"
+        }
+      },
+      "object": {
+        "text": "its decision regarding the approval of the prospectus",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+          "ref_id": "Article 20(2)",
+          "quote": "its decision regarding the approval of the prospectus"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "a draft prospectus has been submitted to the competent authority",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+              "ref_id": "Article 20(2)",
+              "quote": "the submission of the draft prospectus"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+              "ref_id": "Article 20(3)",
+              "quote": "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "that issuer has not previously offered securities to the public",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+              "ref_id": "Article 20(3)",
+              "quote": "that has not previously offered securities to the public"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the submission is the initial submission of the draft prospectus",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+              "ref_id": "Article 20(3), second subparagraph",
+              "quote": "The time limit of 20 working days shall only be applicable for the initial submission of the draft prospectus."
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "20 working days of the submission of the draft prospectus (the time limit of paragraph 2, first subparagraph, extended)",
+          "duration": {
+            "numeric_duration": 20,
+            "unit_type": "working_day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the submission of the draft prospectus",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+            "ref_id": "Article 20(3)",
+            "quote": "shall be extended to 20 working days"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art20-2",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+            "ref_id": "Article 20(3)",
+            "quote": "The time limit set out in the first subparagraph of paragraph 2 shall be extended to 20 working days"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2017/1129/oj",
+        "ref_id": "Article 20(3)",
+        "quote": "The time limit set out in the first subparagraph of paragraph 2 shall be extended to 20 working days where the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market and that has not previously offered securities to the public."
+      }
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/nis2-art3/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/dir/2022/2555/oj",
+    "title": "Directive (EU) 2022/2555 (NIS 2 Directive)",
+    "version_date": "2022-12-27",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "entity",
+      "label": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(38)",
+        "quote": "‘entity’ means a natural or legal person created and recognised as such under the national law of its place of establishment, which may, acting under its own name, exercise rights and be subject to obligations"
+      }
+    },
+    {
+      "key": "essential_entity",
+      "label": "essential entity",
+      "sub_class_of": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(1)",
+        "quote": "the following entities shall be considered to be essential entities"
+      }
+    },
+    {
+      "key": "important_entity",
+      "label": "important entity",
+      "sub_class_of": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(2)",
+        "quote": "entities of a type referred to in Annex I or II which do not qualify as essential entities pursuant to paragraph 1 of this Article shall be considered to be important entities"
+      }
+    },
+    {
+      "key": "domain_registration_entity",
+      "label": "entity providing domain name registration services",
+      "sub_class_of": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(22)",
+        "quote": "‘entity providing domain name registration services’ means a registrar or an agent acting on behalf of registrars, such as a privacy or proxy registration service provider or reseller"
+      }
+    },
+    {
+      "key": "member_state",
+      "label": "Member State"
+    },
+    {
+      "key": "competent_authority",
+      "label": "competent authority"
+    },
+    {
+      "key": "commission",
+      "label": "Commission"
+    }
+  ],
+  "terms": [
+    {
+      "key": "medium_sized_enterprise",
+      "label": "medium-sized enterprise",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reco/2003/361/oj",
+        "ref_id": "Annex, Article 2(1)",
+        "quote": "The category of micro, small and medium-sized enterprises (SMEs) is made up of enterprises which employ fewer than 250 persons and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million."
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(1)(a)",
+        "quote": "the ceilings for medium-sized enterprises provided for in Article 2(1) of the Annex to Recommendation 2003/361/EC"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art3-1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "be considered to be an essential entity",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(1)",
+          "quote": "shall be considered to be essential entities"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity is of a type referred to in Annex I",
+                "target": "http://data.europa.eu/eli/dir/2022/2555/oj#anx_I",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(a)",
+                  "quote": "entities of a type referred to in Annex I",
+                  "prefix": "(a) "
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity exceeds the ceilings for medium-sized enterprises provided for in Article 2(1) of the Annex to Recommendation 2003/361/EC",
+                "target": "http://data.europa.eu/eli/reco/2003/361/oj",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(a)",
+                  "quote": "exceed the ceilings for medium-sized enterprises provided for in Article 2(1) of the Annex to Recommendation 2003/361/EC"
+                }
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the entity is a qualified trust service provider",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(b)",
+                  "quote": "qualified trust service providers"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the entity is a top-level domain name registry",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(b)",
+                  "quote": "top-level domain name registries"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the entity is a DNS service provider",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(b)",
+                  "quote": "DNS service providers, regardless of their size"
+                }
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the entity provides public electronic communications networks or publicly available electronic communications services",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(c)",
+                  "quote": "providers of public electronic communications networks or of publicly available electronic communications services"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity qualifies as a medium-sized enterprise under Article 2 of the Annex to Recommendation 2003/361/EC",
+                "target": "http://data.europa.eu/eli/reco/2003/361/oj",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(c)",
+                  "quote": "qualify as medium-sized enterprises under Article 2 of the Annex to Recommendation 2003/361/EC"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the entity is a public administration entity referred to in Article 2(2), point (f)(i)",
+            "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2.f.i",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(1)(d)",
+              "quote": "public administration entities referred to in Article 2(2), point (f)(i)"
+            }
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "the entity is of a type referred to in Annex I",
+                    "target": "http://data.europa.eu/eli/dir/2022/2555/oj#anx_I",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                      "ref_id": "Article 3(1)(e)",
+                      "quote": "entities of a type referred to in Annex I or II"
+                    }
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "the entity is of a type referred to in Annex II",
+                    "target": "http://data.europa.eu/eli/dir/2022/2555/oj#anx_II",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                      "ref_id": "Article 3(1)(e)",
+                      "quote": "entities of a type referred to in Annex I or II"
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "a Member State has identified the entity as an essential entity pursuant to Article 2(2), points (b) to (e)",
+                "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(e)",
+                  "quote": "identified by a Member State as essential entities pursuant to Article 2(2), points (b) to (e)"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the entity is identified as a critical entity under Directive (EU) 2022/2557",
+            "target": "http://data.europa.eu/eli/dir/2022/2557/oj",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(1)(f)",
+              "quote": "entities identified as critical entities under Directive (EU) 2022/2557"
+            }
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the Member State so provides",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(g)",
+                  "quote": "if the Member State so provides"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the Member State identified the entity before 16 January 2023 as an operator of essential services in accordance with Directive (EU) 2016/1148 or national law",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(1)(g)",
+                  "quote": "entities which that Member State identified before 16 January 2023 as operators of essential services in accordance with Directive (EU) 2016/1148 or national law"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(1)",
+        "quote": "For the purposes of this Directive, the following entities shall be considered to be essential entities:"
+      }
+    },
+    {
+      "key": "art3-2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "be considered to be an important entity",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(2)",
+          "quote": "shall be considered to be important entities"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity falls within the scope of this Directive under Article 2",
+                "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_2",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(2)",
+                  "quote": "For the purposes of this Directive"
+                }
+              },
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "the entity is of a type referred to in Annex I",
+                    "target": "http://data.europa.eu/eli/dir/2022/2555/oj#anx_I",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                      "ref_id": "Article 3(2)",
+                      "quote": "entities of a type referred to in Annex I or II"
+                    }
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "the entity is of a type referred to in Annex II",
+                    "target": "http://data.europa.eu/eli/dir/2022/2555/oj#anx_II",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                      "ref_id": "Article 3(2)",
+                      "quote": "entities of a type referred to in Annex I or II"
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "neg",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "holds",
+                    "rel": "the entity qualifies as an essential entity under paragraph 1",
+                    "target": "art3-1",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                      "ref_id": "Article 3(2)",
+                      "quote": "which do not qualify as essential entities pursuant to paragraph 1 of this Article"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "a Member State has identified the entity as an important entity pursuant to Article 2(2), points (b) to (e)",
+            "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(2)",
+              "quote": "This includes entities identified by Member States as important entities pursuant to Article 2(2), points (b) to (e)."
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(2)",
+        "quote": "For the purposes of this Directive, entities of a type referred to in Annex I or II which do not qualify as essential entities pursuant to paragraph 1 of this Article shall be considered to be important entities. This includes entities identified by Member States as important entities pursuant to Article 2(2), points (b) to (e)."
+      }
+    },
+    {
+      "key": "art3-3-list",
+      "modality": "obligation",
+      "bearer": "member_state",
+      "action": {
+        "text": "establish a list of essential and important entities and of entities providing domain name registration services",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(3)",
+          "quote": "establish a list of essential and important entities as well as entities providing domain name registration services"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "By 17 April 2025",
+          "duration": null,
+          "comment": "a calendar date, not a period",
+          "comparator": "<=",
+          "date": "2025-04-17",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(3)",
+            "quote": "By 17 April 2025"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(3)",
+        "quote": "By 17 April 2025, Member States shall establish a list of essential and important entities as well as entities providing domain name registration services."
+      }
+    },
+    {
+      "key": "art3-3-review",
+      "modality": "obligation",
+      "bearer": "member_state",
+      "action": {
+        "text": "review the list",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(3)",
+          "quote": "Member States shall review"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "on a regular basis",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is regular",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(3)",
+            "quote": "on a regular basis"
+          }
+        },
+        {
+          "kind": "recurring",
+          "paraphrase": "at least every two years thereafter",
+          "duration": {
+            "numeric_duration": 2,
+            "unit_type": "year"
+          },
+          "comparator": "<=",
+          "has_beginning": "the establishment of the list, due by 17 April 2025 ('thereafter')",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(3)",
+            "quote": "at least every two years thereafter"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(3)",
+        "quote": "Member States shall review and, where appropriate, update that list on a regular basis and at least every two years thereafter."
+      }
+    },
+    {
+      "key": "art3-3-update",
+      "modality": "obligation",
+      "bearer": "member_state",
+      "action": {
+        "text": "update the list",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(3)",
+          "quote": "update that list"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "an update of the list is appropriate",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(3)",
+          "quote": "where appropriate"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "on a regular basis",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is regular",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(3)",
+            "quote": "on a regular basis"
+          }
+        },
+        {
+          "kind": "recurring",
+          "paraphrase": "at least every two years thereafter",
+          "duration": {
+            "numeric_duration": 2,
+            "unit_type": "year"
+          },
+          "comparator": "<=",
+          "has_beginning": "the establishment of the list, due by 17 April 2025 ('thereafter')",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(3)",
+            "quote": "at least every two years thereafter"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(3)",
+        "quote": "Member States shall review and, where appropriate, update that list on a regular basis and at least every two years thereafter."
+      }
+    },
+    {
+      "key": "art3-4-submit",
+      "modality": "obligation",
+      "paraphrase": "Member States shall require the entities referred to in that paragraph to submit",
+      "bearer": "entity",
+      "auxiliary_party": "competent_authority",
+      "action": {
+        "text": "submit at least the following information to the competent authorities",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(4)",
+          "quote": "submit at least the following information to the competent authorities"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the entity is an essential entity",
+            "target": "art3-1",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(3)",
+              "quote": "essential and important entities"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the entity is an important entity",
+            "target": "art3-2",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(3)",
+              "quote": "essential and important entities"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the entity provides domain name registration services",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(3)",
+              "quote": "entities providing domain name registration services"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information includes the name of the entity",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(4)(a)",
+              "quote": "the name of the entity"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information includes the address and up-to-date contact details, including email addresses, IP ranges and telephone numbers",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(4)(b)",
+              "quote": "the address and up-to-date contact details, including email addresses, IP ranges and telephone numbers"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where applicable, the information includes the relevant sector and subsector referred to in Annex I or II",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(4)(c)",
+              "quote": "where applicable, the relevant sector and subsector referred to in Annex I or II"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where applicable, the information includes a list of the Member States where the entity provides services falling within the scope of this Directive",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(4)(d)",
+              "quote": "where applicable, a list of the Member States where they provide services falling within the scope of this Directive"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(4)",
+        "quote": "For the purpose of establishing the list referred to in paragraph 3, Member States shall require the entities referred to in that paragraph to submit at least the following information to the competent authorities:"
+      }
+    },
+    {
+      "key": "art3-4-changes",
+      "modality": "obligation",
+      "bearer": "entity",
+      "action": {
+        "text": "notify any changes to the details submitted under the first subparagraph",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(4)",
+          "quote": "notify any changes to the details submitted pursuant to the first subparagraph of this paragraph"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity is an essential entity",
+                "target": "art3-1",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(3)",
+                  "quote": "essential and important entities"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the entity is an important entity",
+                "target": "art3-2",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(3)",
+                  "quote": "essential and important entities"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the entity provides domain name registration services",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 3(3)",
+                  "quote": "entities providing domain name registration services"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "a detail submitted under the first subparagraph has changed",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 3(4)",
+              "quote": "any changes to the details submitted pursuant to the first subparagraph of this paragraph"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is without delay",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(4)",
+            "quote": "without delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event, within two weeks of the date of the change",
+          "duration": {
+            "numeric_duration": 2,
+            "unit_type": "week"
+          },
+          "comparator": "<=",
+          "has_beginning": "the date of the change",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(4)",
+            "quote": "in any event, within two weeks of the date of the change"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(4)",
+        "quote": "The entities referred to in paragraph 3 shall notify any changes to the details submitted pursuant to the first subparagraph of this paragraph without delay, and, in any event, within two weeks of the date of the change."
+      }
+    },
+    {
+      "key": "art3-6",
+      "modality": "permission",
+      "bearer": "member_state",
+      "auxiliary_party": "commission",
+      "action": {
+        "text": "notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(6)",
+          "quote": "notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b)"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the Commission has requested the names",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 3(6)",
+          "quote": "upon request of the Commission"
+        }
+      },
+      "times": [
+        {
+          "kind": "until",
+          "paraphrase": "Until 17 April 2025",
+          "duration": null,
+          "comment": "a calendar date, not a period",
+          "date": "2025-04-17",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 3(6)",
+            "quote": "Until 17 April 2025"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(6)",
+        "quote": "Until 17 April 2025 and upon request of the Commission, Member States may notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b)."
+      }
+    }
+  ]
+}

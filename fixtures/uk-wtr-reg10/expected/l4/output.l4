@@ -1,0 +1,226 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: The Working Time Regulations 1998,
+-- http://www.legislation.gov.uk/id/uksi/1998/1833, 2026-10-01, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-wtr-reg10/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/uksi/1998/1833", "title": "The Working Time Regulations 1998", "version_date": "2026-10-01", "language": "en"}, "roles": [{"key": "worker", "label": "worker", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)"}}, {"key": "young_worker", "label": "young worker", "sub_class_of": "worker", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "\u201cyoung worker\" means a worker who has attained the age of 15 but not the age of 18"}}, {"key": "employer", "label": "employer", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)"}}], "terms": [{"key": "compulsory_school_age", "label": "compulsory school age", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/56", "ref_id": "section 8"}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "compulsory school age (construed in accordance with section 8 of the Education Act 1996)"}}, {"key": "school_age", "label": "school age", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1980/44", "ref_id": "section 31"}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "school age (construed in accordance with section 31 of the Education (Scotland) Act 1980)"}}]}
+
+§ `Parties`
+
+-- worker is defined in regulation 2(1)
+-- young worker is defined in regulation 2(1): ““young worker" means a worker who has
+-- attained the age of 15 but not the age of 18”
+-- employer is defined in regulation 2(1)
+DECLARE Party IS ONE OF
+    `worker`  -- id: worker
+    `young worker`  -- id: young_worker
+    `employer`  -- id: employer
+    `no stated bearer`  -- for a rule whose text names no bearer
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `young worker` THEN JUST `worker`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “compulsory school age” (id compulsory_school_age)
+  -- defined in section 8 of http://www.legislation.gov.uk/id/ukpga/1996/56
+  -- used in regulation 2(1): “compulsory school age (construed in accordance with
+  -- section 8 of the Education Act 1996)”
+-- “school age” (id school_age)
+  -- defined in section 31 of http://www.legislation.gov.uk/id/ukpga/1980/44
+  -- used in regulation 2(1): “school age (construed in accordance with section 31 of
+  -- the Education (Scotland) Act 1980)”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `have a daily rest period`
+    `interrupt the minimum rest period provided for in paragraph (2): the minimum rest period provided for in paragraph (2)`
+    `have a daily rest period, which may be interrupted`
+
+§ `Inputs`
+
+-- regulation 2(1): “has attained the age of 15”
+@desc fact: a supplied fact decides it
+ASSUME `the worker has attained the age of 15` IS A BOOLEAN
+
+-- regulation 2(1): “but not the age of 18”
+@desc fact: a supplied fact decides it
+ASSUME `the worker has attained the age of 18` IS A BOOLEAN
+
+-- regulation 2(1): “as respects England and Wales”
+@desc fact: a supplied fact decides it
+ASSUME `the case is one as respects England and Wales` IS A BOOLEAN
+
+-- regulation 2(1): “is over compulsory school age”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1996/56/section/8
+ASSUME `the worker is over compulsory school age` IS A BOOLEAN
+
+-- regulation 2(1): “as respects Scotland”
+@desc fact: a supplied fact decides it
+ASSUME `the case is one as respects Scotland` IS A BOOLEAN
+
+-- regulation 2(1): “is over school age”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1980/44/section/31
+ASSUME `the worker is over school age` IS A BOOLEAN
+
+-- regulation 10(1): “during which he works for his employer”
+-- regulation 10(2): “during which he works for his employer”
+@desc fact: a supplied fact decides it
+ASSUME `the 24-hour period is one during which the worker works for the employer` IS A BOOLEAN
+
+-- regulation 10(3): “activities involving periods of work that are split up over the
+-- day”
+@desc fact: a supplied fact decides it
+ASSUME `the activities involve periods of work that are split up over the day` IS A BOOLEAN
+
+-- regulation 10(3): “or of short duration”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the activities involve periods of work of short duration` IS A BOOLEAN
+
+§ `reg2-young-worker`
+
+-- panformal-model: {"key": "reg2-young-worker", "modality": null, "paraphrase": "means", "bearer": null, "action": {"text": "the worker is a young worker", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "\u201cyoung worker\" means a worker"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the worker has attained the age of 15", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "has attained the age of 15"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "fact", "rel": "the worker has attained the age of 18", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "but not the age of 18"}}]}, {"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the case is one as respects England and Wales", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "as respects England and Wales"}}, {"op": "atom", "kind": "holds", "rel": "the worker is over compulsory school age", "target": "http://www.legislation.gov.uk/id/ukpga/1996/56/section/8", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "is over compulsory school age"}}]}, {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the case is one as respects Scotland", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "as respects Scotland"}}, {"op": "atom", "kind": "holds", "rel": "the worker is over school age", "target": "http://www.legislation.gov.uk/id/ukpga/1980/44/section/31", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "is over school age"}}]}]}]}, "closed": true, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 2(1)", "quote": "\u201cyoung worker\" means a worker who has attained the age of 15 but not the age of 18 and who, as respects England and Wales, is over compulsory school age (construed in accordance with section 8 of the Education Act 1996) and, as respects Scotland, is over school age (construed in accordance with section 31 of the Education (Scotland) Act 1980)"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- regulation 2(1): ““young worker" means a worker who has attained the age of 15 but
+-- not the age of 18 and who, as respects England and Wales, is over compulsory school
+-- age (construed in accordance with section 8 of the Education Act 1996) and, as
+-- respects Scotland, is over school age (construed in accordance with section 31 of the
+-- Education (Scotland) Act 1980)”
+-- Kind: constitutive, as drafted “means”.
+-- Action from regulation 2(1): ““young worker" means a worker”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `reg2-young-worker applies` IF
+        `the worker has attained the age of 15`
+    AND (NOT `the worker has attained the age of 18`)
+    AND ((`the case is one as respects England and Wales` AND `the worker is over compulsory school age`) OR (`the case is one as respects Scotland` AND `the worker is over school age`))
+
+@ref regulation 2(1)
+GIVETH A BOOLEAN
+@nlg the worker is a young worker
+DECIDE `reg2-young-worker` IF
+    `reg2-young-worker applies`
+
+§ `reg10-1`
+
+-- panformal-model: {"key": "reg10-1", "modality": "right", "bearer": "worker", "auxiliary_party": "employer", "action": {"text": "have a daily rest period", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(1)", "quote": "is entitled to a rest period"}}, "if": {"op": "atom", "kind": "fact", "rel": "the 24-hour period is one during which the worker works for the employer", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(1)", "quote": "during which he works for his employer"}}, "times": [{"kind": "period", "paraphrase": "not less than eleven consecutive hours", "duration": {"numeric_duration": 11, "unit_type": "hour"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(1)", "quote": "not less than eleven consecutive hours"}}, {"kind": "recurring", "paraphrase": "in each 24-hour period", "duration": {"numeric_duration": 24, "unit_type": "hour"}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(1)", "quote": "in each 24-hour period"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(1)", "quote": "A worker is entitled to a rest period of not less than eleven consecutive hours in each 24-hour period during which he works for his employer."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- regulation 10(1): “A worker is entitled to a rest period of not less than eleven
+-- consecutive hours in each 24-hour period during which he works for his employer.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from regulation 10(1): “is entitled to a rest period”
+-- Timing (period): “not less than eleven consecutive hours”; bound >= 11 hours; from
+-- regulation 10(1): “not less than eleven consecutive hours”; carried in this comment
+-- only.
+-- Timing (recurring): “in each 24-hour period”; 24 hours; from regulation 10(1): “in
+-- each 24-hour period”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `reg10-1 applies` IF
+    `the 24-hour period is one during which the worker works for the employer`
+
+@ref regulation 10(1)
+GIVETH A DEONTIC Party Action
+`reg10-1` MEANS
+    IF `reg10-1 applies`
+    THEN PARTY `worker`
+         MAY `have a daily rest period`
+    ELSE REFUSE "reg10-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `reg10-2`
+
+-- panformal-model: {"key": "reg10-2", "modality": "right", "bearer": "young_worker", "auxiliary_party": "employer", "action": {"text": "have a daily rest period", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "is entitled to a rest period"}}, "if": {"op": "atom", "kind": "fact", "rel": "the 24-hour period is one during which the worker works for the employer", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "during which he works for his employer"}}, "times": [{"kind": "period", "paraphrase": "not less than twelve consecutive hours", "duration": {"numeric_duration": 12, "unit_type": "hour"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "not less than twelve consecutive hours"}}, {"kind": "recurring", "paraphrase": "in each 24-hour period", "duration": {"numeric_duration": 24, "unit_type": "hour"}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "in each 24-hour period"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "Subject to paragraph (3), a young worker is entitled to a rest period of not less than twelve consecutive hours in each 24-hour period during which he works for his employer."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- regulation 10(2): “Subject to paragraph (3), a young worker is entitled to a rest
+-- period of not less than twelve consecutive hours in each 24-hour period during which
+-- he works for his employer.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from regulation 10(2): “is entitled to a rest period”
+-- Timing (period): “not less than twelve consecutive hours”; bound >= 12 hours; from
+-- regulation 10(2): “not less than twelve consecutive hours”; carried in this comment
+-- only.
+-- Timing (recurring): “in each 24-hour period”; 24 hours; from regulation 10(2): “in
+-- each 24-hour period”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `reg10-2 applies` IF
+        (NOT `reg10-3-interrupted applies`)
+    AND `the 24-hour period is one during which the worker works for the employer`
+
+@ref regulation 10(2)
+GIVETH A DEONTIC Party Action
+`reg10-2` MEANS
+    IF `reg10-3-interrupted applies`
+    THEN FULFILLED
+    ELSE IF `reg10-2 applies`
+         THEN PARTY `young worker`
+              MAY `have a daily rest period`
+         ELSE REFUSE "reg10-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `reg10-3`
+
+-- panformal-model: {"key": "reg10-3", "modality": "permission", "paraphrase": "may be interrupted", "bearer": null, "action": {"text": "interrupt the minimum rest period provided for in paragraph (2)", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "may be interrupted"}}, "object": {"text": "the minimum rest period provided for in paragraph (2)", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "The minimum rest period provided for in paragraph (2)"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the activities involve periods of work that are split up over the day", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "activities involving periods of work that are split up over the day"}}, {"op": "atom", "kind": "judgement", "rel": "the activities involve periods of work of short duration", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "or of short duration"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "The minimum rest period provided for in paragraph (2) may be interrupted in the case of activities involving periods of work that are split up over the day or of short duration."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- regulation 10(3): “The minimum rest period provided for in paragraph (2) may be
+-- interrupted in the case of activities involving periods of work that are split up
+-- over the day or of short duration.”
+-- Kind: permission, as drafted “may be interrupted”.
+-- The text names no bearer; `no stated bearer` stands in for one.
+-- Object: “the minimum rest period provided for in paragraph (2)”.
+-- Object from regulation 10(3): “The minimum rest period provided for in paragraph (2)”
+-- Action from regulation 10(3): “may be interrupted”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `reg10-3 applies` IF
+        `the activities involve periods of work that are split up over the day`
+    OR  `the activities involve periods of work of short duration`
+
+@ref regulation 10(3)
+GIVETH A DEONTIC Party Action
+`reg10-3` MEANS
+    IF `reg10-3 applies`
+    THEN PARTY `no stated bearer`
+         MAY `interrupt the minimum rest period provided for in paragraph (2): the minimum rest period provided for in paragraph (2)`
+    ELSE REFUSE "reg10-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `reg10-3-interrupted`
+
+-- panformal-model: {"key": "reg10-3-interrupted", "modality": "right", "bearer": "young_worker", "auxiliary_party": "employer", "action": {"text": "have a daily rest period, which may be interrupted", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "is entitled to a rest period"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the 24-hour period is one during which the worker works for the employer", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "during which he works for his employer"}}, {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the activities involve periods of work that are split up over the day", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "activities involving periods of work that are split up over the day"}}, {"op": "atom", "kind": "judgement", "rel": "the activities involve periods of work of short duration", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "or of short duration"}}]}]}, "times": [{"kind": "period", "paraphrase": "not less than twelve hours in all, not necessarily consecutive", "duration": {"numeric_duration": 12, "unit_type": "hour"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "The minimum rest period provided for in paragraph (2)"}}, {"kind": "recurring", "paraphrase": "in each 24-hour period", "duration": {"numeric_duration": 24, "unit_type": "hour"}, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "in each 24-hour period"}}], "relations": [{"type": "override", "target": "reg10-2", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(2)", "quote": "Subject to paragraph (3)"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/uksi/1998/1833", "ref_id": "regulation 10(3)", "quote": "The minimum rest period provided for in paragraph (2) may be interrupted in the case of activities involving periods of work that are split up over the day or of short duration."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- regulation 10(3): “The minimum rest period provided for in paragraph (2) may be
+-- interrupted in the case of activities involving periods of work that are split up
+-- over the day or of short duration.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from regulation 10(2): “is entitled to a rest period”
+-- Timing (period): “not less than twelve hours in all, not necessarily consecutive”;
+-- bound >= 12 hours; from regulation 10(3): “The minimum rest period provided for in
+-- paragraph (2)”; carried in this comment only.
+-- Timing (recurring): “in each 24-hour period”; 24 hours; from regulation 10(2): “in
+-- each 24-hour period”; carried in this comment only.
+-- Overrides `reg10-2` (stated in the text): `reg10-2 applies` is false whenever
+-- `reg10-3-interrupted applies` is true. From regulation 10(2): “Subject to paragraph
+-- (3)”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `reg10-3-interrupted applies` IF
+        `the 24-hour period is one during which the worker works for the employer`
+    AND (`the activities involve periods of work that are split up over the day` OR `the activities involve periods of work of short duration`)
+
+@ref regulation 10(3)
+GIVETH A DEONTIC Party Action
+`reg10-3-interrupted` MEANS
+    IF `reg10-3-interrupted applies`
+    THEN PARTY `young worker`
+         MAY `have a daily rest period, which may be interrupted`
+    ELSE REFUSE "reg10-3-interrupted: its conditions are an open list, so when they fail it says nothing"

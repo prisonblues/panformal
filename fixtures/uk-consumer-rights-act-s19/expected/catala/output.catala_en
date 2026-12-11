@@ -1,0 +1,381 @@
+# Consumer Rights Act 2015
+
+Source: http://www.legislation.gov.uk/id/ukpga/2015/15, 2026-10-29, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Consumer  # id: "consumer"
+  # Defined in section 2(3)
+  -- Trader  # id: "trader"
+  # Defined in section 2(2)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Consumer: Absent
+    -- Trader: Absent
+```
+
+```catala
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the contract is a contract to supply goods"
+  ## From section 9(1): "contract to supply goods"
+  input the_contract_is_a_contract_to_supply content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the quality of the goods is satisfactory"
+  ## From section 9(1): "the quality of the goods is satisfactory"
+  input the_quality_of_the_goods_is_satisfactory content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the goods do not conform to the contract because their quality is not satisfactory (section 9)"
+  ## From section 19(3): "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+  input the_goods_do_not_conform_to_the_contract content Answer
+  ## A reference: decided by `s19_3_b`, supplied here.
+  ## "the consumer has the right to repair or replacement"
+  ## From section 23(1): "This section applies if the consumer has the right to repair or replacement"
+  input the_consumer_has_the_right_to_repair_or content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the consumer requires the trader to repair or replace the goods"
+  ## From section 23(2): "If the consumer requires the trader to repair or replace the goods"
+  ## From section 24(5): "the consumer has required the trader to repair or replace the goods"
+  input the_consumer_requires_the_trader_to content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the repair or replacement causes no significant inconvenience to the consumer"
+  ## From section 23(2): "without significant inconvenience to the consumer"
+  input the_repair_or_replacement_causes_no content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the trader bears the necessary costs of the repair or replacement"
+  ## From section 23(2): "bear any necessary costs incurred in doing so (including in particular the cost of any labour, materials or postage)"
+  input the_trader_bears_the_necessary_costs_of content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "s23-2 is done within a reasonable time"
+  ## From section 23(2): "within a reasonable time"
+  input s23_2_is_done_within_a_reasonable_time content Answer
+  ## A fact: a supplied fact decides it.
+  ## "that remedy is impossible"
+  ## From section 23(3): "is impossible"
+  input that_remedy_is_impossible content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "that remedy is disproportionate compared to the other"
+  ## From section 23(3): "is disproportionate compared to the other of those remedies"
+  input that_remedy_is_disproportionate_compared content Answer
+  ## A fact: a supplied fact decides it.
+  ## "after one repair or one replacement, the goods do not conform to the contract"
+  ## From section 24(5): "after one repair or one replacement, the goods do not conform to the contract"
+  input after_one_repair_or_one_replacement_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "repair is impossible"
+  ## From section 23(3): "is impossible"
+  input repair_is_impossible content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "repair is disproportionate compared to replacement"
+  ## From section 23(3): "is disproportionate compared to the other of those remedies"
+  input repair_is_disproportionate_compared_to content Answer
+  ## A fact: a supplied fact decides it.
+  ## "replacement is impossible"
+  ## From section 23(3): "is impossible"
+  input replacement_is_impossible content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "replacement is disproportionate compared to repair"
+  ## From section 23(3): "is disproportionate compared to the other of those remedies"
+  input replacement_is_disproportionate_compared content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer"
+  ## From section 24(5): "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"
+  input the_trader_has_not_repaired_or_replaced content Answer
+  ## Whether "s9-1" holds.
+  output s9_1 content Answer
+  internal s9_1_conditions content Answer
+  ## Whether what was done meets what "s9-1" requires.
+  output s9_1_requirements content Answer
+  output s9_1_bearer content Party
+  output s9_1_counterparty content Party
+  ## Whether "s19-3-a" holds.
+  output s19_3_a content Answer
+  internal s19_3_a_conditions content Answer
+  output s19_3_a_bearer content Party
+  output s19_3_a_counterparty content Party
+  output s19_3_a_deadline content duration
+  ## Whether "s19-3-b" holds.
+  output s19_3_b content Answer
+  internal s19_3_b_conditions content Answer
+  output s19_3_b_bearer content Party
+  output s19_3_b_counterparty content Party
+  ## Whether "s23-2" holds.
+  output s23_2 content Answer
+  internal s23_2_conditions content Answer
+  ## Whether what was done meets what "s23-2" requires.
+  output s23_2_requirements content Answer
+  output s23_2_bearer content Party
+  output s23_2_counterparty content Party
+  ## Whether "s23-3" holds.
+  output s23_3 content Answer
+  internal s23_3_conditions content Answer
+  internal s23_3_applies content Answer
+  output s23_3_bearer content Party
+  output s23_3_counterparty content Party
+  ## Whether "s24-5" holds.
+  output s24_5 content Answer
+  internal s24_5_conditions content Answer
+  output s24_5_bearer content Party
+  output s24_5_counterparty content Party
+```
+
+## section 9(1) (s9-1)
+
+Every contract to supply goods is to be treated as including a term that the quality of the goods is satisfactory.
+
+```catala
+# Obligation: the trader (Trader) must supply goods whose quality is satisfactory.
+# `s9_1` says whether it holds.
+# As drafted: “is to be treated as including a term that”.
+# Owed to the consumer (Consumer).
+# Action from section 9(1): "a term that the quality of the goods is satisfactory"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s9_1_conditions equals the_contract_is_a_contract_to_supply
+
+  label s9_1_open definition s9_1 equals Unknown
+
+  label s9_1_holds exception s9_1_open definition s9_1
+    under condition s9_1_conditions = Yes
+    consequence equals Yes
+
+  definition s9_1_requirements equals the_quality_of_the_goods_is_satisfactory
+
+  definition s9_1_bearer equals Trader
+  definition s9_1_counterparty equals Consumer
+```
+
+## section 19(3) (s19-3-a)
+
+the short-term right to reject (sections 20 and 22)
+
+```catala
+# Right: the consumer (Consumer) may reject the goods and treat the contract as at an
+# end. `s19_3_a` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the trader (Trader).
+# Action from section 20(4): "reject the goods and treat the contract as at an end"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “the end of 30 days beginning with the first day after ownership
+# (or possession) has been transferred, the goods have been delivered and any
+# installation has been notified”; bound <= 30 days; runs from “the first day after
+# ownership or possession of the goods has been transferred to the consumer, the goods
+# have been delivered, and any installation the contract requires has been notified”;
+# qualified by “unless the trader and the consumer agree that it may be exercised
+# later”; carried as `s19_3_a_deadline`.
+# Timing from section 22(3): "is the end of 30 days beginning with the first day after these have all happened"
+# Reparation for `s9_1` (stated in the text): Catala has no breach of a duty to hang it
+# on, so only this comment carries it.
+# Relation from section 19(3): "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s19_3_a_conditions equals the_goods_do_not_conform_to_the_contract
+
+  label s19_3_a_open definition s19_3_a equals Unknown
+
+  label s19_3_a_holds exception s19_3_a_open definition s19_3_a
+    under condition s19_3_a_conditions = Yes
+    consequence equals Yes
+
+  definition s19_3_a_bearer equals Consumer
+  definition s19_3_a_counterparty equals Trader
+
+  definition s19_3_a_deadline equals 30 day
+```
+
+## section 19(3) (s19-3-b)
+
+the right to repair or replacement (section 23)
+
+```catala
+# Right: the consumer (Consumer) may require the trader to repair or replace the goods.
+# `s19_3_b` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the trader (Trader).
+# Action from section 19(3): "the right to repair or replacement"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Reparation for `s9_1` (stated in the text): Catala has no breach of a duty to hang it
+# on, so only this comment carries it.
+# Relation from section 19(3): "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s19_3_b_conditions equals the_goods_do_not_conform_to_the_contract
+
+  label s19_3_b_open definition s19_3_b equals Unknown
+
+  label s19_3_b_holds exception s19_3_b_open definition s19_3_b
+    under condition s19_3_b_conditions = Yes
+    consequence equals Yes
+
+  definition s19_3_b_bearer equals Consumer
+  definition s19_3_b_counterparty equals Trader
+```
+
+## section 23(2) (s23-2)
+
+If the consumer requires the trader to repair or replace the goods, the trader must—
+
+```catala
+# Obligation: the trader (Trader) must repair or replace the goods, as the consumer
+# requires. `s23_2` says whether it holds.
+# Owed to the consumer (Consumer).
+# Action from section 23(2): "repair or replace the goods"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “within a reasonable time”; no bound: a standard with no number; a
+# person judges what is reasonable; carried as a judgement input in
+# `s23_2_requirements`.
+# Timing from section 23(2): "within a reasonable time"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s23_2_conditions equals
+    all_of of [
+      the_consumer_has_the_right_to_repair_or;
+      the_consumer_requires_the_trader_to
+    ]
+
+  label s23_2_open definition s23_2 equals Unknown
+
+  label s23_2_holds exception s23_2_open definition s23_2
+    under condition s23_2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s23_3`: No when an overrider surely applies.
+  label s23_2_overridden exception s23_2_holds definition s23_2
+    under condition s23_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s23_2_overridden exception s23_2_holds definition s23_2
+    under condition s23_3_applies = Unknown and s23_2_conditions = Yes
+    consequence equals Unknown
+
+  definition s23_2_requirements equals
+    all_of of [
+      (all_of of [
+        the_repair_or_replacement_causes_no;
+        the_trader_bears_the_necessary_costs_of
+      ]);
+      s23_2_is_done_within_a_reasonable_time
+    ]
+
+  definition s23_2_bearer equals Trader
+  definition s23_2_counterparty equals Consumer
+```
+
+## section 23(3) (s23-3)
+
+The consumer cannot require the trader to repair or replace the goods if that remedy (the repair or the replacement)—
+
+```catala
+# Permission: the trader (Trader) may decline the repair or the replacement that is
+# impossible or disproportionate. `s23_3` says whether it holds.
+# As drafted: “The consumer cannot require”.
+# Owed to the consumer (Consumer).
+# Action from section 23(3): "The consumer cannot require the trader to repair or replace the goods"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s23_2` (inferred by the reading): an exception to `s23_2`, written in its
+# section.
+# Relation from section 23(3): "The consumer cannot require the trader to repair or replace the goods"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s23_3_conditions equals
+    any_of of [that_remedy_is_impossible; that_remedy_is_disproportionate_compared]
+
+  label s23_3_open definition s23_3 equals Unknown
+
+  label s23_3_holds exception s23_3_open definition s23_3
+    under condition s23_3_conditions = Yes
+    consequence equals Yes
+
+  definition s23_3_applies equals s23_3_conditions
+
+  definition s23_3_bearer equals Trader
+  definition s23_3_counterparty equals Consumer
+```
+
+## section 24(5) (s24-5)
+
+A consumer who has the right to a price reduction and the final right to reject may only exercise one (not both), and may only do so in one of these situations—
+
+```catala
+# Right: the consumer (Consumer) may exercise either the right to a price reduction or
+# the final right to reject, not both. `s24_5` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# As drafted: “may only exercise one (not both), and may only do so in one of these
+# situations”.
+# Owed to the trader (Trader).
+# Action from section 24(5): "may only exercise one (not both)"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Reparation for `s9_1` (stated in the text): Catala has no breach of a duty to hang it
+# on, so only this comment carries it.
+# Relation from section 19(3): "If the goods do not conform to the contract because of a breach of any of the terms described in sections 9, 10, 11, 13 and 14"
+# Reparation for `s23_2` (stated in the text): Catala has no breach of a duty to hang it
+# on, so only this comment carries it.
+# Relation from section 24(5): "the trader is in breach of the requirement of section 23(2)(a) to do so within a reasonable time and without significant inconvenience to the consumer"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s24_5_conditions equals
+    any_of of [
+      after_one_repair_or_one_replacement_the;
+      (all_of of [
+        (any_of of [repair_is_impossible; repair_is_disproportionate_compared_to]);
+        (any_of of [replacement_is_impossible; replacement_is_disproportionate_compared])
+      ]);
+      (all_of of [
+        the_consumer_requires_the_trader_to;
+        the_trader_has_not_repaired_or_replaced
+      ])
+    ]
+
+  label s24_5_holds definition s24_5 equals s24_5_conditions
+
+  definition s24_5_bearer equals Consumer
+  definition s24_5_counterparty equals Trader
+```

@@ -1,0 +1,378 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-equality-act-s39/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+    "title": "Equality Act 2010",
+    "version_date": "2026-10-30",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "employer",
+      "label": "employer (A)"
+    },
+    {
+      "key": "person_b",
+      "label": "person (B)"
+    }
+  ],
+  "terms": [
+    {
+      "key": "discriminate",
+      "label": "discriminate",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "Part 2, Chapter 2"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(1)",
+        "quote": "must not discriminate"
+      }
+    },
+    {
+      "key": "equality_clause",
+      "label": "equality clause",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 212(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(6)",
+        "quote": "an equality clause or rule"
+      }
+    },
+    {
+      "key": "equality_rule",
+      "label": "equality rule",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 212(1)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(6)",
+        "quote": "an equality clause or rule"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s39-1-a",
+      "modality": "prohibition",
+      "bearer": "employer",
+      "auxiliary_party": "person_b",
+      "action": {
+        "text": "discriminate against B",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(1)",
+          "quote": "must not discriminate against a person (B)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "A discriminates against B within Part 2, Chapter 2",
+            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)",
+              "quote": "discriminate against a person (B)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "A discriminates in the arrangements A makes for deciding to whom to offer employment",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)(a)",
+              "quote": "in the arrangements A makes for deciding to whom to offer employment"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(1)(a)",
+        "quote": "(a) in the arrangements A makes for deciding to whom to offer employment"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s39-1-b",
+      "modality": "prohibition",
+      "bearer": "employer",
+      "auxiliary_party": "person_b",
+      "action": {
+        "text": "discriminate against B",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(1)",
+          "quote": "must not discriminate against a person (B)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "A discriminates against B within Part 2, Chapter 2",
+            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)",
+              "quote": "discriminate against a person (B)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "A discriminates as to the terms on which A offers B employment",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)(b)",
+              "quote": "as to the terms on which A offers B employment"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(1)(b)",
+        "quote": "(b) as to the terms on which A offers B employment"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s39-1-c",
+      "modality": "prohibition",
+      "bearer": "employer",
+      "auxiliary_party": "person_b",
+      "action": {
+        "text": "discriminate against B",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(1)",
+          "quote": "must not discriminate against a person (B)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "A discriminates against B within Part 2, Chapter 2",
+            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)",
+              "quote": "discriminate against a person (B)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "A discriminates by not offering B employment",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(1)(c)",
+              "quote": "by not offering B employment"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(1)(c)",
+        "quote": "(c) by not offering B employment"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s39-5",
+      "modality": "obligation",
+      "paraphrase": "A duty ... applies to",
+      "bearer": "employer",
+      "action": {
+        "text": "comply with the duty to make reasonable adjustments",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(5)",
+          "quote": "A duty to make reasonable adjustments"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the duty to make reasonable adjustments arises (section 20)",
+        "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/section/20",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(5)",
+          "quote": "A duty to make reasonable adjustments applies to an employer"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the adjustments are reasonable",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(5)",
+          "quote": "reasonable adjustments"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(5)",
+        "quote": "A duty to make reasonable adjustments applies to an employer."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    },
+    {
+      "key": "s39-6",
+      "modality": "permission",
+      "paraphrase": "does not apply to",
+      "bearer": "employer",
+      "auxiliary_party": "person_b",
+      "action": {
+        "text": "offer B employment on terms that include a term relating to pay, free of subsection (1)(b) so far as it relates to sex or pregnancy and maternity",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+          "ref_id": "section 39(6)",
+          "quote": "does not apply to a term that relates to pay"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the discrimination relates to sex or to pregnancy and maternity",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(6)",
+              "quote": "so far as relating to sex or pregnancy and maternity"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the term relates to pay",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+              "ref_id": "section 39(6)",
+              "quote": "a term that relates to pay"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "were B to accept the offer, an equality clause or rule would have effect in relation to the term",
+                    "source": {
+                      "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+                      "ref_id": "section 39(6)(a)",
+                      "quote": "unless, were B to accept the offer, an equality clause or rule would have effect in relation to the term"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "formulas": [
+                      {
+                        "op": "neg",
+                        "formulas": [
+                          {
+                            "op": "atom",
+                            "kind": "fact",
+                            "rel": "were B to accept the offer, an equality clause or rule would have effect in relation to the term",
+                            "source": {
+                              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+                              "ref_id": "section 39(6)(b)",
+                              "quote": "if paragraph (a) does not apply"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "op": "or",
+                        "formulas": [
+                          {
+                            "op": "atom",
+                            "kind": "holds",
+                            "rel": "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13",
+                            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/section/13",
+                            "source": {
+                              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+                              "ref_id": "section 39(6)(b)",
+                              "quote": "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+                            }
+                          },
+                          {
+                            "op": "atom",
+                            "kind": "holds",
+                            "rel": "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 14",
+                            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/section/14",
+                            "source": {
+                              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+                              "ref_id": "section 39(6)(b)",
+                              "quote": "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+                            }
+                          },
+                          {
+                            "op": "atom",
+                            "kind": "holds",
+                            "rel": "making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 18",
+                            "target": "http://www.legislation.gov.uk/id/ukpga/2010/15/section/18",
+                            "source": {
+                              "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+                              "ref_id": "section 39(6)(b)",
+                              "quote": "except in so far as making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13, 14 or 18"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s39-1-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+            "ref_id": "section 39(6)",
+            "quote": "Subsection (1)(b), so far as relating to sex or pregnancy and maternity, does not apply to"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2010/15",
+        "ref_id": "section 39(6)",
+        "quote": "Subsection (1)(b), so far as relating to sex or pregnancy and maternity, does not apply to a term that relates to pay—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"
+    }
+  ]
+}

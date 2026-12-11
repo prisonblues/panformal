@@ -1,0 +1,499 @@
+# Directive (EU) 2022/2555 (NIS 2 Directive)
+
+Source: http://data.europa.eu/eli/dir/2022/2555/oj, 2022-12-27, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Entity  # id: "entity"
+  # Defined in Article 6(38): "‘entity’ means a natural or legal person created and recognised as such under the national law of its place of establishment, which may, acting under its own name, exercise rights and be subject to obligations"
+  -- EssentialEntity  # id: "essential_entity"
+  # Defined in Article 3(1): "the following entities shall be considered to be essential entities"
+  -- ImportantEntity  # id: "important_entity"
+  # Defined in Article 3(2): "entities of a type referred to in Annex I or II which do not qualify as essential entities pursuant to paragraph 1 of this Article shall be considered to be important entities"
+  -- EntityProvidingDomainNameRegistrationServices  # id: "domain_registration_entity"
+  # Defined in Article 6(22): "‘entity providing domain name registration services’ means a registrar or an agent acting on behalf of registrars, such as a privacy or proxy registration service provider or reseller"
+  -- MemberState  # id: "member_state"
+  -- CompetentAuthority  # id: "competent_authority"
+  -- Commission  # id: "commission"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Entity: Absent
+    -- EssentialEntity: Present content Entity
+    -- ImportantEntity: Present content Entity
+    -- EntityProvidingDomainNameRegistrationServices: Present content Entity
+    -- MemberState: Absent
+    -- CompetentAuthority: Absent
+    -- Commission: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “medium-sized enterprise” (id medium_sized_enterprise).
+# Defined in Annex, Article 2(1) of http://data.europa.eu/eli/reco/2003/361/oj: "The category of micro, small and medium-sized enterprises (SMEs) is made up of enterprises which employ fewer than 250 persons and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million."
+# Used in Article 3(1)(a): "the ceilings for medium-sized enterprises provided for in Article\u00a02(1) of the Annex to Recommendation 2003/361/EC"
+
+declaration scope Reading:
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#anx_I, supplied here.
+  ## "the entity is of a type referred to in Annex I"
+  ## From Article 3(1)(a): "entities of a type referred to in Annex I"
+  ## From Article 3(1)(e): "entities of a type referred to in Annex I or II"
+  ## From Article 3(2): "entities of a type referred to in Annex I or II"
+  input the_entity_is_of_a_type_referred_to_in content Answer
+  ## A reference: decided by http://data.europa.eu/eli/reco/2003/361/oj, supplied here.
+  ## "the entity exceeds the ceilings for medium-sized enterprises provided for in Article 2(1) of the Annex to Recommendation 2003/361/EC"
+  ## From Article 3(1)(a): "exceed the ceilings for medium-sized enterprises provided for in Article\u00a02(1) of the Annex to Recommendation 2003/361/EC"
+  input the_entity_exceeds_the_ceilings_for content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity is a qualified trust service provider"
+  ## From Article 3(1)(b): "qualified trust service providers"
+  input the_entity_is_a_qualified_trust_service content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity is a top-level domain name registry"
+  ## From Article 3(1)(b): "top-level domain name registries"
+  input the_entity_is_a_top_level_domain_name content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity is a DNS service provider"
+  ## From Article 3(1)(b): "DNS service providers, regardless of their size"
+  input the_entity_is_a_dns_service_provider content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity provides public electronic communications networks or publicly available electronic communications services"
+  ## From Article 3(1)(c): "providers of public electronic communications networks or of publicly available electronic communications services"
+  input the_entity_provides_public_electronic content Answer
+  ## A reference: decided by http://data.europa.eu/eli/reco/2003/361/oj, supplied here.
+  ## "the entity qualifies as a medium-sized enterprise under Article 2 of the Annex to Recommendation 2003/361/EC"
+  ## From Article 3(1)(c): "qualify as medium-sized enterprises under Article\u00a02 of the Annex to Recommendation 2003/361/EC"
+  input the_entity_qualifies_as_a_medium_sized content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2.f.i, supplied here.
+  ## "the entity is a public administration entity referred to in Article 2(2), point (f)(i)"
+  ## From Article 3(1)(d): "public administration entities referred to in Article\u00a02(2), point (f)(i)"
+  input the_entity_is_a_public_administration content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#anx_II, supplied here.
+  ## "the entity is of a type referred to in Annex II"
+  ## From Article 3(1)(e): "entities of a type referred to in Annex I or II"
+  ## From Article 3(2): "entities of a type referred to in Annex I or II"
+  input the_entity_is_of_a_type_referred_to_in_2 content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2, supplied here.
+  ## "a Member State has identified the entity as an essential entity pursuant to Article 2(2), points (b) to (e)"
+  ## From Article 3(1)(e): "identified by a Member State as essential entities pursuant to Article\u00a02(2), points (b) to (e)"
+  input a_member_state_has_identified_the_entity content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2557/oj, supplied here.
+  ## "the entity is identified as a critical entity under Directive (EU) 2022/2557"
+  ## From Article 3(1)(f): "entities identified as critical entities under Directive (EU) 2022/2557"
+  input the_entity_is_identified_as_a_critical content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the Member State so provides"
+  ## From Article 3(1)(g): "if the Member State so provides"
+  input the_member_state_so_provides content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the Member State identified the entity before 16 January 2023 as an operator of essential services in accordance with Directive (EU) 2016/1148 or national law"
+  ## From Article 3(1)(g): "entities which that Member State identified before\u00a016\u00a0January 2023 as operators of essential services in accordance with Directive (EU) 2016/1148 or national law"
+  input the_member_state_identified_the_entity content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#art_2, supplied here.
+  ## "the entity falls within the scope of this Directive under Article 2"
+  ## From Article 3(2): "For the purposes of this Directive"
+  input the_entity_falls_within_the_scope_of content Answer
+  ## A reference: decided by `art3_1`, supplied here.
+  ## "the entity qualifies as an essential entity under paragraph 1"
+  ## From Article 3(2): "which do not qualify as essential entities pursuant to paragraph 1 of this Article"
+  input the_entity_qualifies_as_an_essential content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2, supplied here.
+  ## "a Member State has identified the entity as an important entity pursuant to Article 2(2), points (b) to (e)"
+  ## From Article 3(2): "This includes entities identified by Member States as important entities pursuant to Article\u00a02(2), points (b) to (e)."
+  input a_member_state_has_identified_the_entity_2 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art3-3-review is done on a regular basis"
+  ## From Article 3(3): "on a regular basis"
+  input art3_3_review_is_done_on_a_regular_basis content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "an update of the list is appropriate"
+  ## From Article 3(3): "where appropriate"
+  input an_update_of_the_list_is_appropriate content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art3-3-update is done on a regular basis"
+  ## From Article 3(3): "on a regular basis"
+  input art3_3_update_is_done_on_a_regular_basis content Answer
+  ## A reference: decided by `art3_1`, supplied here.
+  ## "the entity is an essential entity"
+  ## From Article 3(3): "essential and important entities"
+  input the_entity_is_an_essential_entity content Answer
+  ## A reference: decided by `art3_2`, supplied here.
+  ## "the entity is an important entity"
+  ## From Article 3(3): "essential and important entities"
+  input the_entity_is_an_important_entity content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the entity provides domain name registration services"
+  ## From Article 3(3): "entities providing domain name registration services"
+  input the_entity_provides_domain_name content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information includes the name of the entity"
+  ## From Article 3(4)(a): "the name of the entity"
+  input the_information_includes_the_name_of_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information includes the address and up-to-date contact details, including email addresses, IP ranges and telephone numbers"
+  ## From Article 3(4)(b): "the address and up-to-date contact details, including email addresses, IP ranges and telephone numbers"
+  input the_information_includes_the_address_and content Answer
+  ## A fact: a supplied fact decides it.
+  ## "where applicable, the information includes the relevant sector and subsector referred to in Annex I or II"
+  ## From Article 3(4)(c): "where applicable, the relevant sector and subsector referred to in Annex I or II"
+  input where_applicable_the_information content Answer
+  ## A fact: a supplied fact decides it.
+  ## "where applicable, the information includes a list of the Member States where the entity provides services falling within the scope of this Directive"
+  ## From Article 3(4)(d): "where applicable, a list of the Member States where they provide services falling within the scope of this Directive"
+  input where_applicable_the_information_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a detail submitted under the first subparagraph has changed"
+  ## From Article 3(4): "any changes to the details submitted pursuant to the first subparagraph of this paragraph"
+  input a_detail_submitted_under_the_first content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art3-4-changes is done without delay"
+  ## From Article 3(4): "without delay"
+  input art3_4_changes_is_done_without_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the Commission has requested the names"
+  ## From Article 3(6): "upon request of the Commission"
+  input the_commission_has_requested_the_names content Answer
+  ## Whether "art3-1" holds.
+  output art3_1 content Answer
+  internal art3_1_conditions content Answer
+  ## Whether "art3-2" holds.
+  output art3_2 content Answer
+  internal art3_2_conditions content Answer
+  ## Whether "art3-3-list" holds.
+  output art3_3_list content Answer
+  output art3_3_list_bearer content Party
+  output art3_3_list_due content date
+  ## Whether "art3-3-review" holds.
+  output art3_3_review content Answer
+  ## Whether what was done meets what "art3-3-review" requires.
+  output art3_3_review_requirements content Answer
+  output art3_3_review_bearer content Party
+  output art3_3_review_recurring content duration
+  ## Whether "art3-3-update" holds.
+  output art3_3_update content Answer
+  internal art3_3_update_conditions content Answer
+  ## Whether what was done meets what "art3-3-update" requires.
+  output art3_3_update_requirements content Answer
+  output art3_3_update_bearer content Party
+  output art3_3_update_recurring content duration
+  ## Whether "art3-4-submit" holds.
+  output art3_4_submit content Answer
+  internal art3_4_submit_conditions content Answer
+  ## Whether what was done meets what "art3-4-submit" requires.
+  output art3_4_submit_requirements content Answer
+  output art3_4_submit_bearer content Party
+  output art3_4_submit_counterparty content Party
+  ## Whether "art3-4-changes" holds.
+  output art3_4_changes content Answer
+  internal art3_4_changes_conditions content Answer
+  ## Whether what was done meets what "art3-4-changes" requires.
+  output art3_4_changes_requirements content Answer
+  output art3_4_changes_bearer content Party
+  output art3_4_changes_deadline content duration
+  ## Whether "art3-6" holds.
+  output art3_6 content Answer
+  internal art3_6_conditions content Answer
+  output art3_6_bearer content Party
+  output art3_6_counterparty content Party
+  output art3_6_until content date
+```
+
+## Article 3(1) (art3-1)
+
+For the purposes of this Directive, the following entities shall be considered to be essential entities:
+
+```catala
+# Constitutive rule: be considered to be an essential entity. `art3_1` says whether it
+# holds.
+# Action from Article 3(1): "shall be considered to be essential entities"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+scope Reading:
+  definition art3_1_conditions equals
+    any_of of [
+      (all_of of [
+        the_entity_is_of_a_type_referred_to_in;
+        the_entity_exceeds_the_ceilings_for
+      ]);
+      (any_of of [
+        the_entity_is_a_qualified_trust_service;
+        the_entity_is_a_top_level_domain_name;
+        the_entity_is_a_dns_service_provider
+      ]);
+      (all_of of [
+        the_entity_provides_public_electronic;
+        the_entity_qualifies_as_a_medium_sized
+      ]);
+      the_entity_is_a_public_administration;
+      (all_of of [
+        (any_of of [
+          the_entity_is_of_a_type_referred_to_in;
+          the_entity_is_of_a_type_referred_to_in_2
+        ]);
+        a_member_state_has_identified_the_entity
+      ]);
+      the_entity_is_identified_as_a_critical;
+      (all_of of [the_member_state_so_provides; the_member_state_identified_the_entity])
+    ]
+
+  label art3_1_holds definition art3_1 equals art3_1_conditions
+```
+
+## Article 3(2) (art3-2)
+
+For the purposes of this Directive, entities of a type referred to in Annex I or II which do not qualify as essential entities pursuant to paragraph 1 of this Article shall be considered to be important entities. This includes entities identified by Member States as important entities pursuant to Article 2(2), points (b) to (e).
+
+```catala
+# Constitutive rule: be considered to be an important entity. `art3_2` says whether it
+# holds.
+# Action from Article 3(2): "shall be considered to be important entities"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art3_2_conditions equals
+    any_of of [
+      (all_of of [
+        the_entity_falls_within_the_scope_of;
+        (any_of of [
+          the_entity_is_of_a_type_referred_to_in;
+          the_entity_is_of_a_type_referred_to_in_2
+        ]);
+        (negation of the_entity_qualifies_as_an_essential)
+      ]);
+      a_member_state_has_identified_the_entity_2
+    ]
+
+  label art3_2_open definition art3_2 equals Unknown
+
+  label art3_2_holds exception art3_2_open definition art3_2
+    under condition art3_2_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 3(3) (art3-3-list)
+
+By 17 April 2025, Member States shall establish a list of essential and important entities as well as entities providing domain name registration services.
+
+```catala
+# Obligation: the Member State (MemberState) must establish a list of essential and
+# important entities and of entities providing domain name registration services.
+# `art3_3_list` says whether it holds.
+# Action from Article 3(3): "establish a list of essential and important entities as well as entities providing domain name registration services"
+# Timing (deadline): “By 17 April 2025”; no bound: a calendar date, not a period; date
+# 2025-04-17; carried as `art3_3_list_due`.
+# Timing from Article 3(3): "By 17\u00a0April 2025"
+scope Reading:
+  label art3_3_list_holds definition art3_3_list equals Yes
+
+  definition art3_3_list_bearer equals MemberState
+
+  definition art3_3_list_due equals |2025-04-17|
+```
+
+## Article 3(3) (art3-3-review)
+
+Member States shall review and, where appropriate, update that list on a regular basis and at least every two years thereafter.
+
+```catala
+# Obligation: the Member State (MemberState) must review the list. `art3_3_review` says
+# whether it holds.
+# Action from Article 3(3): "Member States shall review"
+# Timing (standard): “on a regular basis”; no bound: a standard with no number; a person
+# judges what is regular; carried as a judgement input in `art3_3_review_requirements`.
+# Timing from Article 3(3): "on a regular basis"
+# Timing (recurring): “at least every two years thereafter”; bound <= 2 years; runs from
+# “the establishment of the list, due by 17 April 2025 ('thereafter')”; counted under
+# eu-1182-71; carried as `art3_3_review_recurring`.
+# Timing from Article 3(3): "at least every two years thereafter"
+scope Reading:
+  label art3_3_review_holds definition art3_3_review equals Yes
+
+  definition art3_3_review_requirements equals art3_3_review_is_done_on_a_regular_basis
+
+  definition art3_3_review_bearer equals MemberState
+
+  definition art3_3_review_recurring equals 2 year
+```
+
+## Article 3(3) (art3-3-update)
+
+Member States shall review and, where appropriate, update that list on a regular basis and at least every two years thereafter.
+
+```catala
+# Obligation: the Member State (MemberState) must update the list. `art3_3_update` says
+# whether it holds.
+# Action from Article 3(3): "update that list"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “on a regular basis”; no bound: a standard with no number; a person
+# judges what is regular; carried as a judgement input in `art3_3_update_requirements`.
+# Timing from Article 3(3): "on a regular basis"
+# Timing (recurring): “at least every two years thereafter”; bound <= 2 years; runs from
+# “the establishment of the list, due by 17 April 2025 ('thereafter')”; counted under
+# eu-1182-71; carried as `art3_3_update_recurring`.
+# Timing from Article 3(3): "at least every two years thereafter"
+scope Reading:
+  definition art3_3_update_conditions equals an_update_of_the_list_is_appropriate
+
+  label art3_3_update_open definition art3_3_update equals Unknown
+
+  label art3_3_update_holds exception art3_3_update_open definition art3_3_update
+    under condition art3_3_update_conditions = Yes
+    consequence equals Yes
+
+  definition art3_3_update_requirements equals art3_3_update_is_done_on_a_regular_basis
+
+  definition art3_3_update_bearer equals MemberState
+
+  definition art3_3_update_recurring equals 2 year
+```
+
+## Article 3(4) (art3-4-submit)
+
+For the purpose of establishing the list referred to in paragraph 3, Member States shall require the entities referred to in that paragraph to submit at least the following information to the competent authorities:
+
+```catala
+# Obligation: the entity (Entity) must submit at least the following information to the
+# competent authorities. `art3_4_submit` says whether it holds.
+# As drafted: “Member States shall require the entities referred to in that paragraph to
+# submit”.
+# Owed to the competent authority (CompetentAuthority).
+# Action from Article 3(4): "submit at least the following information to the competent authorities"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art3_4_submit_conditions equals
+    any_of of [
+      the_entity_is_an_essential_entity;
+      the_entity_is_an_important_entity;
+      the_entity_provides_domain_name
+    ]
+
+  label art3_4_submit_open definition art3_4_submit equals Unknown
+
+  label art3_4_submit_holds exception art3_4_submit_open definition art3_4_submit
+    under condition art3_4_submit_conditions = Yes
+    consequence equals Yes
+
+  definition art3_4_submit_requirements equals
+    all_of of [
+      the_information_includes_the_name_of_the;
+      the_information_includes_the_address_and;
+      where_applicable_the_information;
+      where_applicable_the_information_2
+    ]
+
+  definition art3_4_submit_bearer equals Entity
+  definition art3_4_submit_counterparty equals CompetentAuthority
+```
+
+## Article 3(4) (art3-4-changes)
+
+The entities referred to in paragraph 3 shall notify any changes to the details submitted pursuant to the first subparagraph of this paragraph without delay, and, in any event, within two weeks of the date of the change.
+
+```catala
+# Obligation: the entity (Entity) must notify any changes to the details submitted under
+# the first subparagraph. `art3_4_changes` says whether it holds.
+# Action from Article 3(4): "notify any changes to the details submitted pursuant to the first subparagraph of this paragraph"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without delay”; no bound: a standard with no number; a person
+# judges what is without delay; carried as a judgement input in
+# `art3_4_changes_requirements`.
+# Timing from Article 3(4): "without delay"
+# Timing (deadline): “in any event, within two weeks of the date of the change”; bound
+# <= 2 weeks; runs from “the date of the change”; counted under eu-1182-71; carried as
+# `art3_4_changes_deadline`.
+# Timing from Article 3(4): "in any event, within two weeks of the date of the change"
+scope Reading:
+  definition art3_4_changes_conditions equals
+    all_of of [
+      (any_of of [
+        the_entity_is_an_essential_entity;
+        the_entity_is_an_important_entity;
+        the_entity_provides_domain_name
+      ]);
+      a_detail_submitted_under_the_first
+    ]
+
+  label art3_4_changes_open definition art3_4_changes equals Unknown
+
+  label art3_4_changes_holds exception art3_4_changes_open definition art3_4_changes
+    under condition art3_4_changes_conditions = Yes
+    consequence equals Yes
+
+  definition art3_4_changes_requirements equals art3_4_changes_is_done_without_delay
+
+  definition art3_4_changes_bearer equals Entity
+
+  definition art3_4_changes_deadline equals 14 day
+```
+
+## Article 3(6) (art3-6)
+
+Until 17 April 2025 and upon request of the Commission, Member States may notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b).
+
+```catala
+# Permission: the Member State (MemberState) may notify the Commission of the names of
+# the essential and important entities referred to in paragraph 5, point (b). `art3_6`
+# says whether it holds.
+# Owed to the Commission (Commission).
+# Action from Article 3(6): "notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (until): “Until 17 April 2025”; no bound: a calendar date, not a period; date
+# 2025-04-17; carried as `art3_6_until`.
+# Timing from Article 3(6): "Until 17\u00a0April 2025"
+scope Reading:
+  definition art3_6_conditions equals the_commission_has_requested_the_names
+
+  label art3_6_open definition art3_6 equals Unknown
+
+  label art3_6_holds exception art3_6_open definition art3_6
+    under condition art3_6_conditions = Yes
+    consequence equals Yes
+
+  definition art3_6_bearer equals MemberState
+  definition art3_6_counterparty equals Commission
+
+  definition art3_6_until equals |2025-04-17|
+```

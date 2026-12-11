@@ -1,0 +1,327 @@
+# Limitation Act 1980
+
+Source: http://www.legislation.gov.uk/id/ukpga/1980/58, 2026-06-29, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- TheCourt  # id: "court"
+  # Defined in section 33(7)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- TheCourt: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “date of knowledge” (id date_of_knowledge).
+# Defined in section 14(1)
+# Used in section 11(4): "the date of knowledge (if later) of the person injured"
+# Term “personal injuries” (id personal_injuries).
+# Defined in section 38(1)
+# Used in section 11(1): "damages in respect of personal injuries"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the action is founded on tort"
+  ## From section 2: "An action founded on tort"
+  input the_action_is_founded_on_tort content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the action is founded on simple contract"
+  ## From section 5: "An action founded on simple contract"
+  input the_action_is_founded_on_simple_contract content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the action is for damages for negligence, nuisance or breach of duty"
+  ## From section 11(1): "any action for damages for negligence, nuisance or breach of duty"
+  input the_action_is_for_damages_for_negligence content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person"
+  ## From section 11(1): "the damages claimed by the plaintiff for the negligence, nuisance or breach of duty consist of or include damages in respect of personal injuries to the plaintiff or any other person"
+  input the_damages_claimed_consist_of_or content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/1997/40/section/3, supplied here.
+  ## "the action is brought for damages under section 3 of the Protection from Harassment Act 1997"
+  ## From section 11(1A): "This section does not apply to any action brought for damages under section 3 of the Protection from Harassment Act 1997."
+  input the_action_is_brought_for_damages_under content Answer
+  ## A reference: decided by `s11_2`, supplied here.
+  ## "the action is one to which section 11 applies"
+  ## From section 33(1): "the provisions of section 11 , 11A, 11B or 12 of this Act prejudice the plaintiff"
+  input the_action_is_one_to_which_section_11 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction"
+  ## From section 33(1): "If it appears to the court that it would be equitable to allow an action to proceed"
+  input it_would_be_equitable_to_allow_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the court has directed under section 33(1) that section 11 shall not apply to the action"
+  ## From section 33(1): "the court may direct that those provisions shall not apply to the action"
+  input the_court_has_directed_under_section_33 content Answer
+  ## Whether "s2" holds.
+  output s2 content Answer
+  internal s2_conditions content Answer
+  output s2_period content duration
+  ## Whether "s5" holds.
+  output s5 content Answer
+  internal s5_conditions content Answer
+  output s5_period content duration
+  ## Whether "s11-2" holds.
+  output s11_2 content Answer
+  internal s11_2_conditions content Answer
+  internal s11_2_applies content Answer
+  ## Whether "s11-3" holds.
+  output s11_3 content Answer
+  internal s11_3_conditions content Answer
+  output s11_3_period content duration
+  ## Whether "s33-1" holds.
+  output s33_1 content Answer
+  internal s33_1_conditions content Answer
+  output s33_1_bearer content Party
+  ## Whether "s33-1-direction" holds.
+  output s33_1_direction content Answer
+  internal s33_1_direction_conditions content Answer
+  internal s33_1_direction_applies content Answer
+```
+
+## section 2 (s2)
+
+An action founded on tort shall not be brought after the expiration of six years from the date on which the cause of action accrued.
+
+```catala
+# Prohibition, with no stated bearer: must not bring an action founded on tort. `s2`
+# says whether it holds.
+# As drafted: “shall not be brought”.
+# Action from section 2: "An action founded on tort shall not be brought"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “after the expiration of six years from the date on which the cause
+# of action accrued”; bound > 6 years; runs from “the date on which the cause of action
+# accrued”; carried as `s2_period`.
+# Timing from section 2: "after the expiration of six years from the date on which the cause of action accrued"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s2_conditions equals the_action_is_founded_on_tort
+
+  label s2_open definition s2 equals Unknown
+
+  label s2_holds exception s2_open definition s2
+    under condition s2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s11_2`: No when an overrider surely applies.
+  label s2_overridden exception s2_holds definition s2
+    under condition s11_2_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s2_overridden exception s2_holds definition s2
+    under condition s11_2_applies = Unknown and s2_conditions = Yes
+    consequence equals Unknown
+
+  definition s2_period equals 6 year
+```
+
+## section 5 (s5)
+
+An action founded on simple contract shall not be brought after the expiration of six years from the date on which the cause of action accrued.
+
+```catala
+# Prohibition, with no stated bearer: must not bring an action founded on simple
+# contract. `s5` says whether it holds.
+# As drafted: “shall not be brought”.
+# Action from section 5: "An action founded on simple contract shall not be brought"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “after the expiration of six years from the date on which the cause
+# of action accrued”; bound > 6 years; runs from “the date on which the cause of action
+# accrued”; carried as `s5_period`.
+# Timing from section 5: "after the expiration of six years from the date on which the cause of action accrued"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s5_conditions equals the_action_is_founded_on_simple_contract
+
+  label s5_open definition s5 equals Unknown
+
+  label s5_holds exception s5_open definition s5
+    under condition s5_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s11_2`: No when an overrider surely applies.
+  label s5_overridden exception s5_holds definition s5
+    under condition s11_2_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s5_overridden exception s5_holds definition s5
+    under condition s11_2_applies = Unknown and s5_conditions = Yes
+    consequence equals Unknown
+
+  definition s5_period equals 6 year
+```
+
+## section 11(2) (s11-2)
+
+None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies.
+
+```catala
+# Constitutive rule: the time limits in sections 2 to 10 do not apply to the action.
+# `s11_2` says whether it holds.
+# As drafted: “None of the time limits ... shall apply”.
+# Action from section 11(2): "None of the time limits given in the preceding provisions of this Act shall apply"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s2` (stated in the text): an exception to `s2`, written in its section.
+# Relation from section 11(2): "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."
+# Overrides `s5` (stated in the text): an exception to `s5`, written in its section.
+# Relation from section 11(2): "None of the time limits given in the preceding provisions of this Act shall apply to an action to which this section applies."
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s11_2_conditions equals
+    all_of of [
+      the_action_is_for_damages_for_negligence;
+      the_damages_claimed_consist_of_or;
+      (negation of the_action_is_brought_for_damages_under)
+    ]
+
+  label s11_2_open definition s11_2 equals Unknown
+
+  label s11_2_holds exception s11_2_open definition s11_2
+    under condition s11_2_conditions = Yes
+    consequence equals Yes
+
+  definition s11_2_applies equals s11_2_conditions
+```
+
+## section 11(3) (s11-3)
+
+An action to which this section applies shall not be brought after the expiration of the period applicable in accordance with subsection (4) or (5) below.
+
+```catala
+# Prohibition, with no stated bearer: must not bring an action for damages that include
+# damages for personal injuries. `s11_3` says whether it holds.
+# As drafted: “shall not be brought”.
+# Action from section 11(3): "An action to which this section applies shall not be brought"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “three years from the date on which the cause of action accrued or
+# the date of knowledge (if later) of the person injured”; bound > 3 years; runs from
+# “the later of the date on which the cause of action accrued and the date of knowledge
+# of the person injured”; carried as `s11_3_period`.
+# Timing from section 11(4): "the period applicable is three years from—"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s11_3_conditions equals
+    all_of of [
+      the_action_is_for_damages_for_negligence;
+      the_damages_claimed_consist_of_or;
+      (negation of the_action_is_brought_for_damages_under)
+    ]
+
+  label s11_3_open definition s11_3 equals Unknown
+
+  label s11_3_holds exception s11_3_open definition s11_3
+    under condition s11_3_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s33_1_direction`: No when an overrider surely applies.
+  label s11_3_overridden exception s11_3_holds definition s11_3
+    under condition s33_1_direction_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s11_3_overridden exception s11_3_holds definition s11_3
+    under condition s33_1_direction_applies = Unknown and s11_3_conditions = Yes
+    consequence equals Unknown
+
+  definition s11_3_period equals 3 year
+```
+
+## section 33(1) (s33-1)
+
+the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates.
+
+```catala
+# Permission: the the court (TheCourt) may direct that section 11 shall not apply to the
+# action, or to a specified cause of action to which it relates. `s33_1` says whether it
+# holds.
+# Action from section 33(1): "the court may direct that those provisions shall not apply to the action"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s33_1_conditions equals
+    all_of of [
+      the_action_is_one_to_which_section_11;
+      it_would_be_equitable_to_allow_the
+    ]
+
+  label s33_1_open definition s33_1 equals Unknown
+
+  label s33_1_holds exception s33_1_open definition s33_1
+    under condition s33_1_conditions = Yes
+    consequence equals Yes
+
+  definition s33_1_bearer equals TheCourt
+```
+
+## section 33(1) (s33-1-direction)
+
+the court may direct that those provisions shall not apply to the action, or shall not apply to any specified cause of action to which the action relates.
+
+```catala
+# Constitutive rule: section 11 does not apply to the action. `s33_1_direction` says
+# whether it holds.
+# As drafted: “shall not apply”.
+# Action from section 33(1): "those provisions shall not apply to the action"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s11_3` (stated in the text): an exception to `s11_3`, written in its
+# section.
+# Relation from section 33(1): "the court may direct that those provisions shall not apply to the action"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s33_1_direction_conditions equals the_court_has_directed_under_section_33
+
+  label s33_1_direction_open definition s33_1_direction equals Unknown
+
+  label s33_1_direction_holds exception s33_1_direction_open definition s33_1_direction
+    under condition s33_1_direction_conditions = Yes
+    consequence equals Yes
+
+  definition s33_1_direction_applies equals s33_1_direction_conditions
+```

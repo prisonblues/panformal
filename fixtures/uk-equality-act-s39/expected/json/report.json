@@ -1,0 +1,135 @@
+{
+  "from": "model",
+  "to": "json",
+  "panformal": "0.1.0",
+  "writer_version": "3",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 83
+    },
+    "write": {
+      "format": "json",
+      "output_version": "3"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 83,
+    "carried": 83,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "prohibition": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "permission": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "neg": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 26,
+        "approximated": 0,
+        "lost": 0
+      },
+      "jurisdiction": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

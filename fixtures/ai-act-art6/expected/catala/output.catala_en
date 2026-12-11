@@ -1,0 +1,513 @@
+# Regulation (EU) 2024/1689 (Artificial Intelligence Act)
+
+Source: http://data.europa.eu/eli/reg/2024/1689/oj, 2024-07-12, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Provider  # id: "provider"
+  # Defined in Article 3(3): "‘provider’ means a\u00a0natural or legal person, public authority, agency or other body that develops an AI system or a\u00a0general-purpose AI model or that has an AI system or a\u00a0general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge"
+  -- NationalCompetentAuthority  # id: "national_competent_authority"
+  # Defined in Article 3(48): "‘national competent authority’ means a\u00a0notifying authority or a\u00a0market surveillance authority"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Provider: Absent
+    -- NationalCompetentAuthority: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “AI system” (id ai_system).
+# Defined in Article 3(1): "‘AI system’ means a\u00a0machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments"
+# Used in Article 6(1): "Irrespective of whether an AI system is placed on the market"
+# Term “safety component” (id safety_component).
+# Defined in Article 3(14): "‘safety component’ means a\u00a0component of a\u00a0product or of an AI system which fulfils a\u00a0safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property"
+# Used in Article 6(1)(a): "the AI system is intended to be used as a\u00a0safety component of a\u00a0product"
+# Term “profiling” (id profiling).
+# Defined in Article 4(4) of http://data.europa.eu/eli/reg/2016/679/oj: "‘profiling’ means any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person"
+# Used in Article 3(52): "‘profiling’ means profiling as defined in Article\u00a04, point (4), of Regulation (EU) 2016/679"
+
+declaration scope Reading:
+  ## A reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_I, supplied here.
+  ## "the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I"
+  ## From Article 6(1)(a): "the AI system is intended to be used as a\u00a0safety component of a\u00a0product, or the AI system is itself a\u00a0product, covered by the Union harmonisation legislation listed in Annex\u00a0I"
+  input the_ai_system_is_intended_to_be_used_as content Answer
+  ## A reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_I, supplied here.
+  ## "that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I"
+  ## From Article 6(1)(b): "the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a\u00a0product, is required to undergo a\u00a0third-party conformity assessment, with a\u00a0view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex\u00a0I"
+  input that_product_or_the_ai_system_itself_as content Answer
+  ## A reference: decided by http://data.europa.eu/eli/reg/2024/1689/oj#anx_III, supplied here.
+  ## "the AI system is referred to in Annex III"
+  ## From Article 6(2): "AI systems referred to in Annex\u00a0III"
+  ## From Article 6(3): "an AI system referred to in Annex\u00a0III"
+  ## From Article 6(3), third subparagraph: "an AI system referred to in Annex\u00a0III"
+  ## From Article 6(4): "an AI system referred to in Annex\u00a0III"
+  input the_ai_system_is_referred_to_in_annex content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making"
+  ## From Article 6(3): "it does not pose a\u00a0significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making"
+  input the_ai_system_does_not_pose_a content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system is intended to perform a narrow procedural task"
+  ## From Article 6(3)(a): "the AI system is intended to perform a\u00a0narrow procedural task"
+  input the_ai_system_is_intended_to_perform_a content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system is intended to improve the result of a previously completed human activity"
+  ## From Article 6(3)(b): "the AI system is intended to improve the result of a\u00a0previously completed human activity"
+  input the_ai_system_is_intended_to_improve_the content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"
+  ## From Article 6(3)(c): "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"
+  input the_ai_system_is_intended_to_detect content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system is not meant to replace or influence the previously completed human assessment without proper human review"
+  ## From Article 6(3)(c): "is not meant to replace or influence the previously completed human assessment, without proper human review"
+  input the_ai_system_is_not_meant_to_replace_or content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III"
+  ## From Article 6(3)(d): "the AI system is intended to perform a\u00a0preparatory task to an assessment relevant for the purposes of the use cases listed in Annex\u00a0III"
+  input the_ai_system_is_intended_to_perform_a_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the AI system performs profiling of natural persons"
+  ## From Article 6(3), third subparagraph: "the AI system performs profiling of natural persons"
+  input the_ai_system_performs_profiling_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the provider considers that the AI system is not high-risk"
+  ## From Article 6(4): "A provider who considers that an AI system referred to in Annex\u00a0III is not high-risk"
+  input the_provider_considers_that_the_ai content Answer
+  ## A fact: a supplied fact decides it.
+  ## "national competent authorities request the documentation"
+  ## From Article 6(4): "Upon request of national competent authorities"
+  input national_competent_authorities_request content Answer
+  ## Whether "art6-1" holds.
+  output art6_1 content Answer
+  internal art6_1_conditions content Answer
+  output art6_1_from content date
+  ## Whether "art6-2" holds.
+  output art6_2 content Answer
+  internal art6_2_conditions content Answer
+  output art6_2_from content date
+  ## Whether "art6-3" holds.
+  output art6_3 content Answer
+  internal art6_3_applies content Answer
+  ## Whether "art6-3.r1" holds.
+  output art6_3_r1 content Answer
+  internal art6_3_r1_scope content Answer
+  internal art6_3_r1_conditions content Answer
+  internal art6_3_r1_applies content Answer
+  output art6_3_r1_from content date
+  ## Whether "art6-3.r2" holds.
+  output art6_3_r2 content Answer
+  internal art6_3_r2_scope content Answer
+  internal art6_3_r2_conditions content Answer
+  output art6_3_r2_from content date
+  ## Whether "art6-3-profiling" holds.
+  output art6_3_profiling content Answer
+  internal art6_3_profiling_conditions content Answer
+  internal art6_3_profiling_applies content Answer
+  output art6_3_profiling_from content date
+  ## Whether "art6-4-document" holds.
+  output art6_4_document content Answer
+  internal art6_4_document_conditions content Answer
+  output art6_4_document_bearer content Party
+  output art6_4_document_from content date
+  ## Whether "art6-4-register" holds.
+  output art6_4_register content Answer
+  internal art6_4_register_conditions content Answer
+  output art6_4_register_bearer content Party
+  output art6_4_register_from content date
+  ## Whether "art6-4-provide" holds.
+  output art6_4_provide content Answer
+  internal art6_4_provide_conditions content Answer
+  output art6_4_provide_bearer content Party
+  output art6_4_provide_counterparty content Party
+  output art6_4_provide_from content date
+  ## Whether "art113" holds.
+  output art113 content Answer
+  output art113_from_date content duration
+```
+
+## Article 6(1) (art6-1)
+
+that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:
+
+```catala
+# Constitutive rule: the AI system is high-risk. `art6_1` says whether it holds.
+# Object: “an AI system, whether or not it is placed on the market or put into service
+# independently of the products referred to in points (a) and (b)”.
+# Action from Article 6(1): "shall be considered to be high-risk"
+# Object from Article 6(1): "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “applies from 2 August 2027”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2027-08-02; carried as `art6_1_from`.
+# Timing from Article 113, third paragraph, point (c): "Article\u00a06(1) and the corresponding obligations in this Regulation shall apply from 2\u00a0August 2027"
+scope Reading:
+  definition art6_1_conditions equals
+    all_of of [
+      the_ai_system_is_intended_to_be_used_as;
+      that_product_or_the_ai_system_itself_as
+    ]
+
+  label art6_1_open definition art6_1 equals Unknown
+
+  label art6_1_holds exception art6_1_open definition art6_1
+    under condition art6_1_conditions = Yes
+    consequence equals Yes
+
+  definition art6_1_from equals |2027-08-02|
+```
+
+## Article 6(2) (art6-2)
+
+In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.
+
+```catala
+# Constitutive rule: the AI system is high-risk. `art6_2` says whether it holds.
+# Object: “AI systems referred to in Annex III”.
+# Action from Article 6(2): "shall be considered to be high-risk"
+# Object from Article 6(2): "AI systems referred to in Annex\u00a0III"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_2_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+scope Reading:
+  definition art6_2_conditions equals the_ai_system_is_referred_to_in_annex
+
+  label art6_2_open definition art6_2 equals Unknown
+
+  label art6_2_holds exception art6_2_open definition art6_2
+    under condition art6_2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art6_3`: No when an overrider surely applies.
+  label art6_2_overridden exception art6_2_holds definition art6_2
+    under condition art6_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art6_2_overridden exception art6_2_holds definition art6_2
+    under condition art6_3_applies = Unknown and art6_2_conditions = Yes
+    consequence equals Unknown
+
+  definition art6_2_from equals |2026-08-02|
+```
+
+## Article 6(3) (art6-3)
+
+By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.
+
+```catala
+# The text is ambiguous. Each reading is written below, and `art6_3` takes the answer of
+# the primary reading, `art6_3_r1`.
+scope Reading:
+  label art6_3_holds definition art6_3 equals art6_3_r1
+
+  # Overridden by `art6_3_profiling`: No when an overrider surely applies.
+  label art6_3_overridden exception art6_3_holds definition art6_3
+    under condition art6_3_profiling_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art6_3_overridden exception art6_3_holds definition art6_3
+    under condition art6_3_profiling_applies = Unknown and art6_3_r1 = Yes
+    consequence equals Unknown
+
+  definition art6_3_applies equals
+    all_of of [art6_3_r1_applies; negation of art6_3_profiling_applies]
+```
+
+### Article 6(3) (art6-3.r1)
+
+Reading r1 (primary). Question: Article 6(3): is 'does not pose a significant risk of harm' a test of its own, to be met as well as one of points (a) to (d), or do points (a) to (d) say when that test is met? Answer: a test of its own: the system must meet one of points (a) to (d) and, separately, must not pose a significant risk of harm
+
+By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.
+
+```catala
+# Constitutive rule: the AI system is not high-risk. `art6_3_r1` says whether it holds.
+# As drafted: “shall not be considered to be high-risk”.
+# Object: “an AI system referred to in Annex III”.
+# Action from Article 6(3): "shall not be considered to be high-risk"
+# Object from Article 6(3): "an AI system referred to in Annex\u00a0III"
+# Outside its scope it is Unknown, whatever its conditions say.
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_3_r1_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+# Overrides `art6_2` (stated in the text): an exception to `art6_2`, written in its
+# section.
+# Relation from Article 6(3): "By derogation from paragraph\u00a02"
+scope Reading:
+  definition art6_3_r1_scope equals the_ai_system_is_referred_to_in_annex
+
+  definition art6_3_r1_conditions equals
+    all_of of [
+      the_ai_system_does_not_pose_a;
+      (any_of of [
+        the_ai_system_is_intended_to_perform_a;
+        the_ai_system_is_intended_to_improve_the;
+        (all_of of [
+          the_ai_system_is_intended_to_detect;
+          the_ai_system_is_not_meant_to_replace_or
+        ]);
+        the_ai_system_is_intended_to_perform_a_2
+      ])
+    ]
+
+  label art6_3_r1_open definition art6_3_r1 equals Unknown
+
+  label art6_3_r1_holds exception art6_3_r1_open definition art6_3_r1
+    under condition art6_3_r1_scope = Yes
+    consequence equals art6_3_r1_conditions
+
+  definition art6_3_r1_applies equals all_of of [art6_3_r1_scope; art6_3_r1_conditions]
+
+  definition art6_3_r1_from equals |2026-08-02|
+```
+
+### Article 6(3) (art6-3.r2)
+
+Reading r2 (an alternative). Question: Article 6(3): is 'does not pose a significant risk of harm' a test of its own, to be met as well as one of points (a) to (d), or do points (a) to (d) say when that test is met? Answer: points (a) to (d) say when it is met: a system that meets any one of them is not high-risk
+
+By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.
+
+```catala
+# Constitutive rule: the AI system is not high-risk. `art6_3_r2` says whether it holds.
+# As drafted: “shall not be considered to be high-risk”.
+# Object: “an AI system referred to in Annex III”.
+# Action from Article 6(3): "shall not be considered to be high-risk"
+# Object from Article 6(3): "an AI system referred to in Annex\u00a0III"
+# Outside its scope it is Unknown, whatever its conditions say.
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_3_r2_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+# Overrides `art6_2` (stated in the text): it belongs to a reading that is not the
+# primary one, so only this comment carries it.
+# Relation from Article 6(3): "By derogation from paragraph\u00a02"
+scope Reading:
+  definition art6_3_r2_scope equals the_ai_system_is_referred_to_in_annex
+
+  definition art6_3_r2_conditions equals
+    any_of of [
+      the_ai_system_is_intended_to_perform_a;
+      the_ai_system_is_intended_to_improve_the;
+      (all_of of [
+        the_ai_system_is_intended_to_detect;
+        the_ai_system_is_not_meant_to_replace_or
+      ]);
+      the_ai_system_is_intended_to_perform_a_2
+    ]
+
+  label art6_3_r2_open definition art6_3_r2 equals Unknown
+
+  label art6_3_r2_holds exception art6_3_r2_open definition art6_3_r2
+    under condition art6_3_r2_scope = Yes
+    consequence equals art6_3_r2_conditions
+
+  definition art6_3_r2_from equals |2026-08-02|
+```
+
+## Article 6(3), third subparagraph (art6-3-profiling)
+
+Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.
+
+```catala
+# Constitutive rule: the AI system is high-risk. `art6_3_profiling` says whether it
+# holds.
+# As drafted: “shall always be considered to be high-risk”.
+# Object: “an AI system referred to in Annex III”.
+# Action from Article 6(3), third subparagraph: "shall always be considered to be high-risk"
+# Object from Article 6(3), third subparagraph: "Notwithstanding the first subparagraph, an AI system referred to in Annex\u00a0III"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_3_profiling_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+# Overrides `art6_3` (stated in the text): an exception to `art6_3`, written in its
+# section.
+# Relation from Article 6(3), third subparagraph: "Notwithstanding the first subparagraph"
+scope Reading:
+  definition art6_3_profiling_conditions equals
+    all_of of [
+      the_ai_system_is_referred_to_in_annex;
+      the_ai_system_performs_profiling_of
+    ]
+
+  label art6_3_profiling_open definition art6_3_profiling equals Unknown
+
+  label art6_3_profiling_holds exception art6_3_profiling_open definition art6_3_profiling
+    under condition art6_3_profiling_conditions = Yes
+    consequence equals Yes
+
+  definition art6_3_profiling_applies equals art6_3_profiling_conditions
+
+  definition art6_3_profiling_from equals |2026-08-02|
+```
+
+## Article 6(4) (art6-4-document)
+
+A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service.
+
+```catala
+# Obligation: the provider (Provider) must document its assessment. `art6_4_document`
+# says whether it holds.
+# Object: “its assessment that the AI system is not high-risk”.
+# Action from Article 6(4): "shall document its assessment"
+# Object from Article 6(4): "its assessment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “before that system is placed on the market or put into service”;
+# no bound: The text states no period: the assessment must be documented before an
+# event; runs from “that system is placed on the market or put into service”; carried in
+# this comment only.
+# Timing from Article 6(4): "before that system is placed on the market or put into service"
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_4_document_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+scope Reading:
+  definition art6_4_document_conditions equals
+    all_of of [
+      the_ai_system_is_referred_to_in_annex;
+      the_provider_considers_that_the_ai
+    ]
+
+  label art6_4_document_open definition art6_4_document equals Unknown
+
+  label art6_4_document_holds exception art6_4_document_open definition art6_4_document
+    under condition art6_4_document_conditions = Yes
+    consequence equals Yes
+
+  definition art6_4_document_bearer equals Provider
+
+  definition art6_4_document_from equals |2026-08-02|
+```
+
+## Article 6(4) (art6-4-register)
+
+Such provider shall be subject to the registration obligation set out in Article 49(2).
+
+```catala
+# Obligation: the provider (Provider) must comply with the registration obligation set
+# out in Article 49(2). `art6_4_register` says whether it holds.
+# As drafted: “shall be subject to the registration obligation”.
+# Action from Article 6(4): "shall be subject to the registration obligation set out in Article\u00a049(2)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_4_register_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+scope Reading:
+  definition art6_4_register_conditions equals
+    all_of of [
+      the_ai_system_is_referred_to_in_annex;
+      the_provider_considers_that_the_ai
+    ]
+
+  label art6_4_register_open definition art6_4_register equals Unknown
+
+  label art6_4_register_holds exception art6_4_register_open definition art6_4_register
+    under condition art6_4_register_conditions = Yes
+    consequence equals Yes
+
+  definition art6_4_register_bearer equals Provider
+
+  definition art6_4_register_from equals |2026-08-02|
+```
+
+## Article 6(4) (art6-4-provide)
+
+Upon request of national competent authorities, the provider shall provide the documentation of the assessment.
+
+```catala
+# Obligation: the provider (Provider) must provide the documentation of the assessment.
+# `art6_4_provide` says whether it holds.
+# Owed to the national competent authority (NationalCompetentAuthority).
+# Object: “the documentation of the assessment”.
+# Action from Article 6(4): "shall provide the documentation of the assessment"
+# Object from Article 6(4): "the documentation of the assessment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “applies from 2 August 2026”; no bound: A calendar date, not a
+# period: the date is in `date`; date 2026-08-02; carried as `art6_4_provide_from`.
+# Timing from Article 113, second paragraph: "It shall apply from 2\u00a0August 2026."
+scope Reading:
+  definition art6_4_provide_conditions equals
+    all_of of [
+      (all_of of [
+        the_ai_system_is_referred_to_in_annex;
+        the_provider_considers_that_the_ai
+      ]);
+      national_competent_authorities_request
+    ]
+
+  label art6_4_provide_open definition art6_4_provide equals Unknown
+
+  label art6_4_provide_holds exception art6_4_provide_open definition art6_4_provide
+    under condition art6_4_provide_conditions = Yes
+    consequence equals Yes
+
+  definition art6_4_provide_bearer equals Provider
+  definition art6_4_provide_counterparty equals NationalCompetentAuthority
+
+  definition art6_4_provide_from equals |2026-08-02|
+```
+
+## Article 113, first paragraph (art113)
+
+This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.
+
+```catala
+# Constitutive rule: this Regulation enters into force. `art113` says whether it holds.
+# Action from Article 113, first paragraph: "This Regulation shall enter into force"
+# Timing (from_date): “on the twentieth day following that of its publication in the
+# Official Journal of the European Union”; 20 days; runs from “the day of its
+# publication in the Official Journal of the European Union”; counted under eu-1182-71;
+# carried as `art113_from_date`.
+# Timing from Article 113, first paragraph: "on the twentieth day following that of its publication in the Official Journal of the European Union"
+scope Reading:
+  label art113_holds definition art113 equals Yes
+
+  definition art113_from_date equals 20 day
+```

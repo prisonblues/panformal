@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-mlr2017-reg18/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="regulation 8(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-2" refID="regulation 10(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-3" refID="regulation 10(2)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-4" refID="regulation 3(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-5" refID="Article 4.1(1)" refIDSystemSource="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+    <lrml:LegalReference refersTo="lr-6" refID="regulation 10(1)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-7" refID="Article 4.1(17)" refIDSystemSource="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+    <lrml:LegalReference refersTo="lr-8" refID="regulation 8(2)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-9" refID="regulation 8(2)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-10" refID="regulation 8(2)(c)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-11" refID="regulation 8(2)(d)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-12" refID="regulation 8(2)(e)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-13" refID="regulation 8(2)(f)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-14" refID="regulation 8(2)(g)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-15" refID="regulation 8(2)(h)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-16" refID="regulation 8(2)(i)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-17" refID="regulation 8(2)(j)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-18" refID="regulation 8(2)(k)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-19" refID="regulation 8(1)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-20" refID="regulation 10(1)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-21" refID="regulation 18(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-22" refID="regulation 18(2)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-23" refID="regulation 18(2)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-24" refID="regulation 18(2)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-25" refID="regulation 18(2)(b)(i)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-26" refID="regulation 18(2)(b)(ii)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-27" refID="regulation 18(2)(b)(iii)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-28" refID="regulation 18(2)(b)(iv)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-29" refID="regulation 18(2)(b)(v)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-30" refID="regulation 18(3)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-31" refID="regulation 18(4)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+    <lrml:LegalReference refersTo="lr-32" refID="regulation 18(5)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-relevant_person"/>
+    <lrml:Role key="pa-credit_institution"/>
+    <lrml:Role key="pa-financial_institution"/>
+    <lrml:Role key="pa-supervisory_authority"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWSNI"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/1#selector(type=TextQuoteSelector,exact=the%20persons%20%28%E2%80%9Crelevant%20persons%E2%80%9D%29)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=%E2%80%9Ccredit%20institution%E2%80%9D%20means)"/>
+    <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=of%20the%20capital%20requirements%20regulation,prefix=4.1%281%29%20)"/>
+    <lrml:LegalSource key="rq-4" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/3/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cthe%20capital%20requirements%20regulation%E2%80%9D%20means%20Regulation%20%28EU%29%20No.%20575%2F2013)"/>
+    <lrml:LegalSource key="rq-5" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=a%20credit%20institution%20as%20defined%20in%20Article%204.1%281%29%20of%20the%20capital%20requirements%20regulation)"/>
+    <lrml:LegalSource key="rq-6" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1/b#selector(type=TextQuoteSelector,exact=a%20branch%20%28as%20defined%20by%20Article%204.1%2817%29%20of%20that%20regulation%29)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg8">
+    <lrml:LegalSource key="lq-1-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/1#selector(type=TextQuoteSelector,exact=Parts%201%20to%206%20%2C%207A%20and%208%20to%2011%20apply%20to%20the%20persons%20%28%E2%80%9Crelevant%20persons%E2%80%9D%29%20acting%20in%20the%20course%20of%20business%20carried%20on%20by%20them%20in%20the%20United%20Kingdom%2C%20who%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/1#selector(type=TextQuoteSelector,exact=acting%20in%20the%20course%20of%20business%20carried%20on%20by%20them%20in%20the%20United%20Kingdom)"/>
+    <lrml:LegalSource key="lq-3-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/a#selector(type=TextQuoteSelector,exact=credit%20institutions)"/>
+    <lrml:LegalSource key="lq-4-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/b#selector(type=TextQuoteSelector,exact=financial%20institutions)"/>
+    <lrml:LegalSource key="lq-5-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/c#selector(type=TextQuoteSelector,exact=auditors%2C%20insolvency%20practitioners%2C%20external%20accountants%20and%20tax%20advisers)"/>
+    <lrml:LegalSource key="lq-6-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/d#selector(type=TextQuoteSelector,exact=independent%20legal%20professionals)"/>
+    <lrml:LegalSource key="lq-7-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/e#selector(type=TextQuoteSelector,exact=trust%20or%20company%20service%20providers)"/>
+    <lrml:LegalSource key="lq-8-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/f#selector(type=TextQuoteSelector,exact=estate%20agents%20and%20letting%20agents)"/>
+    <lrml:LegalSource key="lq-9-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/g#selector(type=TextQuoteSelector,exact=high%20value%20dealers)"/>
+    <lrml:LegalSource key="lq-10-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/h#selector(type=TextQuoteSelector,exact=casinos)"/>
+    <lrml:LegalSource key="lq-11-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/i#selector(type=TextQuoteSelector,exact=art%20market%20participants)"/>
+    <lrml:LegalSource key="lq-12-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/j#selector(type=TextQuoteSelector,exact=cryptoasset%20exchange%20providers)"/>
+    <lrml:LegalSource key="lq-13-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/2/k#selector(type=TextQuoteSelector,exact=custodian%20wallet%20providers)"/>
+    <lrml:LegalSource key="lq-14-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/1/b#selector(type=TextQuoteSelector,exact=do%20not%20come%20within%20the%20exclusions%20set%20out%20in%20regulation%2015)"/>
+    <lrml:LegalSource key="lq-15-reg8" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/8/1#selector(type=TextQuoteSelector,exact=apply%20to%20the%20persons%20%28%E2%80%9Crelevant%20persons%E2%80%9D%29)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg10-1">
+    <lrml:LegalSource key="lq-1-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=In%20these%20Regulations%2C%20%E2%80%9Ccredit%20institution%E2%80%9D%20means%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1/a#selector(type=TextQuoteSelector,exact=a%20credit%20institution%20as%20defined%20in%20Article%204.1%281%29%20of%20the%20capital%20requirements%20regulation)"/>
+    <lrml:LegalSource key="lq-3-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1/b#selector(type=TextQuoteSelector,exact=a%20branch%20%28as%20defined%20by%20Article%204.1%2817%29%20of%20that%20regulation%29%20located%20in%20the%20United%20Kingdom%20of%20an%20institution%20falling%20within%20sub-paragraph%20%28a%29%20%28or%20an%20equivalent%20institution%20whose%20head%20office%20is%20located%20in%20a%20third%20country%29%20wherever%20the%20institution%27s%20head%20office%20is%20located)"/>
+    <lrml:LegalSource key="lq-4-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=when%20it%20accepts%20deposits%20or%20other%20repayable%20funds%20from%20the%20public%20or%20grants%20credits%20for%20its%20own%20account)"/>
+    <lrml:LegalSource key="lq-5-reg10-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/10/1#selector(type=TextQuoteSelector,exact=when%20it%20bids%20directly%20in%20auctions%20in%20accordance%20with%20the%20emission%20allowance%20auctioning%20regulation%20or%20the%20UK%20auctioning%20regulations%20on%20behalf%20of%20its%20clients)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg18-1">
+    <lrml:LegalSource key="lq-1-reg18-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/1#selector(type=TextQuoteSelector,exact=A%20relevant%20person%20must%20take%20appropriate%20steps%20to%20identify%20and%20assess%20the%20risks%20of%20money%20laundering%20and%20terrorist%20financing%20to%20which%20its%20business%20is%20subject.)"/>
+    <lrml:LegalSource key="lq-2-reg18-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/1#selector(type=TextQuoteSelector,exact=take%20appropriate%20steps%20to%20identify%20and%20assess%20the%20risks%20of%20money%20laundering%20and%20terrorist%20financing%20to%20which%20its%20business%20is%20subject)"/>
+    <lrml:LegalSource key="lq-3-reg18-1" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/1#selector(type=TextQuoteSelector,exact=appropriate%20steps)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg18-2">
+    <lrml:LegalSource key="lq-1-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2#selector(type=TextQuoteSelector,exact=In%20carrying%20out%20the%20risk%20assessment%20required%20under%20paragraph%20%281%29%2C%20a%20relevant%20person%20must%20take%20into%20account%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2#selector(type=TextQuoteSelector,exact=In%20carrying%20out%20the%20risk%20assessment%20required%20under%20paragraph%20%281%29)"/>
+    <lrml:LegalSource key="lq-3-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2#selector(type=TextQuoteSelector,exact=a%20relevant%20person%20must%20take%20into%20account)"/>
+    <lrml:LegalSource key="lq-4-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/a#selector(type=TextQuoteSelector,exact=information%20made%20available%20to%20them%20by%20the%20supervisory%20authority%20under%20regulations%2017%289%29%20and%2047)"/>
+    <lrml:LegalSource key="lq-5-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b#selector(type=TextQuoteSelector,exact=risk%20factors%20including%20factors%20relating%20to)"/>
+    <lrml:LegalSource key="lq-6-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b/i#selector(type=TextQuoteSelector,exact=its%20customers)"/>
+    <lrml:LegalSource key="lq-7-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b/ii#selector(type=TextQuoteSelector,exact=the%20countries%20or%20geographic%20areas%20in%20which%20it%20operates)"/>
+    <lrml:LegalSource key="lq-8-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b/iii#selector(type=TextQuoteSelector,exact=its%20products%20or%20services)"/>
+    <lrml:LegalSource key="lq-9-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b/iv#selector(type=TextQuoteSelector,exact=its%20transactions)"/>
+    <lrml:LegalSource key="lq-10-reg18-2" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/2/b/v#selector(type=TextQuoteSelector,exact=its%20delivery%20channels)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg18-3">
+    <lrml:LegalSource key="lq-1-reg18-3" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/3#selector(type=TextQuoteSelector,exact=In%20deciding%20what%20steps%20are%20appropriate%20under%20paragraph%20%281%29%2C%20the%20relevant%20person%20must%20take%20into%20account%20the%20size%20and%20nature%20of%20its%20business.)"/>
+    <lrml:LegalSource key="lq-2-reg18-3" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/3#selector(type=TextQuoteSelector,exact=In%20deciding%20what%20steps%20are%20appropriate%20under%20paragraph%20%281%29)"/>
+    <lrml:LegalSource key="lq-3-reg18-3" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/3#selector(type=TextQuoteSelector,exact=must%20take%20into%20account%20the%20size%20and%20nature%20of%20its%20business)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg18-4">
+    <lrml:LegalSource key="lq-1-reg18-4" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/4#selector(type=TextQuoteSelector,exact=A%20relevant%20person%20must%20keep%20an%20up-to-date%20record%20in%20writing%20of%20all%20the%20steps%20it%20has%20taken%20under%20paragraph%20%281%29%2C%20unless%20its%20supervisory%20authority%20notifies%20it%20in%20writing%20that%20such%20a%20record%20is%20not%20required.)"/>
+    <lrml:LegalSource key="lq-2-reg18-4" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/4#selector(type=TextQuoteSelector,exact=unless%20its%20supervisory%20authority%20notifies%20it%20in%20writing%20that%20such%20a%20record%20is%20not%20required)"/>
+    <lrml:LegalSource key="lq-3-reg18-4" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/4#selector(type=TextQuoteSelector,exact=keep%20an%20up-to-date%20record%20in%20writing%20of%20all%20the%20steps%20it%20has%20taken%20under%20paragraph%20%281%29)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-reg18-5">
+    <lrml:LegalSource key="lq-1-reg18-5" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/5#selector(type=TextQuoteSelector,exact=A%20supervisory%20authority%20may%20not%20give%20the%20notification%20referred%20to%20in%20paragraph%20%284%29%20unless%20it%20considers%20that%20the%20risks%20of%20money%20laundering%20and%20terrorist%20financing%20applicable%20to%20the%20sector%20in%20which%20the%20relevant%20person%20operates%20are%20clear%20and%20understood.)"/>
+    <lrml:LegalSource key="lq-2-reg18-5" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/5#selector(type=TextQuoteSelector,exact=unless%20it%20considers%20that%20the%20risks%20of%20money%20laundering%20and%20terrorist%20financing%20applicable%20to%20the%20sector%20in%20which%20the%20relevant%20person%20operates%20are%20clear%20and%20understood)"/>
+    <lrml:LegalSource key="lq-3-reg18-5" sameAs="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/18/5#selector(type=TextQuoteSelector,exact=may%20not%20give%20the%20notification%20referred%20to%20in%20paragraph%20%284%29)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#pa-relevant_person"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#pa-credit_institution"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:toTarget keyref="#pa-financial_institution"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:toTarget keyref="#pa-supervisory_authority"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-3"/>
+      <lrml:toTarget keyref="#tl-capital_requirements_regulation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-4"/>
+      <lrml:toTarget keyref="#td-capital_requirements_regulation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-5"/>
+      <lrml:toTarget keyref="#tl-crr_credit_institution"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:toTarget keyref="#td-crr_credit_institution"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#rq-6"/>
+      <lrml:toTarget keyref="#tl-crr_branch"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:toTarget keyref="#td-crr_branch"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg8">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-reg8"/>
+      <lrml:toTarget keyref="#st-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-reg8"/>
+      <lrml:toTarget keyref="#at-c.0-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-3-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.0-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.1-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-5-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.2-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-6-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.3-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-12"/>
+      <lrml:appliesSource keyref="#lq-7-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.4-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-13"/>
+      <lrml:appliesSource keyref="#lq-8-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.5-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-14"/>
+      <lrml:appliesSource keyref="#lq-9-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.6-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-15"/>
+      <lrml:appliesSource keyref="#lq-10-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.7-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-16"/>
+      <lrml:appliesSource keyref="#lq-11-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.8-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-17"/>
+      <lrml:appliesSource keyref="#lq-12-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.9-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-18"/>
+      <lrml:appliesSource keyref="#lq-13-reg8"/>
+      <lrml:toTarget keyref="#at-c.1.10-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-19"/>
+      <lrml:appliesSource keyref="#lq-14-reg8"/>
+      <lrml:toTarget keyref="#at-c.2.0-reg8"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-15-reg8"/>
+      <lrml:toTarget keyref="#ac-reg8"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg10-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-reg10-1"/>
+      <lrml:toTarget keyref="#st-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-20"/>
+      <lrml:appliesSource keyref="#lq-2-reg10-1"/>
+      <lrml:toTarget keyref="#at-c.0.0-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-reg10-1"/>
+      <lrml:toTarget keyref="#at-c.0.1-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-reg10-1"/>
+      <lrml:toTarget keyref="#at-c.1.0-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-reg10-1"/>
+      <lrml:toTarget keyref="#at-c.1.1-reg10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-reg10-1"/>
+      <lrml:toTarget keyref="#ac-reg10-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg18-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-21"/>
+      <lrml:appliesSource keyref="#lq-1-reg18-1"/>
+      <lrml:toTarget keyref="#st-reg18-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg18-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-21"/>
+      <lrml:appliesSource keyref="#lq-2-reg18-1"/>
+      <lrml:toTarget keyref="#ac-reg18-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-21"/>
+      <lrml:appliesSource keyref="#lq-3-reg18-1"/>
+      <lrml:toTarget keyref="#at-q-reg18-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg18-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-22"/>
+      <lrml:appliesSource keyref="#lq-1-reg18-2"/>
+      <lrml:toTarget keyref="#st-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-22"/>
+      <lrml:appliesSource keyref="#lq-2-reg18-2"/>
+      <lrml:toTarget keyref="#at-c-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-22"/>
+      <lrml:appliesSource keyref="#lq-3-reg18-2"/>
+      <lrml:toTarget keyref="#ac-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-23"/>
+      <lrml:appliesSource keyref="#lq-4-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.0-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-24"/>
+      <lrml:appliesSource keyref="#lq-5-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.1-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-25"/>
+      <lrml:appliesSource keyref="#lq-6-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.2-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-26"/>
+      <lrml:appliesSource keyref="#lq-7-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.3-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-27"/>
+      <lrml:appliesSource keyref="#lq-8-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.4-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-28"/>
+      <lrml:appliesSource keyref="#lq-9-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.5-reg18-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-29"/>
+      <lrml:appliesSource keyref="#lq-10-reg18-2"/>
+      <lrml:toTarget keyref="#at-q.6-reg18-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg18-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-30"/>
+      <lrml:appliesSource keyref="#lq-1-reg18-3"/>
+      <lrml:toTarget keyref="#st-reg18-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg18-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-30"/>
+      <lrml:appliesSource keyref="#lq-2-reg18-3"/>
+      <lrml:toTarget keyref="#at-c-reg18-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-30"/>
+      <lrml:appliesSource keyref="#lq-3-reg18-3"/>
+      <lrml:toTarget keyref="#ac-reg18-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg18-4">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-31"/>
+      <lrml:appliesSource keyref="#lq-1-reg18-4"/>
+      <lrml:toTarget keyref="#st-reg18-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg18-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-31"/>
+      <lrml:appliesSource keyref="#lq-2-reg18-4"/>
+      <lrml:toTarget keyref="#at-c.0-reg18-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-31"/>
+      <lrml:appliesSource keyref="#lq-3-reg18-4"/>
+      <lrml:toTarget keyref="#ac-reg18-4"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-reg18-5">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-32"/>
+      <lrml:appliesSource keyref="#lq-1-reg18-5"/>
+      <lrml:toTarget keyref="#st-reg18-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-reg18-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-32"/>
+      <lrml:appliesSource keyref="#lq-2-reg18-5"/>
+      <lrml:toTarget keyref="#at-c.0-reg18-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-32"/>
+      <lrml:appliesSource keyref="#lq-3-reg18-5"/>
+      <lrml:toTarget keyref="#ac-reg18-5"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+            <ruleml:Data xsi:type="xs:string">The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+            <ruleml:Data xsi:type="xs:date">2026-06-30</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-relevant_person">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person"/>
+          <ruleml:Data xsi:type="xs:string">relevant person</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-credit_institution">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-credit_institution"/>
+            <ruleml:Data xsi:type="xs:string">credit institution</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-credit_institution"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-financial_institution">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-financial_institution"/>
+            <ruleml:Data xsi:type="xs:string">financial institution</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-financial_institution"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-supervisory_authority">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-supervisory_authority"/>
+          <ruleml:Data xsi:type="xs:string">supervisory authority</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-capital_requirements_regulation">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-capital_requirements_regulation">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-capital_requirements_regulation"/>
+            <ruleml:Data xsi:type="xs:string">the capital requirements regulation</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-capital_requirements_regulation">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-capital_requirements_regulation"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/2017/692"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-crr_credit_institution">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-crr_credit_institution">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-crr_credit_institution"/>
+            <ruleml:Data xsi:type="xs:string">credit institution (capital requirements regulation)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-crr_credit_institution">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-crr_credit_institution"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-crr_branch">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-crr_branch">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-crr_branch"/>
+            <ruleml:Data xsi:type="xs:string">branch (capital requirements regulation)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-crr_branch">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#te-crr_branch"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg8">
+    <lrml:appliesAssociations keyref="#as-reg8"/>
+    <lrml:inScope keyref="#st-reg8"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg8">
+    <lrml:ConstitutiveStatement key="st-reg8">
+      <ruleml:Rule key=":ru-reg8" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-reg8">
+            <ruleml:Atom key=":at-c.0-reg8">
+              <ruleml:Rel>the person is acting in the course of business carried on by them in the United Kingdom</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Or key=":cn-c.1-reg8">
+              <ruleml:Atom key=":at-c.1.0-reg8">
+                <lrml:Paraphrase>the person is a credit institution</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#st-reg10-1"/>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.1-reg8">
+                <ruleml:Rel>the person is one of the financial institutions</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.2-reg8">
+                <ruleml:Rel>the person is one of the auditors, insolvency practitioners, external accountants and tax advisers</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.3-reg8">
+                <ruleml:Rel>the person is one of the independent legal professionals</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.4-reg8">
+                <ruleml:Rel>the person is one of the trust or company service providers</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.5-reg8">
+                <ruleml:Rel>the person is one of the estate agents and letting agents</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.6-reg8">
+                <ruleml:Rel>the person is one of the high value dealers</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.7-reg8">
+                <ruleml:Rel>the person is one of the casinos</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.8-reg8">
+                <ruleml:Rel>the person is one of the art market participants</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.9-reg8">
+                <ruleml:Rel>the person is one of the cryptoasset exchange providers</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.10-reg8">
+                <ruleml:Rel>the person is one of the custodian wallet providers</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Neg key=":cn-c.2-reg8">
+              <ruleml:Atom key=":at-c.2.0-reg8">
+                <lrml:Paraphrase>the person comes within the exclusions set out in regulation 15</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/2017/692/regulation/15"/>
+              </ruleml:Atom>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-reg8">
+            <lrml:Paraphrase>apply to the persons (“relevant persons”) ... who</lrml:Paraphrase>
+            <ruleml:Rel>the person is a relevant person, to whom Parts 1 to 6, 7A and 8 to 11 apply</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg10-1">
+    <lrml:appliesAssociations keyref="#as-reg10-1"/>
+    <lrml:inScope keyref="#st-reg10-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg10-1">
+    <lrml:ConstitutiveStatement key="st-reg10-1">
+      <ruleml:Rule key=":ru-reg10-1" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-reg10-1">
+            <ruleml:Or key=":cn-c.0-reg10-1">
+              <ruleml:Atom key=":at-c.0.0-reg10-1">
+                <lrml:Paraphrase>it is a credit institution as defined in Article 4.1(1) of the capital requirements regulation</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.1-reg10-1">
+                <lrml:Paraphrase>it is a branch (Article 4.1(17)) located in the United Kingdom of an institution within point (a), or of an equivalent institution whose head office is in a third country, wherever the head office is</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/european/regulation/2013/0575"/>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Or key=":cn-c.1-reg10-1">
+              <ruleml:Atom key=":at-c.1.0-reg10-1">
+                <ruleml:Rel>it accepts deposits or other repayable funds from the public or grants credits for its own account</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.1.1-reg10-1">
+                <ruleml:Rel>it bids directly in auctions in accordance with the emission allowance auctioning regulation or the UK auctioning regulations on behalf of its clients</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-reg10-1">
+            <lrml:Paraphrase>means</lrml:Paraphrase>
+            <ruleml:Rel>the undertaking is a credit institution for these Regulations</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg18-1">
+    <lrml:appliesAssociations keyref="#as-reg18-1"/>
+    <lrml:inScope keyref="#st-reg18-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg18-1">
+    <lrml:PrescriptiveStatement key="st-reg18-1">
+      <ruleml:Rule key=":ru-reg18-1">
+        <ruleml:then>
+          <lrml:Obligation key="dn-reg18-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person">relevant person</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-reg18-1">
+              <ruleml:Atom key=":ac-reg18-1">
+                <ruleml:Rel>take steps to identify and assess the risks of money laundering and terrorist financing to which its business is subject</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-q-reg18-1">
+                  <ruleml:Rel>the steps are appropriate</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg18-2">
+    <lrml:appliesAssociations keyref="#as-reg18-2"/>
+    <lrml:inScope keyref="#st-reg18-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg18-2">
+    <lrml:PrescriptiveStatement key="st-reg18-2">
+      <ruleml:Rule key=":ru-reg18-2">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-reg18-2">
+            <lrml:Paraphrase>the person is carrying out the risk assessment required under paragraph (1)</lrml:Paraphrase>
+            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#st-reg18-1"/>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-reg18-2">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person">relevant person</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-reg18-2">
+              <ruleml:Atom key=":ac-reg18-2">
+                <ruleml:Rel>take into account the information and risk factors listed</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-reg18-2">
+                <ruleml:Atom key=":at-q.0-reg18-2">
+                  <ruleml:Rel>it takes into account information made available to it by the supervisory authority under regulations 17(9) and 47</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.1-reg18-2">
+                    <ruleml:Rel>it takes into account risk factors, which include but are not limited to those listed</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Atom key=":at-q.2-reg18-2">
+                  <ruleml:Rel>it takes into account risk factors relating to its customers</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.3-reg18-2">
+                  <ruleml:Rel>it takes into account risk factors relating to the countries or geographic areas in which it operates</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.4-reg18-2">
+                  <ruleml:Rel>it takes into account risk factors relating to its products or services</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.5-reg18-2">
+                  <ruleml:Rel>it takes into account risk factors relating to its transactions</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.6-reg18-2">
+                  <ruleml:Rel>it takes into account risk factors relating to its delivery channels</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg18-3">
+    <lrml:appliesAssociations keyref="#as-reg18-3"/>
+    <lrml:inScope keyref="#st-reg18-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg18-3">
+    <lrml:PrescriptiveStatement key="st-reg18-3">
+      <ruleml:Rule key=":ru-reg18-3">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-reg18-3">
+            <lrml:Paraphrase>the person is deciding what steps are appropriate under paragraph (1)</lrml:Paraphrase>
+            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#st-reg18-1"/>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-reg18-3">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person">relevant person</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-reg18-3">
+              <ruleml:Rel>take into account the size and nature of its business in deciding what steps are appropriate</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg18-4">
+    <lrml:appliesAssociations keyref="#as-reg18-4"/>
+    <lrml:inScope keyref="#st-reg18-4"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg18-4">
+    <lrml:PrescriptiveStatement key="st-reg18-4">
+      <ruleml:Rule key=":ru-reg18-4" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:Neg key=":cn-c-reg18-4">
+            <ruleml:Atom key=":at-c.0-reg18-4">
+              <ruleml:Rel>its supervisory authority has notified it in writing that such a record is not required</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Neg>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-reg18-4">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-relevant_person">relevant person</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-reg18-4">
+              <ruleml:Rel>keep an up-to-date record in writing of all the steps it has taken under paragraph (1)</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-reg18-5">
+    <lrml:appliesAssociations keyref="#as-reg18-5"/>
+    <lrml:inScope keyref="#st-reg18-5"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-reg18-5">
+    <lrml:PrescriptiveStatement key="st-reg18-5">
+      <ruleml:Rule key=":ru-reg18-5" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:Neg key=":cn-c-reg18-5">
+            <ruleml:Atom key=":at-c.0-reg18-5">
+              <ruleml:Rel>the authority considers that the risks of money laundering and terrorist financing applicable to the sector in which the relevant person operates are clear and understood</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Neg>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition key="dn-reg18-5">
+            <lrml:Paraphrase>may not ... unless</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-mlr2017-reg18/#pa-supervisory_authority">supervisory authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-reg18-5">
+              <ruleml:Rel>give the notification referred to in paragraph (4)</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

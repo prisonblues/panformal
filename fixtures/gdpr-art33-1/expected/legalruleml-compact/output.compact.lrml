@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/gdpr-art33-1/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 33(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-controller"/>
+    <lrml:Role key="pa-supervisory_authority"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="lq-art33-1">
+    <lrml:LegalSource key="lq-1-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=In%20the%20case%20of%20a%20personal%20data%20breach%2C%20the%20controller%20shall%20without%20undue%20delay%20and%2C%20where%20feasible%2C%20not%20later%20than%2072%20hours%20after%20having%20become%20aware%20of%20it%2C%20notify%20the%20personal%20data%20breach%20to%20the%20supervisory%20authority%20competent%20in%20accordance%20with%20Article%2055%2C%20unless%20the%20personal%20data%20breach%20is%20unlikely%20to%20result%20in%20a%20risk%20to%20the%20rights%20and%20freedoms%20of%20natural%20persons.)"/>
+    <lrml:LegalSource key="lq-2-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=In%20the%20case%20of%20a%20personal%20data%20breach)"/>
+    <lrml:LegalSource key="lq-3-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=unless%20the%20personal%20data%20breach%20is%20unlikely%20to%20result%20in%20a%20risk%20to%20the%20rights%20and%20freedoms%20of%20natural%20persons)"/>
+    <lrml:LegalSource key="lq-4-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-5-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=where%20feasible%2C%20not%20later%20than%2072%20hours%20after%20having%20become%20aware%20of%20it)"/>
+    <lrml:LegalSource key="lq-6-art33-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=notify%20the%20personal%20data%20breach%20to%20the%20supervisory%20authority%20competent%20in%20accordance%20with%20Article%2055)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art33-1-reasons">
+    <lrml:LegalSource key="lq-1-art33-1-reasons" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20the%20notification%20to%20the%20supervisory%20authority%20is%20not%20made%20within%2072%20hours%2C%20it%20shall%20be%20accompanied%20by%20reasons%20for%20the%20delay.)"/>
+    <lrml:LegalSource key="lq-2-art33-1-reasons" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20the%20notification%20to%20the%20supervisory%20authority%20is%20not%20made%20within%2072%20hours)"/>
+    <lrml:LegalSource key="lq-3-art33-1-reasons" sameAs="http://data.europa.eu/eli/reg/2016/679/art_33/par_1/oj#selector(type=TextQuoteSelector,exact=it%20shall%20be%20accompanied%20by%20reasons%20for%20the%20delay)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="as-art33-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art33-1"/>
+      <lrml:toTarget keyref="#st-art33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art33-1"/>
+      <lrml:toTarget keyref="#at-c.0-art33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art33-1"/>
+      <lrml:toTarget keyref="#at-c.1.0-art33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-art33-1"/>
+      <lrml:toTarget keyref="#ti-0-art33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-5-art33-1"/>
+      <lrml:toTarget keyref="#ti-1-art33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-6-art33-1"/>
+      <lrml:toTarget keyref="#ac-art33-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art33-1-reasons">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art33-1-reasons"/>
+      <lrml:toTarget keyref="#st-art33-1-reasons"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art33-1-reasons"/>
+      <lrml:toTarget keyref="#at-c-art33-1-reasons"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art33-1-reasons"/>
+      <lrml:toTarget keyref="#ac-art33-1-reasons"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EU) 2016/679 (General Data Protection Regulation)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:date">2016-05-04</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-controller">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-controller"/>
+          <ruleml:Data xsi:type="xs:string">controller</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-supervisory_authority">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-supervisory_authority"/>
+          <ruleml:Data xsi:type="xs:string">supervisory authority</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art33-1">
+    <lrml:appliesAssociations keyref="#as-art33-1"/>
+    <lrml:inScope keyref="#st-art33-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art33-1">
+    <lrml:PrescriptiveStatement key="st-art33-1">
+      <ruleml:Rule key=":ru-art33-1">
+        <lrml:Comment>The controller tells the supervisory authority about a personal data breach, within 72 hours where it can, unless the breach is unlikely to put people at risk.</lrml:Comment>
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art33-1">
+            <ruleml:Atom key=":at-c.0-art33-1">
+              <ruleml:Rel>there is a personal data breach</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.1-art33-1">
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.1.0-art33-1">
+                  <ruleml:Rel>the breach is unlikely to result in a risk to the rights and freedoms of natural persons</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art33-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-supervisory_authority">supervisory authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art33-1">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art33-1">
+                <ruleml:Atom key=":ac-art33-1">
+                  <ruleml:Rel>notify the personal data breach to the competent supervisory authority</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art33-1">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Atom key=":ti-1-art33-1">
+                  <lrml:Paraphrase>not later than 72 hours after having become aware of it</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">72</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitHour"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>having become aware of the personal data breach</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>
+                    <ruleml:Data xsi:type="xs:string">where feasible</ruleml:Data>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art33-1-reasons">
+    <lrml:appliesAssociations keyref="#as-art33-1-reasons"/>
+    <lrml:inScope keyref="#st-art33-1-reasons"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art33-1-reasons">
+    <lrml:PrescriptiveStatement key="st-art33-1-reasons">
+      <ruleml:Rule key=":ru-art33-1-reasons">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-art33-1-reasons">
+            <ruleml:Rel>the notification is not made within 72 hours</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art33-1-reasons">
+            <lrml:Paraphrase>shall be accompanied by</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-controller">controller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art33-1/#pa-supervisory_authority">supervisory authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art33-1-reasons">
+              <ruleml:Rel>give reasons for the delay with the notification</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="section 4(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="section 1(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="section 4(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="section 3" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="section 4(2)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="section 4(2)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="section 4(2)(c)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="section 1(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEW"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=cannot%20steal)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cthief%E2%80%9D%20and%20%E2%80%9Csteal%E2%80%9D%20shall%20be%20construed%20accordingly)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=appropriates%20property)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=%E2%80%9CProperty%E2%80%9D%20includes)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=cannot%20steal%20land)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=%E2%80%9Cland%E2%80%9D%20does%20not%20include%20incorporeal%20hereditaments)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-7" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=under%20a%20tenancy)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-8" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=%E2%80%9Ctenancy%E2%80%9D%20means%20a%20tenancy%20for%20years%20or%20any%20less%20period%20and%20includes%20an%20agreement%20for%20such%20a%20tenancy)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s1-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=A%20person%20is%20guilty%20of%20theft%20if%20he%20dishonestly%20appropriates%20property%20belonging%20to%20another%20with%20the%20intention%20of%20permanently%20depriving%20the%20other%20of%20it)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=dishonestly)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=appropriates%20property)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=property)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=belonging%20to%20another)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=with%20the%20intention%20of%20permanently%20depriving%20the%20other%20of%20it)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/1#selector(type=TextQuoteSelector,exact=A%20person%20is%20guilty%20of%20theft)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s4-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=%E2%80%9CProperty%E2%80%9D%20includes%20money%20and%20all%20other%20property%2C%20real%20or%20personal%2C%20including%20things%20in%20action%20and%20other%20intangible%20property.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=money)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=all%20other%20property%2C%20real%20or%20personal)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=things%20in%20action)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=other%20intangible%20property)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s4-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/1#selector(type=TextQuoteSelector,exact=%E2%80%9CProperty%E2%80%9D%20includes)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s4-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=A%20person%20cannot%20steal%20land%2C%20or%20things%20forming%20part%20of%20land%20and%20severed%20from%20it%20by%20him%20or%20by%20his%20directions%2C%20except%20in%20the%20following%20cases%2C%20that%20is%20to%20say%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/a#selector(type=TextQuoteSelector,exact=when%20he%20is%20a%20trustee%20or%20personal%20representative%2C%20or%20is%20authorised%20by%20power%20of%20attorney%2C%20or%20as%20liquidator%20of%20a%20company%2C%20or%20otherwise%2C%20to%20sell%20or%20dispose%20of%20land%20belonging%20to%20another)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/a#selector(type=TextQuoteSelector,exact=he%20appropriates%20the%20land%20or%20anything%20forming%20part%20of%20it%20by%20dealing%20with%20it%20in%20breach%20of%20the%20confidence%20reposed%20in%20him)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/b#selector(type=TextQuoteSelector,exact=when%20he%20is%20not%20in%20possession%20of%20the%20land)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/b#selector(type=TextQuoteSelector,exact=appropriates%20anything%20forming%20part%20of%20the%20land%20by%20severing%20it%20or%20causing%20it%20to%20be%20severed%2C%20or%20after%20it%20has%20been%20severed)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/c#selector(type=TextQuoteSelector,exact=being%20in%20possession%20of%20the%20land%20under%20a%20tenancy)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2/c#selector(type=TextQuoteSelector,exact=he%20appropriates%20the%20whole%20or%20part%20of%20any%20fixture%20or%20structure%20let%20to%20be%20used%20with%20the%20land)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=land%2C%20or%20things%20forming%20part%20of%20land%20and%20severed%20from%20it%20by%20him%20or%20by%20his%20directions)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/4/2#selector(type=TextQuoteSelector,exact=A%20person%20cannot%20steal%20land)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-10-s4-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1968/60/section/1/3#selector(type=TextQuoteSelector,exact=The%20five%20following%20sections%20of%20this%20Act%20shall%20have%20effect%20as%20regards%20the%20interpretation%20and%20operation%20of%20this%20section)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-steal"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#td-steal"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-property"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#td-property"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-appropriates"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:toTarget keyref="#td-appropriates"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#tl-land"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#td-land"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-7"/>
+          <lrml:toTarget keyref="#tl-tenancy"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-8"/>
+          <lrml:toTarget keyref="#td-tenancy"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s1-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-s1-1"/>
+          <lrml:toTarget keyref="#st-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-2-s1-1"/>
+          <lrml:toTarget keyref="#at-c.0-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-3-s1-1"/>
+          <lrml:toTarget keyref="#at-c.1-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-4-s1-1"/>
+          <lrml:toTarget keyref="#at-c.2-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-5-s1-1"/>
+          <lrml:toTarget keyref="#at-c.3-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-6-s1-1"/>
+          <lrml:toTarget keyref="#at-c.4-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-7-s1-1"/>
+          <lrml:toTarget keyref="#ac-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s4-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-s4-1"/>
+          <lrml:toTarget keyref="#st-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-s4-1"/>
+          <lrml:toTarget keyref="#at-c.0-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-s4-1"/>
+          <lrml:toTarget keyref="#at-c.1-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-s4-1"/>
+          <lrml:toTarget keyref="#at-c.2-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-s4-1"/>
+          <lrml:toTarget keyref="#at-c.3-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-s4-1"/>
+          <lrml:toTarget keyref="#ac-s4-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s4-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-s4-2"/>
+          <lrml:toTarget keyref="#st-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.0.0-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.0.1-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.1.0-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.1.1-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-6-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.2.0-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-7-s4-2"/>
+          <lrml:toTarget keyref="#at-c.0.2.1-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-8-s4-2"/>
+          <lrml:toTarget keyref="#at-s-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-9-s4-2"/>
+          <lrml:toTarget keyref="#ac-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-10-s4-2"/>
+          <lrml:toTarget keyref="#re-0-s4-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Theft Act 1968</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2013-05-28</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-steal">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-steal">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-steal"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">steal</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-steal">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-steal"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-property">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-property">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-property"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">property</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-property">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-property"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-appropriates">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-appropriates">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-appropriates"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">appropriates</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-appropriates">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-appropriates"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-land">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-land">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-land"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">land</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-land">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-land"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-tenancy">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-tenancy">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-tenancy"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">tenancy</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-tenancy">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#te-tenancy"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s1-1">
+      <lrml:appliesAssociations keyref="#as-s1-1"/>
+      <lrml:inScope keyref="#st-s1-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s1-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s1-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s1-1">
+              <lrml:hasComment>
+                <lrml:Comment>The definition of theft: dishonestly appropriating another's property, intending to deprive them of it permanently.
+Sections 2 to 6 explain each part.</lrml:Comment>
+              </lrml:hasComment>
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s1-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-s1-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the person acts dishonestly (section 2)</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s1-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the person appropriates the thing (section 3)</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60/section/3"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-s1-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the thing is property (section 4)</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-theft-act-s1-s4/#st-s4-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="4">
+                    <ruleml:Atom key=":at-c.3-s1-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the property belongs to another (section 5)</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1968/60/section/5"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="5">
+                    <ruleml:Atom key=":at-c.4-s1-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the person intends to deprive the other of it permanently (section 6)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s1-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>is guilty of theft if</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the person is guilty of theft</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s4-1">
+      <lrml:appliesAssociations keyref="#as-s4-1"/>
+      <lrml:inScope keyref="#st-s4-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s4-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s4-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s4-1">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-s4-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s4-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the thing is money</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s4-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the thing is other property, real or personal</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-s4-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the thing is a thing in action</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="4">
+                    <ruleml:Atom key=":at-c.3-s4-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the thing is other intangible property</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s4-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>includes</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the thing is property</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s4-2">
+      <lrml:appliesAssociations keyref="#as-s4-2"/>
+      <lrml:inScope keyref="#st-s4-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s4-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s4-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s4-2" style="https://w3id.org/panformal/ns/profile#closedInScope">
+              <ruleml:if>
+                <ruleml:And key=":cn-a-s4-2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-s-s4-2">
+                      <ruleml:op>
+                        <ruleml:Rel>the thing is land, or a thing forming part of land and severed from it by the person or by the person's directions</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c-s4-2">
+                      <ruleml:strong>
+                        <ruleml:Or key=":cn-c.0-s4-2">
+                          <ruleml:formula index="1">
+                            <ruleml:And key=":cn-c.0.0-s4-2">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.0.0.0-s4-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>he is a trustee or personal representative, or is authorised by power of attorney, or as liquidator of a company, or otherwise, to sell or dispose of land belonging to another</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-c.0.0.1-s4-2">
+                                      <ruleml:op>
+                                        <ruleml:Rel>he appropriates the land or anything forming part of it by dealing with it in breach of the confidence reposed in him</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-c.0.1-s4-2">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.0.1.0-s4-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>he is not in possession of the land</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-c.0.1.1-s4-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>he appropriates anything forming part of the land by severing it or causing it to be severed, or after it has been severed</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:And key=":cn-c.0.2-s4-2">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.0.2.0-s4-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>he is in possession of the land under a tenancy</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-c.0.2.1-s4-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>he appropriates the whole or part of any fixture or structure let to be used with the land</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                        </ruleml:Or>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s4-2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>cannot steal ... except in the following cases</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the person cannot steal the land or the thing severed from it</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s4-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s4-2" over="#st-s4-2" under="#st-s1-1" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

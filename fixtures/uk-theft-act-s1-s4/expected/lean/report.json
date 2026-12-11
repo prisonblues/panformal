@@ -1,0 +1,297 @@
+{
+  "from": "model",
+  "to": "lean",
+  "panformal": "0.1.0",
+  "writer_version": "3",
+  "lost": [
+    {
+      "construct": "base",
+      "where": "base",
+      "detail": "Lean has no place for the reading's own IRI"
+    }
+  ],
+  "approximated": [
+    {
+      "construct": "term",
+      "where": "terms[0]",
+      "detail": "the id and the words as data; where the term is defined or used is carried in a comment, not as data"
+    },
+    {
+      "construct": "term",
+      "where": "terms[1]",
+      "detail": "the id and the words as data; where the term is defined or used is carried in a comment, not as data"
+    },
+    {
+      "construct": "term",
+      "where": "terms[2]",
+      "detail": "the id and the words as data; where the term is defined or used is carried in a comment, not as data"
+    },
+    {
+      "construct": "term",
+      "where": "terms[3]",
+      "detail": "the id and the words as data; where the term is defined or used is carried in a comment, not as data"
+    },
+    {
+      "construct": "term",
+      "where": "terms[4]",
+      "detail": "the id and the words as data; where the term is defined or used is carried in a comment, not as data"
+    },
+    {
+      "construct": "description",
+      "where": "statements[0].description",
+      "detail": "a paragraph of the statement's doc comment, carried in a comment, not as data"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.formulas[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.formulas[3].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].if.formulas[4].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "jurisdiction",
+      "where": "statements[0].jurisdiction",
+      "detail": "the jurisdiction's IRI is carried in a comment, not as data"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].if.formulas[3].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "jurisdiction",
+      "where": "statements[1].jurisdiction",
+      "detail": "the jurisdiction's IRI is carried in a comment, not as data"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].action.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].scope.source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[0].formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[0].formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[1].formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[1].formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[2].formulas[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].formulas[2].formulas[1].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].relations[0].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].source",
+      "detail": "the citation, the source's IRI and the quote are carried in a comment, not as data; the words before a quote that recurs (its prefix) are not written"
+    },
+    {
+      "construct": "jurisdiction",
+      "where": "statements[2].jurisdiction",
+      "detail": "the jurisdiction's IRI is carried in a comment, not as data"
+    }
+  ],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 70
+    },
+    "write": {
+      "format": "lean",
+      "output_version": "3"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 70,
+    "carried": 37,
+    "approximated": 32,
+    "lost": 1,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 0,
+        "approximated": 0,
+        "lost": 1
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term": {
+        "carried": 0,
+        "approximated": 5,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "description": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.scope": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "neg": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 11,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.closed": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "inferred": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 0,
+        "approximated": 23,
+        "lost": 0
+      },
+      "jurisdiction": {
+        "carried": 0,
+        "approximated": 3,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

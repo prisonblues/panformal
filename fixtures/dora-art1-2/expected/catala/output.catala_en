@@ -1,0 +1,166 @@
+# Regulation (EU) 2022/2554 (Digital Operational Resilience Act)
+
+Source: http://data.europa.eu/eli/reg/2022/2554/oj, 2022-12-27, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the financial entity is identified as an essential or important entity under national rules transposing Article 3 of Directive (EU) 2022/2555"
+  ## From Article 1(2): "In relation to financial entities identified as essential or important entities pursuant to national rules transposing Article\u00a03 of Directive (EU) 2022/2555"
+  input the_financial_entity_is_identified_as_an content Answer
+  ## A reference: decided by `art1_2`, supplied here.
+  ## "this Regulation is a sector-specific Union legal act for the entity under Article 1(2)"
+  ## From Article 1(2): "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article\u00a04 of that Directive"
+  input this_regulation_is_a_sector_specific content Answer
+  ## A fact: a supplied fact decides it.
+  ## "this Regulation requires the entity to adopt cybersecurity risk-management measures"
+  ## From Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures"
+  input this_regulation_requires_the_entity_to content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "those measures are at least equivalent in effect to those laid down in Article 21(1) and (2) of Directive (EU) 2022/2555"
+  ## From Directive (EU) 2022/2555, Article 4(2) of http://data.europa.eu/eli/dir/2022/2555/oj: "cybersecurity risk-management measures are at least equivalent in effect to those laid down in Article\u00a021(1) and\u00a0(2)"
+  input those_measures_are_at_least_equivalent content Answer
+  ## A fact: a supplied fact decides it.
+  ## "this Regulation requires the entity to notify significant incidents"
+  ## From Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "or to notify significant incidents"
+  input this_regulation_requires_the_entity_to_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "this Regulation provides for immediate access, where appropriate automatic and direct, to the incident notifications by the CSIRTs, the competent authorities or the single points of contact under Directive (EU) 2022/2555"
+  ## From Directive (EU) 2022/2555, Article 4(2) of http://data.europa.eu/eli/dir/2022/2555/oj: "the sector-specific Union legal act provides for immediate access, where appropriate automatic and direct, to the incident notifications by the CSIRTs, the competent authorities or the single points of contact under this Directive"
+  input this_regulation_provides_for_immediate content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "its requirements to notify significant incidents are at least equivalent in effect to those laid down in Article 23(1) to (6) of Directive (EU) 2022/2555"
+  ## From Directive (EU) 2022/2555, Article 4(2) of http://data.europa.eu/eli/dir/2022/2555/oj: "requirements to notify significant incidents are at least equivalent in effect to those laid down in Article\u00a023(1) to (6) of this Directive"
+  input its_requirements_to_notify_significant content Answer
+  ## Whether "art1-2" holds.
+  output art1_2 content Answer
+  internal art1_2_conditions content Answer
+  ## Whether "art1-2-nis2-risk" holds.
+  output art1_2_nis2_risk content Answer
+  internal art1_2_nis2_risk_conditions content Answer
+  ## Whether "art1-2-nis2-reporting" holds.
+  output art1_2_nis2_reporting content Answer
+  internal art1_2_nis2_reporting_conditions content Answer
+```
+
+## Article 1(2) (art1-2)
+
+In relation to financial entities identified as essential or important entities pursuant to national rules transposing Article 3 of Directive (EU) 2022/2555, this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive.
+
+```catala
+# Constitutive rule: this Regulation is a sector-specific Union legal act for the
+# purposes of Article 4 of Directive (EU) 2022/2555. `art1_2` says whether it holds.
+# As drafted: “shall be considered”.
+# Action from Article 1(2): "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article\u00a04 of that Directive"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art1_2_conditions equals the_financial_entity_is_identified_as_an
+
+  label art1_2_open definition art1_2 equals Unknown
+
+  label art1_2_holds exception art1_2_open definition art1_2
+    under condition art1_2_conditions = Yes
+    consequence equals Yes
+```
+
+## Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj (art1-2-nis2-risk)
+
+Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures or to notify significant incidents and where those requirements are at least equivalent in effect to the obligations laid down in this Directive, the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities.
+
+```catala
+# Constitutive rule: Articles 20 and 21 of Directive (EU) 2022/2555, as transposed, on
+# cybersecurity risk-management measures, do not apply to the financial entity.
+# `art1_2_nis2_risk` says whether it holds.
+# As drafted: “shall not apply”.
+# Action from Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides http://data.europa.eu/eli/dir/2022/2555/oj#art_20 (stated in the text): it
+# is outside this document, so only this comment carries it.
+# Relation from Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+# Overrides http://data.europa.eu/eli/dir/2022/2555/oj#art_21 (stated in the text): it
+# is outside this document, so only this comment carries it.
+# Relation from Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+scope Reading:
+  definition art1_2_nis2_risk_conditions equals
+    all_of of [
+      this_regulation_is_a_sector_specific;
+      this_regulation_requires_the_entity_to;
+      those_measures_are_at_least_equivalent
+    ]
+
+  label art1_2_nis2_risk_open definition art1_2_nis2_risk equals Unknown
+
+  label art1_2_nis2_risk_holds exception art1_2_nis2_risk_open definition art1_2_nis2_risk
+    under condition art1_2_nis2_risk_conditions = Yes
+    consequence equals Yes
+```
+
+## Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj (art1-2-nis2-reporting)
+
+Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures or to notify significant incidents and where those requirements are at least equivalent in effect to the obligations laid down in this Directive, the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities.
+
+```catala
+# Constitutive rule: Article 23 of Directive (EU) 2022/2555, as transposed, on reporting
+# significant incidents, does not apply to the financial entity. `art1_2_nis2_reporting`
+# says whether it holds.
+# As drafted: “shall not apply”.
+# Action from Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides http://data.europa.eu/eli/dir/2022/2555/oj#art_23 (stated in the text): it
+# is outside this document, so only this comment carries it.
+# Relation from Directive (EU) 2022/2555, Article 4(1) of http://data.europa.eu/eli/dir/2022/2555/oj: "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+scope Reading:
+  definition art1_2_nis2_reporting_conditions equals
+    all_of of [
+      this_regulation_is_a_sector_specific;
+      this_regulation_requires_the_entity_to_2;
+      this_regulation_provides_for_immediate;
+      its_requirements_to_notify_significant
+    ]
+
+  label art1_2_nis2_reporting_open definition art1_2_nis2_reporting equals Unknown
+
+  label art1_2_nis2_reporting_holds exception art1_2_nis2_reporting_open definition art1_2_nis2_reporting
+    under condition art1_2_nis2_reporting_conditions = Yes
+    consequence equals Yes
+```

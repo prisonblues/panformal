@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-equality-act-s39/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="section 39(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Part 2, Chapter 2" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-3" refID="section 39(6)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-4" refID="section 212(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-5" refID="section 39(1)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-6" refID="section 39(1)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-7" refID="section 39(1)(c)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-8" refID="section 39(5)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-9" refID="section 39(6)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+    <lrml:LegalReference refersTo="lr-10" refID="section 39(6)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-employer"/>
+    <lrml:Role key="pa-person_b"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWS"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=must%20not%20discriminate)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=an%20equality%20clause%20or%20rule)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s39-1-a">
+    <lrml:LegalSource key="lq-1-s39-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/a#selector(type=TextQuoteSelector,exact=%28a%29%20in%20the%20arrangements%20A%20makes%20for%20deciding%20to%20whom%20to%20offer%20employment)"/>
+    <lrml:LegalSource key="lq-2-s39-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=must%20not%20discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-3-s39-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-4-s39-1-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/a#selector(type=TextQuoteSelector,exact=in%20the%20arrangements%20A%20makes%20for%20deciding%20to%20whom%20to%20offer%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s39-1-b">
+    <lrml:LegalSource key="lq-1-s39-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/b#selector(type=TextQuoteSelector,exact=%28b%29%20as%20to%20the%20terms%20on%20which%20A%20offers%20B%20employment)"/>
+    <lrml:LegalSource key="lq-2-s39-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=must%20not%20discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-3-s39-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-4-s39-1-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/b#selector(type=TextQuoteSelector,exact=as%20to%20the%20terms%20on%20which%20A%20offers%20B%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s39-1-c">
+    <lrml:LegalSource key="lq-1-s39-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/c#selector(type=TextQuoteSelector,exact=%28c%29%20by%20not%20offering%20B%20employment)"/>
+    <lrml:LegalSource key="lq-2-s39-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=must%20not%20discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-3-s39-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1#selector(type=TextQuoteSelector,exact=discriminate%20against%20a%20person%20%28B%29)"/>
+    <lrml:LegalSource key="lq-4-s39-1-c" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/1/c#selector(type=TextQuoteSelector,exact=by%20not%20offering%20B%20employment)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s39-5">
+    <lrml:LegalSource key="lq-1-s39-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/5#selector(type=TextQuoteSelector,exact=A%20duty%20to%20make%20reasonable%20adjustments%20applies%20to%20an%20employer.)"/>
+    <lrml:LegalSource key="lq-2-s39-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/5#selector(type=TextQuoteSelector,exact=A%20duty%20to%20make%20reasonable%20adjustments%20applies%20to%20an%20employer)"/>
+    <lrml:LegalSource key="lq-3-s39-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/5#selector(type=TextQuoteSelector,exact=A%20duty%20to%20make%20reasonable%20adjustments)"/>
+    <lrml:LegalSource key="lq-4-s39-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/5#selector(type=TextQuoteSelector,exact=reasonable%20adjustments)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s39-6">
+    <lrml:LegalSource key="lq-1-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=Subsection%20%281%29%28b%29%2C%20so%20far%20as%20relating%20to%20sex%20or%20pregnancy%20and%20maternity%2C%20does%20not%20apply%20to%20a%20term%20that%20relates%20to%20pay%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=so%20far%20as%20relating%20to%20sex%20or%20pregnancy%20and%20maternity)"/>
+    <lrml:LegalSource key="lq-3-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=a%20term%20that%20relates%20to%20pay)"/>
+    <lrml:LegalSource key="lq-4-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6/a#selector(type=TextQuoteSelector,exact=unless%2C%20were%20B%20to%20accept%20the%20offer%2C%20an%20equality%20clause%20or%20rule%20would%20have%20effect%20in%20relation%20to%20the%20term)"/>
+    <lrml:LegalSource key="lq-5-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6/b#selector(type=TextQuoteSelector,exact=if%20paragraph%20%28a%29%20does%20not%20apply)"/>
+    <lrml:LegalSource key="lq-6-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6/b#selector(type=TextQuoteSelector,exact=except%20in%20so%20far%20as%20making%20an%20offer%20on%20terms%20including%20that%20term%20amounts%20to%20a%20contravention%20of%20subsection%20%281%29%28b%29%20by%20virtue%20of%20section%2013%2C%2014%20or%2018)"/>
+    <lrml:LegalSource key="lq-7-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=does%20not%20apply%20to%20a%20term%20that%20relates%20to%20pay)"/>
+    <lrml:LegalSource key="lq-8-s39-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2010/15/section/39/6#selector(type=TextQuoteSelector,exact=Subsection%20%281%29%28b%29%2C%20so%20far%20as%20relating%20to%20sex%20or%20pregnancy%20and%20maternity%2C%20does%20not%20apply%20to)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#tl-discriminate"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:toTarget keyref="#td-discriminate"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#tl-equality_clause"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:toTarget keyref="#td-equality_clause"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#tl-equality_rule"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:toTarget keyref="#td-equality_rule"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s39-1-a">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-1-s39-1-a"/>
+      <lrml:toTarget keyref="#st-s39-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s39-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-s39-1-a"/>
+      <lrml:toTarget keyref="#ac-s39-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-s39-1-a"/>
+      <lrml:toTarget keyref="#at-q.0-s39-1-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-4-s39-1-a"/>
+      <lrml:toTarget keyref="#at-q.1-s39-1-a"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s39-1-b">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-s39-1-b"/>
+      <lrml:toTarget keyref="#st-s39-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s39-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-s39-1-b"/>
+      <lrml:toTarget keyref="#ac-s39-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-s39-1-b"/>
+      <lrml:toTarget keyref="#at-q.0-s39-1-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-4-s39-1-b"/>
+      <lrml:toTarget keyref="#at-q.1-s39-1-b"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s39-1-c">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s39-1-c"/>
+      <lrml:toTarget keyref="#st-s39-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s39-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-s39-1-c"/>
+      <lrml:toTarget keyref="#ac-s39-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-s39-1-c"/>
+      <lrml:toTarget keyref="#at-q.0-s39-1-c"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s39-1-c"/>
+      <lrml:toTarget keyref="#at-q.1-s39-1-c"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s39-5">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-s39-5"/>
+      <lrml:toTarget keyref="#st-s39-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s39-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-2-s39-5"/>
+      <lrml:toTarget keyref="#at-c-s39-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-3-s39-5"/>
+      <lrml:toTarget keyref="#ac-s39-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-4-s39-5"/>
+      <lrml:toTarget keyref="#at-q-s39-5"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s39-6">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-s39-6"/>
+      <lrml:toTarget keyref="#st-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-s39-6"/>
+      <lrml:toTarget keyref="#at-c.0-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-s39-6"/>
+      <lrml:toTarget keyref="#at-c.1-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-s39-6"/>
+      <lrml:toTarget keyref="#at-c.2.0.0-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-5-s39-6"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.0.0-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-6-s39-6"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.1.0-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-6-s39-6"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.1.1-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-6-s39-6"/>
+      <lrml:toTarget keyref="#at-c.2.0.1.1.2-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-7-s39-6"/>
+      <lrml:toTarget keyref="#ac-s39-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-8-s39-6"/>
+      <lrml:toTarget keyref="#re-0-s39-6"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+            <ruleml:Data xsi:type="xs:string">Equality Act 2010</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+            <ruleml:Data xsi:type="xs:date">2026-10-30</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-employer">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer"/>
+          <ruleml:Data xsi:type="xs:string">employer (A)</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-person_b">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-person_b"/>
+          <ruleml:Data xsi:type="xs:string">person (B)</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-discriminate">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-discriminate">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-discriminate"/>
+            <ruleml:Data xsi:type="xs:string">discriminate</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-discriminate">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-discriminate"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-equality_clause">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-equality_clause">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-equality_clause"/>
+            <ruleml:Data xsi:type="xs:string">equality clause</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-equality_clause">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-equality_clause"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-equality_rule">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-equality_rule">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-equality_rule"/>
+            <ruleml:Data xsi:type="xs:string">equality rule</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-equality_rule">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#te-equality_rule"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s39-1-a">
+    <lrml:appliesAssociations keyref="#as-s39-1-a"/>
+    <lrml:inScope keyref="#st-s39-1-a"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s39-1-a">
+    <lrml:PrescriptiveStatement key="st-s39-1-a">
+      <ruleml:Rule key=":ru-s39-1-a">
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s39-1-a">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer">employer (A)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-person_b">person (B)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-s39-1-a">
+              <ruleml:Atom key=":ac-s39-1-a">
+                <ruleml:Rel>discriminate against B</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-s39-1-a">
+                <ruleml:Atom key=":at-q.0-s39-1-a">
+                  <lrml:Paraphrase>A discriminates against B within Part 2, Chapter 2</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2"/>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.1-s39-1-a">
+                  <ruleml:Rel>A discriminates in the arrangements A makes for deciding to whom to offer employment</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s39-1-b">
+    <lrml:appliesAssociations keyref="#as-s39-1-b"/>
+    <lrml:inScope keyref="#st-s39-1-b"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s39-1-b">
+    <lrml:PrescriptiveStatement key="st-s39-1-b">
+      <ruleml:Rule key=":ru-s39-1-b">
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s39-1-b">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer">employer (A)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-person_b">person (B)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-s39-1-b">
+              <ruleml:Atom key=":ac-s39-1-b">
+                <ruleml:Rel>discriminate against B</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-s39-1-b">
+                <ruleml:Atom key=":at-q.0-s39-1-b">
+                  <lrml:Paraphrase>A discriminates against B within Part 2, Chapter 2</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2"/>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.1-s39-1-b">
+                  <ruleml:Rel>A discriminates as to the terms on which A offers B employment</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s39-1-c">
+    <lrml:appliesAssociations keyref="#as-s39-1-c"/>
+    <lrml:inScope keyref="#st-s39-1-c"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s39-1-c">
+    <lrml:PrescriptiveStatement key="st-s39-1-c">
+      <ruleml:Rule key=":ru-s39-1-c">
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s39-1-c">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer">employer (A)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-person_b">person (B)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-s39-1-c">
+              <ruleml:Atom key=":ac-s39-1-c">
+                <ruleml:Rel>discriminate against B</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-s39-1-c">
+                <ruleml:Atom key=":at-q.0-s39-1-c">
+                  <lrml:Paraphrase>A discriminates against B within Part 2, Chapter 2</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/part/2/chapter/2"/>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.1-s39-1-c">
+                  <ruleml:Rel>A discriminates by not offering B employment</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s39-5">
+    <lrml:appliesAssociations keyref="#as-s39-5"/>
+    <lrml:inScope keyref="#st-s39-5"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s39-5">
+    <lrml:PrescriptiveStatement key="st-s39-5">
+      <ruleml:Rule key=":ru-s39-5">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s39-5">
+            <lrml:Paraphrase>the duty to make reasonable adjustments arises (section 20)</lrml:Paraphrase>
+            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/section/20"/>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s39-5">
+            <lrml:Paraphrase>A duty ... applies to</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer">employer (A)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-s39-5">
+              <ruleml:Atom key=":ac-s39-5">
+                <ruleml:Rel>comply with the duty to make reasonable adjustments</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-q-s39-5">
+                  <ruleml:Rel>the adjustments are reasonable</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s39-6">
+    <lrml:appliesAssociations keyref="#as-s39-6"/>
+    <lrml:inScope keyref="#st-s39-6"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s39-6">
+    <lrml:PrescriptiveStatement key="st-s39-6">
+      <ruleml:Rule key=":ru-s39-6">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s39-6">
+            <ruleml:Atom key=":at-c.0-s39-6">
+              <ruleml:Rel>the discrimination relates to sex or to pregnancy and maternity</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s39-6">
+              <ruleml:Rel>the term relates to pay</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.2-s39-6">
+              <ruleml:Or key=":cn-c.2.0-s39-6">
+                <ruleml:Atom key=":at-c.2.0.0-s39-6">
+                  <ruleml:Rel>were B to accept the offer, an equality clause or rule would have effect in relation to the term</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:And key=":cn-c.2.0.1-s39-6">
+                  <ruleml:Neg key=":cn-c.2.0.1.0-s39-6">
+                    <ruleml:Atom key=":at-c.2.0.1.0.0-s39-6">
+                      <ruleml:Rel>were B to accept the offer, an equality clause or rule would have effect in relation to the term</ruleml:Rel>
+                    </ruleml:Atom>
+                  </ruleml:Neg>
+                  <ruleml:Or key=":cn-c.2.0.1.1-s39-6">
+                    <ruleml:Atom key=":at-c.2.0.1.1.0-s39-6">
+                      <lrml:Paraphrase>making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 13</lrml:Paraphrase>
+                      <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/section/13"/>
+                    </ruleml:Atom>
+                    <ruleml:Atom key=":at-c.2.0.1.1.1-s39-6">
+                      <lrml:Paraphrase>making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 14</lrml:Paraphrase>
+                      <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/section/14"/>
+                    </ruleml:Atom>
+                    <ruleml:Atom key=":at-c.2.0.1.1.2-s39-6">
+                      <lrml:Paraphrase>making an offer on terms including that term amounts to a contravention of subsection (1)(b) by virtue of section 18</lrml:Paraphrase>
+                      <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2010/15/section/18"/>
+                    </ruleml:Atom>
+                  </ruleml:Or>
+                </ruleml:And>
+              </ruleml:Or>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s39-6">
+            <lrml:Paraphrase>does not apply to</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-employer">employer (A)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-equality-act-s39/#pa-person_b">person (B)</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s39-6">
+              <ruleml:Rel>offer B employment on terms that include a term relating to pay, free of subsection (1)(b) so far as it relates to sex or pregnancy and maternity</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s39-6">
+      <lrml:Override key="re-0-s39-6" over="#st-s39-6" under="#st-s39-1-b"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

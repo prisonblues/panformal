@@ -1,0 +1,147 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2016/679 (General Data Protection Regulation),
+-- http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/gdpr-art34-3/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2016/679/oj", "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)", "version_date": "2016-05-04", "language": "en"}, "roles": [{"key": "controller", "label": "controller"}, {"key": "data_subject", "label": "data subject"}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `controller`  -- id: controller
+    `data subject`  -- id: data_subject
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `communicate the personal data breach to the data subject`
+    `not communicate the personal data breach to the data subject`
+    `make a public communication or similar measure informing the data subjects`
+
+§ `Inputs`
+
+-- Article 34(1): “When the personal data breach is likely to result in a high risk to
+-- the rights and freedoms of natural persons”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the breach is likely to result in a high risk to the rights and freedoms of natural persons` IS A BOOLEAN
+
+-- Article 34(1): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art34-1 is done without undue delay` IS A BOOLEAN
+
+-- Article 34(3)(a): “the controller has implemented appropriate technical and
+-- organisational protection measures”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the controller has implemented appropriate technical and organisational protection measures` IS A BOOLEAN
+
+-- Article 34(3)(a): “those measures were applied to the personal data affected by the
+-- personal data breach”
+@desc fact: a supplied fact decides it
+ASSUME `those measures were applied to the personal data affected by the breach` IS A BOOLEAN
+
+-- Article 34(3)(b): “the controller has taken subsequent measures which ensure that the
+-- high risk to the rights and freedoms of data subjects referred to in paragraph 1 is
+-- no longer likely to materialise”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise` IS A BOOLEAN
+
+-- Article 34(3)(c): “it would involve disproportionate effort”
+@desc judgement: an open-textured standard a person decides
+ASSUME `communicating to each data subject would involve disproportionate effort` IS A BOOLEAN
+
+-- Article 34(3)(c): “In such a case”
+@desc reference: decided by `art34-3`
+ASSUME `the controller relies on point (c) of paragraph 3` IS A BOOLEAN
+
+-- Article 34(3)(c): “the data subjects are informed in an equally effective manner”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the data subjects are informed in an equally effective manner` IS A BOOLEAN
+
+§ `art34-1`
+
+-- panformal-model: {"key": "art34-1", "modality": "obligation", "bearer": "controller", "action": {"text": "communicate the personal data breach to the data subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(1)", "quote": "the controller shall communicate the personal data breach to the data subject"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the breach is likely to result in a high risk to the rights and freedoms of natural persons", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(1)", "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons"}}, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(1)", "quote": "without undue delay"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(1)", "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay."}}
+-- Article 34(1): “When the personal data breach is likely to result in a high risk to
+-- the rights and freedoms of natural persons, the controller shall communicate the
+-- personal data breach to the data subject without undue delay.”
+-- Action from Article 34(1): “the controller shall communicate the personal data breach
+-- to the data subject”
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 34(1): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art34-1 applies` IF
+        (NOT `art34-3 applies`)
+    AND `the breach is likely to result in a high risk to the rights and freedoms of natural persons`
+
+@ref Article 34(1)
+GIVETH A DEONTIC Party Action
+`art34-1` MEANS
+    IF `art34-3 applies`
+    THEN FULFILLED
+    ELSE IF `art34-1 applies`
+         THEN PARTY `controller`
+              MUST `communicate the personal data breach to the data subject`
+              PROVIDED `art34-1 is done without undue delay`
+         ELSE REFUSE "art34-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `art34-3`
+
+-- panformal-model: {"key": "art34-3", "question": "In point (a), do 'in particular those that render the personal data unintelligible' and 'such as encryption' only illustrate appropriate measures?", "alternatives": [{"primary": true, "answer": "yes: any appropriate measures that were applied meet point (a)", "statement": {"key": "art34-3.r1", "modality": "permission", "paraphrase": "shall not be required", "bearer": "controller", "action": {"text": "not communicate the personal data breach to the data subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required"}}, "if": {"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the controller has implemented appropriate technical and organisational protection measures", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(a)", "quote": "the controller has implemented appropriate technical and organisational protection measures"}}, {"op": "atom", "kind": "fact", "rel": "those measures were applied to the personal data affected by the breach", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(a)", "quote": "those measures were applied to the personal data affected by the personal data breach"}}]}, {"op": "atom", "kind": "judgement", "rel": "the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(b)", "quote": "the controller has taken subsequent measures which ensure that the high risk to the rights and freedoms of data subjects referred to in paragraph 1 is no longer likely to materialise"}}, {"op": "atom", "kind": "judgement", "rel": "communicating to each data subject would involve disproportionate effort", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "it would involve disproportionate effort"}}]}, "relations": [{"type": "override", "target": "art34-1", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"}}}, {"primary": false, "answer": "no: point (a) is met only by measures that render the data unintelligible", "statement": {"key": "art34-3.r2", "modality": "permission", "paraphrase": "shall not be required", "bearer": "controller", "action": {"text": "not communicate the personal data breach to the data subject", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required"}}, "if": {"op": "or", "formulas": [{"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the controller has implemented appropriate technical and organisational protection measures", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(a)", "quote": "the controller has implemented appropriate technical and organisational protection measures"}}, {"op": "atom", "kind": "fact", "rel": "those measures were applied to the personal data affected by the breach", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(a)", "quote": "those measures were applied to the personal data affected by the personal data breach"}}, {"op": "atom", "kind": "fact", "rel": "the measures render the personal data unintelligible to anyone not authorised to access it", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(a)", "quote": "render the personal data unintelligible to any person who is not authorised to access it"}}]}, {"op": "atom", "kind": "judgement", "rel": "the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(b)", "quote": "the controller has taken subsequent measures which ensure that the high risk to the rights and freedoms of data subjects referred to in paragraph 1 is no longer likely to materialise"}}, {"op": "atom", "kind": "judgement", "rel": "communicating to each data subject would involve disproportionate effort", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "it would involve disproportionate effort"}}]}, "relations": [{"type": "override", "target": "art34-1", "inferred": false, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"}}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)", "quote": "The communication to the data subject referred to in paragraph 1 shall not be required if any of the following conditions are met"}}
+-- Article 34(3): “The communication to the data subject referred to in paragraph 1
+-- shall not be required if any of the following conditions are met”
+-- Kind: permission, as drafted “shall not be required”.
+-- Action from Article 34(3): “The communication to the data subject referred to in
+-- paragraph 1 shall not be required”
+-- The text is ambiguous. Only the primary reading is written here.
+-- Reading r1 (written): In point (a), do 'in particular those that render the personal
+-- data unintelligible' and 'such as encryption' only illustrate appropriate measures?
+-- yes: any appropriate measures that were applied meet point (a)
+-- Reading r2 (not carried): In point (a), do 'in particular those that render the
+-- personal data unintelligible' and 'such as encryption' only illustrate appropriate
+-- measures? no: point (a) is met only by measures that render the data unintelligible
+-- Overrides `art34-1` (stated in the text): `art34-1 applies` is false whenever
+-- `art34-3 applies` is true. From Article 34(3): “The communication to the data subject
+-- referred to in paragraph 1 shall not be required if any of the following conditions
+-- are met”
+
+GIVETH A BOOLEAN
+DECIDE `art34-3 applies` IF
+        (`the controller has implemented appropriate technical and organisational protection measures` AND `those measures were applied to the personal data affected by the breach`)
+    OR  `the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise`
+    OR  `communicating to each data subject would involve disproportionate effort`
+
+@ref Article 34(3)
+GIVETH A DEONTIC Party Action
+`art34-3` MEANS
+    IF `art34-3 applies`
+    THEN PARTY `controller`
+         MAY `not communicate the personal data breach to the data subject`
+    ELSE REFUSE "art34-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `art34-3-c-public`
+
+-- panformal-model: {"key": "art34-3-c-public", "modality": "obligation", "paraphrase": "there shall instead be", "bearer": "controller", "action": {"text": "make a public communication or similar measure informing the data subjects", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "there shall instead be a public communication or similar measure whereby the data subjects are informed in an equally effective manner"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the controller relies on point (c) of paragraph 3", "target": "art34-3", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "In such a case"}}, {"op": "atom", "kind": "judgement", "rel": "communicating to each data subject would involve disproportionate effort", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "it would involve disproportionate effort"}}]}, "requirements": {"op": "atom", "kind": "judgement", "rel": "the data subjects are informed in an equally effective manner", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "the data subjects are informed in an equally effective manner"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 34(3)(c)", "quote": "In such a case, there shall instead be a public communication or similar measure whereby the data subjects are informed in an equally effective manner."}}
+-- Article 34(3)(c): “In such a case, there shall instead be a public communication or
+-- similar measure whereby the data subjects are informed in an equally effective
+-- manner.”
+-- Kind: obligation, as drafted “there shall instead be”.
+-- Action from Article 34(3)(c): “there shall instead be a public communication or
+-- similar measure whereby the data subjects are informed in an equally effective
+-- manner”
+
+GIVETH A BOOLEAN
+DECIDE `art34-3-c-public applies` IF
+        `the controller relies on point (c) of paragraph 3`
+    AND `communicating to each data subject would involve disproportionate effort`
+
+@ref Article 34(3)(c)
+GIVETH A DEONTIC Party Action
+`art34-3-c-public` MEANS
+    IF `art34-3-c-public applies`
+    THEN PARTY `controller`
+         MUST `make a public communication or similar measure informing the data subjects`
+         PROVIDED `the data subjects are informed in an equally effective manner`
+    ELSE REFUSE "art34-3-c-public: its conditions are an open list, so when they fail it says nothing"

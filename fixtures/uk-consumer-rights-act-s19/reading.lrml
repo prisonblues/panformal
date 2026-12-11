@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="section 2(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="section 2(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="section 9(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="section 19(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="section 22(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="section 20(4)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="section 23(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="section 23(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="section 23(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="section 24(5)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-consumer"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-trader"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWSNI"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s9-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s9-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/9/1#selector(type=TextQuoteSelector,exact=Every%20contract%20to%20supply%20goods%20is%20to%20be%20treated%20as%20including%20a%20term%20that%20the%20quality%20of%20the%20goods%20is%20satisfactory.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s9-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/9/1#selector(type=TextQuoteSelector,exact=contract%20to%20supply%20goods)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s9-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/9/1#selector(type=TextQuoteSelector,exact=a%20term%20that%20the%20quality%20of%20the%20goods%20is%20satisfactory)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s9-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/9/1#selector(type=TextQuoteSelector,exact=the%20quality%20of%20the%20goods%20is%20satisfactory)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s19-3-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s19-3-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=the%20short-term%20right%20to%20reject%20%28sections%2020%20and%2022%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s19-3-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=If%20the%20goods%20do%20not%20conform%20to%20the%20contract%20because%20of%20a%20breach%20of%20any%20of%20the%20terms%20described%20in%20sections%209%2C%2010%2C%2011%2C%2013%20and%2014)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s19-3-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/22/3#selector(type=TextQuoteSelector,exact=is%20the%20end%20of%2030%20days%20beginning%20with%20the%20first%20day%20after%20these%20have%20all%20happened)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s19-3-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/20/4#selector(type=TextQuoteSelector,exact=reject%20the%20goods%20and%20treat%20the%20contract%20as%20at%20an%20end)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s19-3-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s19-3-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=the%20right%20to%20repair%20or%20replacement%20%28section%2023%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s19-3-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=If%20the%20goods%20do%20not%20conform%20to%20the%20contract%20because%20of%20a%20breach%20of%20any%20of%20the%20terms%20described%20in%20sections%209%2C%2010%2C%2011%2C%2013%20and%2014)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s19-3-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=the%20right%20to%20repair%20or%20replacement)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s23-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=If%20the%20consumer%20requires%20the%20trader%20to%20repair%20or%20replace%20the%20goods%2C%20the%20trader%20must%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/1#selector(type=TextQuoteSelector,exact=This%20section%20applies%20if%20the%20consumer%20has%20the%20right%20to%20repair%20or%20replacement)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=If%20the%20consumer%20requires%20the%20trader%20to%20repair%20or%20replace%20the%20goods)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=within%20a%20reasonable%20time)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=repair%20or%20replace%20the%20goods)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=without%20significant%20inconvenience%20to%20the%20consumer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-s23-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/2#selector(type=TextQuoteSelector,exact=bear%20any%20necessary%20costs%20incurred%20in%20doing%20so%20%28including%20in%20particular%20the%20cost%20of%20any%20labour%2C%20materials%20or%20postage%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s23-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s23-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=The%20consumer%20cannot%20require%20the%20trader%20to%20repair%20or%20replace%20the%20goods%20if%20that%20remedy%20%28the%20repair%20or%20the%20replacement%29%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s23-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=is%20impossible)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s23-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=is%20disproportionate%20compared%20to%20the%20other%20of%20those%20remedies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s23-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=The%20consumer%20cannot%20require%20the%20trader%20to%20repair%20or%20replace%20the%20goods)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s24-5">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/24/5#selector(type=TextQuoteSelector,exact=A%20consumer%20who%20has%20the%20right%20to%20a%20price%20reduction%20and%20the%20final%20right%20to%20reject%20may%20only%20exercise%20one%20%28not%20both%29%2C%20and%20may%20only%20do%20so%20in%20one%20of%20these%20situations%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/19/3#selector(type=TextQuoteSelector,exact=If%20the%20goods%20do%20not%20conform%20to%20the%20contract%20because%20of%20a%20breach%20of%20any%20of%20the%20terms%20described%20in%20sections%209%2C%2010%2C%2011%2C%2013%20and%2014)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/24/5#selector(type=TextQuoteSelector,exact=the%20trader%20is%20in%20breach%20of%20the%20requirement%20of%20section%2023%282%29%28a%29%20to%20do%20so%20within%20a%20reasonable%20time%20and%20without%20significant%20inconvenience%20to%20the%20consumer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/24/5#selector(type=TextQuoteSelector,exact=after%20one%20repair%20or%20one%20replacement%2C%20the%20goods%20do%20not%20conform%20to%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=is%20impossible)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/23/3#selector(type=TextQuoteSelector,exact=is%20disproportionate%20compared%20to%20the%20other%20of%20those%20remedies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/24/5#selector(type=TextQuoteSelector,exact=the%20consumer%20has%20required%20the%20trader%20to%20repair%20or%20replace%20the%20goods)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-s24-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2015/15/section/24/5#selector(type=TextQuoteSelector,exact=may%20only%20exercise%20one%20%28not%20both%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-consumer"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#pa-trader"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s9-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-s9-1"/>
+          <lrml:toTarget keyref="#st-s9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-s9-1"/>
+          <lrml:toTarget keyref="#at-c-s9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-s9-1"/>
+          <lrml:toTarget keyref="#ac-s9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-s9-1"/>
+          <lrml:toTarget keyref="#at-q-s9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s19-3-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-s19-3-a"/>
+          <lrml:toTarget keyref="#st-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-s19-3-a"/>
+          <lrml:toTarget keyref="#re-0-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-s19-3-a"/>
+          <lrml:toTarget keyref="#at-c-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-s19-3-a"/>
+          <lrml:toTarget keyref="#ti-0-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-s19-3-a"/>
+          <lrml:toTarget keyref="#ac-s19-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s19-3-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-s19-3-b"/>
+          <lrml:toTarget keyref="#st-s19-3-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s19-3-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-s19-3-b"/>
+          <lrml:toTarget keyref="#re-0-s19-3-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-s19-3-b"/>
+          <lrml:toTarget keyref="#at-c-s19-3-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-3-s19-3-b"/>
+          <lrml:toTarget keyref="#ac-s19-3-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s23-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-1-s23-2"/>
+          <lrml:toTarget keyref="#st-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-s23-2"/>
+          <lrml:toTarget keyref="#at-c.0-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-s23-2"/>
+          <lrml:toTarget keyref="#at-c.1-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-s23-2"/>
+          <lrml:toTarget keyref="#ti-0-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-5-s23-2"/>
+          <lrml:toTarget keyref="#ac-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-6-s23-2"/>
+          <lrml:toTarget keyref="#at-q.0-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-7-s23-2"/>
+          <lrml:toTarget keyref="#at-q.1-s23-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s23-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-s23-3"/>
+          <lrml:toTarget keyref="#st-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-2-s23-3"/>
+          <lrml:toTarget keyref="#at-c.0-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-s23-3"/>
+          <lrml:toTarget keyref="#at-c.1-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-s23-3"/>
+          <lrml:toTarget keyref="#ac-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-s23-3"/>
+          <lrml:toTarget keyref="#re-0-s23-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s24-5">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-s24-5"/>
+          <lrml:toTarget keyref="#st-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-s24-5"/>
+          <lrml:toTarget keyref="#re-0-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-s24-5"/>
+          <lrml:toTarget keyref="#re-1-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-s24-5"/>
+          <lrml:toTarget keyref="#at-c.0-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-5-s24-5"/>
+          <lrml:toTarget keyref="#at-c.1.0.0-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-6-s24-5"/>
+          <lrml:toTarget keyref="#at-c.1.0.1-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-5-s24-5"/>
+          <lrml:toTarget keyref="#at-c.1.1.0-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-6-s24-5"/>
+          <lrml:toTarget keyref="#at-c.1.1.1-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-7-s24-5"/>
+          <lrml:toTarget keyref="#at-c.2.0-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-s24-5"/>
+          <lrml:toTarget keyref="#at-c.2.1-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-8-s24-5"/>
+          <lrml:toTarget keyref="#ac-s24-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Consumer Rights Act 2015</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2026-10-29</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2015/15"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-consumer">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">consumer</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-trader">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">trader</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s9-1">
+      <lrml:appliesAssociations keyref="#as-s9-1"/>
+      <lrml:inScope keyref="#st-s9-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s9-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s9-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s9-1">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-s9-1">
+                  <ruleml:op>
+                    <ruleml:Rel>the contract is a contract to supply goods</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s9-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>is to be treated as including a term that</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-s9-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-s9-1">
+                          <ruleml:op>
+                            <ruleml:Rel>supply goods whose quality is satisfactory</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-q-s9-1">
+                              <ruleml:op>
+                                <ruleml:Rel>the quality of the goods is satisfactory</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s19-3-a">
+      <lrml:appliesAssociations keyref="#as-s19-3-a"/>
+      <lrml:inScope keyref="#st-s19-3-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s19-3-a">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s19-3-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s19-3-a">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-s19-3-a">
+                  <ruleml:formula index="1">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c-s19-3-a">
+                          <ruleml:op>
+                            <ruleml:Rel>the goods do not conform to the contract because their quality is not satisfactory (section 9)</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-0-s19-3-a" keyref="#st-s9-1"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-s19-3-a">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s19-3-a">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s19-3-a">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s19-3-a">
+                              <ruleml:op>
+                                <ruleml:Rel>reject the goods and treat the contract as at an end</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s19-3-a">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation has been notified</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">30</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>
+                                <ruleml:Data xsi:type="xs:string">unless the trader and the consumer agree that it may be exercised later</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s19-3-b">
+      <lrml:appliesAssociations keyref="#as-s19-3-b"/>
+      <lrml:inScope keyref="#st-s19-3-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s19-3-b">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s19-3-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s19-3-b">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-s19-3-b">
+                  <ruleml:formula index="1">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c-s19-3-b">
+                          <ruleml:op>
+                            <ruleml:Rel>the goods do not conform to the contract because their quality is not satisfactory (section 9)</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-0-s19-3-b" keyref="#st-s9-1"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-s19-3-b">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-s19-3-b">
+                      <ruleml:op>
+                        <ruleml:Rel>require the trader to repair or replace the goods</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s23-2">
+      <lrml:appliesAssociations keyref="#as-s23-2"/>
+      <lrml:inScope keyref="#st-s23-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s23-2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s23-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s23-2">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s23-2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s23-2">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the consumer has the right to repair or replacement</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#st-s19-3-b"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s23-2">
+                      <ruleml:op>
+                        <ruleml:Rel>the consumer requires the trader to repair or replace the goods</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s23-2">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s23-2">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s23-2">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s23-2">
+                              <ruleml:op>
+                                <ruleml:Rel>repair or replace the goods, as the consumer requires</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-s23-2">
+                              <ruleml:formula index="1">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-q.0-s23-2">
+                                      <ruleml:op>
+                                        <ruleml:Rel>the repair or replacement causes no significant inconvenience to the consumer</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-s23-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the trader bears the necessary costs of the repair or replacement</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-s23-2">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is reasonable</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">within a reasonable time</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s23-3">
+      <lrml:appliesAssociations keyref="#as-s23-3"/>
+      <lrml:inScope keyref="#st-s23-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s23-3">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s23-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s23-3">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-s23-3">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s23-3">
+                      <ruleml:op>
+                        <ruleml:Rel>that remedy is impossible</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-s23-3">
+                          <ruleml:op>
+                            <ruleml:Rel>that remedy is disproportionate compared to the other</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-s23-3">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>The consumer cannot require</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-s23-3">
+                      <ruleml:op>
+                        <ruleml:Rel>decline the repair or the replacement that is impossible or disproportionate</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s23-3">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s23-3" over="#st-s23-3" under="#st-s23-2" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s24-5">
+      <lrml:appliesAssociations keyref="#as-s24-5"/>
+      <lrml:inScope keyref="#st-s24-5"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s24-5">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s24-5">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s24-5" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-s24-5">
+                  <ruleml:formula index="1">
+                    <ruleml:Or key=":cn-c-s24-5">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-s24-5">
+                          <ruleml:op>
+                            <ruleml:Rel>after one repair or one replacement, the goods do not conform to the contract</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:And key=":cn-c.1-s24-5">
+                          <ruleml:formula index="1">
+                            <ruleml:Or key=":cn-c.1.0-s24-5">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.1.0.0-s24-5">
+                                  <ruleml:op>
+                                    <ruleml:Rel>repair is impossible</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-c.1.0.1-s24-5">
+                                      <ruleml:op>
+                                        <ruleml:Rel>repair is disproportionate compared to replacement</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                            </ruleml:Or>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Or key=":cn-c.1.1-s24-5">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.1.1.0-s24-5">
+                                  <ruleml:op>
+                                    <ruleml:Rel>replacement is impossible</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                                  <ruleml:formula index="1">
+                                    <ruleml:Atom key=":at-c.1.1.1-s24-5">
+                                      <ruleml:op>
+                                        <ruleml:Rel>replacement is disproportionate compared to repair</ruleml:Rel>
+                                      </ruleml:op>
+                                    </ruleml:Atom>
+                                  </ruleml:formula>
+                                </ruleml:Operation>
+                              </ruleml:formula>
+                            </ruleml:Or>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:And key=":cn-c.2-s24-5">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.2.0-s24-5">
+                              <ruleml:op>
+                                <ruleml:Rel>the consumer requires the trader to repair or replace the goods</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.2.1-s24-5">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the trader has not repaired or replaced the goods within a reasonable time and without significant inconvenience to the consumer</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-b-s24-5">
+                      <ruleml:formula index="1">
+                        <lrml:Violation key="re-0-s24-5" keyref="#st-s9-1"/>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <lrml:Violation key="re-1-s24-5" keyref="#st-s23-2"/>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-s24-5">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may only exercise one (not both), and may only do so in one of these situations</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-consumer-rights-act-s19/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-s24-5">
+                      <ruleml:op>
+                        <ruleml:Rel>exercise either the right to a price reduction or the final right to reject, not both</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

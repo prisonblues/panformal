@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/package-travel-dir-art12/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 3, point (8)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 3, point (6)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 12(3)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+    <lrml:LegalReference refersTo="lr-4" refID="Article 3, point (3)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+    <lrml:LegalReference refersTo="lr-5" refID="Article 3, point (4)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+    <lrml:LegalReference refersTo="lr-6" refID="Article 12(4)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2015/2302/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-organiser"/>
+    <lrml:Role key="pa-traveller"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/dir/2015/2302/oj#selector(type=TextQuoteSelector,exact=%E2%80%98organiser%E2%80%99%20means%20a%20trader%20who%20combines%20and%20sells%20or%20offers%20for%20sale%20packages%2C%20either%20directly%20or%20through%20another%20trader%20or%20together%20with%20another%20trader%2C%20or%20the%20trader%20who%20transmits%20the%20traveller%27s%20data%20to%20another%20trader%20in%20accordance%20with%20point%20%28b%29%28v%29%20of%20point%202)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/dir/2015/2302/oj#selector(type=TextQuoteSelector,exact=%E2%80%98traveller%E2%80%99%20means%20any%20person%20who%20is%20seeking%20to%20conclude%20a%20contract%2C%20or%20is%20entitled%20to%20travel%20on%20the%20basis%20of%20a%20contract%20concluded%2C%20within%20the%20scope%20of%20this%20Directive)"/>
+    <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20may%20terminate%20the%20package%20travel%20contract%20and%20provide%20the%20traveller%20with%20a%20full%20refund%20of%20any%20payments%20made%20for%20the%20package)"/>
+    <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/oj#selector(type=TextQuoteSelector,exact=%E2%80%98package%20travel%20contract%E2%80%99%20means%20a%20contract%20on%20the%20package%20as%20a%20whole%20or%2C%20if%20the%20package%20is%20provided%20under%20separate%20contracts%2C%20all%20contracts%20covering%20travel%20services%20included%20in%20the%20package)"/>
+    <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=20%20days%20before%20the%20start%20of%20the%20package)"/>
+    <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/dir/2015/2302/oj#selector(type=TextQuoteSelector,exact=%E2%80%98start%20of%20the%20package%E2%80%99%20means%20the%20beginning%20of%20the%20performance%20of%20travel%20services%20included%20in%20the%20package)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-3-a-i">
+    <lrml:LegalSource key="lq-1-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=%28i%29%2020%20days%20before%20the%20start%20of%20the%20package%20in%20the%20case%20of%20trips%20lasting%20more%20than%20six%20days%3B)"/>
+    <lrml:LegalSource key="lq-2-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20number%20of%20persons%20enrolled%20for%20the%20package%20is%20smaller%20than%20the%20minimum%20number%20stated%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-3-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20organiser%20notifies%20the%20traveller%20of%20the%20termination%20of%20the%20contract%20within%20the%20period%20fixed%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-4-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20trips%20lasting%20more%20than%20six%20days)"/>
+    <lrml:LegalSource key="lq-5-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=20%20days%20before%20the%20start%20of%20the%20package)"/>
+    <lrml:LegalSource key="lq-6-art12-3-a-i" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20may%20terminate%20the%20package%20travel%20contract)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-3-a-ii">
+    <lrml:LegalSource key="lq-1-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=%28ii%29%20seven%20days%20before%20the%20start%20of%20the%20package%20in%20the%20case%20of%20trips%20lasting%20between%20two%20and%20six%20days%3B)"/>
+    <lrml:LegalSource key="lq-2-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20number%20of%20persons%20enrolled%20for%20the%20package%20is%20smaller%20than%20the%20minimum%20number%20stated%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-3-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20organiser%20notifies%20the%20traveller%20of%20the%20termination%20of%20the%20contract%20within%20the%20period%20fixed%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-4-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20trips%20lasting%20between%20two%20and%20six%20days)"/>
+    <lrml:LegalSource key="lq-5-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=seven%20days%20before%20the%20start%20of%20the%20package)"/>
+    <lrml:LegalSource key="lq-6-art12-3-a-ii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20may%20terminate%20the%20package%20travel%20contract)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-3-a-iii">
+    <lrml:LegalSource key="lq-1-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=%28iii%29%2048%20hours%20before%20the%20start%20of%20the%20package%20in%20the%20case%20of%20trips%20lasting%20less%20than%20two%20days%3B)"/>
+    <lrml:LegalSource key="lq-2-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20number%20of%20persons%20enrolled%20for%20the%20package%20is%20smaller%20than%20the%20minimum%20number%20stated%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-3-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20organiser%20notifies%20the%20traveller%20of%20the%20termination%20of%20the%20contract%20within%20the%20period%20fixed%20in%20the%20contract)"/>
+    <lrml:LegalSource key="lq-4-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20trips%20lasting%20less%20than%20two%20days)"/>
+    <lrml:LegalSource key="lq-5-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=48%20hours%20before%20the%20start%20of%20the%20package)"/>
+    <lrml:LegalSource key="lq-6-art12-3-a-iii" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20may%20terminate%20the%20package%20travel%20contract)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-3-b">
+    <lrml:LegalSource key="lq-1-art12-3-b" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=%28b%29%20the%20organiser%20is%20prevented%20from%20performing%20the%20contract%20because%20of%20unavoidable%20and%20extraordinary%20circumstances%20and%20notifies%20the%20traveller%20of%20the%20termination%20of%20the%20contract%20without%20undue%20delay%20before%20the%20start%20of%20the%20package.)"/>
+    <lrml:LegalSource key="lq-2-art12-3-b" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=the%20organiser%20is%20prevented%20from%20performing%20the%20contract%20because%20of%20unavoidable%20and%20extraordinary%20circumstances)"/>
+    <lrml:LegalSource key="lq-3-art12-3-b" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=notifies%20the%20traveller%20of%20the%20termination%20of%20the%20contract%20without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-4-art12-3-b" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay%20before%20the%20start%20of%20the%20package)"/>
+    <lrml:LegalSource key="lq-5-art12-3-b" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20may%20terminate%20the%20package%20travel%20contract)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-3-no-compensation">
+    <lrml:LegalSource key="lq-1-art12-3-no-compensation" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=but%20shall%20not%20be%20liable%20for%20additional%20compensation%2C%20if%3A)"/>
+    <lrml:LegalSource key="lq-2-art12-3-no-compensation" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20not%20be%20liable%20for%20additional%20compensation%2C%20if%3A)"/>
+    <lrml:LegalSource key="lq-3-art12-3-no-compensation" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20not%20be%20liable%20for%20additional%20compensation)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art12-4">
+    <lrml:LegalSource key="lq-1-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20shall%20provide%20any%20refunds%20required%20under%20paragraphs%202%20and%203%20or%2C%20with%20respect%20to%20paragraph%201%2C%20reimburse%20any%20payments%20made%20by%20or%20on%20behalf%20of%20the%20traveller%20for%20the%20package%20minus%20the%20appropriate%20termination%20fee.%20Such%20refunds%20or%20reimbursements%20shall%20be%20made%20to%20the%20traveller%20without%20undue%20delay%20and%20in%20any%20event%20not%20later%20than%2014%20days%20after%20the%20package%20travel%20contract%20is%20terminated.)"/>
+    <lrml:LegalSource key="lq-2-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=with%20respect%20to%20paragraph%201)"/>
+    <lrml:LegalSource key="lq-3-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=any%20refunds%20required%20under%20paragraphs%202%20and%203)"/>
+    <lrml:LegalSource key="lq-4-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-5-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%20not%20later%20than%2014%20days%20after%20the%20package%20travel%20contract%20is%20terminated)"/>
+    <lrml:LegalSource key="lq-6-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=The%20organiser%20shall%20provide%20any%20refunds%20required%20under%20paragraphs%202%20and%203%20or%2C%20with%20respect%20to%20paragraph%201%2C%20reimburse%20any%20payments%20made%20by%20or%20on%20behalf%20of%20the%20traveller%20for%20the%20package%20minus%20the%20appropriate%20termination%20fee)"/>
+    <lrml:LegalSource key="lq-7-art12-4" sameAs="http://data.europa.eu/eli/dir/2015/2302/art_12/par_4/oj#selector(type=TextQuoteSelector,exact=minus%20the%20appropriate%20termination%20fee)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#pa-organiser"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#pa-traveller"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-3"/>
+      <lrml:toTarget keyref="#tl-package_travel_contract"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-4"/>
+      <lrml:toTarget keyref="#td-package_travel_contract"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-5"/>
+      <lrml:toTarget keyref="#tl-start_of_the_package"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#rq-6"/>
+      <lrml:toTarget keyref="#td-start_of_the_package"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-3-a-i">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art12-3-a-i"/>
+      <lrml:toTarget keyref="#st-art12-3-a-i"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-a-i"/>
+      <lrml:toTarget keyref="#at-c.0-art12-3-a-i"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art12-3-a-i"/>
+      <lrml:toTarget keyref="#at-c.1-art12-3-a-i"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art12-3-a-i"/>
+      <lrml:toTarget keyref="#at-c.2-art12-3-a-i"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art12-3-a-i"/>
+      <lrml:toTarget keyref="#at-c.3-art12-3-a-i"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-6-art12-3-a-i"/>
+      <lrml:toTarget keyref="#ac-art12-3-a-i"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-3-a-ii">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#st-art12-3-a-ii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#at-c.0-art12-3-a-ii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#at-c.1-art12-3-a-ii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#at-c.2-art12-3-a-ii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#at-c.3-art12-3-a-ii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-6-art12-3-a-ii"/>
+      <lrml:toTarget keyref="#ac-art12-3-a-ii"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-3-a-iii">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#st-art12-3-a-iii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#at-c.0-art12-3-a-iii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#at-c.1-art12-3-a-iii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#at-c.2-art12-3-a-iii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#at-c.3-art12-3-a-iii"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-6-art12-3-a-iii"/>
+      <lrml:toTarget keyref="#ac-art12-3-a-iii"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-3-b">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art12-3-b"/>
+      <lrml:toTarget keyref="#st-art12-3-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-b"/>
+      <lrml:toTarget keyref="#at-c.0-art12-3-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art12-3-b"/>
+      <lrml:toTarget keyref="#at-c.1-art12-3-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art12-3-b"/>
+      <lrml:toTarget keyref="#at-c.2-art12-3-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art12-3-b"/>
+      <lrml:toTarget keyref="#ac-art12-3-b"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-3-no-compensation">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#st-art12-3-no-compensation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#at-c.0-art12-3-no-compensation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#at-c.1-art12-3-no-compensation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#at-c.2-art12-3-no-compensation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#at-c.3-art12-3-no-compensation"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art12-3-no-compensation"/>
+      <lrml:toTarget keyref="#ac-art12-3-no-compensation"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art12-4">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-art12-4"/>
+      <lrml:toTarget keyref="#st-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-2-art12-4"/>
+      <lrml:toTarget keyref="#at-c.0-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art12-4"/>
+      <lrml:toTarget keyref="#at-c.1-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art12-4"/>
+      <lrml:toTarget keyref="#at-c.2-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art12-4"/>
+      <lrml:toTarget keyref="#at-c.3-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art12-4"/>
+      <lrml:toTarget keyref="#at-c.4-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art12-4"/>
+      <lrml:toTarget keyref="#at-c.5-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-4-art12-4"/>
+      <lrml:toTarget keyref="#ti-0-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-5-art12-4"/>
+      <lrml:toTarget keyref="#ti-1-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-6-art12-4"/>
+      <lrml:toTarget keyref="#ac-art12-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-7-art12-4"/>
+      <lrml:toTarget keyref="#at-q-art12-4"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+            <ruleml:Data xsi:type="xs:string">Directive (EU) 2015/2302 on package travel and linked travel arrangements</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+            <ruleml:Data xsi:type="xs:date">2015-12-11</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-organiser">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser"/>
+          <ruleml:Data xsi:type="xs:string">organiser</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-traveller">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller"/>
+          <ruleml:Data xsi:type="xs:string">traveller</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-package_travel_contract">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-package_travel_contract">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#te-package_travel_contract"/>
+            <ruleml:Data xsi:type="xs:string">package travel contract</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-package_travel_contract">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#te-package_travel_contract"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-start_of_the_package">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-start_of_the_package">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#te-start_of_the_package"/>
+            <ruleml:Data xsi:type="xs:string">start of the package</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-start_of_the_package">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#te-start_of_the_package"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-3-a-i">
+    <lrml:appliesAssociations keyref="#as-art12-3-a-i"/>
+    <lrml:inScope keyref="#st-art12-3-a-i"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-3-a-i">
+    <lrml:PrescriptiveStatement key="st-art12-3-a-i">
+      <ruleml:Rule key=":ru-art12-3-a-i">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art12-3-a-i">
+            <ruleml:Atom key=":at-c.0-art12-3-a-i">
+              <ruleml:Rel>the number of persons enrolled is smaller than the minimum number stated in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art12-3-a-i">
+              <ruleml:Rel>the organiser notifies the traveller of the termination within the period fixed in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art12-3-a-i">
+              <ruleml:Rel>the trip lasts more than six days</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.3-art12-3-a-i">
+              <ruleml:Rel>the notice is given not later than 20 days before the start of the package</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art12-3-a-i">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art12-3-a-i">
+              <ruleml:Rel>terminate the package travel contract</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-3-a-ii">
+    <lrml:appliesAssociations keyref="#as-art12-3-a-ii"/>
+    <lrml:inScope keyref="#st-art12-3-a-ii"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-3-a-ii">
+    <lrml:PrescriptiveStatement key="st-art12-3-a-ii">
+      <ruleml:Rule key=":ru-art12-3-a-ii">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art12-3-a-ii">
+            <ruleml:Atom key=":at-c.0-art12-3-a-ii">
+              <ruleml:Rel>the number of persons enrolled is smaller than the minimum number stated in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art12-3-a-ii">
+              <ruleml:Rel>the organiser notifies the traveller of the termination within the period fixed in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art12-3-a-ii">
+              <ruleml:Rel>the trip lasts between two and six days</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.3-art12-3-a-ii">
+              <ruleml:Rel>the notice is given not later than seven days before the start of the package</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art12-3-a-ii">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art12-3-a-ii">
+              <ruleml:Rel>terminate the package travel contract</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-3-a-iii">
+    <lrml:appliesAssociations keyref="#as-art12-3-a-iii"/>
+    <lrml:inScope keyref="#st-art12-3-a-iii"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-3-a-iii">
+    <lrml:PrescriptiveStatement key="st-art12-3-a-iii">
+      <ruleml:Rule key=":ru-art12-3-a-iii">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art12-3-a-iii">
+            <ruleml:Atom key=":at-c.0-art12-3-a-iii">
+              <ruleml:Rel>the number of persons enrolled is smaller than the minimum number stated in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art12-3-a-iii">
+              <ruleml:Rel>the organiser notifies the traveller of the termination within the period fixed in the contract</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art12-3-a-iii">
+              <ruleml:Rel>the trip lasts less than two days</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.3-art12-3-a-iii">
+              <ruleml:Rel>the notice is given not later than 48 hours before the start of the package</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art12-3-a-iii">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art12-3-a-iii">
+              <ruleml:Rel>terminate the package travel contract</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-3-b">
+    <lrml:appliesAssociations keyref="#as-art12-3-b"/>
+    <lrml:inScope keyref="#st-art12-3-b"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-3-b">
+    <lrml:PrescriptiveStatement key="st-art12-3-b">
+      <ruleml:Rule key=":ru-art12-3-b">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art12-3-b">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art12-3-b">
+                <ruleml:Rel>the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art12-3-b">
+                <ruleml:Rel>the organiser notifies the traveller of the termination without undue delay</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Atom key=":at-c.2-art12-3-b">
+              <ruleml:Rel>the notice is given before the start of the package</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art12-3-b">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art12-3-b">
+              <ruleml:Rel>terminate the package travel contract</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-3-no-compensation">
+    <lrml:appliesAssociations keyref="#as-art12-3-no-compensation"/>
+    <lrml:inScope keyref="#st-art12-3-no-compensation"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-3-no-compensation">
+    <lrml:PrescriptiveStatement key="st-art12-3-no-compensation">
+      <ruleml:Rule key=":ru-art12-3-no-compensation">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art12-3-no-compensation">
+            <ruleml:Atom key=":at-c.0-art12-3-no-compensation">
+              <lrml:Paraphrase>the organiser terminates under point (a)(i)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-i"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art12-3-no-compensation">
+              <lrml:Paraphrase>the organiser terminates under point (a)(ii)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-ii"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art12-3-no-compensation">
+              <lrml:Paraphrase>the organiser terminates under point (a)(iii)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-iii"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.3-art12-3-no-compensation">
+              <lrml:Paraphrase>the organiser terminates under point (b)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-b"/>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-art12-3-no-compensation">
+            <lrml:Paraphrase>shall not be liable for</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art12-3-no-compensation">
+              <ruleml:Rel>not pay additional compensation</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art12-4">
+    <lrml:appliesAssociations keyref="#as-art12-4"/>
+    <lrml:inScope keyref="#st-art12-4"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art12-4">
+    <lrml:PrescriptiveStatement key="st-art12-4">
+      <ruleml:Rule key=":ru-art12-4">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art12-4">
+            <ruleml:Atom key=":at-c.0-art12-4">
+              <lrml:Paraphrase>the traveller terminates the contract under Article 12(1)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj#art_12.1"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art12-4">
+              <lrml:Paraphrase>the traveller terminates the contract under Article 12(2)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/2302/oj#art_12.2"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art12-4">
+              <lrml:Paraphrase>the organiser terminates the contract under Article 12(3), point (a)(i)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-i"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.3-art12-4">
+              <lrml:Paraphrase>the organiser terminates the contract under Article 12(3), point (a)(ii)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-ii"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.4-art12-4">
+              <lrml:Paraphrase>the organiser terminates the contract under Article 12(3), point (a)(iii)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-a-iii"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.5-art12-4">
+              <lrml:Paraphrase>the organiser terminates the contract under Article 12(3), point (b)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#st-art12-3-b"/>
+            </ruleml:Atom>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art12-4">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-organiser">organiser</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/package-travel-dir-art12/#pa-traveller">traveller</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art12-4">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art12-4">
+                <ruleml:Atom key=":ac-art12-4">
+                  <ruleml:Rel>provide any refunds required under paragraphs 2 and 3 or, for a termination under paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q-art12-4">
+                    <ruleml:Rel>where the traveller terminated under paragraph 1, the termination fee deducted is the appropriate one</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art12-4">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Atom key=":ti-1-art12-4">
+                  <lrml:Paraphrase>in any event not later than 14 days after the package travel contract is terminated</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>the termination of the package travel contract</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

@@ -1,0 +1,2349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/late-payment-dir-art3/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 3(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 2, point (1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 2, point (3)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 2, point (4)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 2, point (5)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Article 3(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 2, point (7)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 3(1)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 2, point (8)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 3(1)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="Article 3(2)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="Article 3(2)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="Article 3(3)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-14" refID="Article 3(3)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-15" refID="Article 3(3)(b)(i)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-16" refID="Article 3(3)(b)(ii)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-17" refID="Article 3(3)(b)(iii)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-18" refID="Article 3(3)(b)(iv)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-19" refID="Article 3(3)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-20" refID="Article 6(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/7/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2011/7/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-member_state"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-creditor"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-debtor"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=in%20commercial%20transactions%20between%20undertakings)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98commercial%20transactions%E2%80%99%20means%20transactions%20between%20undertakings%20or%20between%20undertakings%20and%20public%20authorities%20which%20lead%20to%20the%20delivery%20of%20goods%20or%20the%20provision%20of%20services%20for%20remuneration)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98undertaking%E2%80%99%20means%20any%20organisation%2C%20other%20than%20a%20public%20authority%2C%20acting%20in%20the%20course%20of%20its%20independent%20economic%20or%20professional%20activity%2C%20even%20where%20that%20activity%20is%20carried%20out%20by%20a%20single%20person)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98late%20payment%E2%80%99%20means%20payment%20not%20made%20within%20the%20contractual%20or%20statutory%20period%20of%20payment%20and%20where%20the%20conditions%20laid%20down%20in%20Article%203%281%29%20or%20Article%204%281%29%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-7" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98interest%20for%20late%20payment%E2%80%99%20means%20statutory%20interest%20for%20late%20payment%20or%20interest%20at%20a%20rate%20agreed%20upon%20between%20undertakings%2C%20subject%20to%20Article%207)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-8" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=the%20applicable%20reference%20rate)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-9" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98reference%20rate%E2%80%99%20means%20either%20of%20the%20following%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-10" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20has%20not%20received%20the%20amount%20due%20on%20time)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-11" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=%E2%80%98amount%20due%E2%80%99%20means%20the%20principal%20sum%20which%20should%20have%20been%20paid%20within%20the%20contractual%20or%20statutory%20period%20of%20payment%2C%20including%20the%20applicable%20taxes%2C%20duties%2C%20levies%20or%20charges%20specified%20in%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-1-ms">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%2C%20in%20commercial%20transactions%20between%20undertakings%2C%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20without%20the%20necessity%20of%20a%20reminder%2C%20where%20the%20following%20conditions%20are%20satisfied%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%2C%20in%20commercial%20transactions%20between%20undertakings%2C%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20without%20the%20necessity%20of%20a%20reminder%2C%20where%20the%20following%20conditions%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20without%20the%20necessity%20of%20a%20reminder%2C%20where%20the%20following%20conditions%20are%20satisfied%3A%20%28a%29%20the%20creditor%20has%20fulfilled%20its%20contractual%20and%20legal%20obligations%3B%20and%20%28b%29%20the%20creditor%20has%20not%20received%20the%20amount%20due%20on%20time%2C%20unless%20the%20debtor%20is%20not%20responsible%20for%20the%20delay.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20has%20fulfilled%20its%20contractual%20and%20legal%20obligations)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20has%20not%20received%20the%20amount%20due%20on%20time)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=unless%20the%20debtor%20is%20not%20responsible%20for%20the%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=in%20commercial%20transactions%20between%20undertakings)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20without%20the%20necessity%20of%20a%20reminder)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-2" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%20the%20applicable%20reference%20rate%3A%20%28a%29%20for%20the%20first%20semester%20of%20the%20year%20concerned%20shall%20be%20the%20rate%20in%20force%20on%201%20January%20of%20that%20year%3B%20%28b%29%20for%20the%20second%20semester%20of%20the%20year%20concerned%20shall%20be%20the%20rate%20in%20force%20on%201%20July%20of%20that%20year.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-2" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=for%20the%20first%20semester%20of%20the%20year%20concerned)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-2" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%20the%20applicable%20reference%20rate)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-2" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=for%20the%20first%20semester%20of%20the%20year%20concerned%20shall%20be%20the%20rate%20in%20force%20on%201%20January%20of%20that%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-2" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=for%20the%20second%20semester%20of%20the%20year%20concerned%20shall%20be%20the%20rate%20in%20force%20on%201%20July%20of%20that%20year)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-ms">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied%2C%20Member%20States%20shall%20ensure%20the%20following%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20the%20following)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20from%20the%20day%20following)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20following%20the%20date%20of%20receipt%20by%20the%20debtor%20of%20the%20invoice%20or%20an%20equivalent%20request%20for%20payment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20the%20date%20of%20receipt%20of%20the%20goods%20or%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20the%20date%20of%20the%20receipt%20of%20the%20goods%20or%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-3-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20that%20date)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20from%20the%20day%20following%20the%20date%20or%20the%20end%20of%20the%20period%20for%20payment%20fixed%20in%20the%20contract%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=the%20date%20or%20the%20end%20of%20the%20period%20for%20payment%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=from%20the%20day%20following%20the%20date%20or%20the%20end%20of%20the%20period%20for%20payment%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20from%20the%20day%20following%20the%20date%20or%20the%20end%20of%20the%20period%20for%20payment%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-a" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment,prefix=%28a%29%20that%20the%20creditor%20is%20entitled%20to%20)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-b-i">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20following%20the%20date%20of%20receipt%20by%20the%20debtor%20of%20the%20invoice%20or%20an%20equivalent%20request%20for%20payment%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20or%20period%20for%20payment%20is%20not%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20following%20the%20date%20of%20receipt%20by%20the%20debtor%20of%20the%20invoice%20or%20an%20equivalent%20request%20for%20payment)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20upon%20the%20expiry%20of%20any%20of%20the%20following%20time%20limits)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-b-i" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment,prefix=contract%2C%20that%20the%20creditor%20is%20entitled%20to%20)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-b-ii">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20of%20the%20receipt%20of%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20is%20uncertain%2C%2030%20calendar%20days%20after%20the%20date%20of%20receipt%20of%20the%20goods%20or%20services%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20or%20period%20for%20payment%20is%20not%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20of%20the%20receipt%20of%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20is%20uncertain)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20the%20date%20of%20receipt%20of%20the%20goods%20or%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20upon%20the%20expiry%20of%20any%20of%20the%20following%20time%20limits)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-3-b-ii" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment,prefix=contract%2C%20that%20the%20creditor%20is%20entitled%20to%20)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-b-iii">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20debtor%20receives%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20earlier%20than%20the%20goods%20or%20the%20services%2C%2030%20calendar%20days%20after%20the%20date%20of%20the%20receipt%20of%20the%20goods%20or%20services%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20or%20period%20for%20payment%20is%20not%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20debtor%20receives%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20earlier%20than%20the%20goods%20or%20the%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20the%20date%20of%20the%20receipt%20of%20the%20goods%20or%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20upon%20the%20expiry%20of%20any%20of%20the%20following%20time%20limits)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-3-b-iii" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment,prefix=contract%2C%20that%20the%20creditor%20is%20entitled%20to%20)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-b-iv">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20a%20procedure%20of%20acceptance%20or%20verification%2C%20by%20which%20the%20conformity%20of%20the%20goods%20or%20services%20with%20the%20contract%20is%20to%20be%20ascertained%2C%20is%20provided%20for%20by%20statute%20or%20in%20the%20contract%20and%20if%20the%20debtor%20receives%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20earlier%20or%20on%20the%20date%20on%20which%20such%20acceptance%20or%20verification%20takes%20place%2C%2030%20calendar%20days%20after%20that%20date.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Where%20the%20conditions%20set%20out%20in%20paragraph%201%20are%20satisfied)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20the%20date%20or%20period%20for%20payment%20is%20not%20fixed%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=where%20a%20procedure%20of%20acceptance%20or%20verification%2C%20by%20which%20the%20conformity%20of%20the%20goods%20or%20services%20with%20the%20contract%20is%20to%20be%20ascertained%2C%20is%20provided%20for%20by%20statute%20or%20in%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=if%20the%20debtor%20receives%20the%20invoice%20or%20the%20equivalent%20request%20for%20payment%20earlier%20or%20on%20the%20date%20on%20which%20such%20acceptance%20or%20verification%20takes%20place)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=30%20calendar%20days%20after%20that%20date)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/oj#selector(type=TextQuoteSelector,exact=that%20the%20creditor%20is%20entitled%20to%20interest%20for%20late%20payment%20upon%20the%20expiry%20of%20any%20of%20the%20following%20time%20limits)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art3-3-b-iv" sameAs="http://data.europa.eu/eli/dir/2011/7/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=interest%20for%20late%20payment,prefix=contract%2C%20that%20the%20creditor%20is%20entitled%20to%20)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-1-ms">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%2C%20where%20interest%20for%20late%20payment%20becomes%20payable%20in%20commercial%20transactions%20in%20accordance%20with%20Article%203%20or%204%2C%20the%20creditor%20is%20entitled%20to%20obtain%20from%20the%20debtor%2C%20as%20a%20minimum%2C%20a%20fixed%20sum%20of%20EUR%2040.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-1-ms" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20obtain%20from%20the%20debtor%2C%20as%20a%20minimum%2C%20a%20fixed%20sum%20of%20EUR%2040)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=where%20interest%20for%20late%20payment%20becomes%20payable%20in%20commercial%20transactions%20in%20accordance%20with%20Article%203%20or%204%2C%20the%20creditor%20is%20entitled%20to%20obtain%20from%20the%20debtor%2C%20as%20a%20minimum%2C%20a%20fixed%20sum%20of%20EUR%2040.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=where%20interest%20for%20late%20payment%20becomes%20payable%20in%20commercial%20transactions%20in%20accordance%20with%20Article%203%20or%204)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=the%20creditor%20is%20entitled%20to%20obtain%20from%20the%20debtor%2C%20as%20a%20minimum%2C%20a%20fixed%20sum%20of%20EUR%2040)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-1" sameAs="http://data.europa.eu/eli/dir/2011/7/art_6/par_1/oj#selector(type=TextQuoteSelector,exact=as%20a%20minimum%2C%20a%20fixed%20sum%20of%20EUR%2040)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-commercial_transactions"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#td-commercial_transactions"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-undertaking"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#td-undertaking"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#tl-late_payment"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#td-late_payment"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#tl-interest_for_late_payment"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-7"/>
+          <lrml:toTarget keyref="#td-interest_for_late_payment"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-8"/>
+          <lrml:toTarget keyref="#tl-reference_rate"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#rq-9"/>
+          <lrml:toTarget keyref="#td-reference_rate"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#rq-10"/>
+          <lrml:toTarget keyref="#tl-amount_due"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#rq-11"/>
+          <lrml:toTarget keyref="#td-amount_due"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-1-ms">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art3-1-ms"/>
+          <lrml:toTarget keyref="#st-art3-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-2-art3-1-ms"/>
+          <lrml:toTarget keyref="#ac-art3-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-3-art3-1-ms"/>
+          <lrml:toTarget keyref="#at-q-art3-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-1-art3-1"/>
+          <lrml:toTarget keyref="#st-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-2-art3-1"/>
+          <lrml:toTarget keyref="#at-c.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art3-1"/>
+          <lrml:toTarget keyref="#at-c.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-4-art3-1"/>
+          <lrml:toTarget keyref="#at-c.2.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-art3-1"/>
+          <lrml:toTarget keyref="#at-s-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-6-art3-1"/>
+          <lrml:toTarget keyref="#ac-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-7-art3-1"/>
+          <lrml:toTarget keyref="#ob-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-1-art3-2"/>
+          <lrml:toTarget keyref="#st-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art3-2"/>
+          <lrml:toTarget keyref="#ti-0-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-3-art3-2"/>
+          <lrml:toTarget keyref="#ac-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-art3-2"/>
+          <lrml:toTarget keyref="#at-q.0-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-5-art3-2"/>
+          <lrml:toTarget keyref="#at-q.1-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-ms">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-ms"/>
+          <lrml:toTarget keyref="#st-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-ms"/>
+          <lrml:toTarget keyref="#ac-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-ms"/>
+          <lrml:toTarget keyref="#at-q.0-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-ms"/>
+          <lrml:toTarget keyref="#at-q.1-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-ms"/>
+          <lrml:toTarget keyref="#at-q.2-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-ms"/>
+          <lrml:toTarget keyref="#at-q.3-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-7-art3-3-ms"/>
+          <lrml:toTarget keyref="#at-q.4-art3-3-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-a"/>
+          <lrml:toTarget keyref="#st-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-a"/>
+          <lrml:toTarget keyref="#at-c.0-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-a"/>
+          <lrml:toTarget keyref="#at-c.1-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-a"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-a"/>
+          <lrml:toTarget keyref="#ac-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-a"/>
+          <lrml:toTarget keyref="#ob-art3-3-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-b-i">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-b-i"/>
+          <lrml:toTarget keyref="#st-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-b-i"/>
+          <lrml:toTarget keyref="#at-c.0-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-b-i"/>
+          <lrml:toTarget keyref="#at-c.1-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-i"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-b-i"/>
+          <lrml:toTarget keyref="#ac-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-b-i"/>
+          <lrml:toTarget keyref="#ob-art3-3-b-i"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-b-ii">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#st-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#at-c.0-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#at-c.1-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#at-c.2-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#ac-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-7-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#ob-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-ii"/>
+          <lrml:toTarget keyref="#re-0-art3-3-b-ii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-b-iii">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#st-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#at-c.0-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#at-c.1-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#at-c.2-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#ac-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-7-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#ob-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-iii"/>
+          <lrml:toTarget keyref="#re-0-art3-3-b-iii"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-b-iv">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#st-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#at-c.0-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#at-c.1-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#at-c.2-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#at-c.3-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-6-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-7-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#ac-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-8-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#ob-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-b-iv"/>
+          <lrml:toTarget keyref="#re-0-art3-3-b-iv"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-1-ms">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-1-art6-1-ms"/>
+          <lrml:toTarget keyref="#st-art6-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-2-art6-1-ms"/>
+          <lrml:toTarget keyref="#ac-art6-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-3-art6-1-ms"/>
+          <lrml:toTarget keyref="#at-q-art6-1-ms"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-1-art6-1"/>
+          <lrml:toTarget keyref="#st-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-2-art6-1"/>
+          <lrml:toTarget keyref="#at-c.0-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-2-art6-1"/>
+          <lrml:toTarget keyref="#at-c.1-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-3-art6-1"/>
+          <lrml:toTarget keyref="#ac-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-20"/>
+          <lrml:appliesSource keyref="#lq-4-art6-1"/>
+          <lrml:toTarget keyref="#ob-art6-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Directive 2011/7/EU on combating late payment in commercial transactions (recast)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2011-02-23</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-member_state">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-member_state"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">Member State</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-creditor">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">creditor</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-debtor">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">debtor</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-commercial_transactions">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-commercial_transactions">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-commercial_transactions"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">commercial transactions</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-commercial_transactions">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-commercial_transactions"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-undertaking">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-undertaking">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-undertaking"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">undertaking</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-undertaking">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-undertaking"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-late_payment">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-late_payment">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-late_payment"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">late payment</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-late_payment">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-late_payment"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-interest_for_late_payment">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-interest_for_late_payment">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-interest_for_late_payment"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">interest for late payment</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-interest_for_late_payment">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-interest_for_late_payment"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-reference_rate">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-reference_rate">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-reference_rate"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">reference rate</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-reference_rate">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-reference_rate"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-amount_due">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-amount_due">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-amount_due"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">amount due</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-amount_due">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#te-amount_due"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-1-ms">
+      <lrml:appliesAssociations keyref="#as-art3-1-ms"/>
+      <lrml:inScope keyref="#st-art3-1-ms"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-1-ms">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-1-ms">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-1-ms">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-1-ms">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art3-1-ms">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art3-1-ms">
+                          <ruleml:op>
+                            <ruleml:Rel>ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-q-art3-1-ms">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>national law gives the creditor the entitlement to interest set out in Article 3(1)</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-1">
+      <lrml:appliesAssociations keyref="#as-art3-1"/>
+      <lrml:inScope keyref="#st-art3-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-1" style="https://w3id.org/panformal/ns/profile#closedInScope">
+              <ruleml:if>
+                <ruleml:And key=":cn-a-art3-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-s-art3-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the transaction is a commercial transaction between undertakings</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:And key=":cn-c-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the creditor has fulfilled its contractual and legal obligations</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.1-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the creditor has not received the amount due on time</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Neg key=":cn-c.2-art3-1">
+                          <ruleml:strong>
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-c.2.0-art3-1">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the debtor is not responsible for the delay</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:strong>
+                        </ruleml:Neg>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art3-1">
+                      <ruleml:op>
+                        <ruleml:Rel>receive interest for late payment without the necessity of a reminder</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-art3-1">interest for late payment</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-2">
+      <lrml:appliesAssociations keyref="#as-art3-2"/>
+      <lrml:inScope keyref="#st-art3-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-2">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-2">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-2">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-2">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-2">
+                              <ruleml:op>
+                                <ruleml:Rel>ensure that the applicable reference rate is the rate in force on the first day of each semester</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:And key=":cn-q-art3-2">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.0-art3-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>for the first semester of the year concerned, the reference rate is the rate in force on 1 January of that year</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                              <ruleml:formula index="2">
+                                <ruleml:Atom key=":at-q.1-art3-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>for the second semester of the year concerned, the reference rate is the rate in force on 1 July of that year</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:And>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art3-2">
+                              <lrml:hasComment>
+                                <lrml:Comment>'Semester' means a half-year, but the text states no number. It names the two dates on which the rate is taken instead.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>each semester of the year concerned, from 1 January and from 1 July</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-ms">
+      <lrml:appliesAssociations keyref="#as-art3-3-ms"/>
+      <lrml:inScope keyref="#st-art3-3-ms"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-ms">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-ms">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-ms">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-3-ms">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art3-3-ms">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art3-3-ms">
+                          <ruleml:op>
+                            <ruleml:Rel>ensure the following</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:And key=":cn-q-art3-3-ms">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-q.0-art3-3-ms">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>national law gives the entitlement in point (a)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-3-a"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q.1-art3-3-ms">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>national law gives the entitlement in point (b)(i)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-3-b-i"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":at-q.2-art3-3-ms">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>national law gives the entitlement in point (b)(ii)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-3-b-ii"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":at-q.3-art3-3-ms">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>national law gives the entitlement in point (b)(iii)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-3-b-iii"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="5">
+                            <ruleml:Atom key=":at-q.4-art3-3-ms">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>national law gives the entitlement in point (b)(iv)</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-3-b-iv"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-a">
+      <lrml:appliesAssociations keyref="#as-art3-3-a"/>
+      <lrml:inScope keyref="#st-art3-3-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-a">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-a">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-3-a">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-3-a">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the conditions set out in Article 3(1) are satisfied</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-3-a">
+                      <ruleml:op>
+                        <ruleml:Rel>the date or period for payment is fixed in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-3-a">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-a">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-a">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-a">
+                              <ruleml:op>
+                                <ruleml:Rel>receive interest for late payment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art3-3-a">interest for late payment</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-a">
+                              <lrml:hasComment>
+                                <lrml:Comment>The start is a date the contract fixes, not a length of time the text states.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>from the day following the date or the end of the period for payment fixed in the contract</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#fromDate"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date or the end of the period for payment fixed in the contract</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-b-i">
+      <lrml:appliesAssociations keyref="#as-art3-3-b-i"/>
+      <lrml:inScope keyref="#st-art3-3-b-i"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-b-i">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-b-i">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-b-i">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-3-b-i">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-3-b-i">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the conditions set out in Article 3(1) are satisfied</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-3-b-i">
+                      <ruleml:op>
+                        <ruleml:Rel>the date or period for payment is not fixed in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-3-b-i">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-b-i">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-b-i">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-b-i">
+                              <ruleml:op>
+                                <ruleml:Rel>receive interest for late payment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art3-3-b-i">interest for late payment</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-b-i">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">30</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date of receipt by the debtor of the invoice or an equivalent request for payment</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-b-ii">
+      <lrml:appliesAssociations keyref="#as-art3-3-b-ii"/>
+      <lrml:inScope keyref="#st-art3-3-b-ii"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-b-ii">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-b-ii">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-b-ii">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-3-b-ii">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-3-b-ii">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the conditions set out in Article 3(1) are satisfied</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-3-b-ii">
+                      <ruleml:op>
+                        <ruleml:Rel>the date or period for payment is not fixed in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art3-3-b-ii">
+                      <ruleml:op>
+                        <ruleml:Rel>the date of the receipt of the invoice or the equivalent request for payment is uncertain</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-3-b-ii">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-b-ii">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-b-ii">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-b-ii">
+                              <ruleml:op>
+                                <ruleml:Rel>receive interest for late payment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art3-3-b-ii">interest for late payment</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-b-ii">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>30 calendar days after the date of receipt of the goods or services</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">30</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date of receipt of the goods or services</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art3-3-b-ii">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art3-3-b-ii" over="#st-art3-3-b-ii" under="#st-art3-3-b-i" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-b-iii">
+      <lrml:appliesAssociations keyref="#as-art3-3-b-iii"/>
+      <lrml:inScope keyref="#st-art3-3-b-iii"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-b-iii">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-b-iii">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-b-iii">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-3-b-iii">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-3-b-iii">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the conditions set out in Article 3(1) are satisfied</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-3-b-iii">
+                      <ruleml:op>
+                        <ruleml:Rel>the date or period for payment is not fixed in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art3-3-b-iii">
+                      <ruleml:op>
+                        <ruleml:Rel>the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-3-b-iii">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-b-iii">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-b-iii">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-b-iii">
+                              <ruleml:op>
+                                <ruleml:Rel>receive interest for late payment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art3-3-b-iii">interest for late payment</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-b-iii">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>30 calendar days after the date of the receipt of the goods or services</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">30</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date of the receipt of the goods or services</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art3-3-b-iii">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art3-3-b-iii" over="#st-art3-3-b-iii" under="#st-art3-3-b-i" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-b-iv">
+      <lrml:appliesAssociations keyref="#as-art3-3-b-iv"/>
+      <lrml:inScope keyref="#st-art3-3-b-iv"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-b-iv">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-b-iv">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-b-iv">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-3-b-iv">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-3-b-iv">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the conditions set out in Article 3(1) are satisfied</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-3-b-iv">
+                      <ruleml:op>
+                        <ruleml:Rel>the date or period for payment is not fixed in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art3-3-b-iv">
+                      <ruleml:op>
+                        <ruleml:Rel>a procedure of acceptance or verification of the conformity of the goods or services with the contract is provided for by statute or in the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="4">
+                    <ruleml:Atom key=":at-c.3-art3-3-b-iv">
+                      <ruleml:op>
+                        <ruleml:Rel>the debtor receives the invoice or the equivalent request for payment earlier than or on the date on which the acceptance or verification takes place</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art3-3-b-iv">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-b-iv">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-b-iv">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-b-iv">
+                              <ruleml:op>
+                                <ruleml:Rel>receive interest for late payment</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art3-3-b-iv">interest for late payment</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-b-iv">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>30 calendar days after that date</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">30</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date on which the acceptance or verification takes place</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art3-3-b-iv">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art3-3-b-iv" over="#st-art3-3-b-iv" under="#st-art3-3-b-i" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-1-ms">
+      <lrml:appliesAssociations keyref="#as-art6-1-ms"/>
+      <lrml:inScope keyref="#st-art6-1-ms"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-1-ms">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-1-ms">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-1-ms">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art6-1-ms">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art6-1-ms">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art6-1-ms">
+                          <ruleml:op>
+                            <ruleml:Rel>ensure that the creditor is entitled to obtain from the debtor a fixed sum of at least EUR 40</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-q-art6-1-ms">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>national law gives the entitlement to the fixed sum set out in Article 6(1)</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art6-1"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-1">
+      <lrml:appliesAssociations keyref="#as-art6-1"/>
+      <lrml:inScope keyref="#st-art6-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-1">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art6-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>interest for late payment becomes payable in a commercial transaction in accordance with Article 3</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>interest for late payment becomes payable in a commercial transaction in accordance with Article 4</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/7/oj#art_4"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art6-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-creditor">creditor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/late-payment-dir-art3/#pa-debtor">debtor</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art6-1">
+                      <ruleml:op>
+                        <ruleml:Rel>obtain from the debtor a fixed sum</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-art6-1">a fixed sum of EUR 40, as a minimum</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

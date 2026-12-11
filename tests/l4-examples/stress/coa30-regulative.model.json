@@ -1,0 +1,249 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE"
+  },
+  "roles": [
+    {
+      "key": "sch_10_para_2_4_the_Secretary_of_State",
+      "label": "sch 10 para 2(4) the Secretary of State"
+    },
+    {
+      "key": "sch_10_para_2_4_the_recognised_supervisory_body",
+      "label": "sch 10 para 2(4) the recognised supervisory body"
+    },
+    {
+      "key": "sch_10_para_2_4_a_person_within_paragraph_3_6",
+      "label": "sch 10 para 2(4) a person within paragraph 3(6)"
+    },
+    {
+      "key": "sch_10_para_2_4_the_registered_third_country_auditor",
+      "label": "sch 10 para 2(4) the registered third country auditor"
+    },
+    {
+      "key": "sch_10_para_2_4_the_body_designated_by_the_delegation_order",
+      "label": "sch 10 para 2(4) the body designated by the delegation order"
+    },
+    {
+      "key": "sch_10_para_2_4_the_person_who_wishes_to_cite_an_instrument",
+      "label": "sch 10 para 2(4) the person who wishes to cite an instrument"
+    }
+  ],
+  "statements": [
+    {
+      "key": "sch_10_para_2_4_the_notice_of_refusal",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 2(4) give the applicant a written notice of the refusal"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 2(4) Where the Secretary of State refuses an application he must give the applicant a written notice (no time limit is stated) (src:20045-20047)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_3_the_duties_before_revoking.1",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(3)(a) give written notice of the intention to revoke to the recognised body"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(3) Before revoking the Secretary of State must give written notice, take steps and publish the notice (no time limit is stated; twin: sch 10 para 3(3) the Secretary of State has done what he must do before revoking) (src:20058-20061)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_3_the_duties_before_revoking.2",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(3)(b) take reasonably practicable steps to bring the notice to the attention of the members"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(3) Before revoking the Secretary of State must give written notice, take steps and publish the notice (no time limit is stated; twin: sch 10 para 3(3) the Secretary of State has done what he must do before revoking) (src:20058-20061)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_3_the_duties_before_revoking.3",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(3)(c) publish the notice"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(3) Before revoking the Secretary of State must give written notice, take steps and publish the notice (no time limit is stated; twin: sch 10 para 3(3) the Secretary of State has done what he must do before revoking) (src:20058-20061)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_5_the_permission_to_make_representations",
+      "modality": "permission",
+      "bearer": "sch_10_para_2_4_a_person_within_paragraph_3_6",
+      "action": {
+        "text": "sch 10 para 3(5) make written or oral representations"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 3",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(5) A person within sub-paragraph (6) may make representations within three months beginning with the date of service or publication (clock in months from that date; twin: sch 10 para 3(5) the person may make written and oral representations) (src:20065-20065)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_11_the_duties_on_making_the_order.1",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(11)(a) give written notice of the making of the order to the body"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(11) On making a revocation order the Secretary of State must give written notice, take steps and publish a notice (no time limit is stated) (src:20078-20081)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_11_the_duties_on_making_the_order.2",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(11)(b) take reasonably practicable steps to bring the making of the order to the attention of the members"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(11) On making a revocation order the Secretary of State must give written notice, take steps and publish a notice (no time limit is stated) (src:20078-20081)"
+      }
+    },
+    {
+      "key": "sch_10_para_3_11_the_duties_on_making_the_order.3",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 10 para 3(11)(c) publish a notice of the making of the order"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 3(11) On making a revocation order the Secretary of State must give written notice, take steps and publish a notice (no time limit is stated) (src:20078-20081)"
+      }
+    },
+    {
+      "key": "sch_10_para_13_12_the_annual_summary",
+      "description": "Breach because no summary of the results of inspections was delivered to the Secretary of State in the calendar year (sch 10 para 13(12))",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_recognised_supervisory_body",
+      "action": {
+        "text": "sch 10 para 13(12) deliver to the Secretary of State a summary of the results of inspections"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 12",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 13(12) The body must at least once in every calendar year deliver a summary of inspections to the Secretary of State (clock in months from 1 January; twin: sch 10 para 13(12) the body has complied for the calendar year) (src:20297-20297)"
+      }
+    },
+    {
+      "key": "sch_10_para_20ZA_the_duty_to_pay_the_costs",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_recognised_supervisory_body",
+      "action": {
+        "text": "sch 10 para 20ZA pay the costs incurred by the competent authority or another recognised supervisory body"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 10 para 20ZA The body must pay the costs incurred by the competent authority or another recognised supervisory body (no time limit is stated; twin: sch 10 para 20ZA the body has paid the costs it must pay) (src:20350-20354)"
+      }
+    },
+    {
+      "key": "sch_12_para_4_the_duty_to_pay_the_costs",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_registered_third_country_auditor",
+      "action": {
+        "text": "sch 12 para 4 pay the costs of maintaining the relevant arrangements"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 12 para 4 The registered third country auditor must pay the costs of maintaining the relevant arrangements that the arrangements provide it is to pay (no time limit is stated; twin: sch 12 para 4 the registered third country auditor has paid the costs it must pay) (src:20682-20683)"
+      }
+    },
+    {
+      "key": "sch_13_para_8_1_the_duty_to_make_the_instrument_available",
+      "description": "Breach because the instrument was not printed and made available to the public immediately after it was made (sch 13 para 8(1))",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_body_designated_by_the_delegation_order",
+      "action": {
+        "text": "sch 13 para 8(1) print the instrument and make it available to the public"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 0",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 13 para 8(1) Immediately after an instrument is made it must be printed and made available to the public (WITHIN 0: the same instant; twin: sch 13 para 8(1) the instrument has been printed and made available as required) (src:20738-20738)"
+      }
+    },
+    {
+      "key": "sch_13_para_9_3_the_duty_to_endorse_a_copy",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_body_designated_by_the_delegation_order",
+      "action": {
+        "text": "sch 13 para 9(3) cause a copy of the instrument to be endorsed with a certificate"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 13 para 9(3) On the requirement of a person citing an instrument in legal proceedings the body must cause a copy to be endorsed with a certificate (no time limit is stated) (src:20746-20746)"
+      }
+    },
+    {
+      "key": "sch_13_para_10_1_the_annual_report",
+      "description": "Breach because no report was made to the Secretary of State in the calendar year (sch 13 para 10(1))",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_body_designated_by_the_delegation_order",
+      "action": {
+        "text": "sch 13 para 10(1) make a report to the Secretary of State"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 12",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 13 para 10(1) The body must make a report to the Secretary of State at least once in each calendar year (clock in months from 1 January; twin: sch 13 para 10(1) the body has complied for the calendar year) (src:20748-20750)"
+      }
+    },
+    {
+      "key": "sch_13_para_10_3_the_duty_to_lay_the_report",
+      "modality": "obligation",
+      "bearer": "sch_10_para_2_4_the_Secretary_of_State",
+      "action": {
+        "text": "sch 13 para 10(3) lay copies of the report before Parliament"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;K3HUBPIm7PAubHW-pvREyptlpfMkxLCDesWwNU0NuPE",
+        "ref_id": "sch 13 para 10(3) The Secretary of State must lay before Parliament copies of each report received (no time limit is stated; twin: sch 13 para 10(3) the Secretary of State has laid the report before Parliament as required) (src:20752-20752)"
+      }
+    }
+  ]
+}

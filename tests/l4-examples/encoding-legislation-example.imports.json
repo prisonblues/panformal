@@ -1,0 +1,57 @@
+[
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #ASSERT",
+    "where": "line 46",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #ASSERT",
+    "where": "line 56",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #ASSERT",
+    "where": "line 66",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #EVAL",
+    "where": "line 76",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "L4 WHERE",
+    "where": "line 26",
+    "detail": "the definition is a commercial enterprise is read in place: the model keeps its condition, not its name",
+    "model_construct": "rule.if",
+    "model_where": "statements[0].if"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "L4 WHERE",
+    "where": "line 27",
+    "detail": "the definition is an exempt establishment is read in place: the model keeps its condition, not its name",
+    "model_construct": "rule.if",
+    "model_where": "statements[0].if"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "L4 WHERE",
+    "where": "line 28",
+    "detail": "the definition has a disqualifying factor is read in place: the model keeps its condition, not its name",
+    "model_construct": "rule.if",
+    "model_where": "statements[0].if"
+  }
+]

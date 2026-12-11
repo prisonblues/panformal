@@ -1,0 +1,171 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2016/679 (General Data Protection Regulation),
+-- http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/gdpr-art8-child-consent/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2016/679/oj", "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)", "version_date": "2016-05-04", "language": "en"}, "roles": [{"key": "data_subject", "label": "data subject"}, {"key": "child", "label": "child", "sub_class_of": "data_subject"}, {"key": "parental_responsibility_holder", "label": "holder of parental responsibility over the child"}, {"key": "controller", "label": "controller"}, {"key": "member_state", "label": "Member State"}], "terms": [{"key": "information_society_service", "label": "information society service", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2015/1535/oj", "ref_id": "point (b) of Article 1(1)"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 4(25)", "quote": "\u2018information society service\u2019 means a service as defined in point (b) of Article 1(1) of Directive (EU) 2015/1535"}}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `data subject`  -- id: data_subject
+    `child`  -- id: child
+    `holder of parental responsibility over the child`  -- id: parental_responsibility_holder
+    `controller`  -- id: controller
+    `Member State`  -- id: member_state
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `child` THEN JUST `data subject`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “information society service” (id information_society_service)
+  -- defined in point (b) of Article 1(1) of http://data.europa.eu/eli/dir/2015/1535/oj
+  -- used in Article 4(25): “‘information society service’ means a service as defined in
+  -- point (b) of Article 1(1) of Directive (EU) 2015/1535”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `provide by law for a lower age for those purposes`
+    `make reasonable efforts to verify that consent is given or authorised by the holder of parental responsibility`
+
+§ `Inputs`
+
+-- Article 8(1): “Where point (a) of Article 6(1) applies”
+@desc reference: decided by http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a
+ASSUME `point (a) of Article 6(1) (consent) is the lawful basis` IS A BOOLEAN
+
+-- Article 8(1): “in relation to the offer of information society services directly to a
+-- child”
+@desc fact: a supplied fact decides it
+ASSUME `information society services are offered directly to a child` IS A BOOLEAN
+
+-- Article 8(1): “the child is at least 16 years old”
+@desc fact: a supplied fact decides it
+ASSUME `the child is at least 16 years old` IS A BOOLEAN
+
+-- Article 8(1): “Where the child is below the age of 16 years”
+@desc fact: a supplied fact decides it
+ASSUME `the child is below the age of 16 years` IS A BOOLEAN
+
+-- Article 8(1): “consent is given or authorised by the holder of parental
+-- responsibility over the child”
+@desc fact: a supplied fact decides it
+ASSUME `consent is given or authorised by the holder of parental responsibility over the child` IS A BOOLEAN
+
+-- Article 8(1): “such lower age is not below 13 years”
+@desc fact: a supplied fact decides it
+ASSUME `the lower age is not below 13 years` IS A BOOLEAN
+
+-- Article 8(2): “reasonable efforts”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the efforts are reasonable` IS A BOOLEAN
+
+-- Article 8(2): “taking into consideration available technology”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the efforts take into consideration available technology` IS A BOOLEAN
+
+§ `art8-1-16`
+
+-- panformal-model: {"key": "art8-1-16", "modality": null, "paraphrase": "shall be lawful", "bearer": null, "action": {"text": "the processing of the child's personal data is lawful", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "the processing of the personal data of a child shall be lawful"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "point (a) of Article 6(1) (consent) is the lawful basis", "target": "http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where point (a) of Article 6(1) applies"}}, {"op": "atom", "kind": "fact", "rel": "information society services are offered directly to a child", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "in relation to the offer of information society services directly to a child"}}, {"op": "atom", "kind": "fact", "rel": "the child is at least 16 years old", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "the child is at least 16 years old"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old."}}
+-- Article 8(1): “Where point (a) of Article 6(1) applies, in relation to the offer of
+-- information society services directly to a child, the processing of the personal data
+-- of a child shall be lawful where the child is at least 16 years old.”
+-- Kind: constitutive, as drafted “shall be lawful”.
+-- Action from Article 8(1): “the processing of the personal data of a child shall be
+-- lawful”
+
+GIVETH A BOOLEAN
+DECIDE `art8-1-16 applies` IF
+        `point (a) of Article 6(1) (consent) is the lawful basis`
+    AND `information society services are offered directly to a child`
+    AND `the child is at least 16 years old`
+
+@ref Article 8(1)
+GIVETH A BOOLEAN
+@nlg the processing of the child's personal data is lawful
+DECIDE `art8-1-16` IS
+    IF `art8-1-16 applies`
+    THEN TRUE
+    ELSE REFUSE "art8-1-16: its conditions are an open list, so when they fail it says nothing"
+
+§ `art8-1-under-16`
+
+-- panformal-model: {"key": "art8-1-under-16", "modality": null, "paraphrase": "shall be lawful only if", "bearer": null, "action": {"text": "the processing of the child's personal data is lawful, to the extent consent is given or authorised", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child"}}, "scope": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "point (a) of Article 6(1) (consent) is the lawful basis", "target": "http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where point (a) of Article 6(1) applies"}}, {"op": "atom", "kind": "fact", "rel": "information society services are offered directly to a child", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "in relation to the offer of information society services directly to a child"}}, {"op": "atom", "kind": "fact", "rel": "the child is below the age of 16 years", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where the child is below the age of 16 years"}}]}, "if": {"op": "atom", "kind": "fact", "rel": "consent is given or authorised by the holder of parental responsibility over the child", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "consent is given or authorised by the holder of parental responsibility over the child"}}, "closed": true, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where the child is below the age of 16 years, such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child."}}
+-- Article 8(1): “Where the child is below the age of 16 years, such processing shall be
+-- lawful only if and to the extent that consent is given or authorised by the holder of
+-- parental responsibility over the child.”
+-- Kind: constitutive, as drafted “shall be lawful only if”.
+-- Action from Article 8(1): “such processing shall be lawful only if and to the extent
+-- that consent is given or authorised by the holder of parental responsibility over the
+-- child”
+
+GIVETH A BOOLEAN
+DECIDE `art8-1-under-16 in scope` IF
+        `point (a) of Article 6(1) (consent) is the lawful basis`
+    AND `information society services are offered directly to a child`
+    AND `the child is below the age of 16 years`
+
+GIVETH A BOOLEAN
+DECIDE `art8-1-under-16 applies` IF
+        `art8-1-under-16 in scope`
+    AND `consent is given or authorised by the holder of parental responsibility over the child`
+
+@ref Article 8(1)
+GIVETH A BOOLEAN
+@nlg the processing of the child's personal data is lawful, to the extent consent is given or authorised
+DECIDE `art8-1-under-16` IS
+    IF NOT `art8-1-under-16 in scope`
+    THEN REFUSE "art8-1-under-16: outside its scope it says nothing"
+    ELSE IF `art8-1-under-16 applies`
+         THEN TRUE
+         ELSE FALSE
+
+§ `art8-1-lower-age`
+
+-- panformal-model: {"key": "art8-1-lower-age", "modality": "permission", "bearer": "member_state", "action": {"text": "provide by law for a lower age for those purposes", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Member States may provide by law for a lower age for those purposes"}}, "requirements": {"op": "atom", "kind": "fact", "rel": "the lower age is not below 13 years", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "such lower age is not below 13 years"}}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Member States may provide by law for a lower age for those purposes provided that such lower age is not below 13 years."}}
+-- Article 8(1): “Member States may provide by law for a lower age for those purposes
+-- provided that such lower age is not below 13 years.”
+-- Action from Article 8(1): “Member States may provide by law for a lower age for those
+-- purposes”
+
+@ref Article 8(1)
+GIVETH A DEONTIC Party Action
+`art8-1-lower-age` MEANS
+    PARTY `Member State`
+    MAY `provide by law for a lower age for those purposes`
+    PROVIDED `the lower age is not below 13 years`
+
+§ `art8-2`
+
+-- panformal-model: {"key": "art8-2", "modality": "obligation", "bearer": "controller", "action": {"text": "make reasonable efforts to verify that consent is given or authorised by the holder of parental responsibility", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(2)", "quote": "The controller shall make reasonable efforts to verify in such cases that consent is given or authorised by the holder of parental responsibility over the child"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "point (a) of Article 6(1) (consent) is the lawful basis", "target": "http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where point (a) of Article 6(1) applies"}}, {"op": "atom", "kind": "fact", "rel": "information society services are offered directly to a child", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "in relation to the offer of information society services directly to a child"}}, {"op": "atom", "kind": "fact", "rel": "the child is below the age of 16 years", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(1)", "quote": "Where the child is below the age of 16 years"}}]}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the efforts are reasonable", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(2)", "quote": "reasonable efforts"}}, {"op": "atom", "kind": "judgement", "rel": "the efforts take into consideration available technology", "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(2)", "quote": "taking into consideration available technology"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2016/679/oj", "ref_id": "Article 8(2)", "quote": "The controller shall make reasonable efforts to verify in such cases that consent is given or authorised by the holder of parental responsibility over the child, taking into consideration available technology."}}
+-- Article 8(2): “The controller shall make reasonable efforts to verify in such cases
+-- that consent is given or authorised by the holder of parental responsibility over the
+-- child, taking into consideration available technology.”
+-- Action from Article 8(2): “The controller shall make reasonable efforts to verify in
+-- such cases that consent is given or authorised by the holder of parental
+-- responsibility over the child”
+
+GIVETH A BOOLEAN
+DECIDE `art8-2 applies` IF
+        `point (a) of Article 6(1) (consent) is the lawful basis`
+    AND `information society services are offered directly to a child`
+    AND `the child is below the age of 16 years`
+
+@ref Article 8(2)
+GIVETH A DEONTIC Party Action
+`art8-2` MEANS
+    IF `art8-2 applies`
+    THEN PARTY `controller`
+         MUST `make reasonable efforts to verify that consent is given or authorised by the holder of parental responsibility`
+         PROVIDED     `the efforts are reasonable`
+                  AND `the efforts take into consideration available technology`
+    ELSE REFUSE "art8-2: its conditions are an open list, so when they fail it says nothing"

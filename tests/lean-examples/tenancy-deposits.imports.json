@@ -1,0 +1,16 @@
+[
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "Lean example",
+    "where": "line 73",
+    "detail": "a proof or a check, not data: the model holds the rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "Lean example",
+    "where": "line 74",
+    "detail": "a proof or a check, not data: the model holds the rules only (DECISIONS D21)"
+  }
+]

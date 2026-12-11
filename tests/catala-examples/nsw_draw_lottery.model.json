@@ -1,0 +1,51 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;BDpSM9vdpdZjioIUFiF2eEg7QyJV_c_mtdVEUheCK0s"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "drawLottery.typeOrg with pattern OrganisationType.Charitable"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "drawLottery.typeOrg with pattern OrganisationType.NonProfit"
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "drawLottery.proceedsToBenefitingOrg >= drawLottery.grossProceeds * 40%"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "drawLottery.totalValueOfThePrizes <= $30,000"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;BDpSM9vdpdZjioIUFiF2eEg7QyJV_c_mtdVEUheCK0s",
+        "quote": "(c) the total value of all of the prizes does not exceed $30,000."
+      }
+    }
+  ]
+}

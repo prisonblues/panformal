@@ -1,0 +1,237 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Freedom of Information Act 2000,
+-- http://www.legislation.gov.uk/id/ukpga/2000/36, 2026-10-08, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-foia-s10/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/2000/36", "title": "Freedom of Information Act 2000", "version_date": "2026-10-08", "language": "en"}, "roles": [{"key": "applicant", "label": "person making a request for information", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)", "quote": "Any person making a request for information to a public authority"}}, {"key": "public_authority", "label": "public authority", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 3(1)"}}], "terms": [{"key": "working_day", "label": "working day", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "\u201cworking day\u201d means"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "the twentieth working day"}}, {"key": "date_of_receipt", "label": "the date of receipt", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "\u201cthe date of receipt\u201d means"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "following the date of receipt"}}, {"key": "bank_holiday", "label": "bank holiday", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1971/80"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "a bank holiday under the Banking and Financial Dealings Act 1971"}}]}
+
+§ `Parties`
+
+-- person making a request for information is defined in section 1(1): “Any person
+-- making a request for information to a public authority”
+-- public authority is defined in section 3(1)
+DECLARE Party IS ONE OF
+    `person making a request for information`  -- id: applicant
+    `public authority`  -- id: public_authority
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “working day” (id working_day)
+  -- defined in section 10(6): ““working day” means”
+  -- used in section 10(1): “the twentieth working day”
+-- “the date of receipt” (id date_of_receipt)
+  -- defined in section 10(6): ““the date of receipt” means”
+  -- used in section 10(1): “following the date of receipt”
+-- “bank holiday” (id bank_holiday)
+  -- defined in http://www.legislation.gov.uk/id/ukpga/1971/80
+  -- used in section 10(6): “a bank holiday under the Banking and Financial Dealings Act
+  -- 1971”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `be told in writing whether the authority holds the information and, if it does, have it communicated: information of the description specified in the request`
+    `comply with section 1(1)`
+    `put off complying with section 1(1)(a) or (b), to the extent of the condition`
+    `comply with section 1(1)(a) or (b), so far as the condition relates to it`
+
+§ `Inputs`
+
+-- section 1(1): “Any person making a request for information to a public authority”
+@desc fact: a supplied fact decides it
+ASSUME `the person has made a request for information to a public authority` IS A BOOLEAN
+
+-- section 1(1)(a): “to be informed in writing by the public authority whether it holds
+-- information of the description specified in the request”
+@desc fact: a supplied fact decides it
+ASSUME `the authority informs the person in writing whether it holds information of the description specified in the request` IS A BOOLEAN
+
+-- section 1(1)(b): “if that is the case, to have that information communicated to him”
+@desc fact: a supplied fact decides it
+ASSUME `if the authority holds the information, it communicates the information to the person` IS A BOOLEAN
+
+-- section 10(1): “comply with section 1(1)”
+@desc reference: decided by `s1-1`
+ASSUME `a request has been made to which section 1(1) applies` IS A BOOLEAN
+
+-- section 10(1): “promptly”
+@desc judgement: an open-textured standard a person decides
+ASSUME `s10-1 is done promptly` IS A BOOLEAN
+
+-- section 10(3)(a): “section 1(1)(a) would not apply if the condition in section
+-- 2(1)(b) were satisfied”
+@desc judgement: an open-textured standard a person decides
+ASSUME `an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied` IS A BOOLEAN
+
+-- section 10(3)(b): “section 1(1)(b) would not apply if the condition in section
+-- 2(2)(b) were satisfied”
+@desc judgement: an open-textured standard a person decides
+ASSUME `an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied` IS A BOOLEAN
+
+-- section 10(3): “until such time as is reasonable in the circumstances”
+@desc judgement: an open-textured standard a person decides
+ASSUME `s10-3-deferred is done until such time as is reasonable in the circumstances` IS A BOOLEAN
+
+-- section 10(6): “a Saturday”
+@desc fact: a supplied fact decides it
+ASSUME `the day is a Saturday` IS A BOOLEAN
+
+-- section 10(6): “a Sunday”
+@desc fact: a supplied fact decides it
+ASSUME `the day is a Sunday` IS A BOOLEAN
+
+-- section 10(6): “Christmas Day”
+@desc fact: a supplied fact decides it
+ASSUME `the day is Christmas Day` IS A BOOLEAN
+
+-- section 10(6): “Good Friday”
+@desc fact: a supplied fact decides it
+ASSUME `the day is Good Friday` IS A BOOLEAN
+
+-- section 10(6): “a day which is a bank holiday under the Banking and Financial
+-- Dealings Act 1971 in any part of the United Kingdom”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1971/80
+ASSUME `the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom` IS A BOOLEAN
+
+§ `s1-1`
+
+-- panformal-model: {"key": "s1-1", "modality": "right", "bearer": "applicant", "auxiliary_party": "public_authority", "action": {"text": "be told in writing whether the authority holds the information and, if it does, have it communicated", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)", "quote": "is entitled"}}, "object": {"text": "information of the description specified in the request", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)", "quote": "information of the description specified in the request"}}, "if": {"op": "atom", "kind": "fact", "rel": "the person has made a request for information to a public authority", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)", "quote": "Any person making a request for information to a public authority"}}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the authority informs the person in writing whether it holds information of the description specified in the request", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)(a)", "quote": "to be informed in writing by the public authority whether it holds information of the description specified in the request"}}, {"op": "atom", "kind": "fact", "rel": "if the authority holds the information, it communicates the information to the person", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)(b)", "quote": "if that is the case, to have that information communicated to him"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 1(1)", "quote": "Any person making a request for information to a public authority is entitled\u2014"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 1(1): “Any person making a request for information to a public authority is
+-- entitled—”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `public authority`. L4 rules have no counterparty.
+-- Object: “information of the description specified in the request”.
+-- Object from section 1(1): “information of the description specified in the request”
+-- Action from section 1(1): “is entitled”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s1-1 applies` IF
+    `the person has made a request for information to a public authority`
+
+@ref section 1(1)
+GIVETH A DEONTIC Party Action
+`s1-1` MEANS
+    IF `s1-1 applies`
+    THEN PARTY `person making a request for information`
+         MAY `be told in writing whether the authority holds the information and, if it does, have it communicated: information of the description specified in the request`
+         PROVIDED     `the authority informs the person in writing whether it holds information of the description specified in the request`
+                  AND `if the authority holds the information, it communicates the information to the person`
+    ELSE REFUSE "s1-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s10-1`
+
+-- panformal-model: {"key": "s10-1", "modality": "obligation", "bearer": "public_authority", "auxiliary_party": "applicant", "action": {"text": "comply with section 1(1)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "comply with section 1(1)"}}, "if": {"op": "atom", "kind": "holds", "rel": "a request has been made to which section 1(1) applies", "target": "s1-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "comply with section 1(1)"}}, "times": [{"kind": "standard", "paraphrase": "promptly", "duration": null, "comment": "a standard with no number; a person judges what is prompt", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "promptly"}}, {"kind": "deadline", "paraphrase": "not later than the twentieth working day following the date of receipt", "duration": {"numeric_duration": 20, "unit_type": "working_day"}, "comparator": "<=", "has_beginning": "the date of receipt", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "in any event not later than the twentieth working day following the date of receipt"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "Subject to subsections (2) and (3), a public authority must comply with section 1(1) promptly and in any event not later than the twentieth working day following the date of receipt."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 10(1): “Subject to subsections (2) and (3), a public authority must comply
+-- with section 1(1) promptly and in any event not later than the twentieth working day
+-- following the date of receipt.”
+-- Owed to `person making a request for information`. L4 rules have no counterparty.
+-- Action from section 10(1): “comply with section 1(1)”
+-- Timing (standard): “promptly”; no bound: a standard with no number; a person judges
+-- what is prompt; from section 10(1): “promptly”; carried as a judgement input in
+-- PROVIDED.
+-- Timing (deadline): “not later than the twentieth working day following the date of
+-- receipt”; bound <= 20 working days; runs from the date of receipt; from section
+-- 10(1): “in any event not later than the twentieth working day following the date of
+-- receipt”; carried as WITHIN 20.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s10-1 applies` IF
+        (NOT `s10-3-deferred applies`)
+    AND `a request has been made to which section 1(1) applies`
+
+@ref section 10(1)
+GIVETH A DEONTIC Party Action
+`s10-1` MEANS
+    IF `s10-3-deferred applies`
+    THEN FULFILLED
+    ELSE IF `s10-1 applies`
+         THEN PARTY `public authority`
+              MUST `comply with section 1(1)`
+              PROVIDED `s10-1 is done promptly`
+              WITHIN 20  -- 20 working days
+         ELSE REFUSE "s10-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s10-3`
+
+-- panformal-model: {"key": "s10-3", "modality": "permission", "paraphrase": "need not comply ... until", "bearer": "public_authority", "action": {"text": "put off complying with section 1(1)(a) or (b), to the extent of the condition", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "need not comply with section 1(1)(a) or (b)"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)(a)", "quote": "section 1(1)(a) would not apply if the condition in section 2(1)(b) were satisfied"}}, {"op": "atom", "kind": "judgement", "rel": "an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)(b)", "quote": "section 1(1)(b) would not apply if the condition in section 2(2)(b) were satisfied"}}]}, "times": [{"kind": "until", "paraphrase": "until such time as is reasonable in the circumstances", "duration": null, "comment": "a judgement ('reasonable in the circumstances'), not a number", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "until such time as is reasonable in the circumstances"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances; but this subsection does not affect the time by which any notice under section 17(1) must be given."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 10(3): “the public authority need not comply with section 1(1)(a) or (b)
+-- until such time as is reasonable in the circumstances; but this subsection does not
+-- affect the time by which any notice under section 17(1) must be given.”
+-- Kind: permission, as drafted “need not comply ... until”.
+-- Action from section 10(3): “need not comply with section 1(1)(a) or (b)”
+-- Timing (until): “until such time as is reasonable in the circumstances”; no bound: a
+-- judgement ('reasonable in the circumstances'), not a number; from section 10(3):
+-- “until such time as is reasonable in the circumstances”; carried in this comment
+-- only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s10-3 applies` IF
+        `an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied`
+    OR  `an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied`
+
+@ref section 10(3)
+GIVETH A DEONTIC Party Action
+`s10-3` MEANS
+    IF `s10-3 applies`
+    THEN PARTY `public authority`
+         MAY `put off complying with section 1(1)(a) or (b), to the extent of the condition`
+    ELSE REFUSE "s10-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `s10-3-deferred`
+
+-- panformal-model: {"key": "s10-3-deferred", "description": "Where a qualified exemption is engaged, compliance with section 1(1) is due within a reasonable time instead of the twenty working days.", "modality": "obligation", "paraphrase": "need not comply ... until such time as is reasonable in the circumstances", "bearer": "public_authority", "auxiliary_party": "applicant", "action": {"text": "comply with section 1(1)(a) or (b), so far as the condition relates to it", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "comply with section 1(1)(a) or (b)"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "a request has been made to which section 1(1) applies", "target": "s1-1", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "comply with section 1(1)"}}, {"op": "or", "formulas": [{"op": "atom", "kind": "judgement", "rel": "an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)(a)", "quote": "section 1(1)(a) would not apply if the condition in section 2(1)(b) were satisfied"}}, {"op": "atom", "kind": "judgement", "rel": "an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)(b)", "quote": "section 1(1)(b) would not apply if the condition in section 2(2)(b) were satisfied"}}]}]}, "times": [{"kind": "standard", "paraphrase": "until such time as is reasonable in the circumstances", "duration": null, "comment": "a judgement ('reasonable in the circumstances'), not a number", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "until such time as is reasonable in the circumstances"}}], "relations": [{"type": "override", "target": "s10-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(1)", "quote": "Subject to subsections (2) and (3)"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(3)", "quote": "the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 10(3): “the public authority need not comply with section 1(1)(a) or (b)
+-- until such time as is reasonable in the circumstances”
+-- Kind: obligation, as drafted “need not comply ... until such time as is reasonable in
+-- the circumstances”.
+-- Owed to `person making a request for information`. L4 rules have no counterparty.
+-- Action from section 10(3): “comply with section 1(1)(a) or (b)”
+-- Timing (standard): “until such time as is reasonable in the circumstances”; no bound:
+-- a judgement ('reasonable in the circumstances'), not a number; from section 10(3):
+-- “until such time as is reasonable in the circumstances”; carried as a judgement input
+-- in PROVIDED.
+-- Overrides `s10-1` (stated in the text): `s10-1 applies` is false whenever
+-- `s10-3-deferred applies` is true. From section 10(1): “Subject to subsections (2) and
+-- (3)”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s10-3-deferred applies` IF
+        `a request has been made to which section 1(1) applies`
+    AND (`an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied` OR `an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied`)
+
+@ref section 10(3)
+@desc Where a qualified exemption is engaged, compliance with section 1(1) is due within a reasonable time instead of the twenty working days.
+GIVETH A DEONTIC Party Action
+`s10-3-deferred` MEANS
+    IF `s10-3-deferred applies`
+    THEN PARTY `public authority`
+         MUST `comply with section 1(1)(a) or (b), so far as the condition relates to it`
+         PROVIDED `s10-3-deferred is done until such time as is reasonable in the circumstances`
+    ELSE REFUSE "s10-3-deferred: its conditions are an open list, so when they fail it says nothing"
+
+§ `s10-6-working-day`
+
+-- panformal-model: {"key": "s10-6-working-day", "modality": null, "paraphrase": "means", "bearer": null, "action": {"text": "the day is a working day", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "\u201cworking day\u201d means any day other than"}}, "if": {"op": "neg", "formulas": [{"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the day is a Saturday", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "a Saturday"}}, {"op": "atom", "kind": "fact", "rel": "the day is a Sunday", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "a Sunday"}}, {"op": "atom", "kind": "fact", "rel": "the day is Christmas Day", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "Christmas Day"}}, {"op": "atom", "kind": "fact", "rel": "the day is Good Friday", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "Good Friday"}}, {"op": "atom", "kind": "holds", "rel": "the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom", "target": "http://www.legislation.gov.uk/id/ukpga/1971/80", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom"}}]}]}, "closed": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36", "ref_id": "section 10(6)", "quote": "\u201cworking day\u201d means any day other than a Saturday, a Sunday, Christmas Day, Good Friday or a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 10(6): ““working day” means any day other than a Saturday, a Sunday,
+-- Christmas Day, Good Friday or a day which is a bank holiday under the Banking and
+-- Financial Dealings Act 1971 in any part of the United Kingdom.”
+-- Kind: constitutive, as drafted “means”.
+-- Action from section 10(6): ““working day” means any day other than”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s10-6-working-day applies` IF
+    (NOT (`the day is a Saturday` OR `the day is a Sunday` OR `the day is Christmas Day` OR `the day is Good Friday` OR `the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom`))
+
+@ref section 10(6)
+GIVETH A BOOLEAN
+@nlg the day is a working day
+DECIDE `s10-6-working-day` IF
+    `s10-6-working-day applies`

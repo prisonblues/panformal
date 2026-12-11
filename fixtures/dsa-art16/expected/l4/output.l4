@@ -1,0 +1,314 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Regulation (EU) 2022/2065 (Digital Services Act),
+-- http://data.europa.eu/eli/reg/2022/2065/oj, 2022-10-27, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/dsa-art16/", "primary_source": {"same_as": "http://data.europa.eu/eli/reg/2022/2065/oj", "title": "Regulation (EU) 2022/2065 (Digital Services Act)", "version_date": "2022-10-27", "language": "en"}, "roles": [{"key": "hosting_provider", "label": "provider of hosting services"}, {"key": "notifier", "label": "individual or entity submitting a notice"}], "terms": [{"key": "hosting_service", "label": "hosting service", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 3, point (g)(iii)", "quote": "a \u2018hosting\u2019 service, consisting of the storage of information provided by, and at the request of, a recipient of the service"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "Providers of hosting services"}}, {"key": "illegal_content", "label": "illegal content", "is_defined_by": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 3, point (h)", "quote": "\u2018illegal content\u2019 means any information that, in itself or in relation to an activity, including the sale of products or the provision of services, is not in compliance with Union law or the law of any Member\u00a0State which is in compliance with Union law, irrespective of the precise subject matter or nature of that law"}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "the individual or entity considers to be illegal content"}}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `provider of hosting services`  -- id: hosting_provider
+    `individual or entity submitting a notice`  -- id: notifier
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “hosting service” (id hosting_service)
+  -- defined in Article 3, point (g)(iii): “a ‘hosting’ service, consisting of the
+  -- storage of information provided by, and at the request of, a recipient of the
+  -- service”
+  -- used in Article 16(1): “Providers of hosting services”
+-- “illegal content” (id illegal_content)
+  -- defined in Article 3, point (h): “‘illegal content’ means any information that, in
+  -- itself or in relation to an activity, including the sale of products or the
+  -- provision of services, is not in compliance with Union law or the law of any Member
+  -- State which is in compliance with Union law, irrespective of the precise subject
+  -- matter or nature of that law”
+  -- used in Article 16(1): “the individual or entity considers to be illegal content”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `put mechanisms in place to allow any individual or entity to notify them of specific items of information on their service that the individual or entity considers to be illegal content`
+    `take the necessary measures to enable and to facilitate the submission of notices containing all of the elements in points (a) to (d)`
+    `send a confirmation of receipt of the notice to the individual or entity that submitted it`
+    `notify the individual or entity of its decision in respect of the information to which the notice relates`
+    `process any notices received under the mechanisms in paragraph 1 and take decisions in respect of the information to which they relate`
+    `include information on the use of automated means in the notification under paragraph 5`
+
+§ `Inputs`
+
+-- Article 16(1): “easy to access”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the mechanisms are easy to access` IS A BOOLEAN
+
+-- Article 16(1): “user-friendly”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the mechanisms are user-friendly` IS A BOOLEAN
+
+-- Article 16(1): “shall allow for the submission of notices exclusively by electronic
+-- means”
+@desc fact: a supplied fact decides it
+ASSUME `the mechanisms allow notices to be submitted exclusively by electronic means` IS A BOOLEAN
+
+-- Article 16(2): “shall be such as to facilitate the submission of sufficiently precise
+-- and adequately substantiated notices”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices` IS A BOOLEAN
+
+-- Article 16(2): “a sufficiently substantiated explanation of the reasons why the
+-- individual or entity alleges the information in question to be illegal content”
+@desc judgement: an open-textured standard a person decides
+ASSUME `a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content` IS A BOOLEAN
+
+-- Article 16(2): “a clear indication of the exact electronic location of that
+-- information”
+@desc judgement: an open-textured standard a person decides
+ASSUME `a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content` IS A BOOLEAN
+
+-- Article 16(2): “the name and email address of the individual or entity submitting the
+-- notice”
+@desc fact: a supplied fact decides it
+ASSUME `a notice can contain the name and email address of the individual or entity submitting it` IS A BOOLEAN
+
+-- Article 16(2): “except in the case of information considered to involve one of the
+-- offences referred to in Articles 3 to 7 of Directive 2011/93/EU”
+@desc fact: a supplied fact decides it
+ASSUME `the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU` IS A BOOLEAN
+
+-- Article 16(2): “a statement confirming the bona fide belief of the individual or
+-- entity submitting the notice that the information and allegations contained therein
+-- are accurate and complete”
+@desc fact: a supplied fact decides it
+ASSUME `a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete` IS A BOOLEAN
+
+-- Article 16(3): “Notices referred to in this Article”
+@desc fact: a supplied fact decides it
+ASSUME `the notice is a notice referred to in Article 16` IS A BOOLEAN
+
+-- Article 16(3): “where they allow a diligent provider of hosting services to identify
+-- the illegality of the relevant activity or information without a detailed legal
+-- examination”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination` IS A BOOLEAN
+
+-- Article 16(4): “Where the notice contains the electronic contact information of the
+-- individual or entity that submitted it”
+@desc fact: a supplied fact decides it
+ASSUME `the notice contains the electronic contact information of the individual or entity that submitted it` IS A BOOLEAN
+
+-- Article 16(4): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art16-4 is done without undue delay` IS A BOOLEAN
+
+-- Article 16(5): “that individual or entity”
+@desc fact: a supplied fact decides it
+ASSUME `an individual or entity has submitted a notice` IS A BOOLEAN
+
+-- Article 16(5): “providing information on the possibilities for redress in respect of
+-- that decision”
+@desc fact: a supplied fact decides it
+ASSUME `the notification gives information on the possibilities for redress in respect of the decision` IS A BOOLEAN
+
+-- Article 16(5): “without undue delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art16-5 is done without undue delay` IS A BOOLEAN
+
+-- Article 16(6): “diligent, non-arbitrary and objective manner”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the processing and decisions are diligent, non-arbitrary and objective` IS A BOOLEAN
+
+-- Article 16(6): “in a timely”
+@desc judgement: an open-textured standard a person decides
+ASSUME `art16-6 is done in a timely manner` IS A BOOLEAN
+
+-- Article 16(6): “Where they use automated means for that processing or
+-- decision-making”
+@desc fact: a supplied fact decides it
+ASSUME `the provider uses automated means for processing notices or for decision-making` IS A BOOLEAN
+
+-- Article 16(6): “the notification referred to in paragraph 5”
+@desc reference: decided by `art16-5`
+ASSUME `the provider notifies its decision under paragraph 5` IS A BOOLEAN
+
+§ `art16-1`
+
+-- panformal-model: {"key": "art16-1", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "put mechanisms in place to allow any individual or entity to notify them of specific items of information on their service that the individual or entity considers to be illegal content", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content"}}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the mechanisms are easy to access", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "easy to access"}}, {"op": "atom", "kind": "judgement", "rel": "the mechanisms are user-friendly", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "user-friendly"}}, {"op": "atom", "kind": "fact", "rel": "the mechanisms allow notices to be submitted exclusively by electronic means", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "shall allow for the submission of notices exclusively by electronic means"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(1)", "quote": "Providers of hosting services shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content. Those mechanisms shall be easy to access and user-friendly, and shall allow for the submission of notices exclusively by electronic means."}}
+-- Article 16(1): “Providers of hosting services shall put mechanisms in place to allow
+-- any individual or entity to notify them of the presence on their service of specific
+-- items of information that the individual or entity considers to be illegal content.
+-- Those mechanisms shall be easy to access and user-friendly, and shall allow for the
+-- submission of notices exclusively by electronic means.”
+-- Owed to `individual or entity submitting a notice`. L4 rules have no counterparty.
+-- Action from Article 16(1): “shall put mechanisms in place to allow any individual or
+-- entity to notify them of the presence on their service of specific items of
+-- information that the individual or entity considers to be illegal content”
+
+@ref Article 16(1)
+GIVETH A DEONTIC Party Action
+`art16-1` MEANS
+    PARTY `provider of hosting services`
+    MUST `put mechanisms in place to allow any individual or entity to notify them of specific items of information on their service that the individual or entity considers to be illegal content`
+    PROVIDED     `the mechanisms are easy to access`
+             AND `the mechanisms are user-friendly`
+             AND `the mechanisms allow notices to be submitted exclusively by electronic means`
+
+§ `art16-2`
+
+-- panformal-model: {"key": "art16-2", "modality": "obligation", "bearer": "hosting_provider", "action": {"text": "take the necessary measures to enable and to facilitate the submission of notices containing all of the elements in points (a) to (d)", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements"}}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "shall be such as to facilitate the submission of sufficiently precise and adequately substantiated notices"}}, {"op": "atom", "kind": "judgement", "rel": "a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "a sufficiently substantiated explanation of the reasons why the individual or entity alleges the information in question to be illegal content"}}, {"op": "atom", "kind": "judgement", "rel": "a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "a clear indication of the exact electronic location of that information"}}, {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "a notice can contain the name and email address of the individual or entity submitting it", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "the name and email address of the individual or entity submitting the notice"}}, {"op": "atom", "kind": "fact", "rel": "the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "except in the case of information considered to involve one of the offences referred to in\u00a0Articles\u00a03 to\u00a07 of Directive\u00a02011/93/EU"}}]}, {"op": "atom", "kind": "fact", "rel": "a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "a statement confirming the bona fide belief of the individual or entity submitting the notice that the information and allegations contained therein are accurate and complete"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(2)", "quote": "To that end, the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements:"}}
+-- Article 16(2): “To that end, the providers of hosting services shall take the
+-- necessary measures to enable and to facilitate the submission of notices containing
+-- all of the following elements:”
+-- Action from Article 16(2): “the providers of hosting services shall take the
+-- necessary measures to enable and to facilitate the submission of notices containing
+-- all of the following elements”
+
+@ref Article 16(2)
+GIVETH A DEONTIC Party Action
+`art16-2` MEANS
+    PARTY `provider of hosting services`
+    MUST `take the necessary measures to enable and to facilitate the submission of notices containing all of the elements in points (a) to (d)`
+    PROVIDED     `the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices`
+             AND `a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content`
+             AND `a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content`
+             AND (`a notice can contain the name and email address of the individual or entity submitting it` OR `the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU`)
+             AND `a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete`
+
+§ `art16-3`
+
+-- panformal-model: {"key": "art16-3", "modality": null, "paraphrase": "shall be considered to give rise to", "bearer": null, "action": {"text": "the notice gives rise to actual knowledge or awareness, for the purposes of Article 6, of the specific item of information concerned", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(3)", "quote": "shall be considered to give rise to actual knowledge or awareness for the purposes of\u00a0Article\u00a06 in respect of the specific item of information concerned"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the notice is a notice referred to in Article 16", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(3)", "quote": "Notices referred to in this Article"}}, {"op": "atom", "kind": "judgement", "rel": "the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(3)", "quote": "where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(3)", "quote": "Notices referred to in this Article shall be considered to give rise to actual knowledge or awareness for the purposes of\u00a0Article\u00a06 in respect of the specific item of information concerned where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination."}}
+-- Article 16(3): “Notices referred to in this Article shall be considered to give rise
+-- to actual knowledge or awareness for the purposes of Article 6 in respect of the
+-- specific item of information concerned where they allow a diligent provider of
+-- hosting services to identify the illegality of the relevant activity or information
+-- without a detailed legal examination.”
+-- Kind: constitutive, as drafted “shall be considered to give rise to”.
+-- Action from Article 16(3): “shall be considered to give rise to actual knowledge or
+-- awareness for the purposes of Article 6 in respect of the specific item of
+-- information concerned”
+
+GIVETH A BOOLEAN
+DECIDE `art16-3 applies` IF
+        `the notice is a notice referred to in Article 16`
+    AND `the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination`
+
+@ref Article 16(3)
+GIVETH A BOOLEAN
+@nlg the notice gives rise to actual knowledge or awareness, for the purposes of Article 6, of the specific item of information concerned
+DECIDE `art16-3` IS
+    IF `art16-3 applies`
+    THEN TRUE
+    ELSE REFUSE "art16-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `art16-4`
+
+-- panformal-model: {"key": "art16-4", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "send a confirmation of receipt of the notice to the individual or entity that submitted it", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(4)", "quote": "send a confirmation of receipt of the notice to that individual or entity"}}, "if": {"op": "atom", "kind": "fact", "rel": "the notice contains the electronic contact information of the individual or entity that submitted it", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(4)", "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it"}}, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(4)", "quote": "without undue delay"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(4)", "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it, the provider of hosting services shall, without undue delay, send a confirmation of receipt of the notice to that individual or entity."}}
+-- Article 16(4): “Where the notice contains the electronic contact information of the
+-- individual or entity that submitted it, the provider of hosting services shall,
+-- without undue delay, send a confirmation of receipt of the notice to that individual
+-- or entity.”
+-- Owed to `individual or entity submitting a notice`. L4 rules have no counterparty.
+-- Action from Article 16(4): “send a confirmation of receipt of the notice to that
+-- individual or entity”
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 16(4): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art16-4 applies` IF
+    `the notice contains the electronic contact information of the individual or entity that submitted it`
+
+@ref Article 16(4)
+GIVETH A DEONTIC Party Action
+`art16-4` MEANS
+    IF `art16-4 applies`
+    THEN PARTY `provider of hosting services`
+         MUST `send a confirmation of receipt of the notice to the individual or entity that submitted it`
+         PROVIDED `art16-4 is done without undue delay`
+    ELSE REFUSE "art16-4: its conditions are an open list, so when they fail it says nothing"
+
+§ `art16-5`
+
+-- panformal-model: {"key": "art16-5", "question": "Does paragraph 5 ('also', 'that individual or entity') apply only where the notice contains electronic contact information, as paragraph 4 requires?", "alternatives": [{"primary": true, "answer": "yes: 'also' and 'that individual or entity' carry over the condition of paragraph 4", "statement": {"key": "art16-5.r1", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "notify the individual or entity of its decision in respect of the information to which the notice relates", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "notify that individual or entity of its decision in respect of the information to which the notice relates"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "an individual or entity has submitted a notice", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "that individual or entity"}}, {"op": "atom", "kind": "fact", "rel": "the notice contains the electronic contact information of the individual or entity that submitted it", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(4)", "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it"}}]}, "requirements": {"op": "atom", "kind": "fact", "rel": "the notification gives information on the possibilities for redress in respect of the decision", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "providing information on the possibilities for redress in respect of that decision"}}, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "without undue delay"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."}}}, {"primary": false, "answer": "no: the decision must be notified for every notice; paragraph 4's condition limits only the confirmation of receipt", "statement": {"key": "art16-5.r2", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "notify the individual or entity of its decision in respect of the information to which the notice relates", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "notify that individual or entity of its decision in respect of the information to which the notice relates"}}, "if": {"op": "atom", "kind": "fact", "rel": "an individual or entity has submitted a notice", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "that individual or entity"}}, "requirements": {"op": "atom", "kind": "fact", "rel": "the notification gives information on the possibilities for redress in respect of the decision", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "providing information on the possibilities for redress in respect of that decision"}}, "times": [{"kind": "standard", "paraphrase": "without undue delay", "duration": null, "comment": "a standard with no number; a person judges what is undue", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "without undue delay"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."}}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(5)", "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."}}
+-- Article 16(5): “The provider shall also, without undue delay, notify that individual
+-- or entity of its decision in respect of the information to which the notice relates,
+-- providing information on the possibilities for redress in respect of that decision.”
+-- Owed to `individual or entity submitting a notice`. L4 rules have no counterparty.
+-- Action from Article 16(5): “notify that individual or entity of its decision in
+-- respect of the information to which the notice relates”
+-- The text is ambiguous. Only the primary reading is written here.
+-- Reading r1 (written): Does paragraph 5 ('also', 'that individual or entity') apply
+-- only where the notice contains electronic contact information, as paragraph 4
+-- requires? yes: 'also' and 'that individual or entity' carry over the condition of
+-- paragraph 4
+-- Reading r2 (not carried): Does paragraph 5 ('also', 'that individual or entity')
+-- apply only where the notice contains electronic contact information, as paragraph 4
+-- requires? no: the decision must be notified for every notice; paragraph 4's condition
+-- limits only the confirmation of receipt
+-- Timing (standard): “without undue delay”; no bound: a standard with no number; a
+-- person judges what is undue; from Article 16(5): “without undue delay”; carried as a
+-- judgement input in PROVIDED.
+
+GIVETH A BOOLEAN
+DECIDE `art16-5 applies` IF
+        `an individual or entity has submitted a notice`
+    AND `the notice contains the electronic contact information of the individual or entity that submitted it`
+
+@ref Article 16(5)
+GIVETH A DEONTIC Party Action
+`art16-5` MEANS
+    IF `art16-5 applies`
+    THEN PARTY `provider of hosting services`
+         MUST `notify the individual or entity of its decision in respect of the information to which the notice relates`
+         PROVIDED     `the notification gives information on the possibilities for redress in respect of the decision`
+                  AND `art16-5 is done without undue delay`
+    ELSE REFUSE "art16-5: its conditions are an open list, so when they fail it says nothing"
+
+§ `art16-6`
+
+-- panformal-model: {"key": "art16-6", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "process any notices received under the mechanisms in paragraph 1 and take decisions in respect of the information to which they relate", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate"}}, "requirements": {"op": "atom", "kind": "judgement", "rel": "the processing and decisions are diligent, non-arbitrary and objective", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "diligent, non-arbitrary and objective manner"}}, "times": [{"kind": "standard", "paraphrase": "in a timely manner", "duration": null, "comment": "a standard with no number; a person judges what is timely", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "in a timely"}}], "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate, in a timely, diligent, non-arbitrary and objective manner."}}
+-- Article 16(6): “Providers of hosting services shall process any notices that they
+-- receive under the mechanisms referred to in paragraph 1 and take their decisions in
+-- respect of the information to which the notices relate, in a timely, diligent,
+-- non-arbitrary and objective manner.”
+-- Owed to `individual or entity submitting a notice`. L4 rules have no counterparty.
+-- Action from Article 16(6): “Providers of hosting services shall process any notices
+-- that they receive under the mechanisms referred to in paragraph 1 and take their
+-- decisions in respect of the information to which the notices relate”
+-- Timing (standard): “in a timely manner”; no bound: a standard with no number; a
+-- person judges what is timely; from Article 16(6): “in a timely”; carried as a
+-- judgement input in PROVIDED.
+
+@ref Article 16(6)
+GIVETH A DEONTIC Party Action
+`art16-6` MEANS
+    PARTY `provider of hosting services`
+    MUST `process any notices received under the mechanisms in paragraph 1 and take decisions in respect of the information to which they relate`
+    PROVIDED     `the processing and decisions are diligent, non-arbitrary and objective`
+             AND `art16-6 is done in a timely manner`
+
+§ `art16-6-automated`
+
+-- panformal-model: {"key": "art16-6-automated", "modality": "obligation", "bearer": "hosting_provider", "auxiliary_party": "notifier", "action": {"text": "include information on the use of automated means in the notification under paragraph 5", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "they shall include information on such use in the notification referred to in paragraph\u00a05"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the provider uses automated means for processing notices or for decision-making", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "Where they use automated means for that processing or decision-making"}}, {"op": "atom", "kind": "holds", "rel": "the provider notifies its decision under paragraph 5", "target": "art16-5", "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "the notification referred to in paragraph\u00a05"}}]}, "source": {"system_source": "http://data.europa.eu/eli/reg/2022/2065/oj", "ref_id": "Article 16(6)", "quote": "Where they use automated means for that processing or decision-making, they shall include information on such use in the notification referred to in paragraph\u00a05."}}
+-- Article 16(6): “Where they use automated means for that processing or
+-- decision-making, they shall include information on such use in the notification
+-- referred to in paragraph 5.”
+-- Owed to `individual or entity submitting a notice`. L4 rules have no counterparty.
+-- Action from Article 16(6): “they shall include information on such use in the
+-- notification referred to in paragraph 5”
+
+GIVETH A BOOLEAN
+DECIDE `art16-6-automated applies` IF
+        `the provider uses automated means for processing notices or for decision-making`
+    AND `the provider notifies its decision under paragraph 5`
+
+@ref Article 16(6)
+GIVETH A DEONTIC Party Action
+`art16-6-automated` MEANS
+    IF `art16-6-automated applies`
+    THEN PARTY `provider of hosting services`
+         MUST `include information on the use of automated means in the notification under paragraph 5`
+    ELSE REFUSE "art16-6-automated: its conditions are an open list, so when they fail it says nothing"

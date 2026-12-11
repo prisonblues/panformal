@@ -1,0 +1,312 @@
+# Regulation (EU) 2017/1129 (Prospectus Regulation)
+
+Source: http://data.europa.eu/eli/reg/2017/1129/oj, 2017-06-30, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- CompetentAuthority  # id: "competent_authority"
+  # Defined in Article 2(o): "‘competent authority’ means the authority designated by each Member\u00a0State in accordance with Article\u00a031, unless otherwise specified in this Regulation"
+  -- TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket  # id: "applicant"
+  -- Esma  # id: "esma"
+  # Defined in Article 1(1) of http://data.europa.eu/eli/reg/2010/1095/oj: "This Regulation establishes a European Supervisory Authority (European Securities and Markets Authority)"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- CompetentAuthority: Absent
+    -- TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket: Absent
+    -- Esma: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “issuer” (id issuer).
+# Defined in Article 2(h): "‘issuer’ means a legal entity which issues or proposes to issue securities"
+# Used in Article 20(2): "The competent authority shall notify the issuer"
+# Term “offeror” (id offeror).
+# Defined in Article 2(i): "‘offeror’ means a legal entity or individual which offers securities to the public"
+# Used in Article 20(2): "the offeror or the person asking for admission to trading"
+# Term “regulated market” (id regulated_market).
+# Defined in Article 4(1)(21) of http://data.europa.eu/eli/dir/2014/65/oj: "‘regulated market’ means a multilateral system operated and/or managed by a market operator, which brings together or facilitates the bringing together of multiple third-party buying and selling interests in financial instruments – in the system and in accordance with its non-discretionary rules – in a way that results in a contract, in respect of the financial instruments admitted to trading under its rules and/or systems, and which is authorised and functions regularly and in accordance with Title III of this Directive"
+# Used in Article 2(j): "‘regulated market’ means a regulated market as defined in point (21) of Article\u00a04(1) of Directive\u00a02014/65/EU"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the relevant competent authority has approved the prospectus"
+  ## From Article 20(1): "the relevant competent authority has approved it"
+  input the_relevant_competent_authority_has content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the relevant competent authority has approved all of the prospectus's constituent parts in accordance with Article 10"
+  ## From Article 20(1): "or all of its constituent parts in accordance with Article\u00a010"
+  input the_relevant_competent_authority_has_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a draft prospectus has been submitted to the competent authority"
+  ## From Article 20(2): "the submission of the draft prospectus"
+  input a_draft_prospectus_has_been_submitted_to content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of paragraph 2 and in paragraphs 3 and 6"
+  ## From Article 20(2), second subparagraph: "the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs\u00a03 and\u00a06"
+  input the_competent_authority_fails_to_take_a content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the competent authority has approved the prospectus or a supplement to it"
+  ## From Article 20(2), third subparagraph: "the approval of the prospectus and any supplement thereto"
+  input the_competent_authority_has_approved_the content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art20-2-notify-esma is done as soon as possible"
+  ## From Article 20(2), third subparagraph: "as soon as possible"
+  input art20_2_notify_esma_is_done_as_soon_as content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market"
+  ## From Article 20(3): "the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market"
+  input the_offer_to_the_public_involves content Answer
+  ## A fact: a supplied fact decides it.
+  ## "that issuer has not previously offered securities to the public"
+  ## From Article 20(3): "that has not previously offered securities to the public"
+  input that_issuer_has_not_previously_offered content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the submission is the initial submission of the draft prospectus"
+  ## From Article 20(3), second subparagraph: "The time limit of\u00a020 working days shall only be applicable for the initial submission of the draft prospectus."
+  input the_submission_is_the_initial_submission content Answer
+  ## Whether "art20-1" holds.
+  output art20_1 content Answer
+  internal art20_1_conditions content Answer
+  ## Whether "art20-2" holds.
+  output art20_2 content Answer
+  internal art20_2_conditions content Answer
+  output art20_2_bearer content Party
+  output art20_2_counterparty content Party
+  ## Whether "art20-2-no-tacit-approval" holds.
+  output art20_2_no_tacit_approval content Answer
+  internal art20_2_no_tacit_approval_conditions content Answer
+  ## Whether "art20-2-notify-esma" holds.
+  output art20_2_notify_esma content Answer
+  internal art20_2_notify_esma_conditions content Answer
+  ## Whether what was done meets what "art20-2-notify-esma" requires.
+  output art20_2_notify_esma_requirements content Answer
+  output art20_2_notify_esma_bearer content Party
+  output art20_2_notify_esma_counterparty content Party
+  ## Whether "art20-3" holds.
+  output art20_3 content Answer
+  internal art20_3_conditions content Answer
+  internal art20_3_applies content Answer
+  output art20_3_bearer content Party
+  output art20_3_counterparty content Party
+```
+
+## Article 20(1) (art20-1)
+
+A prospectus shall not be published unless the relevant competent authority has approved it, or all of its constituent parts in accordance with Article 10.
+
+```catala
+# Prohibition, with no stated bearer: must not publish a prospectus. `art20_1` says
+# whether it holds.
+# Object: “a prospectus”.
+# Action from Article 20(1): "shall not be published"
+# Object from Article 20(1): "A prospectus"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+scope Reading:
+  definition art20_1_conditions equals
+    negation of (
+      any_of of [
+        the_relevant_competent_authority_has;
+        the_relevant_competent_authority_has_2
+      ]
+    )
+
+  label art20_1_holds definition art20_1 equals art20_1_conditions
+```
+
+## Article 20(2) (art20-2)
+
+The competent authority shall notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus within 10 working days of the submission of the draft prospectus.
+
+```catala
+# Obligation: the competent authority (CompetentAuthority) must notify the issuer, the
+# offeror or the person asking for admission to trading on a regulated market of its
+# decision regarding the approval of the prospectus. `art20_2` says whether it holds.
+# Owed to the the issuer, the offeror or the person asking for admission to trading on a
+# regulated market
+# (TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket).
+# Object: “its decision regarding the approval of the prospectus”.
+# Action from Article 20(2): "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"
+# Object from Article 20(2): "its decision regarding the approval of the prospectus"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “within 10 working days of the submission of the draft prospectus”;
+# bound <= 10 working days; runs from “the submission of the draft prospectus”; counted
+# under eu-1182-71; not a duration output, as Catala has no working days; carried in
+# this comment only.
+# Timing from Article 20(2): "within\u00a010 working days of the submission of the draft prospectus"
+scope Reading:
+  definition art20_2_conditions equals a_draft_prospectus_has_been_submitted_to
+
+  label art20_2_open definition art20_2 equals Unknown
+
+  label art20_2_holds exception art20_2_open definition art20_2
+    under condition art20_2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art20_3`: No when an overrider surely applies.
+  label art20_2_overridden exception art20_2_holds definition art20_2
+    under condition art20_3_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art20_2_overridden exception art20_2_holds definition art20_2
+    under condition art20_3_applies = Unknown and art20_2_conditions = Yes
+    consequence equals Unknown
+
+  definition art20_2_bearer equals CompetentAuthority
+  definition art20_2_counterparty equals TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket
+```
+
+## Article 20(2), second subparagraph (art20-2-no-tacit-approval)
+
+Where the competent authority fails to take a decision on the prospectus within the time limits laid down in the first subparagraph of this paragraph and paragraphs 3 and 6, such failure shall not be deemed to constitute approval of the application.
+
+```catala
+# Constitutive rule: the failure to take a decision in time is not approval of the
+# application. `art20_2_no_tacit_approval` says whether it holds.
+# As drafted: “shall not be deemed to constitute approval”.
+# Object: “the application”.
+# Action from Article 20(2), second subparagraph: "such failure shall not be deemed to constitute approval of the application"
+# Object from Article 20(2), second subparagraph: "the application"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art20_2_no_tacit_approval_conditions equals
+    the_competent_authority_fails_to_take_a
+
+  label art20_2_no_tacit_approval_open definition art20_2_no_tacit_approval equals Unknown
+
+  label art20_2_no_tacit_approval_holds exception art20_2_no_tacit_approval_open definition art20_2_no_tacit_approval
+    under condition art20_2_no_tacit_approval_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 20(2), third subparagraph (art20-2-notify-esma)
+
+The competent authority shall notify ESMA of the approval of the prospectus and any supplement thereto as soon as possible and in any event by no later than the end of the first working day after that approval is notified to the issuer, the offeror or the person asking for admission to trading on a regulated market.
+
+```catala
+# Obligation: the competent authority (CompetentAuthority) must notify ESMA of the
+# approval of the prospectus and any supplement thereto. `art20_2_notify_esma` says
+# whether it holds.
+# Owed to the ESMA (Esma).
+# Object: “the approval of the prospectus and any supplement thereto”.
+# Action from Article 20(2), third subparagraph: "notify ESMA of the approval of the prospectus and any supplement thereto"
+# Object from Article 20(2), third subparagraph: "the approval of the prospectus and any supplement thereto"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “as soon as possible”; no bound: A time standard: the text states
+# no number, and how soon is possible is a judgement; carried as a judgement input in
+# `art20_2_notify_esma_requirements`.
+# Timing from Article 20(2), third subparagraph: "as soon as possible"
+# Timing (deadline): “in any event by no later than the end of the first working day
+# after that approval is notified”; bound <= 1 working day; runs from “that approval is
+# notified to the issuer, the offeror or the person asking for admission to trading on a
+# regulated market”; counted under eu-1182-71; not a duration output, as Catala has no
+# working days; carried in this comment only.
+# Timing from Article 20(2), third subparagraph: "in any event by no later than the end of the first working day after that approval is notified"
+scope Reading:
+  definition art20_2_notify_esma_conditions equals
+    the_competent_authority_has_approved_the
+
+  label art20_2_notify_esma_open definition art20_2_notify_esma equals Unknown
+
+  label art20_2_notify_esma_holds exception art20_2_notify_esma_open definition art20_2_notify_esma
+    under condition art20_2_notify_esma_conditions = Yes
+    consequence equals Yes
+
+  definition art20_2_notify_esma_requirements equals
+    art20_2_notify_esma_is_done_as_soon_as
+
+  definition art20_2_notify_esma_bearer equals CompetentAuthority
+  definition art20_2_notify_esma_counterparty equals Esma
+```
+
+## Article 20(3) (art20-3)
+
+The time limit set out in the first subparagraph of paragraph 2 shall be extended to 20 working days where the offer to the public involves securities issued by an issuer that does not have any securities admitted to trading on a regulated market and that has not previously offered securities to the public.
+
+```catala
+# Obligation: the competent authority (CompetentAuthority) must notify the issuer, the
+# offeror or the person asking for admission to trading on a regulated market of its
+# decision regarding the approval of the prospectus. `art20_3` says whether it holds.
+# As drafted: “shall be extended to 20 working days”.
+# Owed to the the issuer, the offeror or the person asking for admission to trading on a
+# regulated market
+# (TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket).
+# Object: “its decision regarding the approval of the prospectus”.
+# Action from Article 20(2): "notify the issuer, the offeror or the person asking for admission to trading on a regulated market of its decision regarding the approval of the prospectus"
+# Object from Article 20(2): "its decision regarding the approval of the prospectus"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “20 working days of the submission of the draft prospectus (the
+# time limit of paragraph 2, first subparagraph, extended)”; bound <= 20 working days;
+# runs from “the submission of the draft prospectus”; counted under eu-1182-71; not a
+# duration output, as Catala has no working days; carried in this comment only.
+# Timing from Article 20(3): "shall be extended to\u00a020 working days"
+# Overrides `art20_2` (stated in the text): an exception to `art20_2`, written in its
+# section.
+# Relation from Article 20(3): "The time limit set out in the first subparagraph of paragraph\u00a02 shall be extended to\u00a020 working days"
+scope Reading:
+  definition art20_3_conditions equals
+    all_of of [
+      a_draft_prospectus_has_been_submitted_to;
+      the_offer_to_the_public_involves;
+      that_issuer_has_not_previously_offered;
+      the_submission_is_the_initial_submission
+    ]
+
+  label art20_3_open definition art20_3 equals Unknown
+
+  label art20_3_holds exception art20_3_open definition art20_3
+    under condition art20_3_conditions = Yes
+    consequence equals Yes
+
+  definition art20_3_applies equals art20_3_conditions
+
+  definition art20_3_bearer equals CompetentAuthority
+  definition art20_3_counterparty equals TheIssuerTheOfferorOrThePersonAskingForAdmissionToTradingOnARegulatedMarket
+```

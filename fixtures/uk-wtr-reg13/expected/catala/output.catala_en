@@ -1,0 +1,407 @@
+# The Working Time Regulations 1998
+
+Source: http://www.legislation.gov.uk/id/uksi/1998/1833, 2026-10-01, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Worker  # id: "worker"
+  # Defined in regulation 2(1)
+  -- Employer  # id: "employer"
+  # Defined in regulation 2(1)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Worker: Absent
+    -- Employer: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “leave year” (id leave_year).
+# Defined in regulation 13(3): "A worker’s leave year, for the purposes of this regulation, begins—"
+# Used in regulation 13(1): "in each leave year"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the leave year began before 1 April 2024"
+  ## From regulation 13(A1)(a): "a worker in respect of any leave years beginning before 1st April 2024"
+  input the_leave_year_began_before_1_april_2024 content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/15B, supplied here.
+  ## "regulation 15B applies to the worker"
+  ## From regulation 13(A1)(b): "a worker to whom regulation 15B does not apply"
+  input regulation_15b_applies_to_the_worker content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the leave year began on or after 1 April 2024"
+  ## From regulation 13(A1)(b): "in respect of any leave years beginning on or after 1st April 2024"
+  input the_leave_year_began_on_or_after_1_april content Answer
+  ## A reference: decided by `reg13_a1`, supplied here.
+  ## "regulation 13 applies to the worker for the leave year"
+  ## From regulation 13(A1): "This regulation applies to"
+  input regulation_13_applies_to_the_worker_for content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the worker's employment is terminated"
+  ## From regulation 13(9)(b): "except where the worker’s employment is terminated"
+  input the_worker_s_employment_is_terminated content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the worker took a period of statutory leave in the leave year"
+  ## From regulation 13(14): "as a result of taking a period of statutory leave in any leave year"
+  input the_worker_took_a_period_of_statutory content Answer
+  ## A fact: a supplied fact decides it.
+  ## "as a result, the worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation"
+  ## From regulation 13(14): "a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation"
+  ## From regulation 13(15): "a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation"
+  input as_a_result_the_worker_is_unable_to_take content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the worker took a period of sick leave in the leave year"
+  ## From regulation 13(15): "as a result of taking a period of sick leave in any leave year"
+  input the_worker_took_a_period_of_sick_leave content Answer
+  ## A fact: a supplied fact decides it.
+  ## "in the leave year, the employer failed to recognise the worker's right to annual leave under this regulation or to payment for that leave in accordance with regulation 16"
+  ## From regulation 13(16)(a): "recognise a worker’s right to annual leave under this regulation or to payment for that leave in accordance with regulation 16"
+  input in_the_leave_year_the_employer_failed_to content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "in the leave year, the employer failed to give the worker a reasonable opportunity to take the leave, or to encourage them to do so"
+  ## From regulation 13(16)(b): "give the worker a reasonable opportunity to take the leave to which the worker is entitled under this regulation or encourage them to do so"
+  input in_the_leave_year_the_employer_failed_to_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "in the leave year, the employer failed to inform the worker that leave not taken by the end of the leave year, which cannot be carried forward, will be lost"
+  ## From regulation 13(16)(c): "inform the worker that any leave not taken by the end of the leave year, which cannot be carried forward, will be lost"
+  input in_the_leave_year_the_employer_failed_to_3 content Answer
+  ## Whether "reg13-A1" holds.
+  output reg13_a1 content Answer
+  internal reg13_a1_conditions content Answer
+  ## Whether "reg13-1" holds.
+  output reg13_1 content Answer
+  internal reg13_1_conditions content Answer
+  output reg13_1_bearer content Party
+  output reg13_1_counterparty content Party
+  output reg13_1_period content duration
+  output reg13_1_recurring content duration
+  ## Whether "reg13-9" holds.
+  output reg13_9 content Answer
+  internal reg13_9_conditions content Answer
+  ## Whether "reg13-9-a" holds.
+  output reg13_9_a content Answer
+  internal reg13_9_a_conditions content Answer
+  ## Whether "reg13-9-b" holds.
+  output reg13_9_b content Answer
+  internal reg13_9_b_conditions content Answer
+  ## Whether "reg13-14" holds.
+  output reg13_14 content Answer
+  internal reg13_14_conditions content Answer
+  internal reg13_14_applies content Answer
+  output reg13_14_bearer content Party
+  ## Whether "reg13-15" holds.
+  output reg13_15 content Answer
+  internal reg13_15_conditions content Answer
+  internal reg13_15_applies content Answer
+  output reg13_15_bearer content Party
+  output reg13_15_until content duration
+  ## Whether "reg13-17" holds.
+  output reg13_17 content Answer
+  internal reg13_17_conditions content Answer
+  internal reg13_17_applies content Answer
+  output reg13_17_bearer content Party
+  output reg13_17_counterparty content Party
+```
+
+## regulation 13(A1) (reg13-A1)
+
+This regulation applies to—
+
+```catala
+# Constitutive rule: regulation 13 applies to the worker in respect of the leave year.
+# `reg13_a1` says whether it holds.
+# As drafted: “applies to”.
+# Action from regulation 13(A1): "This regulation applies to"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_a1_conditions equals
+    any_of of [
+      the_leave_year_began_before_1_april_2024;
+      (all_of of [
+        (negation of regulation_15b_applies_to_the_worker);
+        the_leave_year_began_on_or_after_1_april
+      ])
+    ]
+
+  label reg13_a1_holds definition reg13_a1 equals reg13_a1_conditions
+```
+
+## regulation 13(1) (reg13-1)
+
+Subject to paragraph (5), a worker is entitled to four weeks' annual leave in each leave year.
+
+```catala
+# Right: the worker (Worker) may take annual leave. `reg13_1` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the employer (Employer).
+# Action from regulation 13(1): "is entitled to four weeks' annual leave"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “four weeks'”; 4 weeks; carried as `reg13_1_period`.
+# Timing from regulation 13(1): "four weeks' annual leave"
+# Timing (recurring): “in each leave year”; 1 year; carried as `reg13_1_recurring`.
+# Timing from regulation 13(1): "in each leave year"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_1_conditions equals regulation_13_applies_to_the_worker_for
+
+  label reg13_1_open definition reg13_1 equals Unknown
+
+  label reg13_1_holds exception reg13_1_open definition reg13_1
+    under condition reg13_1_conditions = Yes
+    consequence equals Yes
+
+  definition reg13_1_bearer equals Worker
+  definition reg13_1_counterparty equals Employer
+
+  definition reg13_1_period equals 28 day
+
+  definition reg13_1_recurring equals 1 year
+```
+
+## regulation 13(9) (reg13-9)
+
+Leave to which a worker is entitled under this regulation may be taken in instalments
+
+```catala
+# Permission, with no stated bearer: may take the leave in instalments. `reg13_9` says
+# whether it holds.
+# As drafted: “may be taken”.
+# Object: “leave to which a worker is entitled under this regulation”.
+# Action from regulation 13(9): "may be taken in instalments"
+# Object from regulation 13(9): "Leave to which a worker is entitled under this regulation"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_9_conditions equals regulation_13_applies_to_the_worker_for
+
+  label reg13_9_open definition reg13_9 equals Unknown
+
+  label reg13_9_holds exception reg13_9_open definition reg13_9
+    under condition reg13_9_conditions = Yes
+    consequence equals Yes
+```
+
+## regulation 13(9)(a) (reg13-9-a)
+
+subject to the exceptions in paragraphs (14), (15) and (17) , it may only be taken in the leave year in respect of which it is due
+
+```catala
+# Prohibition, with no stated bearer: must not take the leave outside the leave year in
+# respect of which it is due. `reg13_9_a` says whether it holds.
+# As drafted: “may only be taken in”.
+# Object: “leave to which a worker is entitled under this regulation”.
+# Action from regulation 13(9)(a): "it may only be taken in the leave year in respect of which it is due"
+# Object from regulation 13(9): "Leave to which a worker is entitled under this regulation"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_9_a_conditions equals regulation_13_applies_to_the_worker_for
+
+  label reg13_9_a_open definition reg13_9_a equals Unknown
+
+  label reg13_9_a_holds exception reg13_9_a_open definition reg13_9_a
+    under condition reg13_9_a_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `reg13_14`, `reg13_15`, `reg13_17`: No when an overrider surely
+  # applies.
+  label reg13_9_a_overridden exception reg13_9_a_holds definition reg13_9_a
+    under condition any_of of [reg13_14_applies; reg13_15_applies;
+      reg13_17_applies] = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label reg13_9_a_overridden exception reg13_9_a_holds definition reg13_9_a
+    under condition any_of of [reg13_14_applies; reg13_15_applies;
+      reg13_17_applies] = Unknown and reg13_9_a_conditions = Yes
+    consequence equals Unknown
+```
+
+## regulation 13(9)(b) (reg13-9-b)
+
+it may not be replaced by a payment in lieu except where the worker’s employment is terminated.
+
+```catala
+# Prohibition, with no stated bearer: must not replace the leave by a payment in lieu.
+# `reg13_9_b` says whether it holds.
+# As drafted: “may not be replaced by”.
+# Object: “leave to which a worker is entitled under this regulation”.
+# Action from regulation 13(9)(b): "it may not be replaced by a payment in lieu"
+# Object from regulation 13(9): "Leave to which a worker is entitled under this regulation"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_9_b_conditions equals
+    all_of of [
+      regulation_13_applies_to_the_worker_for;
+      (negation of the_worker_s_employment_is_terminated)
+    ]
+
+  label reg13_9_b_holds definition reg13_9_b equals reg13_9_b_conditions
+```
+
+## regulation 13(14) (reg13-14)
+
+Where, as a result of taking a period of statutory leave in any leave year, a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation, the worker is entitled to carry forward such untaken leave into the following leave year.
+
+```catala
+# Right: the worker (Worker) may carry the untaken leave forward into the following
+# leave year. `reg13_14` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Action from regulation 13(14): "the worker is entitled to carry forward such untaken leave into the following leave year"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `reg13_9_a` (stated in the text): an exception to `reg13_9_a`, written in
+# its section.
+# Relation from regulation 13(9)(a): "subject to the exceptions in paragraphs (14), (15) and (17)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_14_conditions equals
+    all_of of [
+      regulation_13_applies_to_the_worker_for;
+      the_worker_took_a_period_of_statutory;
+      as_a_result_the_worker_is_unable_to_take
+    ]
+
+  label reg13_14_open definition reg13_14 equals Unknown
+
+  label reg13_14_holds exception reg13_14_open definition reg13_14
+    under condition reg13_14_conditions = Yes
+    consequence equals Yes
+
+  definition reg13_14_applies equals reg13_14_conditions
+
+  definition reg13_14_bearer equals Worker
+```
+
+## regulation 13(15) (reg13-15)
+
+Where, as a result of taking a period of sick leave in any leave year, a worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation, the worker is entitled to carry forward such untaken leave into the following leave year provided it is taken by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose.
+
+```catala
+# Right: the worker (Worker) may carry the untaken leave forward into the following
+# leave year. `reg13_15` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Action from regulation 13(15): "the worker is entitled to carry forward such untaken leave into the following leave year"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (until): “by the end of the period of 18 months from the end of the leave year
+# in which the entitlement originally arose”; bound <= 18 months; runs from “the end of
+# the leave year in which the entitlement originally arose”; counted under
+# uk-interpretation-act-1978; carried as `reg13_15_until`.
+# Timing from regulation 13(15): "provided it is taken by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose"
+# Overrides `reg13_9_a` (stated in the text): an exception to `reg13_9_a`, written in
+# its section.
+# Relation from regulation 13(9)(a): "subject to the exceptions in paragraphs (14), (15) and (17)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_15_conditions equals
+    all_of of [
+      regulation_13_applies_to_the_worker_for;
+      the_worker_took_a_period_of_sick_leave;
+      as_a_result_the_worker_is_unable_to_take
+    ]
+
+  label reg13_15_open definition reg13_15 equals Unknown
+
+  label reg13_15_holds exception reg13_15_open definition reg13_15
+    under condition reg13_15_conditions = Yes
+    consequence equals Yes
+
+  definition reg13_15_applies equals reg13_15_conditions
+
+  definition reg13_15_bearer equals Worker
+
+  definition reg13_15_until equals 18 month
+```
+
+## regulation 13(17) (reg13-17)
+
+Where this paragraph applies and subject to paragraph (18), the worker is entitled to carry forward any leave to which the worker is entitled under this regulation which is untaken in that leave year or has been taken but not paid in accordance with regulation 16.
+
+```catala
+# Right: the worker (Worker) may carry forward leave that is untaken in that leave year,
+# or taken but not paid in accordance with regulation 16. `reg13_17` says whether it
+# holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the employer (Employer).
+# Action from regulation 13(17): "the worker is entitled to carry forward any leave to which the worker is entitled under this regulation which is untaken in that leave year or has been taken but not paid in accordance with regulation 16"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (until): “beyond the end of the first full leave year in which paragraph (17)
+# does not apply”; no bound: the limit is the end of a leave year fixed by an event (the
+# first full leave year in which paragraph (17) does not apply), not a number; carried
+# in this comment only.
+# Timing from regulation 13(18): "cannot be carried forward beyond the end of the first full leave year in which paragraph (17) does not apply"
+# Overrides `reg13_9_a` (stated in the text): an exception to `reg13_9_a`, written in
+# its section.
+# Relation from regulation 13(9)(a): "subject to the exceptions in paragraphs (14), (15) and (17)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg13_17_conditions equals
+    all_of of [
+      regulation_13_applies_to_the_worker_for;
+      (any_of of [
+        in_the_leave_year_the_employer_failed_to;
+        in_the_leave_year_the_employer_failed_to_2;
+        in_the_leave_year_the_employer_failed_to_3
+      ])
+    ]
+
+  label reg13_17_open definition reg13_17 equals Unknown
+
+  label reg13_17_holds exception reg13_17_open definition reg13_17
+    under condition reg13_17_conditions = Yes
+    consequence equals Yes
+
+  definition reg13_17_applies equals reg13_17_conditions
+
+  definition reg13_17_bearer equals Worker
+  definition reg13_17_counterparty equals Employer
+```

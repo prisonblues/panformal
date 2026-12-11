@@ -1,0 +1,222 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/eu261-art5-3/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2004/261/oj",
+    "title": "Regulation (EC) No 261/2004 (air passenger rights)",
+    "version_date": "2004-02-17",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "passenger",
+      "label": "passenger"
+    },
+    {
+      "key": "air_carrier",
+      "label": "air carrier",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 2(a)",
+        "quote": "\"air carrier\" means an air transport undertaking with a valid operating licence"
+      }
+    },
+    {
+      "key": "operating_air_carrier",
+      "label": "operating air carrier",
+      "sub_class_of": "air_carrier",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 2(b)",
+        "quote": "\"operating air carrier\" means an air carrier that performs or intends to perform a flight under a contract with a passenger or on behalf of another person, legal or natural, having a contract with that passenger"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "cancellation",
+      "label": "cancellation",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 2(l)",
+        "quote": "\"cancellation\" means the non-operation of a flight which was previously planned and on which at least one place was reserved"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 5(1)",
+        "quote": "In case of cancellation of a flight"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art5-1-c",
+      "modality": "right",
+      "bearer": "passenger",
+      "auxiliary_party": "operating_air_carrier",
+      "action": {
+        "text": "receive compensation",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+          "ref_id": "Article 5(1)(c)",
+          "quote": "have the right to compensation"
+        }
+      },
+      "object": {
+        "text": "compensation by the operating air carrier in accordance with Article 7",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+          "ref_id": "Article 5(1)(c)",
+          "quote": "compensation by the operating air carrier in accordance with Article 7"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the passenger's flight is cancelled",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+              "ref_id": "Article 5(1)",
+              "quote": "In case of cancellation of a flight, the passengers concerned"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "or",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "they are informed of the cancellation at least two weeks before the scheduled time of departure",
+                    "source": {
+                      "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+                      "ref_id": "Article 5(1)(c)(i)",
+                      "quote": "they are informed of the cancellation at least two weeks before the scheduled time of departure"
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "formulas": [
+                      {
+                        "op": "atom",
+                        "kind": "fact",
+                        "rel": "they are informed of the cancellation between two weeks and seven days before the scheduled time of departure",
+                        "source": {
+                          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+                          "ref_id": "Article 5(1)(c)(ii)",
+                          "quote": "they are informed of the cancellation between two weeks and seven days before the scheduled time of departure"
+                        }
+                      },
+                      {
+                        "op": "atom",
+                        "kind": "fact",
+                        "rel": "they are offered re-routing allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival",
+                        "source": {
+                          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+                          "ref_id": "Article 5(1)(c)(ii)",
+                          "quote": "are offered re-routing, allowing them to depart no more than two hours before the scheduled time of departure and to reach their final destination less than four hours after the scheduled time of arrival"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "formulas": [
+                      {
+                        "op": "atom",
+                        "kind": "fact",
+                        "rel": "they are informed of the cancellation less than seven days before the scheduled time of departure",
+                        "source": {
+                          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+                          "ref_id": "Article 5(1)(c)(iii)",
+                          "quote": "they are informed of the cancellation less than seven days before the scheduled time of departure"
+                        }
+                      },
+                      {
+                        "op": "atom",
+                        "kind": "fact",
+                        "rel": "they are offered re-routing allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival",
+                        "source": {
+                          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+                          "ref_id": "Article 5(1)(c)(iii)",
+                          "quote": "are offered re-routing, allowing them to depart no more than one hour before the scheduled time of departure and to reach their final destination less than two hours after the scheduled time of arrival"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 5(1)(c)",
+        "quote": "(c) have the right to compensation by the operating air carrier in accordance with Article 7, unless:"
+      }
+    },
+    {
+      "key": "art5-3",
+      "modality": "permission",
+      "paraphrase": "shall not be obliged",
+      "bearer": "operating_air_carrier",
+      "auxiliary_party": "passenger",
+      "action": {
+        "text": "not pay compensation in accordance with Article 7",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+          "ref_id": "Article 5(3)",
+          "quote": "shall not be obliged to pay compensation in accordance with Article 7"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the carrier proves that the cancellation is caused by extraordinary circumstances",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+              "ref_id": "Article 5(3)",
+              "quote": "if it can prove that the cancellation is caused by extraordinary circumstances"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "those circumstances could not have been avoided even if all reasonable measures had been taken",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+              "ref_id": "Article 5(3)",
+              "quote": "which could not have been avoided even if all reasonable measures had been taken"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "art5-1-c",
+          "inferred": true,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+            "ref_id": "Article 5(3)",
+            "quote": "shall not be obliged to pay compensation in accordance with Article 7"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2004/261/oj",
+        "ref_id": "Article 5(3)",
+        "quote": "An operating air carrier shall not be obliged to pay compensation in accordance with Article 7, if it can prove that the cancellation is caused by extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken."
+      }
+    }
+  ]
+}

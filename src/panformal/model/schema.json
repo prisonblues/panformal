@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "panformal JSON",
+  "description": "The panformal profile of LegalRuleML as JSON, for programs (format `json`, docs/PROFILE.md section 'The JSON form'). Every key stands for a profile element or term. The canonical form for storage and exchange is the LegalRuleML profile document; this is the same content, as pandoc's JSON is for its tree.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_version",
+    "primary_source",
+    "statements"
+  ],
+  "properties": {
+    "profile_version": {
+      "const": "0.1",
+      "description": "The version of the panformal profile this document follows."
+    },
+    "base": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The reading's own IRI, the xml:base of its LegalRuleML profile document. Its parts' IRIs are base + '#' + key. Absent: the LegalRuleML writer derives one from the content."
+    },
+    "primary_source": {
+      "$ref": "#/$defs/legal_source"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+    },
+    "ref": {
+      "description": "A local id, or a URI (anything containing ':') for something outside this document.",
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "same_as"
+      ],
+      "properties": {
+        "same_as": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Persistent identifier, ELI where there is one."
+        },
+        "title": {
+          "type": "string"
+        },
+        "version_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the version that was read (eli:version_date)."
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP 47 tag, for example 'en'."
+        }
+      }
+    },
+    "source_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_source"
+      ],
+      "properties": {
+        "system_source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The legal source's IRI, or a provision URI."
+        },
+        "ref_id": {
+          "type": "string",
+          "description": "Human-readable citation, for example 'Article 33(1)'."
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The exact words in the source. Offsets are not stored: they are found from the provision text (model.locate)."
+        },
+        "prefix": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The words just before the quote, when the quote occurs more than once in its provision (the W3C TextQuoteSelector's prefix)."
+        }
+      },
+      "description": "Where a part of the reading comes from: a LegalReference (system_source, ref_id) and a quote, joined to the part by one Association.",
+      "dependentRequired": {
+        "prefix": [
+          "quote"
+        ]
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source_link"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sub_class_of": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_defined_by": {
+          "description": "Where the term is defined. Its source may be another document (a cross-act term).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "description": "Where this document introduces or uses the term.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_link"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "formula": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/atom"
+        },
+        {
+          "$ref": "#/$defs/junction"
+        },
+        {
+          "$ref": "#/$defs/negation"
+        }
+      ]
+    },
+    "junction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "formulas"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "and",
+            "or"
+          ]
+        },
+        "formulas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/formula"
+          }
+        }
+      }
+    },
+    "negation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "formulas"
+      ],
+      "properties": {
+        "op": {
+          "const": "neg"
+        },
+        "formulas": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/formula"
+          }
+        }
+      }
+    },
+    "atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "rel",
+        "kind"
+      ],
+      "properties": {
+        "op": {
+          "const": "atom"
+        },
+        "rel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "fact",
+            "judgement",
+            "holds"
+          ],
+          "description": "fact: a supplied fact decides it. judgement: an open-textured standard a person decides. holds: the statement or provision named by target decides it."
+        },
+        "target": {
+          "$ref": "#/$defs/ref"
+        },
+        "source": {
+          "$ref": "#/$defs/source_link"
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "holds"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "target"
+          ]
+        }
+      }
+    },
+    "time_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "paraphrase"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "deadline",
+            "standard",
+            "period",
+            "recurring",
+            "from_date",
+            "until"
+          ]
+        },
+        "paraphrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "numeric_duration",
+                "unit_type"
+              ],
+              "properties": {
+                "numeric_duration": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit_type": {
+                  "enum": [
+                    "hour",
+                    "day",
+                    "working_day",
+                    "week",
+                    "month",
+                    "year"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why duration is null: the text gives no number, or does not state it outright."
+        },
+        "comparator": {
+          "oneOf": [
+            {
+              "enum": [
+                "<=",
+                "<",
+                ">=",
+                ">"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "has_beginning": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conforms_to": {
+          "oneOf": [
+            {
+              "enum": [
+                "eu-1182-71",
+                "uk-interpretation-act-1978"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualifier": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "description": "A calendar date the text states (YYYY-MM-DD): the start of a from_date, the end of an until, or the day a deadline falls on.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "source": {
+          "$ref": "#/$defs/source_link"
+        }
+      },
+      "if": {
+        "properties": {
+          "duration": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "duration"
+        ]
+      },
+      "then": {
+        "required": [
+          "comment"
+        ]
+      },
+      "else": {
+        "required": [
+          "duration"
+        ],
+        "not": {
+          "required": [
+            "comment"
+          ]
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target",
+        "inferred"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "override",
+            "reparation"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/ref"
+        },
+        "inferred": {
+          "type": "boolean",
+          "description": "false: the words state the relation. true: the reading's author inferred it. panformal never infers one itself."
+        },
+        "source": {
+          "$ref": "#/$defs/source_link"
+        }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "answer",
+        "statement"
+      ],
+      "properties": {
+        "primary": {
+          "type": "boolean"
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "$ref": "#/$defs/statement",
+          "not": {
+            "required": [
+              "alternatives"
+            ]
+          }
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "source"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Words for people describing the statement as a whole (the lrml:Comment on its ruleml:Rule). Never structure: no field is derived from it."
+        },
+        "modality": {
+          "description": "The deontic modality of a PrescriptiveStatement, or null for a ConstitutiveStatement.",
+          "oneOf": [
+            {
+              "enum": [
+                "obligation",
+                "prohibition",
+                "permission",
+                "right"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paraphrase": {
+          "description": "The modal words as written, where they differ from the modality, for example 'shall not be required' working as a permission.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bearer": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auxiliary_party": {
+          "description": "The party the norm is owed to, or who holds the correlative right or duty.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action": {
+          "$ref": "#/$defs/text"
+        },
+        "object": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "description": "The scope the statement speaks to: the general trigger, such as 'where an AI system is referred to in Annex III'. The statement holds when its scope and its if-part both hold. Always open: when the scope fails or is unknown the statement says nothing, even when it is closed, so `closed` makes the statement false only where the scope holds and the if-part fails.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "if": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "closed": {
+          "description": "true when the if-part is necessary as well as sufficient ('only if', a 'means' definition) within the statement's scope, so the statement is false when the scope holds and the if-part fails. Absent or false: an open list ('includes'), unknown when it fails.",
+          "type": "boolean"
+        },
+        "requirements": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/formula"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/time_item"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the alternative readings disagree about."
+        },
+        "alternatives": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/alternative"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source_link"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The IRI of the territory the statement extends to (an lrml:Jurisdiction)."
+        }
+      },
+      "if": {
+        "required": [
+          "alternatives"
+        ]
+      },
+      "then": {
+        "description": "An ambiguous statement: its content lives in the alternatives.",
+        "required": [
+          "question"
+        ],
+        "propertyNames": {
+          "enum": [
+            "key",
+            "question",
+            "alternatives",
+            "source",
+            "jurisdiction"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "modality",
+          "bearer",
+          "action"
+        ],
+        "not": {
+          "required": [
+            "question"
+          ]
+        }
+      }
+    }
+  }
+}

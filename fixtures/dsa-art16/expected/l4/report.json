@@ -1,0 +1,651 @@
+{
+  "from": "model",
+  "to": "l4",
+  "panformal": "0.1.0",
+  "writer_version": "8",
+  "lost": [],
+  "approximated": [
+    {
+      "construct": "base",
+      "where": "base",
+      "detail": "L4 has no place for the reading's own IRI; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "legal_source",
+      "where": "primary_source",
+      "detail": "a comment at the top of the file; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "role",
+      "where": "roles[0]",
+      "detail": "a constructor of the Party type, named by its label; its model key is a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "role",
+      "where": "roles[1]",
+      "detail": "a constructor of the Party type, named by its label; its model key is a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "term",
+      "where": "terms[0]",
+      "detail": "L4 has no defined terms; listed in comments; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "term",
+      "where": "terms[1]",
+      "detail": "L4 has no defined terms; listed in comments; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[0].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[0].auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[0].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[0].requirements",
+      "detail": "a PROVIDED guard on a regulative rule's action, evaluated as the conditions are; on a constitutive statement ANDed after its `applies` rule in the DECIDE; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[0].requirements.formulas[0]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[0].requirements.formulas[1]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[0].requirements.formulas[2]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[2].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[1].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[1].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[1].requirements",
+      "detail": "a PROVIDED guard on a regulative rule's action, evaluated as the conditions are; on a constitutive statement ANDed after its `applies` rule in the DECIDE; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[1].requirements.formulas[0]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[1].requirements.formulas[1]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[1].requirements.formulas[2]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[2].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[1].requirements.formulas[3].formulas[0]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[3].formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[1].requirements.formulas[3].formulas[1]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[3].formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[1].requirements.formulas[4]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[4].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[2].paraphrase",
+      "detail": "a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[2].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[2].if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[2].if.formulas[0]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[2].if.formulas[1]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[3].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[3].auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[3].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[3].if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[3].if",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].if.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[3].times[0]",
+      "detail": "a judgement input `<statement> is done <words>` in PROVIDED, read back as the standard's words; its reason and source are comments; on a constitutive rule a comment only; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].times[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "alternatives",
+      "where": "statements[4]",
+      "detail": "the primary reading is the L4 rule; every reading is in the panformal-model comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[4].alternatives[0].statement.bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[4].alternatives[0].statement.auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[4].alternatives[0].statement.action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[4].alternatives[0].statement.if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[4].alternatives[0].statement.if.formulas[0]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.if.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[4].alternatives[0].statement.if.formulas[1]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[4].alternatives[0].statement.requirements",
+      "detail": "a PROVIDED guard on a regulative rule's action, evaluated as the conditions are; on a constitutive statement ANDed after its `applies` rule in the DECIDE; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[4].alternatives[0].statement.requirements",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.requirements.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[4].alternatives[0].statement.times[0]",
+      "detail": "a judgement input `<statement> is done <words>` in PROVIDED, read back as the standard's words; its reason and source are comments; on a constitutive rule a comment only; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.times[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[4].alternatives[1].statement.bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[4].alternatives[1].statement.auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[4].alternatives[1].statement.action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[4].alternatives[1].statement.if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[4].alternatives[1].statement.if",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.if.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[4].alternatives[1].statement.requirements",
+      "detail": "a PROVIDED guard on a regulative rule's action, evaluated as the conditions are; on a constitutive statement ANDed after its `applies` rule in the DECIDE; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[4].alternatives[1].statement.requirements",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.requirements.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[4].alternatives[1].statement.times[0]",
+      "detail": "a judgement input `<statement> is done <words>` in PROVIDED, read back as the standard's words; its reason and source are comments; on a constitutive rule a comment only; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.times[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[5].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[5].auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[5].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[5].requirements",
+      "detail": "a PROVIDED guard on a regulative rule's action, evaluated as the conditions are; on a constitutive statement ANDed after its `applies` rule in the DECIDE; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[5].requirements",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].requirements.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[5].times[0]",
+      "detail": "a judgement input `<statement> is done <words>` in PROVIDED, read back as the standard's words; its reason and source are comments; on a constitutive rule a comment only; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].times[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[6].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[6].auxiliary_party",
+      "detail": "L4 rules have no counterparty; a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[6].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[6].if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[6].if.formulas[0]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].if.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "holds",
+      "where": "statements[6].if.formulas[1]",
+      "detail": "an ASSUME input whose @desc names the provision; L4 does not link it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    }
+  ],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 113
+    },
+    "write": {
+      "format": "l4",
+      "output_version": "8"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 113,
+    "carried": 9,
+    "approximated": 104,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "role": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "term": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 0,
+        "approximated": 7,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 0,
+        "approximated": 8,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 0,
+        "approximated": 6,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 0,
+        "approximated": 5,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 0,
+        "approximated": 12,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 0,
+        "approximated": 7,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 0,
+        "approximated": 5,
+        "lost": 0
+      },
+      "time.standard": {
+        "carried": 0,
+        "approximated": 4,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "association": {
+        "carried": 0,
+        "approximated": 41,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

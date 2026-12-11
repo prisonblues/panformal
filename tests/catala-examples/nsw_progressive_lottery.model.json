@@ -1,0 +1,46 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;f90057rXbjDyq8sa131NUJ28KEzEXRUBETdOYRJCzEA"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "progressiveLottery.maxAmountPayable <= $7000"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "progressiveLottery.totalValueOfThePrizes < $30000"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "progressiveLottery.holdsAuthority"
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;f90057rXbjDyq8sa131NUJ28KEzEXRUBETdOYRJCzEA",
+        "quote": "  (b) if the total value of all the prizes exceeds $30,000, the person conducting the\n  activity holds an authority to do so that is in force and the activity is conducted\n  in accordance with the authority."
+      }
+    }
+  ]
+}

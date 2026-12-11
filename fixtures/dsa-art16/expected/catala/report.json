@@ -1,0 +1,572 @@
+{
+  "from": "model",
+  "to": "catala",
+  "panformal": "0.1.0",
+  "writer_version": "5",
+  "lost": [
+    {
+      "construct": "base",
+      "where": "base",
+      "detail": "Catala has no place for the reading's own IRI"
+    }
+  ],
+  "approximated": [
+    {
+      "construct": "legal_source",
+      "where": "primary_source",
+      "detail": "the Markdown title and a line of prose under it"
+    },
+    {
+      "construct": "role",
+      "where": "roles[0]",
+      "detail": "a constructor of the Party enumeration, named from its label; its id in a comment"
+    },
+    {
+      "construct": "role",
+      "where": "roles[1]",
+      "detail": "a constructor of the Party enumeration, named from its label; its id in a comment"
+    },
+    {
+      "construct": "term",
+      "where": "terms[0]",
+      "detail": "Catala has no defined terms; listed in comments"
+    },
+    {
+      "construct": "term",
+      "where": "terms[1]",
+      "detail": "Catala has no defined terms; listed in comments"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[0].modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[0].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[0].auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[0].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[0].requirements",
+      "detail": "a `<statement>_requirements` output that evaluates the tree over inputs; it also holds any time standard, as the judgement `<statement> is done <words>`"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].requirements.formulas[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[1].modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[1].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[1].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[1].requirements",
+      "detail": "a `<statement>_requirements` output that evaluates the tree over inputs; it also holds any time standard, as the judgement `<statement> is done <words>`"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[3].formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[3].formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].requirements.formulas[4].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[2].paraphrase",
+      "detail": "a comment"
+    },
+    {
+      "construct": "no_bearer",
+      "where": "statements[2].bearer",
+      "detail": "no bearer output, and a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[2].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[3].modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[3].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[3].auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[3].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].if.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[3].times[0]",
+      "detail": "a judgement input in the statement's requirements, read back as the standard's words; its reason is a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].times[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[3].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "alternatives",
+      "where": "statements[4]",
+      "detail": "every reading is its own output, and the statement takes the primary reading's answer; question and answer are prose beside the code"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[4].alternatives[0].statement.modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[4].alternatives[0].statement.bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[4].alternatives[0].statement.auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[4].alternatives[0].statement.action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[4].alternatives[0].statement.requirements",
+      "detail": "a `<statement>_requirements` output that evaluates the tree over inputs; it also holds any time standard, as the judgement `<statement> is done <words>`"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.requirements.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[4].alternatives[0].statement.times[0]",
+      "detail": "a judgement input in the statement's requirements, read back as the standard's words; its reason is a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.times[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[0].statement.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[4].alternatives[1].statement.modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[4].alternatives[1].statement.bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[4].alternatives[1].statement.auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[4].alternatives[1].statement.action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.if.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[4].alternatives[1].statement.requirements",
+      "detail": "a `<statement>_requirements` output that evaluates the tree over inputs; it also holds any time standard, as the judgement `<statement> is done <words>`"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.requirements.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[4].alternatives[1].statement.times[0]",
+      "detail": "a judgement input in the statement's requirements, read back as the standard's words; its reason is a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.times[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].alternatives[1].statement.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[5].modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[5].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[5].auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[5].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "requirements",
+      "where": "statements[5].requirements",
+      "detail": "a `<statement>_requirements` output that evaluates the tree over inputs; it also holds any time standard, as the judgement `<statement> is done <words>`"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].requirements.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "time.standard",
+      "where": "statements[5].times[0]",
+      "detail": "a judgement input in the statement's requirements, read back as the standard's words; its reason is a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].times[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "obligation",
+      "where": "statements[6].modality",
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[6].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "auxiliary_party",
+      "where": "statements[6].auxiliary_party",
+      "detail": "a `<statement>_counterparty` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[6].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "holds",
+      "where": "statements[6].if.formulas[1]",
+      "detail": "an `input` of type Answer whose doc comment names the provision; not linked"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[6].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    }
+  ],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 113
+    },
+    "write": {
+      "format": "catala",
+      "output_version": "5"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 113,
+    "carried": 25,
+    "approximated": 87,
+    "lost": 1,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 0,
+        "approximated": 0,
+        "lost": 1
+      },
+      "legal_source": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "role": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "term": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 0,
+        "approximated": 7,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 0,
+        "approximated": 7,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "action": {
+        "carried": 0,
+        "approximated": 8,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 0,
+        "approximated": 6,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 12,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 0,
+        "approximated": 5,
+        "lost": 0
+      },
+      "time.standard": {
+        "carried": 0,
+        "approximated": 4,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "association": {
+        "carried": 0,
+        "approximated": 41,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

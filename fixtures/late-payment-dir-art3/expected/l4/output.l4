@@ -1,0 +1,474 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Directive 2011/7/EU on combating late payment in commercial transactions
+-- (recast), http://data.europa.eu/eli/dir/2011/7/oj, 2011-02-23, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/late-payment-dir-art3/", "primary_source": {"same_as": "http://data.europa.eu/eli/dir/2011/7/oj", "title": "Directive 2011/7/EU on combating late payment in commercial transactions (recast)", "version_date": "2011-02-23", "language": "en"}, "roles": [{"key": "member_state", "label": "Member State"}, {"key": "creditor", "label": "creditor"}, {"key": "debtor", "label": "debtor"}], "terms": [{"key": "commercial_transactions", "label": "commercial transactions", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (1)", "quote": "\u2018commercial transactions\u2019 means transactions between undertakings or between undertakings and public authorities which lead to the delivery of goods or the provision of services for remuneration"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "in commercial transactions between undertakings"}}, {"key": "undertaking", "label": "undertaking", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (3)", "quote": "\u2018undertaking\u2019 means any organisation, other than a public authority, acting in the course of its independent economic or professional activity, even where that activity is carried out by a single person"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "in commercial transactions between undertakings"}}, {"key": "late_payment", "label": "late payment", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (4)", "quote": "\u2018late payment\u2019 means payment not made within the contractual or statutory period of payment and where the conditions laid down in Article 3(1) or Article 4(1) are satisfied"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "interest for late payment"}}, {"key": "interest_for_late_payment", "label": "interest for late payment", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (5)", "quote": "\u2018interest for late payment\u2019 means statutory interest for late payment or interest at a rate agreed upon between undertakings, subject to Article 7"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "the creditor is entitled to interest for late payment"}}, {"key": "reference_rate", "label": "reference rate", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (7)", "quote": "\u2018reference rate\u2019 means either of the following:"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)", "quote": "the applicable reference rate"}}, {"key": "amount_due", "label": "amount due", "is_defined_by": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 2, point (8)", "quote": "\u2018amount due\u2019 means the principal sum which should have been paid within the contractual or statutory period of payment, including the applicable taxes, duties, levies or charges specified in the invoice or the equivalent request for payment"}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)(b)", "quote": "the creditor has not received the amount due on time"}}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `Member State`  -- id: member_state
+    `creditor`  -- id: creditor
+    `debtor`  -- id: debtor
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “commercial transactions” (id commercial_transactions)
+  -- defined in Article 2, point (1): “‘commercial transactions’ means transactions
+  -- between undertakings or between undertakings and public authorities which lead to
+  -- the delivery of goods or the provision of services for remuneration”
+  -- used in Article 3(1): “in commercial transactions between undertakings”
+-- “undertaking” (id undertaking)
+  -- defined in Article 2, point (3): “‘undertaking’ means any organisation, other than
+  -- a public authority, acting in the course of its independent economic or
+  -- professional activity, even where that activity is carried out by a single person”
+  -- used in Article 3(1): “in commercial transactions between undertakings”
+-- “late payment” (id late_payment)
+  -- defined in Article 2, point (4): “‘late payment’ means payment not made within the
+  -- contractual or statutory period of payment and where the conditions laid down in
+  -- Article 3(1) or Article 4(1) are satisfied”
+  -- used in Article 3(1): “interest for late payment”
+-- “interest for late payment” (id interest_for_late_payment)
+  -- defined in Article 2, point (5): “‘interest for late payment’ means statutory
+  -- interest for late payment or interest at a rate agreed upon between undertakings,
+  -- subject to Article 7”
+  -- used in Article 3(1): “the creditor is entitled to interest for late payment”
+-- “reference rate” (id reference_rate)
+  -- defined in Article 2, point (7): “‘reference rate’ means either of the following:”
+  -- used in Article 3(2): “the applicable reference rate”
+-- “amount due” (id amount_due)
+  -- defined in Article 2, point (8): “‘amount due’ means the principal sum which should
+  -- have been paid within the contractual or statutory period of payment, including the
+  -- applicable taxes, duties, levies or charges specified in the invoice or the
+  -- equivalent request for payment”
+  -- used in Article 3(1)(b): “the creditor has not received the amount due on time”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment`
+    `receive interest for late payment without the necessity of a reminder: interest for late payment`
+    `ensure that the applicable reference rate is the rate in force on the first day of each semester`
+    `ensure the following`
+    `receive interest for late payment: interest for late payment`
+    `ensure that the creditor is entitled to obtain from the debtor a fixed sum of at least EUR 40`
+    `obtain from the debtor a fixed sum: a fixed sum of EUR 40, as a minimum`
+
+§ `Inputs`
+
+-- Article 3(1): “the creditor is entitled to interest for late payment without the
+-- necessity of a reminder, where the following conditions are satisfied”
+@desc reference: decided by `art3-1`
+ASSUME `national law gives the creditor the entitlement to interest set out in Article 3(1)` IS A BOOLEAN
+
+-- Article 3(1): “in commercial transactions between undertakings”
+@desc fact: a supplied fact decides it
+ASSUME `the transaction is a commercial transaction between undertakings` IS A BOOLEAN
+
+-- Article 3(1)(a): “the creditor has fulfilled its contractual and legal obligations”
+@desc fact: a supplied fact decides it
+ASSUME `the creditor has fulfilled its contractual and legal obligations` IS A BOOLEAN
+
+-- Article 3(1)(b): “the creditor has not received the amount due on time”
+@desc fact: a supplied fact decides it
+ASSUME `the creditor has not received the amount due on time` IS A BOOLEAN
+
+-- Article 3(1)(b): “unless the debtor is not responsible for the delay”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the debtor is not responsible for the delay` IS A BOOLEAN
+
+-- Article 3(2)(a): “for the first semester of the year concerned shall be the rate in
+-- force on 1 January of that year”
+@desc fact: a supplied fact decides it
+ASSUME `for the first semester of the year concerned, the reference rate is the rate in force on 1 January of that year` IS A BOOLEAN
+
+-- Article 3(2)(b): “for the second semester of the year concerned shall be the rate in
+-- force on 1 July of that year”
+@desc fact: a supplied fact decides it
+ASSUME `for the second semester of the year concerned, the reference rate is the rate in force on 1 July of that year` IS A BOOLEAN
+
+-- Article 3(3)(a): “that the creditor is entitled to interest for late payment from the
+-- day following”
+@desc reference: decided by `art3-3-a`
+ASSUME `national law gives the entitlement in point (a)` IS A BOOLEAN
+
+-- Article 3(3)(b)(i): “30 calendar days following the date of receipt by the debtor of
+-- the invoice or an equivalent request for payment”
+@desc reference: decided by `art3-3-b-i`
+ASSUME `national law gives the entitlement in point (b)(i)` IS A BOOLEAN
+
+-- Article 3(3)(b)(ii): “30 calendar days after the date of receipt of the goods or
+-- services”
+@desc reference: decided by `art3-3-b-ii`
+ASSUME `national law gives the entitlement in point (b)(ii)` IS A BOOLEAN
+
+-- Article 3(3)(b)(iii): “30 calendar days after the date of the receipt of the goods or
+-- services”
+@desc reference: decided by `art3-3-b-iii`
+ASSUME `national law gives the entitlement in point (b)(iii)` IS A BOOLEAN
+
+-- Article 3(3)(b)(iv): “30 calendar days after that date”
+@desc reference: decided by `art3-3-b-iv`
+ASSUME `national law gives the entitlement in point (b)(iv)` IS A BOOLEAN
+
+-- Article 3(3): “Where the conditions set out in paragraph 1 are satisfied”
+@desc reference: decided by `art3-1`
+ASSUME `the conditions set out in Article 3(1) are satisfied` IS A BOOLEAN
+
+-- Article 3(3)(a): “the date or the end of the period for payment fixed in the
+-- contract”
+@desc fact: a supplied fact decides it
+ASSUME `the date or period for payment is fixed in the contract` IS A BOOLEAN
+
+-- Article 3(3)(b): “where the date or period for payment is not fixed in the contract”
+@desc fact: a supplied fact decides it
+ASSUME `the date or period for payment is not fixed in the contract` IS A BOOLEAN
+
+-- Article 3(3)(b)(ii): “where the date of the receipt of the invoice or the equivalent
+-- request for payment is uncertain”
+@desc fact: a supplied fact decides it
+ASSUME `the date of the receipt of the invoice or the equivalent request for payment is uncertain` IS A BOOLEAN
+
+-- Article 3(3)(b)(iii): “where the debtor receives the invoice or the equivalent
+-- request for payment earlier than the goods or the services”
+@desc fact: a supplied fact decides it
+ASSUME `the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services` IS A BOOLEAN
+
+-- Article 3(3)(b)(iv): “where a procedure of acceptance or verification, by which the
+-- conformity of the goods or services with the contract is to be ascertained, is
+-- provided for by statute or in the contract”
+@desc fact: a supplied fact decides it
+ASSUME `a procedure of acceptance or verification of the conformity of the goods or services with the contract is provided for by statute or in the contract` IS A BOOLEAN
+
+-- Article 3(3)(b)(iv): “if the debtor receives the invoice or the equivalent request
+-- for payment earlier or on the date on which such acceptance or verification takes
+-- place”
+@desc fact: a supplied fact decides it
+ASSUME `the debtor receives the invoice or the equivalent request for payment earlier than or on the date on which the acceptance or verification takes place` IS A BOOLEAN
+
+-- Article 6(1): “the creditor is entitled to obtain from the debtor, as a minimum, a
+-- fixed sum of EUR 40”
+@desc reference: decided by `art6-1`
+ASSUME `national law gives the entitlement to the fixed sum set out in Article 6(1)` IS A BOOLEAN
+
+-- Article 6(1): “where interest for late payment becomes payable in commercial
+-- transactions in accordance with Article 3 or 4”
+@desc reference: decided by `art3-1`
+ASSUME `interest for late payment becomes payable in a commercial transaction in accordance with Article 3` IS A BOOLEAN
+
+-- Article 6(1): “where interest for late payment becomes payable in commercial
+-- transactions in accordance with Article 3 or 4”
+@desc reference: decided by http://data.europa.eu/eli/dir/2011/7/oj#art_4
+ASSUME `interest for late payment becomes payable in a commercial transaction in accordance with Article 4` IS A BOOLEAN
+
+§ `art3-1-ms`
+
+-- panformal-model: {"key": "art3-1-ms", "modality": "obligation", "bearer": "member_state", "action": {"text": "ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "Member States shall ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment"}}, "requirements": {"op": "atom", "kind": "holds", "rel": "national law gives the creditor the entitlement to interest set out in Article 3(1)", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied"}}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "Member States shall ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied:"}}
+-- Article 3(1): “Member States shall ensure that, in commercial transactions between
+-- undertakings, the creditor is entitled to interest for late payment without the
+-- necessity of a reminder, where the following conditions are satisfied:”
+-- Action from Article 3(1): “Member States shall ensure that, in commercial
+-- transactions between undertakings, the creditor is entitled to interest for late
+-- payment”
+
+@ref Article 3(1)
+GIVETH A DEONTIC Party Action
+`art3-1-ms` MEANS
+    PARTY `Member State`
+    MUST `ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment`
+    PROVIDED `national law gives the creditor the entitlement to interest set out in Article 3(1)`
+
+§ `art3-1`
+
+-- panformal-model: {"key": "art3-1", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment without the necessity of a reminder", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "the creditor is entitled to interest for late payment without the necessity of a reminder"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "interest for late payment"}}, "scope": {"op": "atom", "kind": "fact", "rel": "the transaction is a commercial transaction between undertakings", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "in commercial transactions between undertakings"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the creditor has fulfilled its contractual and legal obligations", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)(a)", "quote": "the creditor has fulfilled its contractual and legal obligations"}}, {"op": "atom", "kind": "fact", "rel": "the creditor has not received the amount due on time", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)(b)", "quote": "the creditor has not received the amount due on time"}}, {"op": "neg", "formulas": [{"op": "atom", "kind": "judgement", "rel": "the debtor is not responsible for the delay", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)(b)", "quote": "unless the debtor is not responsible for the delay"}}]}]}, "closed": true, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(1)", "quote": "the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied: (a) the creditor has fulfilled its contractual and legal obligations; and (b) the creditor has not received the amount due on time, unless the debtor is not responsible for the delay."}}
+-- Article 3(1): “the creditor is entitled to interest for late payment without the
+-- necessity of a reminder, where the following conditions are satisfied: (a) the
+-- creditor has fulfilled its contractual and legal obligations; and (b) the creditor
+-- has not received the amount due on time, unless the debtor is not responsible for the
+-- delay.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(1): “interest for late payment”
+-- Action from Article 3(1): “the creditor is entitled to interest for late payment
+-- without the necessity of a reminder”
+
+GIVETH A BOOLEAN
+DECIDE `art3-1 in scope` IF
+    `the transaction is a commercial transaction between undertakings`
+
+GIVETH A BOOLEAN
+DECIDE `art3-1 applies` IF
+        `art3-1 in scope`
+    AND `the creditor has fulfilled its contractual and legal obligations`
+    AND `the creditor has not received the amount due on time`
+    AND (NOT `the debtor is not responsible for the delay`)
+
+@ref Article 3(1)
+GIVETH A DEONTIC Party Action
+`art3-1` MEANS
+    IF NOT `art3-1 in scope`
+    THEN REFUSE "art3-1: outside its scope it says nothing"
+    ELSE IF `art3-1 applies`
+         THEN PARTY `creditor`
+              MAY `receive interest for late payment without the necessity of a reminder: interest for late payment`
+         ELSE FULFILLED
+
+§ `art3-2`
+
+-- panformal-model: {"key": "art3-2", "modality": "obligation", "bearer": "member_state", "action": {"text": "ensure that the applicable reference rate is the rate in force on the first day of each semester", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)", "quote": "Member States shall ensure that the applicable reference rate"}}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "for the first semester of the year concerned, the reference rate is the rate in force on 1 January of that year", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)(a)", "quote": "for the first semester of the year concerned shall be the rate in force on 1 January of that year"}}, {"op": "atom", "kind": "fact", "rel": "for the second semester of the year concerned, the reference rate is the rate in force on 1 July of that year", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)(b)", "quote": "for the second semester of the year concerned shall be the rate in force on 1 July of that year"}}]}, "times": [{"kind": "recurring", "paraphrase": "each semester of the year concerned, from 1 January and from 1 July", "duration": null, "comment": "'Semester' means a half-year, but the text states no number. It names the two dates on which the rate is taken instead.", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)", "quote": "for the first semester of the year concerned"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(2)", "quote": "Member States shall ensure that the applicable reference rate: (a) for the first semester of the year concerned shall be the rate in force on 1 January of that year; (b) for the second semester of the year concerned shall be the rate in force on 1 July of that year."}}
+-- Article 3(2): “Member States shall ensure that the applicable reference rate: (a) for
+-- the first semester of the year concerned shall be the rate in force on 1 January of
+-- that year; (b) for the second semester of the year concerned shall be the rate in
+-- force on 1 July of that year.”
+-- Action from Article 3(2): “Member States shall ensure that the applicable reference
+-- rate”
+-- Timing (recurring): “each semester of the year concerned, from 1 January and from 1
+-- July”; no bound: 'Semester' means a half-year, but the text states no number. It
+-- names the two dates on which the rate is taken instead; from Article 3(2): “for the
+-- first semester of the year concerned”; carried in this comment only.
+
+@ref Article 3(2)
+GIVETH A DEONTIC Party Action
+`art3-2` MEANS
+    PARTY `Member State`
+    MUST `ensure that the applicable reference rate is the rate in force on the first day of each semester`
+    PROVIDED     `for the first semester of the year concerned, the reference rate is the rate in force on 1 January of that year`
+             AND `for the second semester of the year concerned, the reference rate is the rate in force on 1 July of that year`
+
+§ `art3-3-ms`
+
+-- panformal-model: {"key": "art3-3-ms", "modality": "obligation", "bearer": "member_state", "action": {"text": "ensure the following", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Member States shall ensure the following"}}, "requirements": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "national law gives the entitlement in point (a)", "target": "art3-3-a", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(a)", "quote": "that the creditor is entitled to interest for late payment from the day following"}}, {"op": "atom", "kind": "holds", "rel": "national law gives the entitlement in point (b)(i)", "target": "art3-3-b-i", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(i)", "quote": "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment"}}, {"op": "atom", "kind": "holds", "rel": "national law gives the entitlement in point (b)(ii)", "target": "art3-3-b-ii", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(ii)", "quote": "30 calendar days after the date of receipt of the goods or services"}}, {"op": "atom", "kind": "holds", "rel": "national law gives the entitlement in point (b)(iii)", "target": "art3-3-b-iii", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iii)", "quote": "30 calendar days after the date of the receipt of the goods or services"}}, {"op": "atom", "kind": "holds", "rel": "national law gives the entitlement in point (b)(iv)", "target": "art3-3-b-iv", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "30 calendar days after that date"}}]}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied, Member States shall ensure the following:"}}
+-- Article 3(3): “Where the conditions set out in paragraph 1 are satisfied, Member
+-- States shall ensure the following:”
+-- Action from Article 3(3): “Member States shall ensure the following”
+
+@ref Article 3(3)
+GIVETH A DEONTIC Party Action
+`art3-3-ms` MEANS
+    PARTY `Member State`
+    MUST `ensure the following`
+    PROVIDED     `national law gives the entitlement in point (a)`
+             AND `national law gives the entitlement in point (b)(i)`
+             AND `national law gives the entitlement in point (b)(ii)`
+             AND `national law gives the entitlement in point (b)(iii)`
+             AND `national law gives the entitlement in point (b)(iv)`
+
+§ `art3-3-a`
+
+-- panformal-model: {"key": "art3-3-a", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(a)", "quote": "that the creditor is entitled to interest for late payment from the day following the date or the end of the period for payment fixed in the contract"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "interest for late payment", "prefix": "(a) that the creditor is entitled to "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the conditions set out in Article 3(1) are satisfied", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied"}}, {"op": "atom", "kind": "fact", "rel": "the date or period for payment is fixed in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(a)", "quote": "the date or the end of the period for payment fixed in the contract"}}]}, "times": [{"kind": "from_date", "paraphrase": "from the day following the date or the end of the period for payment fixed in the contract", "duration": null, "comment": "The start is a date the contract fixes, not a length of time the text states.", "has_beginning": "the date or the end of the period for payment fixed in the contract", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(a)", "quote": "from the day following the date or the end of the period for payment fixed in the contract"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(a)", "quote": "that the creditor is entitled to interest for late payment from the day following the date or the end of the period for payment fixed in the contract;"}}
+-- Article 3(3)(a): “that the creditor is entitled to interest for late payment from the
+-- day following the date or the end of the period for payment fixed in the contract;”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(3): “interest for late payment”
+-- Action from Article 3(3)(a): “that the creditor is entitled to interest for late
+-- payment from the day following the date or the end of the period for payment fixed in
+-- the contract”
+-- Timing (from_date): “from the day following the date or the end of the period for
+-- payment fixed in the contract”; no bound: The start is a date the contract fixes, not
+-- a length of time the text states; runs from the date or the end of the period for
+-- payment fixed in the contract; counted under eu-1182-71; from Article 3(3)(a): “from
+-- the day following the date or the end of the period for payment fixed in the
+-- contract”; carried in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art3-3-a applies` IF
+        `the conditions set out in Article 3(1) are satisfied`
+    AND `the date or period for payment is fixed in the contract`
+
+@ref Article 3(3)(a)
+GIVETH A DEONTIC Party Action
+`art3-3-a` MEANS
+    IF `art3-3-a applies`
+    THEN PARTY `creditor`
+         MAY `receive interest for late payment: interest for late payment`
+    ELSE REFUSE "art3-3-a: its conditions are an open list, so when they fail it says nothing"
+
+§ `art3-3-b-i`
+
+-- panformal-model: {"key": "art3-3-b-i", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "interest for late payment", "prefix": "contract, that the creditor is entitled to "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the conditions set out in Article 3(1) are satisfied", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied"}}, {"op": "atom", "kind": "fact", "rel": "the date or period for payment is not fixed in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "where the date or period for payment is not fixed in the contract"}}]}, "times": [{"kind": "period", "paraphrase": "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment", "duration": {"numeric_duration": 30, "unit_type": "day"}, "comparator": ">", "has_beginning": "the date of receipt by the debtor of the invoice or an equivalent request for payment", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(i)", "quote": "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(i)", "quote": "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment;"}}
+-- Article 3(3)(b)(i): “30 calendar days following the date of receipt by the debtor of
+-- the invoice or an equivalent request for payment;”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(3): “interest for late payment”
+-- Action from Article 3(3)(b): “that the creditor is entitled to interest for late
+-- payment upon the expiry of any of the following time limits”
+-- Timing (period): “30 calendar days following the date of receipt by the debtor of the
+-- invoice or an equivalent request for payment”; bound > 30 days; runs from the date of
+-- receipt by the debtor of the invoice or an equivalent request for payment; counted
+-- under eu-1182-71; from Article 3(3)(b)(i): “30 calendar days following the date of
+-- receipt by the debtor of the invoice or an equivalent request for payment”; carried
+-- in this comment only.
+
+GIVETH A BOOLEAN
+DECIDE `art3-3-b-i applies` IF
+        (NOT (`art3-3-b-ii applies` OR `art3-3-b-iii applies` OR `art3-3-b-iv applies`))
+    AND `the conditions set out in Article 3(1) are satisfied`
+    AND `the date or period for payment is not fixed in the contract`
+
+@ref Article 3(3)(b)(i)
+GIVETH A DEONTIC Party Action
+`art3-3-b-i` MEANS
+    IF (`art3-3-b-ii applies` OR `art3-3-b-iii applies` OR `art3-3-b-iv applies`)
+    THEN FULFILLED
+    ELSE IF `art3-3-b-i applies`
+         THEN PARTY `creditor`
+              MAY `receive interest for late payment: interest for late payment`
+         ELSE REFUSE "art3-3-b-i: its conditions are an open list, so when they fail it says nothing"
+
+§ `art3-3-b-ii`
+
+-- panformal-model: {"key": "art3-3-b-ii", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "interest for late payment", "prefix": "contract, that the creditor is entitled to "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the conditions set out in Article 3(1) are satisfied", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied"}}, {"op": "atom", "kind": "fact", "rel": "the date or period for payment is not fixed in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "where the date or period for payment is not fixed in the contract"}}, {"op": "atom", "kind": "fact", "rel": "the date of the receipt of the invoice or the equivalent request for payment is uncertain", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(ii)", "quote": "where the date of the receipt of the invoice or the equivalent request for payment is uncertain"}}]}, "times": [{"kind": "period", "paraphrase": "30 calendar days after the date of receipt of the goods or services", "duration": {"numeric_duration": 30, "unit_type": "day"}, "comparator": ">", "has_beginning": "the date of receipt of the goods or services", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(ii)", "quote": "30 calendar days after the date of receipt of the goods or services"}}], "relations": [{"type": "override", "target": "art3-3-b-i", "inferred": true, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(ii)", "quote": "where the date of the receipt of the invoice or the equivalent request for payment is uncertain"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(ii)", "quote": "where the date of the receipt of the invoice or the equivalent request for payment is uncertain, 30 calendar days after the date of receipt of the goods or services;"}}
+-- Article 3(3)(b)(ii): “where the date of the receipt of the invoice or the equivalent
+-- request for payment is uncertain, 30 calendar days after the date of receipt of the
+-- goods or services;”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(3): “interest for late payment”
+-- Action from Article 3(3)(b): “that the creditor is entitled to interest for late
+-- payment upon the expiry of any of the following time limits”
+-- Timing (period): “30 calendar days after the date of receipt of the goods or
+-- services”; bound > 30 days; runs from the date of receipt of the goods or services;
+-- counted under eu-1182-71; from Article 3(3)(b)(ii): “30 calendar days after the date
+-- of receipt of the goods or services”; carried in this comment only.
+-- Overrides `art3-3-b-i` (inferred by the reading): `art3-3-b-i applies` is false
+-- whenever `art3-3-b-ii applies` is true. From Article 3(3)(b)(ii): “where the date of
+-- the receipt of the invoice or the equivalent request for payment is uncertain”
+
+GIVETH A BOOLEAN
+DECIDE `art3-3-b-ii applies` IF
+        `the conditions set out in Article 3(1) are satisfied`
+    AND `the date or period for payment is not fixed in the contract`
+    AND `the date of the receipt of the invoice or the equivalent request for payment is uncertain`
+
+@ref Article 3(3)(b)(ii)
+GIVETH A DEONTIC Party Action
+`art3-3-b-ii` MEANS
+    IF `art3-3-b-ii applies`
+    THEN PARTY `creditor`
+         MAY `receive interest for late payment: interest for late payment`
+    ELSE REFUSE "art3-3-b-ii: its conditions are an open list, so when they fail it says nothing"
+
+§ `art3-3-b-iii`
+
+-- panformal-model: {"key": "art3-3-b-iii", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "interest for late payment", "prefix": "contract, that the creditor is entitled to "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the conditions set out in Article 3(1) are satisfied", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied"}}, {"op": "atom", "kind": "fact", "rel": "the date or period for payment is not fixed in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "where the date or period for payment is not fixed in the contract"}}, {"op": "atom", "kind": "fact", "rel": "the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iii)", "quote": "where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services"}}]}, "times": [{"kind": "period", "paraphrase": "30 calendar days after the date of the receipt of the goods or services", "duration": {"numeric_duration": 30, "unit_type": "day"}, "comparator": ">", "has_beginning": "the date of the receipt of the goods or services", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iii)", "quote": "30 calendar days after the date of the receipt of the goods or services"}}], "relations": [{"type": "override", "target": "art3-3-b-i", "inferred": true, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iii)", "quote": "where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iii)", "quote": "where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services, 30 calendar days after the date of the receipt of the goods or services;"}}
+-- Article 3(3)(b)(iii): “where the debtor receives the invoice or the equivalent
+-- request for payment earlier than the goods or the services, 30 calendar days after
+-- the date of the receipt of the goods or services;”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(3): “interest for late payment”
+-- Action from Article 3(3)(b): “that the creditor is entitled to interest for late
+-- payment upon the expiry of any of the following time limits”
+-- Timing (period): “30 calendar days after the date of the receipt of the goods or
+-- services”; bound > 30 days; runs from the date of the receipt of the goods or
+-- services; counted under eu-1182-71; from Article 3(3)(b)(iii): “30 calendar days
+-- after the date of the receipt of the goods or services”; carried in this comment
+-- only.
+-- Overrides `art3-3-b-i` (inferred by the reading): `art3-3-b-i applies` is false
+-- whenever `art3-3-b-iii applies` is true. From Article 3(3)(b)(iii): “where the debtor
+-- receives the invoice or the equivalent request for payment earlier than the goods or
+-- the services”
+
+GIVETH A BOOLEAN
+DECIDE `art3-3-b-iii applies` IF
+        `the conditions set out in Article 3(1) are satisfied`
+    AND `the date or period for payment is not fixed in the contract`
+    AND `the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services`
+
+@ref Article 3(3)(b)(iii)
+GIVETH A DEONTIC Party Action
+`art3-3-b-iii` MEANS
+    IF `art3-3-b-iii applies`
+    THEN PARTY `creditor`
+         MAY `receive interest for late payment: interest for late payment`
+    ELSE REFUSE "art3-3-b-iii: its conditions are an open list, so when they fail it says nothing"
+
+§ `art3-3-b-iv`
+
+-- panformal-model: {"key": "art3-3-b-iv", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "receive interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"}}, "object": {"text": "interest for late payment", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "interest for late payment", "prefix": "contract, that the creditor is entitled to "}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the conditions set out in Article 3(1) are satisfied", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)", "quote": "Where the conditions set out in paragraph 1 are satisfied"}}, {"op": "atom", "kind": "fact", "rel": "the date or period for payment is not fixed in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)", "quote": "where the date or period for payment is not fixed in the contract"}}, {"op": "atom", "kind": "fact", "rel": "a procedure of acceptance or verification of the conformity of the goods or services with the contract is provided for by statute or in the contract", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract"}}, {"op": "atom", "kind": "fact", "rel": "the debtor receives the invoice or the equivalent request for payment earlier than or on the date on which the acceptance or verification takes place", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "if the debtor receives the invoice or the equivalent request for payment earlier or on the date on which such acceptance or verification takes place"}}]}, "times": [{"kind": "period", "paraphrase": "30 calendar days after that date", "duration": {"numeric_duration": 30, "unit_type": "day"}, "comparator": ">", "has_beginning": "the date on which the acceptance or verification takes place", "conforms_to": "eu-1182-71", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "30 calendar days after that date"}}], "relations": [{"type": "override", "target": "art3-3-b-i", "inferred": true, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract"}}], "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 3(3)(b)(iv)", "quote": "where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract and if the debtor receives the invoice or the equivalent request for payment earlier or on the date on which such acceptance or verification takes place, 30 calendar days after that date."}}
+-- Article 3(3)(b)(iv): “where a procedure of acceptance or verification, by which the
+-- conformity of the goods or services with the contract is to be ascertained, is
+-- provided for by statute or in the contract and if the debtor receives the invoice or
+-- the equivalent request for payment earlier or on the date on which such acceptance or
+-- verification takes place, 30 calendar days after that date.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “interest for late payment”.
+-- Object from Article 3(3): “interest for late payment”
+-- Action from Article 3(3)(b): “that the creditor is entitled to interest for late
+-- payment upon the expiry of any of the following time limits”
+-- Timing (period): “30 calendar days after that date”; bound > 30 days; runs from the
+-- date on which the acceptance or verification takes place; counted under eu-1182-71;
+-- from Article 3(3)(b)(iv): “30 calendar days after that date”; carried in this comment
+-- only.
+-- Overrides `art3-3-b-i` (inferred by the reading): `art3-3-b-i applies` is false
+-- whenever `art3-3-b-iv applies` is true. From Article 3(3)(b)(iv): “where a procedure
+-- of acceptance or verification, by which the conformity of the goods or services with
+-- the contract is to be ascertained, is provided for by statute or in the contract”
+
+GIVETH A BOOLEAN
+DECIDE `art3-3-b-iv applies` IF
+        `the conditions set out in Article 3(1) are satisfied`
+    AND `the date or period for payment is not fixed in the contract`
+    AND `a procedure of acceptance or verification of the conformity of the goods or services with the contract is provided for by statute or in the contract`
+    AND `the debtor receives the invoice or the equivalent request for payment earlier than or on the date on which the acceptance or verification takes place`
+
+@ref Article 3(3)(b)(iv)
+GIVETH A DEONTIC Party Action
+`art3-3-b-iv` MEANS
+    IF `art3-3-b-iv applies`
+    THEN PARTY `creditor`
+         MAY `receive interest for late payment: interest for late payment`
+    ELSE REFUSE "art3-3-b-iv: its conditions are an open list, so when they fail it says nothing"
+
+§ `art6-1-ms`
+
+-- panformal-model: {"key": "art6-1-ms", "modality": "obligation", "bearer": "member_state", "action": {"text": "ensure that the creditor is entitled to obtain from the debtor a fixed sum of at least EUR 40", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "Member States shall ensure that"}}, "requirements": {"op": "atom", "kind": "holds", "rel": "national law gives the entitlement to the fixed sum set out in Article 6(1)", "target": "art6-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40"}}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "Member States shall ensure that, where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4, the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40."}}
+-- Article 6(1): “Member States shall ensure that, where interest for late payment
+-- becomes payable in commercial transactions in accordance with Article 3 or 4, the
+-- creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40.”
+-- Action from Article 6(1): “Member States shall ensure that”
+
+@ref Article 6(1)
+GIVETH A DEONTIC Party Action
+`art6-1-ms` MEANS
+    PARTY `Member State`
+    MUST `ensure that the creditor is entitled to obtain from the debtor a fixed sum of at least EUR 40`
+    PROVIDED `national law gives the entitlement to the fixed sum set out in Article 6(1)`
+
+§ `art6-1`
+
+-- panformal-model: {"key": "art6-1", "modality": "right", "bearer": "creditor", "auxiliary_party": "debtor", "action": {"text": "obtain from the debtor a fixed sum", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40"}}, "object": {"text": "a fixed sum of EUR 40, as a minimum", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "as a minimum, a fixed sum of EUR 40"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "holds", "rel": "interest for late payment becomes payable in a commercial transaction in accordance with Article 3", "target": "art3-1", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4"}}, {"op": "atom", "kind": "holds", "rel": "interest for late payment becomes payable in a commercial transaction in accordance with Article 4", "target": "http://data.europa.eu/eli/dir/2011/7/oj#art_4", "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4"}}]}, "source": {"system_source": "http://data.europa.eu/eli/dir/2011/7/oj", "ref_id": "Article 6(1)", "quote": "where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4, the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40."}}
+-- Article 6(1): “where interest for late payment becomes payable in commercial
+-- transactions in accordance with Article 3 or 4, the creditor is entitled to obtain
+-- from the debtor, as a minimum, a fixed sum of EUR 40.”
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `debtor`. L4 rules have no counterparty.
+-- Object: “a fixed sum of EUR 40, as a minimum”.
+-- Object from Article 6(1): “as a minimum, a fixed sum of EUR 40”
+-- Action from Article 6(1): “the creditor is entitled to obtain from the debtor, as a
+-- minimum, a fixed sum of EUR 40”
+
+GIVETH A BOOLEAN
+DECIDE `art6-1 applies` IF
+        `interest for late payment becomes payable in a commercial transaction in accordance with Article 3`
+    OR  `interest for late payment becomes payable in a commercial transaction in accordance with Article 4`
+
+@ref Article 6(1)
+GIVETH A DEONTIC Party Action
+`art6-1` MEANS
+    IF `art6-1 applies`
+    THEN PARTY `creditor`
+         MAY `obtain from the debtor a fixed sum: a fixed sum of EUR 40, as a minimum`
+    ELSE REFUSE "art6-1: its conditions are an open list, so when they fail it says nothing"

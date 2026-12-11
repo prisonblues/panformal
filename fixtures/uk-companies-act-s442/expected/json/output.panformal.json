@@ -1,0 +1,552 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-companies-act-s442/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+    "title": "Companies Act 2006",
+    "version_date": "2026-11-27",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "company",
+      "label": "company",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 1"
+      }
+    },
+    {
+      "key": "private_company",
+      "label": "private company",
+      "sub_class_of": "company",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 4"
+      }
+    },
+    {
+      "key": "public_company",
+      "label": "public company",
+      "sub_class_of": "company",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 4"
+      }
+    },
+    {
+      "key": "director",
+      "label": "director",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 250"
+      }
+    },
+    {
+      "key": "registrar",
+      "label": "the registrar",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 1060"
+      }
+    },
+    {
+      "key": "secretary_of_state",
+      "label": "the Secretary of State"
+    }
+  ],
+  "terms": [
+    {
+      "key": "period_for_filing",
+      "label": "period for filing",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(1)",
+        "quote": "“period for filing”"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 451(1)",
+        "quote": "the period for filing those accounts and reports"
+      }
+    },
+    {
+      "key": "relevant_accounting_reference_period",
+      "label": "the relevant accounting reference period",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(7)"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(2)",
+        "quote": "nine months after the end of the relevant accounting reference period"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s441-1",
+      "modality": "obligation",
+      "bearer": "director",
+      "auxiliary_party": "registrar",
+      "action": {
+        "text": "deliver to the registrar the accounts and reports required for the financial year",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 441(1)",
+          "quote": "must deliver to the registrar for each financial year the accounts and reports"
+        }
+      },
+      "object": {
+        "text": "the accounts and reports required by sections 443A to 447, which depend on the kind of company",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 441(1)",
+          "quote": "the accounts and reports required by"
+        }
+      },
+      "times": [
+        {
+          "kind": "recurring",
+          "paraphrase": "for each financial year",
+          "duration": null,
+          "comment": "a financial year is set by the company's accounting reference period and need not be twelve months long",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 441(1)",
+            "quote": "for each financial year"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 441(1)",
+        "quote": "The directors of a company must deliver to the registrar for each financial year the accounts and reports required by—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s442-2-a",
+      "modality": "obligation",
+      "paraphrase": "The period is",
+      "bearer": "director",
+      "auxiliary_party": "registrar",
+      "action": {
+        "text": "deliver the accounts and reports for the financial year to the registrar",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 442(1)",
+          "quote": "to deliver accounts and reports for a financial year to the registrar"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the directors are under the section 441 duty for the financial year",
+            "target": "s441-1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(1)",
+              "quote": "their obligation under section 441"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the company is a private company",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(2)",
+              "quote": "for a private company"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "nine months after the end of the relevant accounting reference period",
+          "duration": {
+            "numeric_duration": 9,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the relevant accounting reference period",
+          "conforms_to": "uk-interpretation-act-1978",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(2)",
+            "quote": "nine months after the end of the relevant accounting reference period"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(2)",
+        "quote": "for a private company, nine months after the end of the relevant accounting reference period, and"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s442-2-b",
+      "modality": "obligation",
+      "paraphrase": "The period is",
+      "bearer": "director",
+      "auxiliary_party": "registrar",
+      "action": {
+        "text": "deliver the accounts and reports for the financial year to the registrar",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 442(1)",
+          "quote": "to deliver accounts and reports for a financial year to the registrar"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the directors are under the section 441 duty for the financial year",
+            "target": "s441-1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(1)",
+              "quote": "their obligation under section 441"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the company is a public company",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(2)",
+              "quote": "for a public company"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "six months after the end of that period",
+          "duration": {
+            "numeric_duration": 6,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the relevant accounting reference period",
+          "conforms_to": "uk-interpretation-act-1978",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(2)",
+            "quote": "six months after the end of that period"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(2)",
+        "quote": "for a public company, six months after the end of that period."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s442-5",
+      "modality": "permission",
+      "bearer": "secretary_of_state",
+      "action": {
+        "text": "extend the period for filing, by notice in writing to the company, by a further period specified in the notice",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 442(5)",
+          "quote": "by notice in writing to a company extend that period by such further period as may be specified in the notice"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "for a special reason the Secretary of State thinks fit",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(5)",
+              "quote": "if for any special reason the Secretary of State thinks fit"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the company applied before the period otherwise allowed expired",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(5)",
+              "quote": "on an application made before the expiry of the period otherwise allowed"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 442(5A)",
+          "quote": "Any such extension must not have the effect of extending the period for filing"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(5)",
+        "quote": "Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s442-5-extended",
+      "modality": "obligation",
+      "bearer": "director",
+      "auxiliary_party": "registrar",
+      "action": {
+        "text": "deliver the accounts and reports for the financial year to the registrar",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 442(1)",
+          "quote": "to deliver accounts and reports for a financial year to the registrar"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the directors are under the section 441 duty for the financial year",
+            "target": "s441-1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(1)",
+              "quote": "their obligation under section 441"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the Secretary of State has extended the period for filing by notice in writing under section 442(5)",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 442(5)",
+              "quote": "by notice in writing to a company extend that period"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "the end of the further period specified in the notice",
+          "duration": null,
+          "comment": "the notice specifies the further period; the text gives no number",
+          "has_beginning": "the end of the period otherwise allowed",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(5)",
+            "quote": "such further period as may be specified in the notice"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "no more than twelve months after the end of the relevant accounting reference period",
+          "duration": {
+            "numeric_duration": 12,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the relevant accounting reference period",
+          "conforms_to": "uk-interpretation-act-1978",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(5A)",
+            "quote": "more than twelve months after the end of the relevant accounting reference period"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "s442-2-a",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(2)",
+            "quote": "This is subject to the following provisions of this section."
+          }
+        },
+        {
+          "type": "override",
+          "target": "s442-2-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 442(2)",
+            "quote": "This is subject to the following provisions of this section."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 442(5)",
+        "quote": "Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s451-1",
+      "modality": null,
+      "paraphrase": "commits an offence",
+      "bearer": null,
+      "action": {
+        "text": "the person commits an offence",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 451(1)",
+          "quote": "commits an offence"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the accounts and reports for the financial year were not delivered before the end of the period for filing",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 451(1)",
+              "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the person was a director of the company immediately before the end of that period",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+              "ref_id": "section 451(1)",
+              "quote": "every person who immediately before the end of that period was a director of the company"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "s441-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 451(1)",
+            "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 451(1)",
+        "quote": "If the requirements of section 441 (duty to file accounts and reports) are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, every person who immediately before the end of that period was a director of the company commits an offence."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s451-2",
+      "modality": null,
+      "paraphrase": "It is a defence ... to prove that",
+      "bearer": null,
+      "action": {
+        "text": "the person has a defence to the offence",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 451(2)",
+          "quote": "It is a defence for a person charged with such an offence"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 451(2)",
+          "quote": "he took all reasonable steps for securing that those requirements would be complied with before the end of that period"
+        }
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "s451-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 451(2)",
+            "quote": "It is a defence for a person charged with such an offence"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 451(2)",
+        "quote": "It is a defence for a person charged with such an offence to prove that he took all reasonable steps for securing that those requirements would be complied with before the end of that period."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s453-1",
+      "modality": null,
+      "bearer": "company",
+      "action": {
+        "text": "the company is liable to a civil penalty",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 453(1)",
+          "quote": "the company is liable to a civil penalty"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the accounts and reports for the financial year were not delivered before the end of the period for filing",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+          "ref_id": "section 453(1)",
+          "quote": "Where the requirements of section 441 are not complied with"
+        }
+      },
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "s441-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+            "ref_id": "section 453(1)",
+            "quote": "Where the requirements of section 441 are not complied with"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/46",
+        "ref_id": "section 453(1)",
+        "quote": "Where the requirements of section 441 are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, the company is liable to a civil penalty."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    }
+  ]
+}

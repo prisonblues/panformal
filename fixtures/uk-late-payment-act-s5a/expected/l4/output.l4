@@ -1,0 +1,239 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Late Payment of Commercial Debts (Interest) Act 1998,
+-- http://www.legislation.gov.uk/id/ukpga/1998/20, 2025-02-24, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-late-payment-act-s5a/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/1998/20", "title": "Late Payment of Commercial Debts (Interest) Act 1998", "version_date": "2025-02-24", "language": "en"}, "roles": [{"key": "supplier", "label": "supplier"}, {"key": "purchaser", "label": "purchaser"}], "terms": [{"key": "statutory_interest", "label": "statutory interest", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(2)", "quote": "(in this Act referred to as \u201cstatutory interest\u201d)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(1)", "quote": "Statutory interest runs in relation to a qualifying debt"}}, {"key": "qualifying_debt", "label": "qualifying debt", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 3(1)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(1)", "quote": "any qualifying debt created by the contract"}}, {"key": "relevant_day", "label": "the relevant day for the debt", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(2A)"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(2)", "quote": "the day after the relevant day for the debt"}}]}
+
+§ `Parties`
+
+DECLARE Party IS ONE OF
+    `supplier`  -- id: supplier
+    `purchaser`  -- id: purchaser
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “statutory interest” (id statutory_interest)
+  -- defined in section 1(2): “(in this Act referred to as “statutory interest”)”
+  -- used in section 4(1): “Statutory interest runs in relation to a qualifying debt”
+-- “qualifying debt” (id qualifying_debt)
+  -- defined in section 3(1)
+  -- used in section 1(1): “any qualifying debt created by the contract”
+-- “the relevant day for the debt” (id relevant_day)
+  -- defined in section 4(2A)
+  -- used in section 4(2): “the day after the relevant day for the debt”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `pay simple interest (statutory interest) on the debt`
+    `receive a fixed sum, in addition to the statutory interest`
+
+§ `Inputs`
+
+-- section 1(1): “a contract to which this Act applies”
+@desc reference: decided by http://www.legislation.gov.uk/id/ukpga/1998/20/section/2
+ASSUME `the contract is one to which this Act applies` IS A BOOLEAN
+
+-- section 1(1): “any qualifying debt created by the contract”
+@desc fact: a supplied fact decides it
+ASSUME `the debt is a qualifying debt created by the contract` IS A BOOLEAN
+
+-- section 5(1): “by reason of any conduct of the supplier”
+@desc fact: a supplied fact decides it
+ASSUME `there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted` IS A BOOLEAN
+
+-- section 5(2): “If the interests of justice require that the supplier should receive
+-- no statutory interest for a period”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the interests of justice require that the supplier should receive no statutory interest for a period` IS A BOOLEAN
+
+-- section 5(3): “If the interests of justice require that the supplier should receive
+-- statutory interest at a reduced rate for a period”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period` IS A BOOLEAN
+
+-- section 5A(1): “Once statutory interest begins to run in relation to a qualifying
+-- debt”
+@desc fact: a supplied fact decides it
+ASSUME `statutory interest has begun to run on the debt (the relevant day for the debt has passed)` IS A BOOLEAN
+
+-- section 5A(2): “for a debt less than £1000”
+@desc fact: a supplied fact decides it
+ASSUME `the debt is less than £1000` IS A BOOLEAN
+
+-- section 5A(2): “for a debt of £1000 or more, but less than £10,000”
+@desc fact: a supplied fact decides it
+ASSUME `the debt is £1000 or more, but less than £10,000` IS A BOOLEAN
+
+-- section 5A(2): “for a debt of £10,000 or more”
+@desc fact: a supplied fact decides it
+ASSUME `the debt is £10,000 or more` IS A BOOLEAN
+
+§ `s1-1`
+
+-- panformal-model: {"key": "s1-1", "modality": "obligation", "paraphrase": "It is an implied term ... that any qualifying debt ... carries simple interest", "bearer": "purchaser", "auxiliary_party": "supplier", "action": {"text": "pay simple interest (statutory interest) on the debt", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(1)", "quote": "carries simple interest subject to and in accordance with this Part"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "holds", "rel": "the contract is one to which this Act applies", "target": "http://www.legislation.gov.uk/id/ukpga/1998/20/section/2", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(1)", "quote": "a contract to which this Act applies"}}, {"op": "atom", "kind": "fact", "rel": "the debt is a qualifying debt created by the contract", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(1)", "quote": "any qualifying debt created by the contract"}}]}, "times": [{"kind": "from_date", "paraphrase": "from the day after the relevant day for the debt", "duration": null, "comment": "the relevant day is worked out under section 4(2A) to (2I), from an agreed payment day or a 30-day or 60-day period; the IR cannot compute it", "has_beginning": "the relevant day for the debt", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(2)", "quote": "Statutory interest starts to run on the day after the relevant day for the debt"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 1(1)", "quote": "It is an implied term in a contract to which this Act applies that any qualifying debt created by the contract carries simple interest subject to and in accordance with this Part."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 1(1): “It is an implied term in a contract to which this Act applies that any
+-- qualifying debt created by the contract carries simple interest subject to and in
+-- accordance with this Part.”
+-- Kind: obligation, as drafted “It is an implied term ... that any qualifying debt ...
+-- carries simple interest”.
+-- Owed to `supplier`. L4 rules have no counterparty.
+-- Action from section 1(1): “carries simple interest subject to and in accordance with
+-- this Part”
+-- Timing (from_date): “from the day after the relevant day for the debt”; no bound: the
+-- relevant day is worked out under section 4(2A) to (2I), from an agreed payment day or
+-- a 30-day or 60-day period; the IR cannot compute it; runs from the relevant day for
+-- the debt; from section 4(2): “Statutory interest starts to run on the day after the
+-- relevant day for the debt”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s1-1 applies` IF
+        (NOT (`s5-2 applies` OR `s5-3 applies`))
+    AND `the contract is one to which this Act applies`
+    AND `the debt is a qualifying debt created by the contract`
+
+@ref section 1(1)
+GIVETH A DEONTIC Party Action
+`s1-1` MEANS
+    IF (`s5-2 applies` OR `s5-3 applies`)
+    THEN FULFILLED
+    ELSE IF `s1-1 applies`
+         THEN PARTY `purchaser`
+              MUST `pay simple interest (statutory interest) on the debt`
+         ELSE REFUSE "s1-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s5-2`
+
+-- panformal-model: {"key": "s5-2", "modality": null, "paraphrase": "shall not run for that period", "bearer": null, "action": {"text": "statutory interest does not run for that period", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(2)", "quote": "statutory interest shall not run for that period"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(1)", "quote": "by reason of any conduct of the supplier"}}, {"op": "atom", "kind": "judgement", "rel": "the interests of justice require that the supplier should receive no statutory interest for a period", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(2)", "quote": "If the interests of justice require that the supplier should receive no statutory interest for a period"}}]}, "relations": [{"type": "override", "target": "s1-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(1)", "quote": "(unless section 5 applies)"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(2)", "quote": "If the interests of justice require that the supplier should receive no statutory interest for a period, statutory interest shall not run for that period."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5(2): “If the interests of justice require that the supplier should receive
+-- no statutory interest for a period, statutory interest shall not run for that
+-- period.”
+-- Kind: constitutive, as drafted “shall not run for that period”.
+-- Action from section 5(2): “statutory interest shall not run for that period”
+-- Overrides `s1-1` (stated in the text): `s1-1 applies` is false whenever `s5-2
+-- applies` is true. From section 4(1): “(unless section 5 applies)”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5-2 applies` IF
+        `there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted`
+    AND `the interests of justice require that the supplier should receive no statutory interest for a period`
+
+@ref section 5(2)
+GIVETH A BOOLEAN
+@nlg statutory interest does not run for that period
+DECIDE `s5-2` IS
+    IF `s5-2 applies`
+    THEN TRUE
+    ELSE REFUSE "s5-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s5-3`
+
+-- panformal-model: {"key": "s5-3", "modality": null, "paraphrase": "shall run at such rate as meets the justice of the case for that period", "bearer": null, "action": {"text": "statutory interest runs, for that period, at such rate as meets the justice of the case", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(3)", "quote": "statutory interest shall run at such rate as meets the justice of the case for that period"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(1)", "quote": "by reason of any conduct of the supplier"}}, {"op": "atom", "kind": "judgement", "rel": "the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(3)", "quote": "If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period"}}]}, "relations": [{"type": "override", "target": "s1-1", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 4(1)", "quote": "(unless section 5 applies)"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5(3)", "quote": "If the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period, statutory interest shall run at such rate as meets the justice of the case for that period."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5(3): “If the interests of justice require that the supplier should receive
+-- statutory interest at a reduced rate for a period, statutory interest shall run at
+-- such rate as meets the justice of the case for that period.”
+-- Kind: constitutive, as drafted “shall run at such rate as meets the justice of the
+-- case for that period”.
+-- Action from section 5(3): “statutory interest shall run at such rate as meets the
+-- justice of the case for that period”
+-- Overrides `s1-1` (stated in the text): `s1-1 applies` is false whenever `s5-3
+-- applies` is true. From section 4(1): “(unless section 5 applies)”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5-3 applies` IF
+        `there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted`
+    AND `the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period`
+
+@ref section 5(3)
+GIVETH A BOOLEAN
+@nlg statutory interest runs, for that period, at such rate as meets the justice of the case
+DECIDE `s5-3` IS
+    IF `s5-3 applies`
+    THEN TRUE
+    ELSE REFUSE "s5-3: its conditions are an open list, so when they fail it says nothing"
+
+§ `s5A-1`
+
+-- panformal-model: {"key": "s5A-1", "modality": "right", "paraphrase": "shall be entitled", "bearer": "supplier", "auxiliary_party": "purchaser", "action": {"text": "receive a fixed sum, in addition to the statutory interest", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(1)", "quote": "the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt)"}}, "if": {"op": "atom", "kind": "fact", "rel": "statutory interest has begun to run on the debt (the relevant day for the debt has passed)", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(1)", "quote": "Once statutory interest begins to run in relation to a qualifying debt"}}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(1)", "quote": "Once statutory interest begins to run in relation to a qualifying debt, the supplier shall be entitled to a fixed sum (in addition to the statutory interest on the debt)."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5A(1): “Once statutory interest begins to run in relation to a qualifying
+-- debt, the supplier shall be entitled to a fixed sum (in addition to the statutory
+-- interest on the debt).”
+-- Kind: right, as drafted “shall be entitled”.
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `purchaser`. L4 rules have no counterparty.
+-- Action from section 5A(1): “the supplier shall be entitled to a fixed sum (in
+-- addition to the statutory interest on the debt)”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5A-1 applies` IF
+    `statutory interest has begun to run on the debt (the relevant day for the debt has passed)`
+
+@ref section 5A(1)
+GIVETH A DEONTIC Party Action
+`s5A-1` MEANS
+    IF `s5A-1 applies`
+    THEN PARTY `supplier`
+         MAY `receive a fixed sum, in addition to the statutory interest`
+    ELSE REFUSE "s5A-1: its conditions are an open list, so when they fail it says nothing"
+
+§ `s5A-2-a`
+
+-- panformal-model: {"key": "s5A-2-a", "modality": null, "paraphrase": "That sum shall be", "bearer": null, "action": {"text": "the fixed sum is \u00a340", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "the sum of \u00a340"}}, "if": {"op": "atom", "kind": "fact", "rel": "the debt is less than \u00a31000", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt less than \u00a31000"}}, "closed": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt less than \u00a31000, the sum of \u00a340;"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5A(2): “for a debt less than £1000, the sum of £40;”
+-- Kind: constitutive, as drafted “That sum shall be”.
+-- Action from section 5A(2): “the sum of £40”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5A-2-a applies` IF
+    `the debt is less than £1000`
+
+@ref section 5A(2)
+GIVETH A BOOLEAN
+@nlg the fixed sum is £40
+DECIDE `s5A-2-a` IF
+    `s5A-2-a applies`
+
+§ `s5A-2-b`
+
+-- panformal-model: {"key": "s5A-2-b", "modality": null, "paraphrase": "That sum shall be", "bearer": null, "action": {"text": "the fixed sum is \u00a370", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "the sum of \u00a370"}}, "if": {"op": "atom", "kind": "fact", "rel": "the debt is \u00a31000 or more, but less than \u00a310,000", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt of \u00a31000 or more, but less than \u00a310,000"}}, "closed": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt of \u00a31000 or more, but less than \u00a310,000, the sum of \u00a370;"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5A(2): “for a debt of £1000 or more, but less than £10,000, the sum of £70;”
+-- Kind: constitutive, as drafted “That sum shall be”.
+-- Action from section 5A(2): “the sum of £70”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5A-2-b applies` IF
+    `the debt is £1000 or more, but less than £10,000`
+
+@ref section 5A(2)
+GIVETH A BOOLEAN
+@nlg the fixed sum is £70
+DECIDE `s5A-2-b` IF
+    `s5A-2-b applies`
+
+§ `s5A-2-c`
+
+-- panformal-model: {"key": "s5A-2-c", "modality": null, "paraphrase": "That sum shall be", "bearer": null, "action": {"text": "the fixed sum is \u00a3100", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "the sum of \u00a3100"}}, "if": {"op": "atom", "kind": "fact", "rel": "the debt is \u00a310,000 or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt of \u00a310,000 or more"}}, "closed": true, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1998/20", "ref_id": "section 5A(2)", "quote": "for a debt of \u00a310,000 or more, the sum of \u00a3100."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"}
+-- section 5A(2): “for a debt of £10,000 or more, the sum of £100.”
+-- Kind: constitutive, as drafted “That sum shall be”.
+-- Action from section 5A(2): “the sum of £100”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+
+GIVETH A BOOLEAN
+DECIDE `s5A-2-c applies` IF
+    `the debt is £10,000 or more`
+
+@ref section 5A(2)
+GIVETH A BOOLEAN
+@nlg the fixed sum is £100
+DECIDE `s5A-2-c` IF
+    `s5A-2-c applies`

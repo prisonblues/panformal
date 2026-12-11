@@ -1,0 +1,1 @@
+L4 line 5: the subset does not read the type word 'TYPE'

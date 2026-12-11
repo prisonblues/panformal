@@ -1,0 +1,223 @@
+# Regulation (EU) 2016/679 (General Data Protection Regulation)
+
+Source: http://data.europa.eu/eli/reg/2016/679/oj, 2016-05-04, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- DataSubject  # id: "data_subject"
+  -- Child  # id: "child"
+  -- HolderOfParentalResponsibilityOverTheChild  # id: "parental_responsibility_holder"
+  -- Controller  # id: "controller"
+  -- MemberState  # id: "member_state"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- DataSubject: Absent
+    -- Child: Present content DataSubject
+    -- HolderOfParentalResponsibilityOverTheChild: Absent
+    -- Controller: Absent
+    -- MemberState: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “information society service” (id information_society_service).
+# Defined in point (b) of Article 1(1) of http://data.europa.eu/eli/dir/2015/1535/oj
+# Used in Article 4(25): "‘information society service’ means a service as defined in point (b) of Article 1(1) of Directive (EU) 2015/1535"
+
+declaration scope Reading:
+  ## A reference: decided by http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a, supplied here.
+  ## "point (a) of Article 6(1) (consent) is the lawful basis"
+  ## From Article 8(1): "Where point (a) of Article 6(1) applies"
+  input point_a_of_article_6_1_consent_is_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "information society services are offered directly to a child"
+  ## From Article 8(1): "in relation to the offer of information society services directly to a child"
+  input information_society_services_are_offered content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the child is at least 16 years old"
+  ## From Article 8(1): "the child is at least 16 years old"
+  input the_child_is_at_least_16_years_old content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the child is below the age of 16 years"
+  ## From Article 8(1): "Where the child is below the age of 16 years"
+  input the_child_is_below_the_age_of_16_years content Answer
+  ## A fact: a supplied fact decides it.
+  ## "consent is given or authorised by the holder of parental responsibility over the child"
+  ## From Article 8(1): "consent is given or authorised by the holder of parental responsibility over the child"
+  input consent_is_given_or_authorised_by_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the lower age is not below 13 years"
+  ## From Article 8(1): "such lower age is not below 13 years"
+  input the_lower_age_is_not_below_13_years content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the efforts are reasonable"
+  ## From Article 8(2): "reasonable efforts"
+  input the_efforts_are_reasonable content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the efforts take into consideration available technology"
+  ## From Article 8(2): "taking into consideration available technology"
+  input the_efforts_take_into_consideration content Answer
+  ## Whether "art8-1-16" holds.
+  output art8_1_16 content Answer
+  internal art8_1_16_conditions content Answer
+  ## Whether "art8-1-under-16" holds.
+  output art8_1_under_16 content Answer
+  internal art8_1_under_16_scope content Answer
+  internal art8_1_under_16_conditions content Answer
+  ## Whether "art8-1-lower-age" holds.
+  output art8_1_lower_age content Answer
+  ## Whether what was done meets what "art8-1-lower-age" requires.
+  output art8_1_lower_age_requirements content Answer
+  output art8_1_lower_age_bearer content Party
+  ## Whether "art8-2" holds.
+  output art8_2 content Answer
+  internal art8_2_conditions content Answer
+  ## Whether what was done meets what "art8-2" requires.
+  output art8_2_requirements content Answer
+  output art8_2_bearer content Party
+```
+
+## Article 8(1) (art8-1-16)
+
+Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child is at least 16 years old.
+
+```catala
+# Constitutive rule: the processing of the child's personal data is lawful. `art8_1_16`
+# says whether it holds.
+# As drafted: “shall be lawful”.
+# Action from Article 8(1): "the processing of the personal data of a child shall be lawful"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art8_1_16_conditions equals
+    all_of of [
+      point_a_of_article_6_1_consent_is_the;
+      information_society_services_are_offered;
+      the_child_is_at_least_16_years_old
+    ]
+
+  label art8_1_16_open definition art8_1_16 equals Unknown
+
+  label art8_1_16_holds exception art8_1_16_open definition art8_1_16
+    under condition art8_1_16_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 8(1) (art8-1-under-16)
+
+Where the child is below the age of 16 years, such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child.
+
+```catala
+# Constitutive rule: the processing of the child's personal data is lawful, to the
+# extent consent is given or authorised. `art8_1_under_16` says whether it holds.
+# As drafted: “shall be lawful only if”.
+# Action from Article 8(1): "such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child"
+# Outside its scope it is Unknown, whatever its conditions say.
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+scope Reading:
+  definition art8_1_under_16_scope equals
+    all_of of [
+      point_a_of_article_6_1_consent_is_the;
+      information_society_services_are_offered;
+      the_child_is_below_the_age_of_16_years
+    ]
+
+  definition art8_1_under_16_conditions equals consent_is_given_or_authorised_by_the
+
+  label art8_1_under_16_open definition art8_1_under_16 equals Unknown
+
+  label art8_1_under_16_holds exception art8_1_under_16_open definition art8_1_under_16
+    under condition art8_1_under_16_scope = Yes
+    consequence equals art8_1_under_16_conditions
+```
+
+## Article 8(1) (art8-1-lower-age)
+
+Member States may provide by law for a lower age for those purposes provided that such lower age is not below 13 years.
+
+```catala
+# Permission: the Member State (MemberState) may provide by law for a lower age for
+# those purposes. `art8_1_lower_age` says whether it holds.
+# Action from Article 8(1): "Member States may provide by law for a lower age for those purposes"
+scope Reading:
+  label art8_1_lower_age_holds definition art8_1_lower_age equals Yes
+
+  definition art8_1_lower_age_requirements equals the_lower_age_is_not_below_13_years
+
+  definition art8_1_lower_age_bearer equals MemberState
+```
+
+## Article 8(2) (art8-2)
+
+The controller shall make reasonable efforts to verify in such cases that consent is given or authorised by the holder of parental responsibility over the child, taking into consideration available technology.
+
+```catala
+# Obligation: the controller (Controller) must make reasonable efforts to verify that
+# consent is given or authorised by the holder of parental responsibility. `art8_2` says
+# whether it holds.
+# Action from Article 8(2): "The controller shall make reasonable efforts to verify in such cases that consent is given or authorised by the holder of parental responsibility over the child"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art8_2_conditions equals
+    all_of of [
+      point_a_of_article_6_1_consent_is_the;
+      information_society_services_are_offered;
+      the_child_is_below_the_age_of_16_years
+    ]
+
+  label art8_2_open definition art8_2 equals Unknown
+
+  label art8_2_holds exception art8_2_open definition art8_2
+    under condition art8_2_conditions = Yes
+    consequence equals Yes
+
+  definition art8_2_requirements equals
+    all_of of [the_efforts_are_reasonable; the_efforts_take_into_consideration]
+
+  definition art8_2_bearer equals Controller
+```

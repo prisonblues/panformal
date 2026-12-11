@@ -1,0 +1,440 @@
+# Companies Act 2006
+
+Source: http://www.legislation.gov.uk/id/ukpga/2006/46, 2026-11-27, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Company  # id: "company"
+  # Defined in section 1
+  -- PrivateCompany  # id: "private_company"
+  # Defined in section 4
+  -- PublicCompany  # id: "public_company"
+  # Defined in section 4
+  -- Director  # id: "director"
+  # Defined in section 250
+  -- TheRegistrar  # id: "registrar"
+  # Defined in section 1060
+  -- TheSecretaryOfState  # id: "secretary_of_state"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Company: Absent
+    -- PrivateCompany: Present content Company
+    -- PublicCompany: Present content Company
+    -- Director: Absent
+    -- TheRegistrar: Absent
+    -- TheSecretaryOfState: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “period for filing” (id period_for_filing).
+# Defined in section 442(1): "“period for filing”"
+# Used in section 451(1): "the period for filing those accounts and reports"
+# Term “the relevant accounting reference period” (id
+# relevant_accounting_reference_period).
+# Defined in section 442(7)
+# Used in section 442(2): "nine months after the end of the relevant accounting reference period"
+
+declaration scope Reading:
+  ## A reference: decided by `s441_1`, supplied here.
+  ## "the directors are under the section 441 duty for the financial year"
+  ## From section 442(1): "their obligation under section 441"
+  input the_directors_are_under_the_section_441 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the company is a private company"
+  ## From section 442(2): "for a private company"
+  input the_company_is_a_private_company content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the company is a public company"
+  ## From section 442(2): "for a public company"
+  input the_company_is_a_public_company content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "for a special reason the Secretary of State thinks fit"
+  ## From section 442(5): "if for any special reason the Secretary of State thinks fit"
+  input for_a_special_reason_the_secretary_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the company applied before the period otherwise allowed expired"
+  ## From section 442(5): "on an application made before the expiry of the period otherwise allowed"
+  input the_company_applied_before_the_period content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period"
+  ## From section 442(5A): "Any such extension must not have the effect of extending the period for filing"
+  input the_extension_does_not_extend_the_period content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the Secretary of State has extended the period for filing by notice in writing under section 442(5)"
+  ## From section 442(5): "by notice in writing to a company extend that period"
+  input the_secretary_of_state_has_extended_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the accounts and reports for the financial year were not delivered before the end of the period for filing"
+  ## From section 451(1): "If the requirements of section 441 (duty to file accounts and reports) are not complied with"
+  ## From section 453(1): "Where the requirements of section 441 are not complied with"
+  input the_accounts_and_reports_for_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the person was a director of the company immediately before the end of that period"
+  ## From section 451(1): "every person who immediately before the end of that period was a director of the company"
+  input the_person_was_a_director_of_the_company content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing"
+  ## From section 451(2): "he took all reasonable steps for securing that those requirements would be complied with before the end of that period"
+  input the_person_took_all_reasonable_steps_to content Answer
+  ## Whether "s441-1" holds.
+  output s441_1 content Answer
+  output s441_1_bearer content Party
+  output s441_1_counterparty content Party
+  ## Whether "s442-2-a" holds.
+  output s442_2_a content Answer
+  internal s442_2_a_conditions content Answer
+  output s442_2_a_bearer content Party
+  output s442_2_a_counterparty content Party
+  output s442_2_a_deadline content duration
+  ## Whether "s442-2-b" holds.
+  output s442_2_b content Answer
+  internal s442_2_b_conditions content Answer
+  output s442_2_b_bearer content Party
+  output s442_2_b_counterparty content Party
+  output s442_2_b_deadline content duration
+  ## Whether "s442-5" holds.
+  output s442_5 content Answer
+  internal s442_5_conditions content Answer
+  ## Whether what was done meets what "s442-5" requires.
+  output s442_5_requirements content Answer
+  output s442_5_bearer content Party
+  ## Whether "s442-5-extended" holds.
+  output s442_5_extended content Answer
+  internal s442_5_extended_conditions content Answer
+  internal s442_5_extended_applies content Answer
+  output s442_5_extended_bearer content Party
+  output s442_5_extended_counterparty content Party
+  output s442_5_extended_deadline content duration
+  ## Whether "s451-1" holds.
+  output s451_1 content Answer
+  internal s451_1_conditions content Answer
+  ## Whether "s451-2" holds.
+  output s451_2 content Answer
+  internal s451_2_conditions content Answer
+  internal s451_2_applies content Answer
+  ## Whether "s453-1" holds.
+  output s453_1 content Answer
+  internal s453_1_conditions content Answer
+  output s453_1_bearer content Party
+```
+
+## section 441(1) (s441-1)
+
+The directors of a company must deliver to the registrar for each financial year the accounts and reports required by—
+
+```catala
+# Obligation: the director (Director) must deliver to the registrar the accounts and
+# reports required for the financial year. `s441_1` says whether it holds.
+# Owed to the the registrar (TheRegistrar).
+# Object: “the accounts and reports required by sections 443A to 447, which depend on
+# the kind of company”.
+# Action from section 441(1): "must deliver to the registrar for each financial year the accounts and reports"
+# Object from section 441(1): "the accounts and reports required by"
+# Timing (recurring): “for each financial year”; no bound: a financial year is set by
+# the company's accounting reference period and need not be twelve months long; carried
+# in this comment only.
+# Timing from section 441(1): "for each financial year"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  label s441_1_holds definition s441_1 equals Yes
+
+  definition s441_1_bearer equals Director
+  definition s441_1_counterparty equals TheRegistrar
+```
+
+## section 442(2) (s442-2-a)
+
+for a private company, nine months after the end of the relevant accounting reference period, and
+
+```catala
+# Obligation: the director (Director) must deliver the accounts and reports for the
+# financial year to the registrar. `s442_2_a` says whether it holds.
+# As drafted: “The period is”.
+# Owed to the the registrar (TheRegistrar).
+# Action from section 442(1): "to deliver accounts and reports for a financial year to the registrar"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “nine months after the end of the relevant accounting reference
+# period”; bound <= 9 months; runs from “the end of the relevant accounting reference
+# period”; counted under uk-interpretation-act-1978; carried as `s442_2_a_deadline`.
+# Timing from section 442(2): "nine months after the end of the relevant accounting reference period"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s442_2_a_conditions equals
+    all_of of [
+      the_directors_are_under_the_section_441;
+      the_company_is_a_private_company
+    ]
+
+  label s442_2_a_open definition s442_2_a equals Unknown
+
+  label s442_2_a_holds exception s442_2_a_open definition s442_2_a
+    under condition s442_2_a_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s442_5_extended`: No when an overrider surely applies.
+  label s442_2_a_overridden exception s442_2_a_holds definition s442_2_a
+    under condition s442_5_extended_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s442_2_a_overridden exception s442_2_a_holds definition s442_2_a
+    under condition s442_5_extended_applies = Unknown and s442_2_a_conditions = Yes
+    consequence equals Unknown
+
+  definition s442_2_a_bearer equals Director
+  definition s442_2_a_counterparty equals TheRegistrar
+
+  definition s442_2_a_deadline equals 9 month
+```
+
+## section 442(2) (s442-2-b)
+
+for a public company, six months after the end of that period.
+
+```catala
+# Obligation: the director (Director) must deliver the accounts and reports for the
+# financial year to the registrar. `s442_2_b` says whether it holds.
+# As drafted: “The period is”.
+# Owed to the the registrar (TheRegistrar).
+# Action from section 442(1): "to deliver accounts and reports for a financial year to the registrar"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “six months after the end of that period”; bound <= 6 months; runs
+# from “the end of the relevant accounting reference period”; counted under
+# uk-interpretation-act-1978; carried as `s442_2_b_deadline`.
+# Timing from section 442(2): "six months after the end of that period"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s442_2_b_conditions equals
+    all_of of [the_directors_are_under_the_section_441; the_company_is_a_public_company]
+
+  label s442_2_b_open definition s442_2_b equals Unknown
+
+  label s442_2_b_holds exception s442_2_b_open definition s442_2_b
+    under condition s442_2_b_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s442_5_extended`: No when an overrider surely applies.
+  label s442_2_b_overridden exception s442_2_b_holds definition s442_2_b
+    under condition s442_5_extended_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s442_2_b_overridden exception s442_2_b_holds definition s442_2_b
+    under condition s442_5_extended_applies = Unknown and s442_2_b_conditions = Yes
+    consequence equals Unknown
+
+  definition s442_2_b_bearer equals Director
+  definition s442_2_b_counterparty equals TheRegistrar
+
+  definition s442_2_b_deadline equals 6 month
+```
+
+## section 442(5) (s442-5)
+
+Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice.
+
+```catala
+# Permission: the the Secretary of State (TheSecretaryOfState) may extend the period for
+# filing, by notice in writing to the company, by a further period specified in the
+# notice. `s442_5` says whether it holds.
+# Action from section 442(5): "by notice in writing to a company extend that period by such further period as may be specified in the notice"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s442_5_conditions equals
+    all_of of [
+      for_a_special_reason_the_secretary_of;
+      the_company_applied_before_the_period
+    ]
+
+  label s442_5_open definition s442_5 equals Unknown
+
+  label s442_5_holds exception s442_5_open definition s442_5
+    under condition s442_5_conditions = Yes
+    consequence equals Yes
+
+  definition s442_5_requirements equals the_extension_does_not_extend_the_period
+
+  definition s442_5_bearer equals TheSecretaryOfState
+```
+
+## section 442(5) (s442-5-extended)
+
+Subject to subsection (5A), if for any special reason the Secretary of State thinks fit he may, on an application made before the expiry of the period otherwise allowed, by notice in writing to a company extend that period by such further period as may be specified in the notice.
+
+```catala
+# Obligation: the director (Director) must deliver the accounts and reports for the
+# financial year to the registrar. `s442_5_extended` says whether it holds.
+# Owed to the the registrar (TheRegistrar).
+# Action from section 442(1): "to deliver accounts and reports for a financial year to the registrar"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (deadline): “the end of the further period specified in the notice”; no bound:
+# the notice specifies the further period; the text gives no number; runs from “the end
+# of the period otherwise allowed”; carried in this comment only.
+# Timing from section 442(5): "such further period as may be specified in the notice"
+# Timing (deadline): “no more than twelve months after the end of the relevant
+# accounting reference period”; bound <= 12 months; runs from “the end of the relevant
+# accounting reference period”; counted under uk-interpretation-act-1978; carried as
+# `s442_5_extended_deadline`.
+# Timing from section 442(5A): "more than twelve months after the end of the relevant accounting reference period"
+# Overrides `s442_2_a` (stated in the text): an exception to `s442_2_a`, written in its
+# section.
+# Relation from section 442(2): "This is subject to the following provisions of this section."
+# Overrides `s442_2_b` (stated in the text): an exception to `s442_2_b`, written in its
+# section.
+# Relation from section 442(2): "This is subject to the following provisions of this section."
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s442_5_extended_conditions equals
+    all_of of [
+      the_directors_are_under_the_section_441;
+      the_secretary_of_state_has_extended_the
+    ]
+
+  label s442_5_extended_open definition s442_5_extended equals Unknown
+
+  label s442_5_extended_holds exception s442_5_extended_open definition s442_5_extended
+    under condition s442_5_extended_conditions = Yes
+    consequence equals Yes
+
+  definition s442_5_extended_applies equals s442_5_extended_conditions
+
+  definition s442_5_extended_bearer equals Director
+  definition s442_5_extended_counterparty equals TheRegistrar
+
+  definition s442_5_extended_deadline equals 12 month
+```
+
+## section 451(1) (s451-1)
+
+If the requirements of section 441 (duty to file accounts and reports) are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, every person who immediately before the end of that period was a director of the company commits an offence.
+
+```catala
+# Constitutive rule: the person commits an offence. `s451_1` says whether it holds.
+# As drafted: “commits an offence”.
+# Action from section 451(1): "commits an offence"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Reparation for `s441_1` (stated in the text): Catala has no breach of a duty to hang
+# it on, so only this comment carries it.
+# Relation from section 451(1): "If the requirements of section 441 (duty to file accounts and reports) are not complied with"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s451_1_conditions equals
+    all_of of [
+      the_accounts_and_reports_for_the;
+      the_person_was_a_director_of_the_company
+    ]
+
+  label s451_1_open definition s451_1 equals Unknown
+
+  label s451_1_holds exception s451_1_open definition s451_1
+    under condition s451_1_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `s451_2`: No when an overrider surely applies.
+  label s451_1_overridden exception s451_1_holds definition s451_1
+    under condition s451_2_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label s451_1_overridden exception s451_1_holds definition s451_1
+    under condition s451_2_applies = Unknown and s451_1_conditions = Yes
+    consequence equals Unknown
+```
+
+## section 451(2) (s451-2)
+
+It is a defence for a person charged with such an offence to prove that he took all reasonable steps for securing that those requirements would be complied with before the end of that period.
+
+```catala
+# Constitutive rule: the person has a defence to the offence. `s451_2` says whether it
+# holds.
+# As drafted: “It is a defence ... to prove that”.
+# Action from section 451(2): "It is a defence for a person charged with such an offence"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides `s451_1` (stated in the text): an exception to `s451_1`, written in its
+# section.
+# Relation from section 451(2): "It is a defence for a person charged with such an offence"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s451_2_conditions equals the_person_took_all_reasonable_steps_to
+
+  label s451_2_open definition s451_2 equals Unknown
+
+  label s451_2_holds exception s451_2_open definition s451_2
+    under condition s451_2_conditions = Yes
+    consequence equals Yes
+
+  definition s451_2_applies equals s451_2_conditions
+```
+
+## section 453(1) (s453-1)
+
+Where the requirements of section 441 are not complied with in relation to a company's accounts and reports for a financial year before the end of the period for filing those accounts and reports, the company is liable to a civil penalty.
+
+```catala
+# Constitutive rule: the company is liable to a civil penalty. Bearer: the company
+# (Company). `s453_1` says whether it holds.
+# Action from section 453(1): "the company is liable to a civil penalty"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Reparation for `s441_1` (stated in the text): Catala has no breach of a duty to hang
+# it on, so only this comment carries it.
+# Relation from section 453(1): "Where the requirements of section 441 are not complied with"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWSNI.
+scope Reading:
+  definition s453_1_conditions equals the_accounts_and_reports_for_the
+
+  label s453_1_open definition s453_1 equals Unknown
+
+  label s453_1_holds exception s453_1_open definition s453_1
+    under condition s453_1_conditions = Yes
+    consequence equals Yes
+
+  definition s453_1_bearer equals Company
+```

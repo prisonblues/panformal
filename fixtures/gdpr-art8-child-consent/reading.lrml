@@ -1,0 +1,782 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/gdpr-art8-child-consent/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 4(25)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="point (b) of Article 1(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2015/1535/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 8(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 8(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2016/679/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2016/679/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-data_subject"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-child"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-parental_responsibility_holder"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-controller"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-member_state"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/reg/2016/679/art_4/par_25/oj#selector(type=TextQuoteSelector,exact=%E2%80%98information%20society%20service%E2%80%99%20means%20a%20service%20as%20defined%20in%20point%20%28b%29%20of%20Article%201%281%29%20of%20Directive%20%28EU%29%202015%2F1535)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art8-1-16">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art8-1-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20point%20%28a%29%20of%20Article%206%281%29%20applies%2C%20in%20relation%20to%20the%20offer%20of%20information%20society%20services%20directly%20to%20a%20child%2C%20the%20processing%20of%20the%20personal%20data%20of%20a%20child%20shall%20be%20lawful%20where%20the%20child%20is%20at%20least%2016%20years%20old.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art8-1-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20point%20%28a%29%20of%20Article%206%281%29%20applies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art8-1-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=in%20relation%20to%20the%20offer%20of%20information%20society%20services%20directly%20to%20a%20child)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art8-1-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=the%20child%20is%20at%20least%2016%20years%20old)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art8-1-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=the%20processing%20of%20the%20personal%20data%20of%20a%20child%20shall%20be%20lawful)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art8-1-under-16">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20the%20child%20is%20below%20the%20age%20of%2016%20years%2C%20such%20processing%20shall%20be%20lawful%20only%20if%20and%20to%20the%20extent%20that%20consent%20is%20given%20or%20authorised%20by%20the%20holder%20of%20parental%20responsibility%20over%20the%20child.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=consent%20is%20given%20or%20authorised%20by%20the%20holder%20of%20parental%20responsibility%20over%20the%20child)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20point%20%28a%29%20of%20Article%206%281%29%20applies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=in%20relation%20to%20the%20offer%20of%20information%20society%20services%20directly%20to%20a%20child)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20the%20child%20is%20below%20the%20age%20of%2016%20years)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art8-1-under-16" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=such%20processing%20shall%20be%20lawful%20only%20if%20and%20to%20the%20extent%20that%20consent%20is%20given%20or%20authorised%20by%20the%20holder%20of%20parental%20responsibility%20over%20the%20child)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art8-1-lower-age">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art8-1-lower-age" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20may%20provide%20by%20law%20for%20a%20lower%20age%20for%20those%20purposes%20provided%20that%20such%20lower%20age%20is%20not%20below%2013%20years.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art8-1-lower-age" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20may%20provide%20by%20law%20for%20a%20lower%20age%20for%20those%20purposes)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art8-1-lower-age" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=such%20lower%20age%20is%20not%20below%2013%20years)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art8-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_2/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20make%20reasonable%20efforts%20to%20verify%20in%20such%20cases%20that%20consent%20is%20given%20or%20authorised%20by%20the%20holder%20of%20parental%20responsibility%20over%20the%20child%2C%20taking%20into%20consideration%20available%20technology.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20point%20%28a%29%20of%20Article%206%281%29%20applies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=in%20relation%20to%20the%20offer%20of%20information%20society%20services%20directly%20to%20a%20child)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_1/oj#selector(type=TextQuoteSelector,exact=Where%20the%20child%20is%20below%20the%20age%20of%2016%20years)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_2/oj#selector(type=TextQuoteSelector,exact=The%20controller%20shall%20make%20reasonable%20efforts%20to%20verify%20in%20such%20cases%20that%20consent%20is%20given%20or%20authorised%20by%20the%20holder%20of%20parental%20responsibility%20over%20the%20child)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_2/oj#selector(type=TextQuoteSelector,exact=reasonable%20efforts)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art8-2" sameAs="http://data.europa.eu/eli/reg/2016/679/art_8/par_2/oj#selector(type=TextQuoteSelector,exact=taking%20into%20consideration%20available%20technology)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-information_society_service"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#td-information_society_service"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art8-1-16">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art8-1-16"/>
+          <lrml:toTarget keyref="#st-art8-1-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art8-1-16"/>
+          <lrml:toTarget keyref="#at-c.0-art8-1-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art8-1-16"/>
+          <lrml:toTarget keyref="#at-c.1-art8-1-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art8-1-16"/>
+          <lrml:toTarget keyref="#at-c.2-art8-1-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art8-1-16"/>
+          <lrml:toTarget keyref="#ac-art8-1-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art8-1-under-16">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art8-1-under-16"/>
+          <lrml:toTarget keyref="#st-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art8-1-under-16"/>
+          <lrml:toTarget keyref="#at-c-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art8-1-under-16"/>
+          <lrml:toTarget keyref="#at-s.0-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art8-1-under-16"/>
+          <lrml:toTarget keyref="#at-s.1-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art8-1-under-16"/>
+          <lrml:toTarget keyref="#at-s.2-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-art8-1-under-16"/>
+          <lrml:toTarget keyref="#ac-art8-1-under-16"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art8-1-lower-age">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art8-1-lower-age"/>
+          <lrml:toTarget keyref="#st-art8-1-lower-age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art8-1-lower-age"/>
+          <lrml:toTarget keyref="#ac-art8-1-lower-age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art8-1-lower-age"/>
+          <lrml:toTarget keyref="#at-q-art8-1-lower-age"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art8-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-art8-2"/>
+          <lrml:toTarget keyref="#st-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art8-2"/>
+          <lrml:toTarget keyref="#at-c.0-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art8-2"/>
+          <lrml:toTarget keyref="#at-c.1-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art8-2"/>
+          <lrml:toTarget keyref="#at-c.2-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-5-art8-2"/>
+          <lrml:toTarget keyref="#ac-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-6-art8-2"/>
+          <lrml:toTarget keyref="#at-q.0-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-7-art8-2"/>
+          <lrml:toTarget keyref="#at-q.1-art8-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Regulation (EU) 2016/679 (General Data Protection Regulation)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2016-05-04</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-data_subject">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-data_subject"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">data subject</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-child">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-child"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">child</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-child"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-data_subject"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-parental_responsibility_holder">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-parental_responsibility_holder"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">holder of parental responsibility over the child</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-controller">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-controller"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">controller</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-member_state">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-member_state"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">Member State</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-information_society_service">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-information_society_service">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#te-information_society_service"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">information society service</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-information_society_service">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#te-information_society_service"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2015/1535/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art8-1-16">
+      <lrml:appliesAssociations keyref="#as-art8-1-16"/>
+      <lrml:inScope keyref="#st-art8-1-16"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art8-1-16">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art8-1-16">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art8-1-16">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art8-1-16">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art8-1-16">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>point (a) of Article 6(1) (consent) is the lawful basis</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art8-1-16">
+                      <ruleml:op>
+                        <ruleml:Rel>information society services are offered directly to a child</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art8-1-16">
+                      <ruleml:op>
+                        <ruleml:Rel>the child is at least 16 years old</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art8-1-16">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall be lawful</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the processing of the child's personal data is lawful</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art8-1-under-16">
+      <lrml:appliesAssociations keyref="#as-art8-1-under-16"/>
+      <lrml:inScope keyref="#st-art8-1-under-16"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art8-1-under-16">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art8-1-under-16">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art8-1-under-16" style="https://w3id.org/panformal/ns/profile#closedInScope">
+              <ruleml:if>
+                <ruleml:And key=":cn-a-art8-1-under-16">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-s-art8-1-under-16">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-s.0-art8-1-under-16">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>point (a) of Article 6(1) (consent) is the lawful basis</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-s.1-art8-1-under-16">
+                          <ruleml:op>
+                            <ruleml:Rel>information society services are offered directly to a child</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Atom key=":at-s.2-art8-1-under-16">
+                          <ruleml:op>
+                            <ruleml:Rel>the child is below the age of 16 years</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c-art8-1-under-16">
+                      <ruleml:op>
+                        <ruleml:Rel>consent is given or authorised by the holder of parental responsibility over the child</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art8-1-under-16">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall be lawful only if</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the processing of the child's personal data is lawful, to the extent consent is given or authorised</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art8-1-lower-age">
+      <lrml:appliesAssociations keyref="#as-art8-1-lower-age"/>
+      <lrml:inScope keyref="#st-art8-1-lower-age"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art8-1-lower-age">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art8-1-lower-age">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art8-1-lower-age">
+              <ruleml:then>
+                <lrml:Permission key="dn-art8-1-lower-age">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art8-1-lower-age">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art8-1-lower-age">
+                          <ruleml:op>
+                            <ruleml:Rel>provide by law for a lower age for those purposes</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-q-art8-1-lower-age">
+                          <ruleml:op>
+                            <ruleml:Rel>the lower age is not below 13 years</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art8-2">
+      <lrml:appliesAssociations keyref="#as-art8-2"/>
+      <lrml:inScope keyref="#st-art8-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art8-2">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art8-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art8-2">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art8-2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art8-2">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>point (a) of Article 6(1) (consent) is the lawful basis</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/reg/2016/679/oj#art_6.1.a"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art8-2">
+                      <ruleml:op>
+                        <ruleml:Rel>information society services are offered directly to a child</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art8-2">
+                      <ruleml:op>
+                        <ruleml:Rel>the child is below the age of 16 years</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art8-2">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/gdpr-art8-child-consent/#pa-controller">controller</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art8-2">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art8-2">
+                          <ruleml:op>
+                            <ruleml:Rel>make reasonable efforts to verify that consent is given or authorised by the holder of parental responsibility</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:And key=":cn-q-art8-2">
+                          <ruleml:formula index="1">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.0-art8-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the efforts are reasonable</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q.1-art8-2">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the efforts take into consideration available technology</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

@@ -1,0 +1,505 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/dsa-art16/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2022/2065/oj",
+    "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+    "version_date": "2022-10-27",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "hosting_provider",
+      "label": "provider of hosting services"
+    },
+    {
+      "key": "notifier",
+      "label": "individual or entity submitting a notice"
+    }
+  ],
+  "terms": [
+    {
+      "key": "hosting_service",
+      "label": "hosting service",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 3, point (g)(iii)",
+        "quote": "a ‘hosting’ service, consisting of the storage of information provided by, and at the request of, a recipient of the service"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(1)",
+        "quote": "Providers of hosting services"
+      }
+    },
+    {
+      "key": "illegal_content",
+      "label": "illegal content",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 3, point (h)",
+        "quote": "‘illegal content’ means any information that, in itself or in relation to an activity, including the sale of products or the provision of services, is not in compliance with Union law or the law of any Member State which is in compliance with Union law, irrespective of the precise subject matter or nature of that law"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(1)",
+        "quote": "the individual or entity considers to be illegal content"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art16-1",
+      "modality": "obligation",
+      "bearer": "hosting_provider",
+      "auxiliary_party": "notifier",
+      "action": {
+        "text": "put mechanisms in place to allow any individual or entity to notify them of specific items of information on their service that the individual or entity considers to be illegal content",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(1)",
+          "quote": "shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the mechanisms are easy to access",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(1)",
+              "quote": "easy to access"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the mechanisms are user-friendly",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(1)",
+              "quote": "user-friendly"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the mechanisms allow notices to be submitted exclusively by electronic means",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(1)",
+              "quote": "shall allow for the submission of notices exclusively by electronic means"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(1)",
+        "quote": "Providers of hosting services shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content. Those mechanisms shall be easy to access and user-friendly, and shall allow for the submission of notices exclusively by electronic means."
+      }
+    },
+    {
+      "key": "art16-2",
+      "modality": "obligation",
+      "bearer": "hosting_provider",
+      "action": {
+        "text": "take the necessary measures to enable and to facilitate the submission of notices containing all of the elements in points (a) to (d)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(2)",
+          "quote": "the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(2)",
+              "quote": "shall be such as to facilitate the submission of sufficiently precise and adequately substantiated notices"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(2)",
+              "quote": "a sufficiently substantiated explanation of the reasons why the individual or entity alleges the information in question to be illegal content"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(2)",
+              "quote": "a clear indication of the exact electronic location of that information"
+            }
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "a notice can contain the name and email address of the individual or entity submitting it",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                  "ref_id": "Article 16(2)",
+                  "quote": "the name and email address of the individual or entity submitting the notice"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                  "ref_id": "Article 16(2)",
+                  "quote": "except in the case of information considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(2)",
+              "quote": "a statement confirming the bona fide belief of the individual or entity submitting the notice that the information and allegations contained therein are accurate and complete"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(2)",
+        "quote": "To that end, the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements:"
+      }
+    },
+    {
+      "key": "art16-3",
+      "modality": null,
+      "paraphrase": "shall be considered to give rise to",
+      "bearer": null,
+      "action": {
+        "text": "the notice gives rise to actual knowledge or awareness, for the purposes of Article 6, of the specific item of information concerned",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(3)",
+          "quote": "shall be considered to give rise to actual knowledge or awareness for the purposes of Article 6 in respect of the specific item of information concerned"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the notice is a notice referred to in Article 16",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(3)",
+              "quote": "Notices referred to in this Article"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(3)",
+              "quote": "where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(3)",
+        "quote": "Notices referred to in this Article shall be considered to give rise to actual knowledge or awareness for the purposes of Article 6 in respect of the specific item of information concerned where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination."
+      }
+    },
+    {
+      "key": "art16-4",
+      "modality": "obligation",
+      "bearer": "hosting_provider",
+      "auxiliary_party": "notifier",
+      "action": {
+        "text": "send a confirmation of receipt of the notice to the individual or entity that submitted it",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(4)",
+          "quote": "send a confirmation of receipt of the notice to that individual or entity"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the notice contains the electronic contact information of the individual or entity that submitted it",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(4)",
+          "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+            "ref_id": "Article 16(4)",
+            "quote": "without undue delay"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(4)",
+        "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it, the provider of hosting services shall, without undue delay, send a confirmation of receipt of the notice to that individual or entity."
+      }
+    },
+    {
+      "key": "art16-5",
+      "question": "Does paragraph 5 ('also', 'that individual or entity') apply only where the notice contains electronic contact information, as paragraph 4 requires?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "yes: 'also' and 'that individual or entity' carry over the condition of paragraph 4",
+          "statement": {
+            "key": "art16-5.r1",
+            "modality": "obligation",
+            "bearer": "hosting_provider",
+            "auxiliary_party": "notifier",
+            "action": {
+              "text": "notify the individual or entity of its decision in respect of the information to which the notice relates",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                "ref_id": "Article 16(5)",
+                "quote": "notify that individual or entity of its decision in respect of the information to which the notice relates"
+              }
+            },
+            "if": {
+              "op": "and",
+              "formulas": [
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "an individual or entity has submitted a notice",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                    "ref_id": "Article 16(5)",
+                    "quote": "that individual or entity"
+                  }
+                },
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "the notice contains the electronic contact information of the individual or entity that submitted it",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                    "ref_id": "Article 16(4)",
+                    "quote": "Where the notice contains the electronic contact information of the individual or entity that submitted it"
+                  }
+                }
+              ]
+            },
+            "requirements": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "the notification gives information on the possibilities for redress in respect of the decision",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                "ref_id": "Article 16(5)",
+                "quote": "providing information on the possibilities for redress in respect of that decision"
+              }
+            },
+            "times": [
+              {
+                "kind": "standard",
+                "paraphrase": "without undue delay",
+                "duration": null,
+                "comment": "a standard with no number; a person judges what is undue",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                  "ref_id": "Article 16(5)",
+                  "quote": "without undue delay"
+                }
+              }
+            ],
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(5)",
+              "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "no: the decision must be notified for every notice; paragraph 4's condition limits only the confirmation of receipt",
+          "statement": {
+            "key": "art16-5.r2",
+            "modality": "obligation",
+            "bearer": "hosting_provider",
+            "auxiliary_party": "notifier",
+            "action": {
+              "text": "notify the individual or entity of its decision in respect of the information to which the notice relates",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                "ref_id": "Article 16(5)",
+                "quote": "notify that individual or entity of its decision in respect of the information to which the notice relates"
+              }
+            },
+            "if": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "an individual or entity has submitted a notice",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                "ref_id": "Article 16(5)",
+                "quote": "that individual or entity"
+              }
+            },
+            "requirements": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "the notification gives information on the possibilities for redress in respect of the decision",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                "ref_id": "Article 16(5)",
+                "quote": "providing information on the possibilities for redress in respect of that decision"
+              }
+            },
+            "times": [
+              {
+                "kind": "standard",
+                "paraphrase": "without undue delay",
+                "duration": null,
+                "comment": "a standard with no number; a person judges what is undue",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+                  "ref_id": "Article 16(5)",
+                  "quote": "without undue delay"
+                }
+              }
+            ],
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(5)",
+              "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."
+            }
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(5)",
+        "quote": "The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision."
+      }
+    },
+    {
+      "key": "art16-6",
+      "modality": "obligation",
+      "bearer": "hosting_provider",
+      "auxiliary_party": "notifier",
+      "action": {
+        "text": "process any notices received under the mechanisms in paragraph 1 and take decisions in respect of the information to which they relate",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(6)",
+          "quote": "Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "the processing and decisions are diligent, non-arbitrary and objective",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(6)",
+          "quote": "diligent, non-arbitrary and objective manner"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "in a timely manner",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is timely",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+            "ref_id": "Article 16(6)",
+            "quote": "in a timely"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(6)",
+        "quote": "Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate, in a timely, diligent, non-arbitrary and objective manner."
+      }
+    },
+    {
+      "key": "art16-6-automated",
+      "modality": "obligation",
+      "bearer": "hosting_provider",
+      "auxiliary_party": "notifier",
+      "action": {
+        "text": "include information on the use of automated means in the notification under paragraph 5",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+          "ref_id": "Article 16(6)",
+          "quote": "they shall include information on such use in the notification referred to in paragraph 5"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the provider uses automated means for processing notices or for decision-making",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(6)",
+              "quote": "Where they use automated means for that processing or decision-making"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the provider notifies its decision under paragraph 5",
+            "target": "art16-5",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+              "ref_id": "Article 16(6)",
+              "quote": "the notification referred to in paragraph 5"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2065/oj",
+        "ref_id": "Article 16(6)",
+        "quote": "Where they use automated means for that processing or decision-making, they shall include information on such use in the notification referred to in paragraph 5."
+      }
+    }
+  ]
+}

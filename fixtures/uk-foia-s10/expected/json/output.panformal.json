@@ -1,0 +1,423 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-foia-s10/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+    "title": "Freedom of Information Act 2000",
+    "version_date": "2026-10-08",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "applicant",
+      "label": "person making a request for information",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 1(1)",
+        "quote": "Any person making a request for information to a public authority"
+      }
+    },
+    {
+      "key": "public_authority",
+      "label": "public authority",
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 3(1)"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "working_day",
+      "label": "working day",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(6)",
+        "quote": "“working day” means"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(1)",
+        "quote": "the twentieth working day"
+      }
+    },
+    {
+      "key": "date_of_receipt",
+      "label": "the date of receipt",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(6)",
+        "quote": "“the date of receipt” means"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(1)",
+        "quote": "following the date of receipt"
+      }
+    },
+    {
+      "key": "bank_holiday",
+      "label": "bank holiday",
+      "is_defined_by": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/1971/80"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(6)",
+        "quote": "a bank holiday under the Banking and Financial Dealings Act 1971"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "s1-1",
+      "modality": "right",
+      "bearer": "applicant",
+      "auxiliary_party": "public_authority",
+      "action": {
+        "text": "be told in writing whether the authority holds the information and, if it does, have it communicated",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 1(1)",
+          "quote": "is entitled"
+        }
+      },
+      "object": {
+        "text": "information of the description specified in the request",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 1(1)",
+          "quote": "information of the description specified in the request"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the person has made a request for information to a public authority",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 1(1)",
+          "quote": "Any person making a request for information to a public authority"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the authority informs the person in writing whether it holds information of the description specified in the request",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+              "ref_id": "section 1(1)(a)",
+              "quote": "to be informed in writing by the public authority whether it holds information of the description specified in the request"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "if the authority holds the information, it communicates the information to the person",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+              "ref_id": "section 1(1)(b)",
+              "quote": "if that is the case, to have that information communicated to him"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 1(1)",
+        "quote": "Any person making a request for information to a public authority is entitled—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s10-1",
+      "modality": "obligation",
+      "bearer": "public_authority",
+      "auxiliary_party": "applicant",
+      "action": {
+        "text": "comply with section 1(1)",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 10(1)",
+          "quote": "comply with section 1(1)"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "a request has been made to which section 1(1) applies",
+        "target": "s1-1",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 10(1)",
+          "quote": "comply with section 1(1)"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "promptly",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is prompt",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+            "ref_id": "section 10(1)",
+            "quote": "promptly"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "not later than the twentieth working day following the date of receipt",
+          "duration": {
+            "numeric_duration": 20,
+            "unit_type": "working_day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the date of receipt",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+            "ref_id": "section 10(1)",
+            "quote": "in any event not later than the twentieth working day following the date of receipt"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(1)",
+        "quote": "Subject to subsections (2) and (3), a public authority must comply with section 1(1) promptly and in any event not later than the twentieth working day following the date of receipt."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s10-3",
+      "modality": "permission",
+      "paraphrase": "need not comply ... until",
+      "bearer": "public_authority",
+      "action": {
+        "text": "put off complying with section 1(1)(a) or (b), to the extent of the condition",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 10(3)",
+          "quote": "need not comply with section 1(1)(a) or (b)"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+              "ref_id": "section 10(3)(a)",
+              "quote": "section 1(1)(a) would not apply if the condition in section 2(1)(b) were satisfied"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+              "ref_id": "section 10(3)(b)",
+              "quote": "section 1(1)(b) would not apply if the condition in section 2(2)(b) were satisfied"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "until",
+          "paraphrase": "until such time as is reasonable in the circumstances",
+          "duration": null,
+          "comment": "a judgement ('reasonable in the circumstances'), not a number",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+            "ref_id": "section 10(3)",
+            "quote": "until such time as is reasonable in the circumstances"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(3)",
+        "quote": "the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances; but this subsection does not affect the time by which any notice under section 17(1) must be given."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s10-3-deferred",
+      "description": "Where a qualified exemption is engaged, compliance with section 1(1) is due within a reasonable time instead of the twenty working days.",
+      "modality": "obligation",
+      "paraphrase": "need not comply ... until such time as is reasonable in the circumstances",
+      "bearer": "public_authority",
+      "auxiliary_party": "applicant",
+      "action": {
+        "text": "comply with section 1(1)(a) or (b), so far as the condition relates to it",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 10(3)",
+          "quote": "comply with section 1(1)(a) or (b)"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "a request has been made to which section 1(1) applies",
+            "target": "s1-1",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+              "ref_id": "section 10(1)",
+              "quote": "comply with section 1(1)"
+            }
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(3)(a)",
+                  "quote": "section 1(1)(a) would not apply if the condition in section 2(1)(b) were satisfied"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(3)(b)",
+                  "quote": "section 1(1)(b) would not apply if the condition in section 2(2)(b) were satisfied"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "until such time as is reasonable in the circumstances",
+          "duration": null,
+          "comment": "a judgement ('reasonable in the circumstances'), not a number",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+            "ref_id": "section 10(3)",
+            "quote": "until such time as is reasonable in the circumstances"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "s10-1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+            "ref_id": "section 10(1)",
+            "quote": "Subject to subsections (2) and (3)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(3)",
+        "quote": "the public authority need not comply with section 1(1)(a) or (b) until such time as is reasonable in the circumstances"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    },
+    {
+      "key": "s10-6-working-day",
+      "modality": null,
+      "paraphrase": "means",
+      "bearer": null,
+      "action": {
+        "text": "the day is a working day",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+          "ref_id": "section 10(6)",
+          "quote": "“working day” means any day other than"
+        }
+      },
+      "if": {
+        "op": "neg",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the day is a Saturday",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(6)",
+                  "quote": "a Saturday"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the day is a Sunday",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(6)",
+                  "quote": "a Sunday"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the day is Christmas Day",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(6)",
+                  "quote": "Christmas Day"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the day is Good Friday",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(6)",
+                  "quote": "Good Friday"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom",
+                "target": "http://www.legislation.gov.uk/id/ukpga/1971/80",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+                  "ref_id": "section 10(6)",
+                  "quote": "a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2000/36",
+        "ref_id": "section 10(6)",
+        "quote": "“working day” means any day other than a Saturday, a Sunday, Christmas Day, Good Friday or a day which is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWSNI"
+    }
+  ]
+}

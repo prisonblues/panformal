@@ -1,0 +1,79 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;7WVdLZI5qknRZwLl6g_NMm7CNv5y0XJFuJbKQENBwzk"
+  },
+  "statements": [
+    {
+      "key": "section_39_1_lets_the_appointment_take_effect",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "section 39(1) lets the appointment take effect"
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "and",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "made by the Governor-General"
+                  },
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "the office is that of a Head of Mission"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the person is an APS employee"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;7WVdLZI5qknRZwLl6g_NMm7CNv5y0XJFuJbKQENBwzk",
+        "ref_id": "Public Service Act 1999 s 39(1)"
+      }
+    },
+    {
+      "key": "is_an_APS_employee_after_any_s_39_2_a_engagement",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "is an APS employee after any s 39(2)(a) engagement"
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "already an APS employee"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "engaged under a direction under s 39(2)(a)"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;7WVdLZI5qknRZwLl6g_NMm7CNv5y0XJFuJbKQENBwzk",
+        "ref_id": "Public Service Act 1999 s 39(2)(a)"
+      }
+    }
+  ]
+}

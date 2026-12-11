@@ -1,0 +1,195 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/dora-art1-2/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2022/2554/oj",
+    "title": "Regulation (EU) 2022/2554 (Digital Operational Resilience Act)",
+    "version_date": "2022-12-27",
+    "language": "en"
+  },
+  "statements": [
+    {
+      "key": "art1-2",
+      "modality": null,
+      "paraphrase": "shall be considered",
+      "bearer": null,
+      "action": {
+        "text": "this Regulation is a sector-specific Union legal act for the purposes of Article 4 of Directive (EU) 2022/2555",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2554/oj",
+          "ref_id": "Article 1(2)",
+          "quote": "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the financial entity is identified as an essential or important entity under national rules transposing Article 3 of Directive (EU) 2022/2555",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2022/2554/oj",
+          "ref_id": "Article 1(2)",
+          "quote": "In relation to financial entities identified as essential or important entities pursuant to national rules transposing Article 3 of Directive (EU) 2022/2555"
+        }
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2022/2554/oj",
+        "ref_id": "Article 1(2)",
+        "quote": "In relation to financial entities identified as essential or important entities pursuant to national rules transposing Article 3 of Directive (EU) 2022/2555, this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive."
+      }
+    },
+    {
+      "key": "art1-2-nis2-risk",
+      "modality": null,
+      "paraphrase": "shall not apply",
+      "bearer": null,
+      "action": {
+        "text": "Articles 20 and 21 of Directive (EU) 2022/2555, as transposed, on cybersecurity risk-management measures, do not apply to the financial entity",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+          "quote": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "this Regulation is a sector-specific Union legal act for the entity under Article 1(2)",
+            "target": "art1-2",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2554/oj",
+              "ref_id": "Article 1(2)",
+              "quote": "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "this Regulation requires the entity to adopt cybersecurity risk-management measures",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+              "quote": "Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "those measures are at least equivalent in effect to those laid down in Article 21(1) and (2) of Directive (EU) 2022/2555",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Directive (EU) 2022/2555, Article 4(2)",
+              "quote": "cybersecurity risk-management measures are at least equivalent in effect to those laid down in Article 21(1) and (2)"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_20",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+            "quote": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+          }
+        },
+        {
+          "type": "override",
+          "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_21",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+            "quote": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+        "quote": "Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures or to notify significant incidents and where those requirements are at least equivalent in effect to the obligations laid down in this Directive, the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities."
+      }
+    },
+    {
+      "key": "art1-2-nis2-reporting",
+      "modality": null,
+      "paraphrase": "shall not apply",
+      "bearer": null,
+      "action": {
+        "text": "Article 23 of Directive (EU) 2022/2555, as transposed, on reporting significant incidents, does not apply to the financial entity",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+          "quote": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "this Regulation is a sector-specific Union legal act for the entity under Article 1(2)",
+            "target": "art1-2",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2022/2554/oj",
+              "ref_id": "Article 1(2)",
+              "quote": "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "this Regulation requires the entity to notify significant incidents",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+              "quote": "or to notify significant incidents"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "this Regulation provides for immediate access, where appropriate automatic and direct, to the incident notifications by the CSIRTs, the competent authorities or the single points of contact under Directive (EU) 2022/2555",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Directive (EU) 2022/2555, Article 4(2)",
+              "quote": "the sector-specific Union legal act provides for immediate access, where appropriate automatic and direct, to the incident notifications by the CSIRTs, the competent authorities or the single points of contact under this Directive"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "its requirements to notify significant incidents are at least equivalent in effect to those laid down in Article 23(1) to (6) of Directive (EU) 2022/2555",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Directive (EU) 2022/2555, Article 4(2)",
+              "quote": "requirements to notify significant incidents are at least equivalent in effect to those laid down in Article 23(1) to (6) of this Directive"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "http://data.europa.eu/eli/dir/2022/2555/oj#art_23",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+            "quote": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Directive (EU) 2022/2555, Article 4(1)",
+        "quote": "Where sector-specific Union legal acts require essential or important entities to adopt cybersecurity risk-management measures or to notify significant incidents and where those requirements are at least equivalent in effect to the obligations laid down in this Directive, the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities."
+      }
+    }
+  ]
+}

@@ -1,0 +1,817 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/ai-act-art6/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/reg/2024/1689/oj",
+    "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+    "version_date": "2024-07-12",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "provider",
+      "label": "provider",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 3(3)",
+        "quote": "‘provider’ means a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model or that has an AI system or a general-purpose AI model developed and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge"
+      }
+    },
+    {
+      "key": "national_competent_authority",
+      "label": "national competent authority",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 3(48)",
+        "quote": "‘national competent authority’ means a notifying authority or a market surveillance authority"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "ai_system",
+      "label": "AI system",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 3(1)",
+        "quote": "‘AI system’ means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(1)",
+        "quote": "Irrespective of whether an AI system is placed on the market"
+      }
+    },
+    {
+      "key": "safety_component",
+      "label": "safety component",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 3(14)",
+        "quote": "‘safety component’ means a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(1)(a)",
+        "quote": "the AI system is intended to be used as a safety component of a product"
+      }
+    },
+    {
+      "key": "profiling",
+      "label": "profiling",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2016/679/oj",
+        "ref_id": "Article 4(4)",
+        "quote": "‘profiling’ means any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 3(52)",
+        "quote": "‘profiling’ means profiling as defined in Article 4, point (4), of Regulation (EU) 2016/679"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art6-1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the AI system is high-risk",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(1)",
+          "quote": "shall be considered to be high-risk"
+        }
+      },
+      "object": {
+        "text": "an AI system, whether or not it is placed on the market or put into service independently of the products referred to in points (a) and (b)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(1)",
+          "quote": "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the AI system is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I",
+            "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_I",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(1)(a)",
+              "quote": "the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "that product, or the AI system itself as a product, is required to undergo a third-party conformity assessment with a view to its placing on the market or putting into service under the Union harmonisation legislation listed in Annex I",
+            "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_I",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(1)(b)",
+              "quote": "the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2027",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2027-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, third paragraph, point (c)",
+            "quote": "Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(1)",
+        "quote": "that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:"
+      }
+    },
+    {
+      "key": "art6-2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the AI system is high-risk",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(2)",
+          "quote": "shall be considered to be high-risk"
+        }
+      },
+      "object": {
+        "text": "AI systems referred to in Annex III",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(2)",
+          "quote": "AI systems referred to in Annex III"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the AI system is referred to in Annex III",
+        "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(2)",
+          "quote": "AI systems referred to in Annex III"
+        }
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2026",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2026-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, second paragraph",
+            "quote": "It shall apply from 2 August 2026."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(2)",
+        "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+      }
+    },
+    {
+      "key": "art6-3",
+      "question": "Article 6(3): is 'does not pose a significant risk of harm' a test of its own, to be met as well as one of points (a) to (d), or do points (a) to (d) say when that test is met?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "a test of its own: the system must meet one of points (a) to (d) and, separately, must not pose a significant risk of harm",
+          "statement": {
+            "key": "art6-3.r1",
+            "modality": null,
+            "paraphrase": "shall not be considered to be high-risk",
+            "bearer": null,
+            "action": {
+              "text": "the AI system is not high-risk",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "shall not be considered to be high-risk"
+              }
+            },
+            "object": {
+              "text": "an AI system referred to in Annex III",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "an AI system referred to in Annex III",
+                "prefix": "2, "
+              }
+            },
+            "scope": {
+              "op": "atom",
+              "kind": "holds",
+              "rel": "the AI system is referred to in Annex III",
+              "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "an AI system referred to in Annex III",
+                "prefix": "2, "
+              }
+            },
+            "if": {
+              "op": "and",
+              "formulas": [
+                {
+                  "op": "atom",
+                  "kind": "judgement",
+                  "rel": "the AI system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 6(3)",
+                    "quote": "it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making"
+                  }
+                },
+                {
+                  "op": "or",
+                  "formulas": [
+                    {
+                      "op": "atom",
+                      "kind": "judgement",
+                      "rel": "the AI system is intended to perform a narrow procedural task",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 6(3)(a)",
+                        "quote": "the AI system is intended to perform a narrow procedural task"
+                      }
+                    },
+                    {
+                      "op": "atom",
+                      "kind": "judgement",
+                      "rel": "the AI system is intended to improve the result of a previously completed human activity",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 6(3)(b)",
+                        "quote": "the AI system is intended to improve the result of a previously completed human activity"
+                      }
+                    },
+                    {
+                      "op": "and",
+                      "formulas": [
+                        {
+                          "op": "atom",
+                          "kind": "judgement",
+                          "rel": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns",
+                          "source": {
+                            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                            "ref_id": "Article 6(3)(c)",
+                            "quote": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"
+                          }
+                        },
+                        {
+                          "op": "atom",
+                          "kind": "judgement",
+                          "rel": "the AI system is not meant to replace or influence the previously completed human assessment without proper human review",
+                          "source": {
+                            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                            "ref_id": "Article 6(3)(c)",
+                            "quote": "is not meant to replace or influence the previously completed human assessment, without proper human review"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "op": "atom",
+                      "kind": "judgement",
+                      "rel": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 6(3)(d)",
+                        "quote": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "closed": true,
+            "times": [
+              {
+                "kind": "from_date",
+                "paraphrase": "applies from 2 August 2026",
+                "duration": null,
+                "comment": "A calendar date, not a period: the date is in `date`.",
+                "date": "2026-08-02",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 113, second paragraph",
+                  "quote": "It shall apply from 2 August 2026."
+                }
+              }
+            ],
+            "relations": [
+              {
+                "type": "override",
+                "target": "art6-2",
+                "inferred": false,
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 6(3)",
+                  "quote": "By derogation from paragraph 2"
+                }
+              }
+            ],
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(3)",
+              "quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "points (a) to (d) say when it is met: a system that meets any one of them is not high-risk",
+          "statement": {
+            "key": "art6-3.r2",
+            "modality": null,
+            "paraphrase": "shall not be considered to be high-risk",
+            "bearer": null,
+            "action": {
+              "text": "the AI system is not high-risk",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "shall not be considered to be high-risk"
+              }
+            },
+            "object": {
+              "text": "an AI system referred to in Annex III",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "an AI system referred to in Annex III",
+                "prefix": "2, "
+              }
+            },
+            "scope": {
+              "op": "atom",
+              "kind": "holds",
+              "rel": "the AI system is referred to in Annex III",
+              "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 6(3)",
+                "quote": "an AI system referred to in Annex III",
+                "prefix": "2, "
+              }
+            },
+            "if": {
+              "op": "or",
+              "formulas": [
+                {
+                  "op": "atom",
+                  "kind": "judgement",
+                  "rel": "the AI system is intended to perform a narrow procedural task",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 6(3)(a)",
+                    "quote": "the AI system is intended to perform a narrow procedural task"
+                  }
+                },
+                {
+                  "op": "atom",
+                  "kind": "judgement",
+                  "rel": "the AI system is intended to improve the result of a previously completed human activity",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 6(3)(b)",
+                    "quote": "the AI system is intended to improve the result of a previously completed human activity"
+                  }
+                },
+                {
+                  "op": "and",
+                  "formulas": [
+                    {
+                      "op": "atom",
+                      "kind": "judgement",
+                      "rel": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 6(3)(c)",
+                        "quote": "the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns"
+                      }
+                    },
+                    {
+                      "op": "atom",
+                      "kind": "judgement",
+                      "rel": "the AI system is not meant to replace or influence the previously completed human assessment without proper human review",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 6(3)(c)",
+                        "quote": "is not meant to replace or influence the previously completed human assessment, without proper human review"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "atom",
+                  "kind": "judgement",
+                  "rel": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 6(3)(d)",
+                    "quote": "the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III"
+                  }
+                }
+              ]
+            },
+            "closed": true,
+            "times": [
+              {
+                "kind": "from_date",
+                "paraphrase": "applies from 2 August 2026",
+                "duration": null,
+                "comment": "A calendar date, not a period: the date is in `date`.",
+                "date": "2026-08-02",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 113, second paragraph",
+                  "quote": "It shall apply from 2 August 2026."
+                }
+              }
+            ],
+            "relations": [
+              {
+                "type": "override",
+                "target": "art6-2",
+                "inferred": false,
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 6(3)",
+                  "quote": "By derogation from paragraph 2"
+                }
+              }
+            ],
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(3)",
+              "quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."
+            }
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(3)",
+        "quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."
+      }
+    },
+    {
+      "key": "art6-3-profiling",
+      "modality": null,
+      "paraphrase": "shall always be considered to be high-risk",
+      "bearer": null,
+      "action": {
+        "text": "the AI system is high-risk",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(3), third subparagraph",
+          "quote": "shall always be considered to be high-risk"
+        }
+      },
+      "object": {
+        "text": "an AI system referred to in Annex III",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(3), third subparagraph",
+          "quote": "Notwithstanding the first subparagraph, an AI system referred to in Annex III"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the AI system is referred to in Annex III",
+            "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(3), third subparagraph",
+              "quote": "an AI system referred to in Annex III",
+              "prefix": "subparagraph, "
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the AI system performs profiling of natural persons",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(3), third subparagraph",
+              "quote": "the AI system performs profiling of natural persons"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2026",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2026-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, second paragraph",
+            "quote": "It shall apply from 2 August 2026."
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art6-3",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 6(3), third subparagraph",
+            "quote": "Notwithstanding the first subparagraph"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(3), third subparagraph",
+        "quote": "Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons."
+      }
+    },
+    {
+      "key": "art6-4-document",
+      "modality": "obligation",
+      "bearer": "provider",
+      "action": {
+        "text": "document its assessment",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(4)",
+          "quote": "shall document its assessment"
+        }
+      },
+      "object": {
+        "text": "its assessment that the AI system is not high-risk",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(4)",
+          "quote": "its assessment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the AI system is referred to in Annex III",
+            "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(4)",
+              "quote": "an AI system referred to in Annex III"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the provider considers that the AI system is not high-risk",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(4)",
+              "quote": "A provider who considers that an AI system referred to in Annex III is not high-risk"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "before that system is placed on the market or put into service",
+          "duration": null,
+          "comment": "The text states no period: the assessment must be documented before an event.",
+          "comparator": "<",
+          "has_beginning": "that system is placed on the market or put into service",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 6(4)",
+            "quote": "before that system is placed on the market or put into service"
+          }
+        },
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2026",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2026-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, second paragraph",
+            "quote": "It shall apply from 2 August 2026."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(4)",
+        "quote": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service."
+      }
+    },
+    {
+      "key": "art6-4-register",
+      "modality": "obligation",
+      "paraphrase": "shall be subject to the registration obligation",
+      "bearer": "provider",
+      "action": {
+        "text": "comply with the registration obligation set out in Article 49(2)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(4)",
+          "quote": "shall be subject to the registration obligation set out in Article 49(2)"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the AI system is referred to in Annex III",
+            "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(4)",
+              "quote": "an AI system referred to in Annex III"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the provider considers that the AI system is not high-risk",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(4)",
+              "quote": "A provider who considers that an AI system referred to in Annex III is not high-risk"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2026",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2026-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, second paragraph",
+            "quote": "It shall apply from 2 August 2026."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(4)",
+        "quote": "Such provider shall be subject to the registration obligation set out in Article 49(2)."
+      }
+    },
+    {
+      "key": "art6-4-provide",
+      "modality": "obligation",
+      "bearer": "provider",
+      "auxiliary_party": "national_competent_authority",
+      "action": {
+        "text": "provide the documentation of the assessment",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(4)",
+          "quote": "shall provide the documentation of the assessment"
+        }
+      },
+      "object": {
+        "text": "the documentation of the assessment",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 6(4)",
+          "quote": "the documentation of the assessment"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "holds",
+                "rel": "the AI system is referred to in Annex III",
+                "target": "http://data.europa.eu/eli/reg/2024/1689/oj#anx_III",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 6(4)",
+                  "quote": "an AI system referred to in Annex III"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the provider considers that the AI system is not high-risk",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                  "ref_id": "Article 6(4)",
+                  "quote": "A provider who considers that an AI system referred to in Annex III is not high-risk"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "national competent authorities request the documentation",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 6(4)",
+              "quote": "Upon request of national competent authorities"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "applies from 2 August 2026",
+          "duration": null,
+          "comment": "A calendar date, not a period: the date is in `date`.",
+          "date": "2026-08-02",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, second paragraph",
+            "quote": "It shall apply from 2 August 2026."
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 6(4)",
+        "quote": "Upon request of national competent authorities, the provider shall provide the documentation of the assessment."
+      }
+    },
+    {
+      "key": "art113",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "this Regulation enters into force",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+          "ref_id": "Article 113, first paragraph",
+          "quote": "This Regulation shall enter into force"
+        }
+      },
+      "times": [
+        {
+          "kind": "from_date",
+          "paraphrase": "on the twentieth day following that of its publication in the Official Journal of the European Union",
+          "duration": {
+            "numeric_duration": 20,
+            "unit_type": "day"
+          },
+          "has_beginning": "the day of its publication in the Official Journal of the European Union",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+            "ref_id": "Article 113, first paragraph",
+            "quote": "on the twentieth day following that of its publication in the Official Journal of the European Union"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+        "ref_id": "Article 113, first paragraph",
+        "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union."
+      }
+    }
+  ]
+}

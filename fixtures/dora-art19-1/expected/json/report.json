@@ -1,0 +1,155 @@
+{
+  "from": "model",
+  "to": "json",
+  "panformal": "0.1.0",
+  "writer_version": "3",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 106
+    },
+    "write": {
+      "format": "json",
+      "output_version": "3"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 106,
+    "carried": 106,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role.sub_class_of": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role.source": {
+        "carried": 6,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term.defined_by": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "object": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.deadline": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.standard": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.conforms_to": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "inferred": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 31,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

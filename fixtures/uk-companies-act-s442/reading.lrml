@@ -1,0 +1,1594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-companies-act-s442/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="section 1" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="section 4" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="section 250" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="section 1060" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="section 451(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="section 442(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="section 442(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="section 442(7)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="section 441(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="section 442(5)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="section 442(5A)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="section 451(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="section 453(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-company"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-private_company"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-public_company"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-director"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-registrar"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-secretary_of_state"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWSNI"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/1#selector(type=TextQuoteSelector,exact=the%20period%20for%20filing%20those%20accounts%20and%20reports)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=%E2%80%9Cperiod%20for%20filing%E2%80%9D)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=nine%20months%20after%20the%20end%20of%20the%20relevant%20accounting%20reference%20period)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s441-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s441-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/441/1#selector(type=TextQuoteSelector,exact=The%20directors%20of%20a%20company%20must%20deliver%20to%20the%20registrar%20for%20each%20financial%20year%20the%20accounts%20and%20reports%20required%20by%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s441-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/441/1#selector(type=TextQuoteSelector,exact=for%20each%20financial%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s441-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/441/1#selector(type=TextQuoteSelector,exact=must%20deliver%20to%20the%20registrar%20for%20each%20financial%20year%20the%20accounts%20and%20reports)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s441-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/441/1#selector(type=TextQuoteSelector,exact=the%20accounts%20and%20reports%20required%20by)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s442-2-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s442-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=for%20a%20private%20company%2C%20nine%20months%20after%20the%20end%20of%20the%20relevant%20accounting%20reference%20period%2C%20and)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s442-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=their%20obligation%20under%20section%20441)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s442-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=for%20a%20private%20company)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s442-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=nine%20months%20after%20the%20end%20of%20the%20relevant%20accounting%20reference%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s442-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=to%20deliver%20accounts%20and%20reports%20for%20a%20financial%20year%20to%20the%20registrar)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s442-2-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s442-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=for%20a%20public%20company%2C%20six%20months%20after%20the%20end%20of%20that%20period.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s442-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=their%20obligation%20under%20section%20441)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s442-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=for%20a%20public%20company)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s442-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=six%20months%20after%20the%20end%20of%20that%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s442-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=to%20deliver%20accounts%20and%20reports%20for%20a%20financial%20year%20to%20the%20registrar)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s442-5">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s442-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=Subject%20to%20subsection%20%285A%29%2C%20if%20for%20any%20special%20reason%20the%20Secretary%20of%20State%20thinks%20fit%20he%20may%2C%20on%20an%20application%20made%20before%20the%20expiry%20of%20the%20period%20otherwise%20allowed%2C%20by%20notice%20in%20writing%20to%20a%20company%20extend%20that%20period%20by%20such%20further%20period%20as%20may%20be%20specified%20in%20the%20notice.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s442-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=if%20for%20any%20special%20reason%20the%20Secretary%20of%20State%20thinks%20fit)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s442-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=on%20an%20application%20made%20before%20the%20expiry%20of%20the%20period%20otherwise%20allowed)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s442-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=by%20notice%20in%20writing%20to%20a%20company%20extend%20that%20period%20by%20such%20further%20period%20as%20may%20be%20specified%20in%20the%20notice)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s442-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5A#selector(type=TextQuoteSelector,exact=Any%20such%20extension%20must%20not%20have%20the%20effect%20of%20extending%20the%20period%20for%20filing)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s442-5-extended">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=Subject%20to%20subsection%20%285A%29%2C%20if%20for%20any%20special%20reason%20the%20Secretary%20of%20State%20thinks%20fit%20he%20may%2C%20on%20an%20application%20made%20before%20the%20expiry%20of%20the%20period%20otherwise%20allowed%2C%20by%20notice%20in%20writing%20to%20a%20company%20extend%20that%20period%20by%20such%20further%20period%20as%20may%20be%20specified%20in%20the%20notice.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=their%20obligation%20under%20section%20441)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=by%20notice%20in%20writing%20to%20a%20company%20extend%20that%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5#selector(type=TextQuoteSelector,exact=such%20further%20period%20as%20may%20be%20specified%20in%20the%20notice)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/5A#selector(type=TextQuoteSelector,exact=more%20than%20twelve%20months%20after%20the%20end%20of%20the%20relevant%20accounting%20reference%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/1#selector(type=TextQuoteSelector,exact=to%20deliver%20accounts%20and%20reports%20for%20a%20financial%20year%20to%20the%20registrar)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-s442-5-extended" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/442/2#selector(type=TextQuoteSelector,exact=This%20is%20subject%20to%20the%20following%20provisions%20of%20this%20section.)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s451-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s451-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/1#selector(type=TextQuoteSelector,exact=If%20the%20requirements%20of%20section%20441%20%28duty%20to%20file%20accounts%20and%20reports%29%20are%20not%20complied%20with%20in%20relation%20to%20a%20company%27s%20accounts%20and%20reports%20for%20a%20financial%20year%20before%20the%20end%20of%20the%20period%20for%20filing%20those%20accounts%20and%20reports%2C%20every%20person%20who%20immediately%20before%20the%20end%20of%20that%20period%20was%20a%20director%20of%20the%20company%20commits%20an%20offence.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s451-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/1#selector(type=TextQuoteSelector,exact=If%20the%20requirements%20of%20section%20441%20%28duty%20to%20file%20accounts%20and%20reports%29%20are%20not%20complied%20with)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s451-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/1#selector(type=TextQuoteSelector,exact=every%20person%20who%20immediately%20before%20the%20end%20of%20that%20period%20was%20a%20director%20of%20the%20company)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s451-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/1#selector(type=TextQuoteSelector,exact=commits%20an%20offence)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s451-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s451-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/2#selector(type=TextQuoteSelector,exact=It%20is%20a%20defence%20for%20a%20person%20charged%20with%20such%20an%20offence%20to%20prove%20that%20he%20took%20all%20reasonable%20steps%20for%20securing%20that%20those%20requirements%20would%20be%20complied%20with%20before%20the%20end%20of%20that%20period.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s451-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/2#selector(type=TextQuoteSelector,exact=he%20took%20all%20reasonable%20steps%20for%20securing%20that%20those%20requirements%20would%20be%20complied%20with%20before%20the%20end%20of%20that%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s451-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/451/2#selector(type=TextQuoteSelector,exact=It%20is%20a%20defence%20for%20a%20person%20charged%20with%20such%20an%20offence)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s453-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s453-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/453/1#selector(type=TextQuoteSelector,exact=Where%20the%20requirements%20of%20section%20441%20are%20not%20complied%20with%20in%20relation%20to%20a%20company%27s%20accounts%20and%20reports%20for%20a%20financial%20year%20before%20the%20end%20of%20the%20period%20for%20filing%20those%20accounts%20and%20reports%2C%20the%20company%20is%20liable%20to%20a%20civil%20penalty.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s453-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/453/1#selector(type=TextQuoteSelector,exact=Where%20the%20requirements%20of%20section%20441%20are%20not%20complied%20with)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s453-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/46/section/453/1#selector(type=TextQuoteSelector,exact=the%20company%20is%20liable%20to%20a%20civil%20penalty)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-company"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#pa-private_company"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:toTarget keyref="#pa-public_company"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:toTarget keyref="#pa-director"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:toTarget keyref="#pa-registrar"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-period_for_filing"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#td-period_for_filing"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-relevant_accounting_reference_period"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:toTarget keyref="#td-relevant_accounting_reference_period"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s441-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-s441-1"/>
+          <lrml:toTarget keyref="#st-s441-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s441-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-2-s441-1"/>
+          <lrml:toTarget keyref="#ti-0-s441-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-s441-1"/>
+          <lrml:toTarget keyref="#ac-s441-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-s441-1"/>
+          <lrml:toTarget keyref="#ob-s441-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s442-2-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-1-s442-2-a"/>
+          <lrml:toTarget keyref="#st-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-s442-2-a"/>
+          <lrml:toTarget keyref="#at-c.0-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-s442-2-a"/>
+          <lrml:toTarget keyref="#at-c.1-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-s442-2-a"/>
+          <lrml:toTarget keyref="#ti-0-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-s442-2-a"/>
+          <lrml:toTarget keyref="#ac-s442-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s442-2-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-1-s442-2-b"/>
+          <lrml:toTarget keyref="#st-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-s442-2-b"/>
+          <lrml:toTarget keyref="#at-c.0-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-s442-2-b"/>
+          <lrml:toTarget keyref="#at-c.1-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-s442-2-b"/>
+          <lrml:toTarget keyref="#ti-0-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-s442-2-b"/>
+          <lrml:toTarget keyref="#ac-s442-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s442-5">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-s442-5"/>
+          <lrml:toTarget keyref="#st-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-2-s442-5"/>
+          <lrml:toTarget keyref="#at-c.0-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-s442-5"/>
+          <lrml:toTarget keyref="#at-c.1-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-s442-5"/>
+          <lrml:toTarget keyref="#ac-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-5-s442-5"/>
+          <lrml:toTarget keyref="#at-q-s442-5"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s442-5-extended">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-s442-5-extended"/>
+          <lrml:toTarget keyref="#st-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-s442-5-extended"/>
+          <lrml:toTarget keyref="#at-c.0-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-s442-5-extended"/>
+          <lrml:toTarget keyref="#at-c.1-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-s442-5-extended"/>
+          <lrml:toTarget keyref="#ti-0-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-5-s442-5-extended"/>
+          <lrml:toTarget keyref="#ti-1-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-6-s442-5-extended"/>
+          <lrml:toTarget keyref="#ac-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-7-s442-5-extended"/>
+          <lrml:toTarget keyref="#re-0-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-7-s442-5-extended"/>
+          <lrml:toTarget keyref="#re-1-s442-5-extended"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s451-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-1-s451-1"/>
+          <lrml:toTarget keyref="#st-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-s451-1"/>
+          <lrml:toTarget keyref="#re-0-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-s451-1"/>
+          <lrml:toTarget keyref="#at-c.0-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-s451-1"/>
+          <lrml:toTarget keyref="#at-c.1-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-4-s451-1"/>
+          <lrml:toTarget keyref="#ac-s451-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s451-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-1-s451-2"/>
+          <lrml:toTarget keyref="#st-s451-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s451-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-2-s451-2"/>
+          <lrml:toTarget keyref="#at-c-s451-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-3-s451-2"/>
+          <lrml:toTarget keyref="#ac-s451-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-3-s451-2"/>
+          <lrml:toTarget keyref="#re-0-s451-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s453-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-s453-1"/>
+          <lrml:toTarget keyref="#st-s453-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s453-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-s453-1"/>
+          <lrml:toTarget keyref="#re-0-s453-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-s453-1"/>
+          <lrml:toTarget keyref="#at-c-s453-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-s453-1"/>
+          <lrml:toTarget keyref="#ac-s453-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Companies Act 2006</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2026-11-27</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-company">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-company"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">company</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-private_company">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-private_company"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">private company</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-private_company"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-company"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-public_company">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-public_company"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">public company</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-public_company"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-company"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-director">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-director"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">director</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-registrar">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-registrar"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">the registrar</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-secretary_of_state">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-secretary_of_state"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">the Secretary of State</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-period_for_filing">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-period_for_filing">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#te-period_for_filing"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">period for filing</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-period_for_filing">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#te-period_for_filing"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-relevant_accounting_reference_period">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-relevant_accounting_reference_period">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#te-relevant_accounting_reference_period"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">the relevant accounting reference period</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-relevant_accounting_reference_period">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#te-relevant_accounting_reference_period"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/46"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s441-1">
+      <lrml:appliesAssociations keyref="#as-s441-1"/>
+      <lrml:inScope keyref="#st-s441-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s441-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s441-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s441-1">
+              <ruleml:then>
+                <lrml:Obligation key="dn-s441-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-director">director</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-registrar">the registrar</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s441-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s441-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s441-1">
+                              <ruleml:op>
+                                <ruleml:Rel>deliver to the registrar the accounts and reports required for the financial year</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-s441-1">the accounts and reports required by sections 443A to 447, which depend on the kind of company</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s441-1">
+                              <lrml:hasComment>
+                                <lrml:Comment>a financial year is set by the company's accounting reference period and need not be twelve months long</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>for each financial year</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s442-2-a">
+      <lrml:appliesAssociations keyref="#as-s442-2-a"/>
+      <lrml:inScope keyref="#st-s442-2-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s442-2-a">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s442-2-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s442-2-a">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s442-2-a">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s442-2-a">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the directors are under the section 441 duty for the financial year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#st-s441-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s442-2-a">
+                      <ruleml:op>
+                        <ruleml:Rel>the company is a private company</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s442-2-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>The period is</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-director">director</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-registrar">the registrar</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s442-2-a">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s442-2-a">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s442-2-a">
+                              <ruleml:op>
+                                <ruleml:Rel>deliver the accounts and reports for the financial year to the registrar</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s442-2-a">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>nine months after the end of the relevant accounting reference period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">9</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the relevant accounting reference period</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1978/30"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s442-2-b">
+      <lrml:appliesAssociations keyref="#as-s442-2-b"/>
+      <lrml:inScope keyref="#st-s442-2-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s442-2-b">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s442-2-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s442-2-b">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s442-2-b">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s442-2-b">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the directors are under the section 441 duty for the financial year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#st-s441-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s442-2-b">
+                      <ruleml:op>
+                        <ruleml:Rel>the company is a public company</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s442-2-b">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>The period is</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-director">director</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-registrar">the registrar</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s442-2-b">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s442-2-b">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s442-2-b">
+                              <ruleml:op>
+                                <ruleml:Rel>deliver the accounts and reports for the financial year to the registrar</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s442-2-b">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>six months after the end of that period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">6</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the relevant accounting reference period</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1978/30"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s442-5">
+      <lrml:appliesAssociations keyref="#as-s442-5"/>
+      <lrml:inScope keyref="#st-s442-5"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s442-5">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s442-5">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s442-5">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s442-5">
+                  <ruleml:formula index="1">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-s442-5">
+                          <ruleml:op>
+                            <ruleml:Rel>for a special reason the Secretary of State thinks fit</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s442-5">
+                      <ruleml:op>
+                        <ruleml:Rel>the company applied before the period otherwise allowed expired</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-s442-5">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-secretary_of_state">the Secretary of State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-s442-5">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-s442-5">
+                          <ruleml:op>
+                            <ruleml:Rel>extend the period for filing, by notice in writing to the company, by a further period specified in the notice</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-q-s442-5">
+                          <ruleml:op>
+                            <ruleml:Rel>the extension does not extend the period for filing to more than twelve months after the end of the relevant accounting reference period</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s442-5-extended">
+      <lrml:appliesAssociations keyref="#as-s442-5-extended"/>
+      <lrml:inScope keyref="#st-s442-5-extended"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s442-5-extended">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s442-5-extended">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s442-5-extended">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s442-5-extended">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s442-5-extended">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the directors are under the section 441 duty for the financial year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#st-s441-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s442-5-extended">
+                      <ruleml:op>
+                        <ruleml:Rel>the Secretary of State has extended the period for filing by notice in writing under section 442(5)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s442-5-extended">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-director">director</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-registrar">the registrar</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s442-5-extended">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s442-5-extended">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s442-5-extended">
+                              <ruleml:op>
+                                <ruleml:Rel>deliver the accounts and reports for the financial year to the registrar</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s442-5-extended">
+                              <lrml:hasComment>
+                                <lrml:Comment>the notice specifies the further period; the text gives no number</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the end of the further period specified in the notice</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the period otherwise allowed</ruleml:Ind>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-s442-5-extended">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>no more than twelve months after the end of the relevant accounting reference period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the relevant accounting reference period</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1978/30"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s442-5-extended">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s442-5-extended" over="#st-s442-5-extended" under="#st-s442-2-a"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-1-s442-5-extended">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-1-s442-5-extended" over="#st-s442-5-extended" under="#st-s442-2-b"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s451-1">
+      <lrml:appliesAssociations keyref="#as-s451-1"/>
+      <lrml:inScope keyref="#st-s451-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s451-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s451-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s451-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-s451-1">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c-s451-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-s451-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the accounts and reports for the financial year were not delivered before the end of the period for filing</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.1-s451-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the person was a director of the company immediately before the end of that period</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-0-s451-1" keyref="#st-s441-1"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s451-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>commits an offence</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the person commits an offence</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s451-2">
+      <lrml:appliesAssociations keyref="#as-s451-2"/>
+      <lrml:inScope keyref="#st-s451-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s451-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s451-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s451-2">
+              <ruleml:if>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-s451-2">
+                      <ruleml:op>
+                        <ruleml:Rel>the person took all reasonable steps to secure that the accounts and reports would be delivered before the end of the period for filing</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Operation>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s451-2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>It is a defence ... to prove that</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the person has a defence to the offence</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s451-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s451-2" over="#st-s451-2" under="#st-s451-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s453-1">
+      <lrml:appliesAssociations keyref="#as-s453-1"/>
+      <lrml:inScope keyref="#st-s453-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s453-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s453-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s453-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-s453-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-s453-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the accounts and reports for the financial year were not delivered before the end of the period for filing</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-0-s453-1" keyref="#st-s441-1"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s453-1">
+                  <ruleml:op>
+                    <ruleml:Rel>the company is liable to a civil penalty</ruleml:Rel>
+                  </ruleml:op>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#bearer"/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-companies-act-s442/#pa-company">company</ruleml:Ind>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

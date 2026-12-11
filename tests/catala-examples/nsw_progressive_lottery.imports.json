@@ -1,0 +1,47 @@
+[
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "Catala comparison",
+    "where": "line 24",
+    "detail": "a comparison on the program's data is read as a fact in its words, which a person supplies; the model does not compute it (DECISIONS D16)",
+    "model_construct": "fact",
+    "model_where": "statements[0].if.formulas[0]"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "Catala local definition",
+    "where": "line 24",
+    "detail": "`maxCashPrize` is read in place: the model keeps its condition, not its name",
+    "model_construct": "fact",
+    "model_where": "statements[0].if.formulas[0]"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "Catala local definition",
+    "where": "line 31",
+    "detail": "`amountOfPrizesGreaterThan30000` is read in place: the model keeps its condition, not its name",
+    "model_construct": "rule.if",
+    "model_where": "statements[0].if.formulas[1]"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "Catala comparison",
+    "where": "line 33",
+    "detail": "a comparison on the program's data is read as a fact in its words, which a person supplies; the model does not compute it (DECISIONS D16)",
+    "model_construct": "fact",
+    "model_where": "statements[0].if.formulas[1].formulas[0]"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "Catala field",
+    "where": "line 34",
+    "detail": "a field on the program's data is read as a fact in its words, which a person supplies; the model does not compute it (DECISIONS D16)",
+    "model_construct": "fact",
+    "model_where": "statements[0].if.formulas[1].formulas[1]"
+  }
+]

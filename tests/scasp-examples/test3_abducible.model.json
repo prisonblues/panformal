@@ -1,0 +1,167 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;kV-9t-9TGVUz4h0WoNOdaAv1H61tty2kG7W5yWQiFck"
+  },
+  "statements": [
+    {
+      "key": "must_not.1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "must_not(Actor, accept, Appointment)"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "legal_practitioner(Actor)"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "executive_appointment(Appointment)",
+            "target": "executive_appointment"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "associated_with(Appointment, Business)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "business(Business)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "described_in_s1(Business)"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kV-9t-9TGVUz4h0WoNOdaAv1H61tty2kG7W5yWQiFck"
+      }
+    },
+    {
+      "key": "must_not.2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "must_not(Actor, accept, Appointment)"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "legal_practitioner(Actor)"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "executive_appointment(Appointment)",
+            "target": "executive_appointment"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "associated_with(Appointment, Business)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "business(Business)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "materially_interferes_with(Business, practicing_as_a_lawyer, Actor)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "primary_occupation_of(Actor, practicing_as_a_lawyer)"
+          }
+        ]
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kV-9t-9TGVUz4h0WoNOdaAv1H61tty2kG7W5yWQiFck"
+      }
+    },
+    {
+      "key": "executive_appointment",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "executive_appointment(X)"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "position(X)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "entitles_holder(X)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "in(X, Y)"
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "business_entity(Y)",
+            "target": "business_entity"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;kV-9t-9TGVUz4h0WoNOdaAv1H61tty2kG7W5yWQiFck"
+      }
+    },
+    {
+      "key": "business_entity",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "business_entity(X)"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "carries_on(X, Y)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "business(Y)"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "corporation(X)"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;kV-9t-9TGVUz4h0WoNOdaAv1H61tty2kG7W5yWQiFck"
+      }
+    }
+  ]
+}

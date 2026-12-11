@@ -1,0 +1,372 @@
+-- Written by panformal's L4 writer (output version 8) for L4 1.6.
+-- Source: Employment Rights Act 1996, http://www.legislation.gov.uk/id/ukpga/1996/18,
+-- 2026-10-30, en.
+-- Each condition is an ASSUME input that a person or a fact supplies. Nothing is
+-- assumed true or false: a rule that needs an input nobody gave stops instead of
+-- guessing. WITHIN is a bare number on one timeline; the comment beside it names the
+-- unit.
+-- panformal-model: {"profile_version": "0.1", "base": "https://w3id.org/panformal/readings/uk-employment-rights-act-s86/", "primary_source": {"same_as": "http://www.legislation.gov.uk/id/ukpga/1996/18", "title": "Employment Rights Act 1996", "version_date": "2026-10-30", "language": "en"}, "roles": [{"key": "contracting_party", "label": "either party to a contract of employment"}, {"key": "employer", "label": "employer", "sub_class_of": "contracting_party", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 230"}}, {"key": "employee", "label": "employee", "sub_class_of": "contracting_party", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 230"}}], "terms": [{"key": "continuous_employment", "label": "period of continuous employment", "is_defined_by": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "Part XIV, Chapter I"}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "his period of continuous employment is less than two years"}}]}
+
+§ `Parties`
+
+-- employer is defined in section 230
+-- employee is defined in section 230
+DECLARE Party IS ONE OF
+    `either party to a contract of employment`  -- id: contracting_party
+    `employer`  -- id: employer
+    `employee`  -- id: employee
+
+GIVEN `the party` IS A Party
+GIVETH A MAYBE Party
+`kind of` `the party` MEANS
+    CONSIDER `the party`
+    WHEN `employer` THEN JUST `either party to a contract of employment`
+    WHEN `employee` THEN JUST `either party to a contract of employment`
+    OTHERWISE NOTHING
+
+§ `Terms`
+
+-- L4 has no defined terms, so they are listed here.
+-- “period of continuous employment” (id continuous_employment)
+  -- defined in Part XIV, Chapter I
+  -- used in section 86(1): “his period of continuous employment is less than two years”
+
+§ `Actions`
+
+DECLARE Action IS ONE OF
+    `give at least the minimum notice to terminate the contract of employment`
+    `waive the right to notice on any occasion, or accept a payment in lieu of notice`
+    `treat the contract as terminable without notice`
+
+§ `Inputs`
+
+-- section 86(1): “to terminate the contract of employment”
+@desc fact: a supplied fact decides it
+ASSUME `the employer terminates the contract of employment by notice` IS A BOOLEAN
+
+-- section 86(1): “a person who has been continuously employed for one month or more”
+-- section 86(2): “an employee who has been continuously employed for one month or more”
+@desc fact: a supplied fact decides it
+ASSUME `the employee has been continuously employed for one month or more` IS A BOOLEAN
+
+-- section 86(1): “if his period of continuous employment is less than two years”
+@desc fact: a supplied fact decides it
+ASSUME `the employee's period of continuous employment is less than two years` IS A BOOLEAN
+
+-- section 86(1): “if his period of continuous employment is two years or more but less
+-- than twelve years”
+@desc fact: a supplied fact decides it
+ASSUME `the employee's period of continuous employment is two years or more but less than twelve years` IS A BOOLEAN
+
+-- section 86(1): “if his period of continuous employment is twelve years or more”
+@desc fact: a supplied fact decides it
+ASSUME `the employee's period of continuous employment is twelve years or more` IS A BOOLEAN
+
+-- section 86(2): “to terminate his contract of employment”
+@desc fact: a supplied fact decides it
+ASSUME `the employee terminates the contract of employment by notice` IS A BOOLEAN
+
+-- section 86(3): “waiving his right to notice on any occasion”
+@desc fact: a supplied fact decides it
+ASSUME `the employee has waived the right to notice on this occasion` IS A BOOLEAN
+
+-- section 86(3): “accepting a payment in lieu of notice”
+@desc fact: a supplied fact decides it
+ASSUME `the employee has accepted a payment in lieu of notice` IS A BOOLEAN
+
+-- section 86(3): “waiving his right to notice on any occasion”
+@desc fact: a supplied fact decides it
+ASSUME `the employer has waived the right to notice on this occasion` IS A BOOLEAN
+
+-- section 86(3): “accepting a payment in lieu of notice”
+@desc fact: a supplied fact decides it
+ASSUME `the employer has accepted a payment in lieu of notice` IS A BOOLEAN
+
+-- section 86(4): “a person who has been continuously employed for three months or more”
+@desc fact: a supplied fact decides it
+ASSUME `the employee has been continuously employed for three months or more` IS A BOOLEAN
+
+-- section 86(4): “a contract for a term certain of one month or less”
+@desc fact: a supplied fact decides it
+ASSUME `the contract is for a term certain of one month or less` IS A BOOLEAN
+
+-- section 86(6): “by reason of the conduct of the other party”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the employee's conduct is such that the employer may treat the contract as terminable without notice` IS A BOOLEAN
+
+-- section 86(6): “by reason of the conduct of the other party”
+@desc judgement: an open-textured standard a person decides
+ASSUME `the employer's conduct is such that the employee may treat the contract as terminable without notice` IS A BOOLEAN
+
+§ `s86-1-a`
+
+-- panformal-model: {"key": "s86-1-a", "modality": "obligation", "paraphrase": "The notice required to be given by an employer ... is not less than", "bearer": "employer", "auxiliary_party": "employee", "action": {"text": "give at least the minimum notice to terminate the contract of employment", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "The notice required to be given by an employer to terminate the contract of employment"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employer terminates the contract of employment by notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "to terminate the contract of employment"}}, {"op": "atom", "kind": "fact", "rel": "the employee has been continuously employed for one month or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "a person who has been continuously employed for one month or more"}}, {"op": "atom", "kind": "fact", "rel": "the employee's period of continuous employment is less than two years", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "if his period of continuous employment is less than two years"}}]}, "times": [{"kind": "period", "paraphrase": "not less than one week\u2019s notice", "duration": {"numeric_duration": 1, "unit_type": "week"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than one week\u2019s notice if"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than one week\u2019s notice if his period of continuous employment is less than two years,"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(1): “is not less than one week’s notice if his period of continuous
+-- employment is less than two years,”
+-- Kind: obligation, as drafted “The notice required to be given by an employer ... is
+-- not less than”.
+-- Owed to `employee`. L4 rules have no counterparty.
+-- Action from section 86(1): “The notice required to be given by an employer to
+-- terminate the contract of employment”
+-- Timing (period): “not less than one week’s notice”; bound >= 1 week; from section
+-- 86(1): “is not less than one week’s notice if”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-1-a applies` IF
+        (NOT (`s86-3-employee applies` OR `s86-6-employer applies`))
+    AND `the employer terminates the contract of employment by notice`
+    AND `the employee has been continuously employed for one month or more`
+    AND `the employee's period of continuous employment is less than two years`
+
+@ref section 86(1)
+GIVETH A DEONTIC Party Action
+`s86-1-a` MEANS
+    IF (`s86-3-employee applies` OR `s86-6-employer applies`)
+    THEN FULFILLED
+    ELSE IF `s86-1-a applies`
+         THEN PARTY `employer`
+              MUST `give at least the minimum notice to terminate the contract of employment`
+         ELSE REFUSE "s86-1-a: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-1-b`
+
+-- panformal-model: {"key": "s86-1-b", "modality": "obligation", "paraphrase": "The notice required to be given by an employer ... is not less than", "bearer": "employer", "auxiliary_party": "employee", "action": {"text": "give at least the minimum notice to terminate the contract of employment", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "The notice required to be given by an employer to terminate the contract of employment"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employer terminates the contract of employment by notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "to terminate the contract of employment"}}, {"op": "atom", "kind": "fact", "rel": "the employee has been continuously employed for one month or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "a person who has been continuously employed for one month or more"}}, {"op": "atom", "kind": "fact", "rel": "the employee's period of continuous employment is two years or more but less than twelve years", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "if his period of continuous employment is two years or more but less than twelve years"}}]}, "times": [{"kind": "period", "paraphrase": "not less than one week\u2019s notice for each year of continuous employment", "duration": null, "comment": "one week for each year of continuous employment: the number of weeks is computed from the length of service, which the IR cannot express", "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than one week\u2019s notice for each year of continuous employment if"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than one week\u2019s notice for each year of continuous employment if his period of continuous employment is two years or more but less than twelve years, and"}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(1): “is not less than one week’s notice for each year of continuous
+-- employment if his period of continuous employment is two years or more but less than
+-- twelve years, and”
+-- Kind: obligation, as drafted “The notice required to be given by an employer ... is
+-- not less than”.
+-- Owed to `employee`. L4 rules have no counterparty.
+-- Action from section 86(1): “The notice required to be given by an employer to
+-- terminate the contract of employment”
+-- Timing (period): “not less than one week’s notice for each year of continuous
+-- employment”; no bound: one week for each year of continuous employment: the number of
+-- weeks is computed from the length of service, which the IR cannot express; from
+-- section 86(1): “is not less than one week’s notice for each year of continuous
+-- employment if”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-1-b applies` IF
+        (NOT (`s86-3-employee applies` OR `s86-6-employer applies`))
+    AND `the employer terminates the contract of employment by notice`
+    AND `the employee has been continuously employed for one month or more`
+    AND `the employee's period of continuous employment is two years or more but less than twelve years`
+
+@ref section 86(1)
+GIVETH A DEONTIC Party Action
+`s86-1-b` MEANS
+    IF (`s86-3-employee applies` OR `s86-6-employer applies`)
+    THEN FULFILLED
+    ELSE IF `s86-1-b applies`
+         THEN PARTY `employer`
+              MUST `give at least the minimum notice to terminate the contract of employment`
+         ELSE REFUSE "s86-1-b: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-1-c`
+
+-- panformal-model: {"key": "s86-1-c", "modality": "obligation", "paraphrase": "The notice required to be given by an employer ... is not less than", "bearer": "employer", "auxiliary_party": "employee", "action": {"text": "give at least the minimum notice to terminate the contract of employment", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "The notice required to be given by an employer to terminate the contract of employment"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employer terminates the contract of employment by notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "to terminate the contract of employment"}}, {"op": "atom", "kind": "fact", "rel": "the employee has been continuously employed for one month or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "a person who has been continuously employed for one month or more"}}, {"op": "atom", "kind": "fact", "rel": "the employee's period of continuous employment is twelve years or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "if his period of continuous employment is twelve years or more"}}]}, "times": [{"kind": "period", "paraphrase": "not less than twelve weeks\u2019 notice", "duration": {"numeric_duration": 12, "unit_type": "week"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than twelve weeks\u2019 notice if"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(1)", "quote": "is not less than twelve weeks\u2019 notice if his period of continuous employment is twelve years or more."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(1): “is not less than twelve weeks’ notice if his period of continuous
+-- employment is twelve years or more.”
+-- Kind: obligation, as drafted “The notice required to be given by an employer ... is
+-- not less than”.
+-- Owed to `employee`. L4 rules have no counterparty.
+-- Action from section 86(1): “The notice required to be given by an employer to
+-- terminate the contract of employment”
+-- Timing (period): “not less than twelve weeks’ notice”; bound >= 12 weeks; from
+-- section 86(1): “is not less than twelve weeks’ notice if”; carried in this comment
+-- only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-1-c applies` IF
+        (NOT (`s86-3-employee applies` OR `s86-6-employer applies`))
+    AND `the employer terminates the contract of employment by notice`
+    AND `the employee has been continuously employed for one month or more`
+    AND `the employee's period of continuous employment is twelve years or more`
+
+@ref section 86(1)
+GIVETH A DEONTIC Party Action
+`s86-1-c` MEANS
+    IF (`s86-3-employee applies` OR `s86-6-employer applies`)
+    THEN FULFILLED
+    ELSE IF `s86-1-c applies`
+         THEN PARTY `employer`
+              MUST `give at least the minimum notice to terminate the contract of employment`
+         ELSE REFUSE "s86-1-c: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-2`
+
+-- panformal-model: {"key": "s86-2", "modality": "obligation", "paraphrase": "The notice required to be given by an employee ... is not less than", "bearer": "employee", "auxiliary_party": "employer", "action": {"text": "give at least the minimum notice to terminate the contract of employment", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(2)", "quote": "to terminate his contract of employment"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employee terminates the contract of employment by notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(2)", "quote": "to terminate his contract of employment"}}, {"op": "atom", "kind": "fact", "rel": "the employee has been continuously employed for one month or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(2)", "quote": "an employee who has been continuously employed for one month or more"}}]}, "times": [{"kind": "period", "paraphrase": "not less than one week", "duration": {"numeric_duration": 1, "unit_type": "week"}, "comparator": ">=", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(2)", "quote": "is not less than one week"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(2)", "quote": "The notice required to be given by an employee who has been continuously employed for one month or more to terminate his contract of employment is not less than one week."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(2): “The notice required to be given by an employee who has been
+-- continuously employed for one month or more to terminate his contract of employment
+-- is not less than one week.”
+-- Kind: obligation, as drafted “The notice required to be given by an employee ... is
+-- not less than”.
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from section 86(2): “to terminate his contract of employment”
+-- Timing (period): “not less than one week”; bound >= 1 week; from section 86(2): “is
+-- not less than one week”; carried in this comment only.
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-2 applies` IF
+        (NOT (`s86-3-employer applies` OR `s86-6-employee applies`))
+    AND `the employee terminates the contract of employment by notice`
+    AND `the employee has been continuously employed for one month or more`
+
+@ref section 86(2)
+GIVETH A DEONTIC Party Action
+`s86-2` MEANS
+    IF (`s86-3-employer applies` OR `s86-6-employee applies`)
+    THEN FULFILLED
+    ELSE IF `s86-2 applies`
+         THEN PARTY `employee`
+              MUST `give at least the minimum notice to terminate the contract of employment`
+         ELSE REFUSE "s86-2: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-3-employee`
+
+-- panformal-model: {"key": "s86-3-employee", "modality": "permission", "paraphrase": "this section does not prevent", "bearer": "employee", "auxiliary_party": "employer", "action": {"text": "waive the right to notice on any occasion, or accept a payment in lieu of notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "waiving his right to notice on any occasion or from accepting a payment in lieu of notice"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employee has waived the right to notice on this occasion", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "waiving his right to notice on any occasion"}}, {"op": "atom", "kind": "fact", "rel": "the employee has accepted a payment in lieu of notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "accepting a payment in lieu of notice"}}]}, "relations": [{"type": "override", "target": "s86-1-a", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party"}}, {"type": "override", "target": "s86-1-b", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party"}}, {"type": "override", "target": "s86-1-c", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party from waiving his right to notice on any occasion or from accepting a payment in lieu of notice."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(3): “this section does not prevent either party from waiving his right to
+-- notice on any occasion or from accepting a payment in lieu of notice.”
+-- Kind: permission, as drafted “this section does not prevent”.
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from section 86(3): “waiving his right to notice on any occasion or from
+-- accepting a payment in lieu of notice”
+-- Overrides `s86-1-a` (stated in the text): `s86-1-a applies` is false whenever
+-- `s86-3-employee applies` is true. From section 86(3): “this section does not prevent
+-- either party”
+-- Overrides `s86-1-b` (stated in the text): `s86-1-b applies` is false whenever
+-- `s86-3-employee applies` is true. From section 86(3): “this section does not prevent
+-- either party”
+-- Overrides `s86-1-c` (stated in the text): `s86-1-c applies` is false whenever
+-- `s86-3-employee applies` is true. From section 86(3): “this section does not prevent
+-- either party”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-3-employee applies` IF
+        `the employee has waived the right to notice on this occasion`
+    OR  `the employee has accepted a payment in lieu of notice`
+
+@ref section 86(3)
+GIVETH A DEONTIC Party Action
+`s86-3-employee` MEANS
+    IF `s86-3-employee applies`
+    THEN PARTY `employee`
+         MAY `waive the right to notice on any occasion, or accept a payment in lieu of notice`
+    ELSE REFUSE "s86-3-employee: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-3-employer`
+
+-- panformal-model: {"key": "s86-3-employer", "modality": "permission", "paraphrase": "this section does not prevent", "bearer": "employer", "auxiliary_party": "employee", "action": {"text": "waive the right to notice on any occasion, or accept a payment in lieu of notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "waiving his right to notice on any occasion or from accepting a payment in lieu of notice"}}, "if": {"op": "or", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employer has waived the right to notice on this occasion", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "waiving his right to notice on any occasion"}}, {"op": "atom", "kind": "fact", "rel": "the employer has accepted a payment in lieu of notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "accepting a payment in lieu of notice"}}]}, "relations": [{"type": "override", "target": "s86-2", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(3)", "quote": "this section does not prevent either party from waiving his right to notice on any occasion or from accepting a payment in lieu of notice."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(3): “this section does not prevent either party from waiving his right to
+-- notice on any occasion or from accepting a payment in lieu of notice.”
+-- Kind: permission, as drafted “this section does not prevent”.
+-- Owed to `employee`. L4 rules have no counterparty.
+-- Action from section 86(3): “waiving his right to notice on any occasion or from
+-- accepting a payment in lieu of notice”
+-- Overrides `s86-2` (stated in the text): `s86-2 applies` is false whenever
+-- `s86-3-employer applies` is true. From section 86(3): “this section does not prevent
+-- either party”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-3-employer applies` IF
+        `the employer has waived the right to notice on this occasion`
+    OR  `the employer has accepted a payment in lieu of notice`
+
+@ref section 86(3)
+GIVETH A DEONTIC Party Action
+`s86-3-employer` MEANS
+    IF `s86-3-employer applies`
+    THEN PARTY `employer`
+         MAY `waive the right to notice on any occasion, or accept a payment in lieu of notice`
+    ELSE REFUSE "s86-3-employer: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-4`
+
+-- panformal-model: {"key": "s86-4", "modality": null, "paraphrase": "shall have effect as if it were for an indefinite period", "bearer": null, "action": {"text": "the contract has effect as if it were for an indefinite period, so the minimum notice periods apply to it", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(4)", "quote": "shall have effect as if it were for an indefinite period"}}, "if": {"op": "and", "formulas": [{"op": "atom", "kind": "fact", "rel": "the employee has been continuously employed for three months or more", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(4)", "quote": "a person who has been continuously employed for three months or more"}}, {"op": "atom", "kind": "fact", "rel": "the contract is for a term certain of one month or less", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(4)", "quote": "a contract for a term certain of one month or less"}}]}, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(4)", "quote": "Any contract of employment of a person who has been continuously employed for three months or more which is a contract for a term certain of one month or less shall have effect as if it were for an indefinite period; and, accordingly, subsections (1) and (2) apply to the contract."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(4): “Any contract of employment of a person who has been continuously
+-- employed for three months or more which is a contract for a term certain of one month
+-- or less shall have effect as if it were for an indefinite period; and, accordingly,
+-- subsections (1) and (2) apply to the contract.”
+-- Kind: constitutive, as drafted “shall have effect as if it were for an indefinite
+-- period”.
+-- Action from section 86(4): “shall have effect as if it were for an indefinite period”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-4 applies` IF
+        `the employee has been continuously employed for three months or more`
+    AND `the contract is for a term certain of one month or less`
+
+@ref section 86(4)
+GIVETH A BOOLEAN
+@nlg the contract has effect as if it were for an indefinite period, so the minimum notice periods apply to it
+DECIDE `s86-4` IS
+    IF `s86-4 applies`
+    THEN TRUE
+    ELSE REFUSE "s86-4: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-6-employer`
+
+-- panformal-model: {"key": "s86-6-employer", "modality": "right", "paraphrase": "This section does not affect any right", "bearer": "employer", "auxiliary_party": "employee", "action": {"text": "treat the contract as terminable without notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "to treat the contract as terminable without notice"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the employee's conduct is such that the employer may treat the contract as terminable without notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "by reason of the conduct of the other party"}}, "relations": [{"type": "override", "target": "s86-1-a", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment"}}, {"type": "override", "target": "s86-1-b", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment"}}, {"type": "override", "target": "s86-1-c", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment to treat the contract as terminable without notice by reason of the conduct of the other party."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(6): “This section does not affect any right of either party to a contract
+-- of employment to treat the contract as terminable without notice by reason of the
+-- conduct of the other party.”
+-- Kind: right, as drafted “This section does not affect any right”.
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `employee`. L4 rules have no counterparty.
+-- Action from section 86(6): “to treat the contract as terminable without notice”
+-- Overrides `s86-1-a` (stated in the text): `s86-1-a applies` is false whenever
+-- `s86-6-employer applies` is true. From section 86(6): “This section does not affect
+-- any right of either party to a contract of employment”
+-- Overrides `s86-1-b` (stated in the text): `s86-1-b applies` is false whenever
+-- `s86-6-employer applies` is true. From section 86(6): “This section does not affect
+-- any right of either party to a contract of employment”
+-- Overrides `s86-1-c` (stated in the text): `s86-1-c applies` is false whenever
+-- `s86-6-employer applies` is true. From section 86(6): “This section does not affect
+-- any right of either party to a contract of employment”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-6-employer applies` IF
+    `the employee's conduct is such that the employer may treat the contract as terminable without notice`
+
+@ref section 86(6)
+GIVETH A DEONTIC Party Action
+`s86-6-employer` MEANS
+    IF `s86-6-employer applies`
+    THEN PARTY `employer`
+         MAY `treat the contract as terminable without notice`
+    ELSE REFUSE "s86-6-employer: its conditions are an open list, so when they fail it says nothing"
+
+§ `s86-6-employee`
+
+-- panformal-model: {"key": "s86-6-employee", "modality": "right", "paraphrase": "This section does not affect any right", "bearer": "employee", "auxiliary_party": "employer", "action": {"text": "treat the contract as terminable without notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "to treat the contract as terminable without notice"}}, "if": {"op": "atom", "kind": "judgement", "rel": "the employer's conduct is such that the employee may treat the contract as terminable without notice", "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "by reason of the conduct of the other party"}}, "relations": [{"type": "override", "target": "s86-2", "inferred": false, "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment"}}], "source": {"system_source": "http://www.legislation.gov.uk/id/ukpga/1996/18", "ref_id": "section 86(6)", "quote": "This section does not affect any right of either party to a contract of employment to treat the contract as terminable without notice by reason of the conduct of the other party."}, "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEWS"}
+-- section 86(6): “This section does not affect any right of either party to a contract
+-- of employment to treat the contract as terminable without notice by reason of the
+-- conduct of the other party.”
+-- Kind: right, as drafted “This section does not affect any right”.
+-- A right: L4 has no rights, so it is written as a permission (MAY).
+-- Owed to `employer`. L4 rules have no counterparty.
+-- Action from section 86(6): “to treat the contract as terminable without notice”
+-- Overrides `s86-2` (stated in the text): `s86-2 applies` is false whenever
+-- `s86-6-employee applies` is true. From section 86(6): “This section does not affect
+-- any right of either party to a contract of employment”
+-- Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+
+GIVETH A BOOLEAN
+DECIDE `s86-6-employee applies` IF
+    `the employer's conduct is such that the employee may treat the contract as terminable without notice`
+
+@ref section 86(6)
+GIVETH A DEONTIC Party Action
+`s86-6-employee` MEANS
+    IF `s86-6-employee applies`
+    THEN PARTY `employee`
+         MAY `treat the contract as terminable without notice`
+    ELSE REFUSE "s86-6-employee: its conditions are an open list, so when they fail it says nothing"

@@ -1,0 +1,5 @@
+name = "panformal"
+defaultTargets = ["Panformal"]
+
+[[lean_lib]]
+name = "Panformal"

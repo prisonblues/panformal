@@ -1,0 +1,1839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/crd-art9-10/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 2, point (1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 2, point (2)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 9(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 2, point (5)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 2, point (6)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Article 6(1), introductory words" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 6(1), point (h)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 9(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 10(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 10(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2011/83/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2011/83/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-consumer"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-trader"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=%E2%80%98consumer%E2%80%99%20means%20any%20natural%20person%20who%2C%20in%20contracts%20covered%20by%20this%20Directive%2C%20is%20acting%20for%20purposes%20which%20are%20outside%20his%20trade%2C%20business%2C%20craft%20or%20profession)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=%E2%80%98trader%E2%80%99%20means%20any%20natural%20person%20or%20any%20legal%20person%2C%20irrespective%20of%20whether%20privately%20or%20publicly%20owned%2C%20who%20is%20acting%2C%20including%20through%20any%20other%20person%20acting%20in%20his%20name%20or%20on%20his%20behalf%2C%20for%20purposes%20relating%20to%20his%20trade%2C%20business%2C%20craft%20or%20profession%20in%20relation%20to%20contracts%20covered%20by%20this%20Directive)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20sales%20contracts)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=%E2%80%98sales%20contract%E2%80%99%20means%20any%20contract%20under%20which%20the%20trader%20transfers%20or%20undertakes%20to%20transfer%20the%20ownership%20of%20goods%20to%20the%20consumer%20and%20the%20consumer%20pays%20or%20undertakes%20to%20pay%20the%20price%20thereof%2C%20including%20any%20contract%20having%20as%20its%20object%20both%20goods%20and%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20service%20contracts)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=%E2%80%98service%20contract%E2%80%99%20means%20any%20contract%20other%20than%20a%20sales%20contract%20under%20which%20the%20trader%20supplies%20or%20undertakes%20to%20supply%20a%20service%20to%20the%20consumer%20and%20the%20consumer%20pays%20or%20undertakes%20to%20pay%20the%20price%20thereof)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art6-1-h">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=Before%20the%20consumer%20is%20bound%20by%20a%20distance%20or%20off-premises%20contract%2C%20or%20any%20corresponding%20offer%2C%20the%20trader%20shall%20provide%20the%20consumer%20with%20the%20following%20information%20in%20a%20clear%20and%20comprehensible%20manner%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=a%20distance%20or%20off-premises%20contract%2C%20or%20any%20corresponding%20offer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=where%20a%20right%20of%20withdrawal%20exists)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=Before%20the%20consumer%20is%20bound%20by%20a%20distance%20or%20off-premises%20contract%2C%20or%20any%20corresponding%20offer)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=the%20trader%20shall%20provide%20the%20consumer%20with%20the%20following%20information)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=the%20conditions%2C%20time%20limit%20and%20procedures%20for%20exercising%20that%20right%20in%20accordance%20with%20Article%2011%281%29%2C%20as%20well%20as%20the%20model%20withdrawal%20form%20set%20out%20in%20Annex%20I%28B%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art6-1-h" sameAs="http://data.europa.eu/eli/dir/2011/83/oj#selector(type=TextQuoteSelector,exact=in%20a%20clear%20and%20comprehensible%20manner)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art9-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=Save%20where%20the%20exceptions%20provided%20for%20in%20Article%2016%20apply%2C%20the%20consumer%20shall%20have%20a%20period%20of%2014%20days%20to%20withdraw%20from%20a%20distance%20or%20off-premises%20contract%2C%20without%20giving%20any%20reason%2C%20and%20without%20incurring%20any%20costs%20other%20than%20those%20provided%20for%20in%20Article%2013%282%29%20and%20Article%2014.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=a%20distance%20or%20off-premises%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=Save%20where%20the%20exceptions%20provided%20for%20in%20Article%2016%20apply)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=a%20period%20of%2014%20days)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=the%20consumer%20shall%20have%20a%20period%20of%2014%20days%20to%20withdraw%20from%20a%20distance%20or%20off-premises%20contract%2C%20without%20giving%20any%20reason)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art9-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=without%20incurring%20any%20costs%20other%20than%20those%20provided%20for%20in%20Article%2013%282%29%20and%20Article%2014)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art9-2-a-c">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art9-2-a-c" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=the%20withdrawal%20period%20referred%20to%20in%20paragraph%201%20of%20this%20Article%20shall%20expire%20after%2014%20days%20from%3A%20%28a%29%20in%20the%20case%20of%20service%20contracts%2C%20the%20day%20of%20the%20conclusion%20of%20the%20contract%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art9-2-a-c" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20service%20contracts)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art9-2-a-c" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20contracts%20for%20the%20supply%20of%20water%2C%20gas%20or%20electricity%2C%20where%20they%20are%20not%20put%20up%20for%20sale%20in%20a%20limited%20volume%20or%20set%20quantity%2C%20of%20district%20heating%20or%20of%20digital%20content%20which%20is%20not%20supplied%20on%20a%20tangible%20medium)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art9-2-a-c" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20expire%20after%2014%20days%20from)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art9-2-a-c" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=the%20withdrawal%20period%20referred%20to%20in%20paragraph%201%20of%20this%20Article%20shall%20expire%20after%2014%20days%20from)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art9-2-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art9-2-b" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=%28b%29%20in%20the%20case%20of%20sales%20contracts%2C%20the%20day%20on%20which%20the%20consumer%20or%20a%20third%20party%20other%20than%20the%20carrier%20and%20indicated%20by%20the%20consumer%20acquires%20physical%20possession%20of%20the%20goods%20or%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art9-2-b" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=in%20the%20case%20of%20sales%20contracts)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art9-2-b" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=the%20day%20on%20which%20the%20consumer%20or%20a%20third%20party%20other%20than%20the%20carrier%20and%20indicated%20by%20the%20consumer%20acquires%20physical%20possession%20of%20the%20goods)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art9-2-b" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=the%20withdrawal%20period%20referred%20to%20in%20paragraph%201%20of%20this%20Article%20shall%20expire%20after%2014%20days%20from)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art10-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art10-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20not%20provided%20the%20consumer%20with%20the%20information%20on%20the%20right%20of%20withdrawal%20as%20required%20by%20point%20%28h%29%20of%20Article%206%281%29%2C%20the%20withdrawal%20period%20shall%20expire%2012%20months%20from%20the%20end%20of%20the%20initial%20withdrawal%20period%2C%20as%20determined%20in%20accordance%20with%20Article%209%282%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art10-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20not%20provided%20the%20consumer%20with%20the%20information%20on%20the%20right%20of%20withdrawal%20as%20required%20by%20point%20%28h%29%20of%20Article%206%281%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art10-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=12%20months%20from%20the%20end%20of%20the%20initial%20withdrawal%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art10-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=the%20withdrawal%20period%20shall%20expire%2012%20months%20from%20the%20end%20of%20the%20initial%20withdrawal%20period%2C%20as%20determined%20in%20accordance%20with%20Article%209%282%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art10-1" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=Without%20prejudice%20to%20Article%2010)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art10-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20provided%20the%20consumer%20with%20the%20information%20provided%20for%20in%20paragraph%201%20of%20this%20Article%20within%2012%20months%20from%20the%20day%20referred%20to%20in%20Article%209%282%29%2C%20the%20withdrawal%20period%20shall%20expire%2014%20days%20after%20the%20day%20upon%20which%20the%20consumer%20receives%20that%20information.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=the%20information%20provided%20for%20in%20paragraph%201%20of%20this%20Article)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20provided%20the%20consumer%20with%20the%20information%20provided%20for%20in%20paragraph%201%20of%20this%20Article%20within%2012%20months%20from%20the%20day%20referred%20to%20in%20Article%209%282%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=14%20days%20after%20the%20day%20upon%20which%20the%20consumer%20receives%20that%20information)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=the%20withdrawal%20period%20shall%20expire%2014%20days%20after%20the%20day%20upon%20which%20the%20consumer%20receives%20that%20information)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art10-2" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_2/oj#selector(type=TextQuoteSelector,exact=Without%20prejudice%20to%20Article%2010)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art10-1-right">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20not%20provided%20the%20consumer%20with%20the%20information%20on%20the%20right%20of%20withdrawal%20as%20required%20by%20point%20%28h%29%20of%20Article%206%281%29%2C%20the%20withdrawal%20period%20shall%20expire%2012%20months%20from%20the%20end%20of%20the%20initial%20withdrawal%20period%2C%20as%20determined%20in%20accordance%20with%20Article%209%282%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=a%20distance%20or%20off-premises%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=Save%20where%20the%20exceptions%20provided%20for%20in%20Article%2016%20apply)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20not%20provided%20the%20consumer%20with%20the%20information%20on%20the%20right%20of%20withdrawal%20as%20required%20by%20point%20%28h%29%20of%20Article%206%281%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=12%20months%20from%20the%20end%20of%20the%20initial%20withdrawal%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=the%20consumer%20shall%20have%20a%20period%20of%2014%20days%20to%20withdraw%20from%20a%20distance%20or%20off-premises%20contract%2C%20without%20giving%20any%20reason)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art10-1-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=without%20incurring%20any%20costs%20other%20than%20those%20provided%20for%20in%20Article%2013%282%29%20and%20Article%2014)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art10-2-right">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20provided%20the%20consumer%20with%20the%20information%20provided%20for%20in%20paragraph%201%20of%20this%20Article%20within%2012%20months%20from%20the%20day%20referred%20to%20in%20Article%209%282%29%2C%20the%20withdrawal%20period%20shall%20expire%2014%20days%20after%20the%20day%20upon%20which%20the%20consumer%20receives%20that%20information.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=a%20distance%20or%20off-premises%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=Save%20where%20the%20exceptions%20provided%20for%20in%20Article%2016%20apply)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=If%20the%20trader%20has%20provided%20the%20consumer%20with%20the%20information%20provided%20for%20in%20paragraph%201%20of%20this%20Article%20within%2012%20months%20from%20the%20day%20referred%20to%20in%20Article%209%282%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=14%20days%20after%20the%20day%20upon%20which%20the%20consumer%20receives%20that%20information)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=the%20consumer%20shall%20have%20a%20period%20of%2014%20days%20to%20withdraw%20from%20a%20distance%20or%20off-premises%20contract%2C%20without%20giving%20any%20reason)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art10-2-right" sameAs="http://data.europa.eu/eli/dir/2011/83/art_9/par_1/oj#selector(type=TextQuoteSelector,exact=without%20incurring%20any%20costs%20other%20than%20those%20provided%20for%20in%20Article%2013%282%29%20and%20Article%2014)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-consumer"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#pa-trader"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-sales_contract"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#td-sales_contract"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#tl-service_contract"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#td-service_contract"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art6-1-h">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-1-art6-1-h"/>
+          <lrml:toTarget keyref="#st-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-2-art6-1-h"/>
+          <lrml:toTarget keyref="#at-c.0-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-art6-1-h"/>
+          <lrml:toTarget keyref="#at-c.1-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-art6-1-h"/>
+          <lrml:toTarget keyref="#ti-0-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-5-art6-1-h"/>
+          <lrml:toTarget keyref="#ac-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-6-art6-1-h"/>
+          <lrml:toTarget keyref="#ob-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-7-art6-1-h"/>
+          <lrml:toTarget keyref="#at-q-art6-1-h"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art9-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-1-art9-1"/>
+          <lrml:toTarget keyref="#st-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art9-1"/>
+          <lrml:toTarget keyref="#at-c.0-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art9-1"/>
+          <lrml:toTarget keyref="#at-c.1.0-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-4-art9-1"/>
+          <lrml:toTarget keyref="#ti-0-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-5-art9-1"/>
+          <lrml:toTarget keyref="#ac-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art9-1"/>
+          <lrml:toTarget keyref="#ob-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art9-1"/>
+          <lrml:toTarget keyref="#at-q-art9-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art9-2-a-c">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art9-2-a-c"/>
+          <lrml:toTarget keyref="#st-art9-2-a-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art9-2-a-c"/>
+          <lrml:toTarget keyref="#at-c.0-art9-2-a-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art9-2-a-c"/>
+          <lrml:toTarget keyref="#at-c.1-art9-2-a-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art9-2-a-c"/>
+          <lrml:toTarget keyref="#ti-0-art9-2-a-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art9-2-a-c"/>
+          <lrml:toTarget keyref="#ac-art9-2-a-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art9-2-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art9-2-b"/>
+          <lrml:toTarget keyref="#st-art9-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art9-2-b"/>
+          <lrml:toTarget keyref="#at-c-art9-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art9-2-b"/>
+          <lrml:toTarget keyref="#ti-0-art9-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art9-2-b"/>
+          <lrml:toTarget keyref="#ac-art9-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art10-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-art10-1"/>
+          <lrml:toTarget keyref="#st-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-2-art10-1"/>
+          <lrml:toTarget keyref="#re-0-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-2-art10-1"/>
+          <lrml:toTarget keyref="#at-c-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-art10-1"/>
+          <lrml:toTarget keyref="#ti-0-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-art10-1"/>
+          <lrml:toTarget keyref="#ac-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art10-1"/>
+          <lrml:toTarget keyref="#re-1-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art10-1"/>
+          <lrml:toTarget keyref="#re-2-art10-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art10-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-art10-2"/>
+          <lrml:toTarget keyref="#st-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-2-art10-2"/>
+          <lrml:toTarget keyref="#re-1-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-art10-2"/>
+          <lrml:toTarget keyref="#at-c-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-art10-2"/>
+          <lrml:toTarget keyref="#ti-0-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-5-art10-2"/>
+          <lrml:toTarget keyref="#ac-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-art10-2"/>
+          <lrml:toTarget keyref="#re-0-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-art10-2"/>
+          <lrml:toTarget keyref="#re-2-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-art10-2"/>
+          <lrml:toTarget keyref="#re-3-art10-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art10-1-right">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-art10-1-right"/>
+          <lrml:toTarget keyref="#st-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art10-1-right"/>
+          <lrml:toTarget keyref="#at-c.0-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art10-1-right"/>
+          <lrml:toTarget keyref="#at-c.1.0-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-art10-1-right"/>
+          <lrml:toTarget keyref="#at-c.2-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-5-art10-1-right"/>
+          <lrml:toTarget keyref="#ti-0-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art10-1-right"/>
+          <lrml:toTarget keyref="#ac-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art10-1-right"/>
+          <lrml:toTarget keyref="#ob-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-7-art10-1-right"/>
+          <lrml:toTarget keyref="#at-q-art10-1-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art10-2-right">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-art10-2-right"/>
+          <lrml:toTarget keyref="#st-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art10-2-right"/>
+          <lrml:toTarget keyref="#at-c.0-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-art10-2-right"/>
+          <lrml:toTarget keyref="#at-c.1.0-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-art10-2-right"/>
+          <lrml:toTarget keyref="#at-c.2-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-5-art10-2-right"/>
+          <lrml:toTarget keyref="#ti-0-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-art10-2-right"/>
+          <lrml:toTarget keyref="#ac-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-art10-2-right"/>
+          <lrml:toTarget keyref="#ob-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-7-art10-2-right"/>
+          <lrml:toTarget keyref="#at-q-art10-2-right"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Directive 2011/83/EU on consumer rights</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2011-11-22</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-consumer">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-consumer"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">consumer</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-trader">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-trader"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">trader</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-sales_contract">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-sales_contract">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#te-sales_contract"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">sales contract</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-sales_contract">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#te-sales_contract"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-service_contract">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-service_contract">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#te-service_contract"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">service contract</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-service_contract">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#te-service_contract"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art6-1-h">
+      <lrml:appliesAssociations keyref="#as-art6-1-h"/>
+      <lrml:inScope keyref="#st-art6-1-h"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art6-1-h">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art6-1-h">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art6-1-h">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art6-1-h">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art6-1-h">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is a distance or off-premises contract, or a corresponding offer</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art6-1-h">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>a right of withdrawal exists</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#st-art9-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art6-1-h">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art6-1-h">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art6-1-h">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art6-1-h">
+                              <ruleml:op>
+                                <ruleml:Rel>provide the consumer with the information on the right of withdrawal</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art6-1-h">the conditions, time limit and procedures for exercising the right of withdrawal, and the model withdrawal form</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":at-q-art6-1-h">
+                                  <ruleml:op>
+                                    <ruleml:Rel>the information is given in a clear and comprehensible manner</ruleml:Rel>
+                                  </ruleml:op>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art6-1-h">
+                              <lrml:hasComment>
+                                <lrml:Comment>The limit is an event, the consumer becoming bound, not a length of time.</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>before the consumer is bound by the contract or offer</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the consumer is bound by a distance or off-premises contract, or any corresponding offer</ruleml:Ind>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art9-1">
+      <lrml:appliesAssociations keyref="#as-art9-1"/>
+      <lrml:inScope keyref="#st-art9-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art9-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art9-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art9-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art9-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art9-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is a distance or off-premises contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c.1-art9-1">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.1.0-art9-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the exceptions provided for in Article 16 apply</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj#art_16"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art9-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art9-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art9-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art9-1">
+                              <ruleml:op>
+                                <ruleml:Rel>withdraw from the contract without giving any reason</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art9-1">the distance or off-premises contract</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art9-1">
+                              <ruleml:op>
+                                <ruleml:Rel>the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art9-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>a period of 14 days</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the day set by Article 9(2) for the type of contract</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art9-2-a-c">
+      <lrml:appliesAssociations keyref="#as-art9-2-a-c"/>
+      <lrml:inScope keyref="#st-art9-2-a-c"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art9-2-a-c">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art9-2-a-c">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art9-2-a-c">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art9-2-a-c">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art9-2-a-c">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is a service contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art9-2-a-c">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is for the supply of water, gas or electricity not put up for sale in a limited volume or set quantity, of district heating, or of digital content not supplied on a tangible medium</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Exists key=":ex-art9-2-a-c">
+                  <ruleml:declare>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                  </ruleml:declare>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art9-2-a-c">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art9-2-a-c">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>shall expire</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel>the withdrawal period expires 14 days after the day of the conclusion of the contract</ruleml:Rel>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":ti-0-art9-2-a-c">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>after 14 days from the day of the conclusion of the contract</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                            <ruleml:Expr>
+                              <ruleml:op>
+                                <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                              </ruleml:op>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                              </ruleml:slot>
+                            </ruleml:Expr>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                            <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                            <ruleml:Ind>the day of the conclusion of the contract</ruleml:Ind>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                          </ruleml:slot>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Exists>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art9-2-b">
+      <lrml:appliesAssociations keyref="#as-art9-2-b"/>
+      <lrml:inScope keyref="#st-art9-2-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art9-2-b">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art9-2-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art9-2-b">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art9-2-b">
+                  <ruleml:op>
+                    <ruleml:Rel>the contract is a sales contract</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Exists key=":ex-art9-2-b">
+                  <ruleml:declare>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                  </ruleml:declare>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art9-2-b">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art9-2-b">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>shall expire</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel>the withdrawal period expires 14 days after the consumer, or a third party other than the carrier indicated by the consumer, acquires physical possession of the goods</ruleml:Rel>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":ti-0-art9-2-b">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>after 14 days from the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                            <ruleml:Expr>
+                              <ruleml:op>
+                                <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                              </ruleml:op>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                              </ruleml:slot>
+                            </ruleml:Expr>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                            <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                            <ruleml:Ind>the day on which the consumer or a third party other than the carrier and indicated by the consumer acquires physical possession of the goods; of the last good, lot or piece, or of the first good, in the cases in points (i) to (iii)</ruleml:Ind>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                          </ruleml:slot>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Exists>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art10-1">
+      <lrml:appliesAssociations keyref="#as-art10-1"/>
+      <lrml:inScope keyref="#st-art10-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art10-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art10-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art10-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-art10-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-art10-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the trader has not provided the consumer with the information on the right of withdrawal required by point (h) of Article 6(1)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-0-art10-1" keyref="#st-art6-1-h"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Exists key=":ex-art10-1">
+                  <ruleml:declare>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                  </ruleml:declare>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art10-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art10-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>shall expire</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel>the withdrawal period expires 12 months from the end of the initial withdrawal period</ruleml:Rel>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":ti-0-art10-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>12 months from the end of the initial withdrawal period</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                            <ruleml:Expr>
+                              <ruleml:op>
+                                <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                              </ruleml:op>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                              </ruleml:slot>
+                            </ruleml:Expr>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                            <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                            <ruleml:Ind>the end of the initial withdrawal period, as determined in accordance with Article 9(2)</ruleml:Ind>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                          </ruleml:slot>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Exists>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-1-art10-1">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-1-art10-1" over="#st-art10-1" under="#st-art9-2-a-c"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-2-art10-1">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-2-art10-1" over="#st-art10-1" under="#st-art9-2-b"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art10-2">
+      <lrml:appliesAssociations keyref="#as-art10-2"/>
+      <lrml:inScope keyref="#st-art10-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art10-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art10-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art10-2">
+              <ruleml:if>
+                <ruleml:And key=":cn-r-art10-2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-art10-2">
+                      <ruleml:op>
+                        <ruleml:Rel>the trader has provided the consumer with the information in point (h) of Article 6(1) within 12 months from the day referred to in Article 9(2)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <lrml:Violation key="re-1-art10-2" keyref="#st-art6-1-h" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Exists key=":ex-art10-2">
+                  <ruleml:declare>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                  </ruleml:declare>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art10-2">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art10-2">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>shall expire</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel>the withdrawal period expires 14 days after the day on which the consumer receives the information</ruleml:Rel>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":ti-0-art10-2">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>14 days after the day upon which the consumer receives that information</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Var>occurrence</ruleml:Var>
+                          </ruleml:arg>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                            <ruleml:Expr>
+                              <ruleml:op>
+                                <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                              </ruleml:op>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                              </ruleml:slot>
+                            </ruleml:Expr>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                            <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                            <ruleml:Ind>the day upon which the consumer receives the information</ruleml:Ind>
+                          </ruleml:slot>
+                          <ruleml:slot>
+                            <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                          </ruleml:slot>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Exists>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art10-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art10-2" over="#st-art10-2" under="#st-art10-1" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-2-art10-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-2-art10-2" over="#st-art10-2" under="#st-art9-2-a-c"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-3-art10-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-3-art10-2" over="#st-art10-2" under="#st-art9-2-b"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art10-1-right">
+      <lrml:appliesAssociations keyref="#as-art10-1-right"/>
+      <lrml:inScope keyref="#st-art10-1-right"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art10-1-right">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art10-1-right">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art10-1-right">
+              <lrml:hasComment>
+                <lrml:Comment>Article 9(1)'s right to withdraw, with the period Article 10(1) gives it.</lrml:Comment>
+              </lrml:hasComment>
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art10-1-right">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art10-1-right">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is a distance or off-premises contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c.1-art10-1-right">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.1.0-art10-1-right">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the exceptions provided for in Article 16 apply</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj#art_16"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art10-1-right">
+                      <ruleml:op>
+                        <ruleml:Rel>the trader has not provided the consumer with the information on the right of withdrawal required by point (h) of Article 6(1)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art10-1-right">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art10-1-right">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art10-1-right">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art10-1-right">
+                              <ruleml:op>
+                                <ruleml:Rel>withdraw from the contract without giving any reason</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art10-1-right">the distance or off-premises contract</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art10-1-right">
+                              <ruleml:op>
+                                <ruleml:Rel>the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art10-1-right">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>12 months from the end of the initial withdrawal period</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">12</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the initial withdrawal period, as determined in accordance with Article 9(2)</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art10-1-right">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art10-1-right" over="#st-art10-1-right" under="#st-art9-1" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art10-2-right">
+      <lrml:appliesAssociations keyref="#as-art10-2-right"/>
+      <lrml:inScope keyref="#st-art10-2-right"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art10-2-right">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art10-2-right">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art10-2-right">
+              <lrml:hasComment>
+                <lrml:Comment>Article 9(1)'s right to withdraw, with the period Article 10(2) gives it.</lrml:Comment>
+              </lrml:hasComment>
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art10-2-right">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art10-2-right">
+                      <ruleml:op>
+                        <ruleml:Rel>the contract is a distance or off-premises contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c.1-art10-2-right">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.1.0-art10-2-right">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the exceptions provided for in Article 16 apply</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2011/83/oj#art_16"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art10-2-right">
+                      <ruleml:op>
+                        <ruleml:Rel>the trader has provided the consumer with the information in point (h) of Article 6(1) within 12 months from the day referred to in Article 9(2)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-art10-2-right">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-consumer">consumer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/crd-art9-10/#pa-trader">trader</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art10-2-right">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art10-2-right">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art10-2-right">
+                              <ruleml:op>
+                                <ruleml:Rel>withdraw from the contract without giving any reason</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:arg index="2">
+                                <ruleml:Ind key=":ob-art10-2-right">the distance or off-premises contract</ruleml:Ind>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q-art10-2-right">
+                              <ruleml:op>
+                                <ruleml:Rel>the consumer incurs no costs on withdrawal other than those provided for in Article 13(2) and Article 14</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-0-art10-2-right">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>14 days after the day upon which the consumer receives that information</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">14</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitDay"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the day upon which the consumer receives the information</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-art10-2-right">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-art10-2-right" over="#st-art10-2-right" under="#st-art9-1" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-1-art10-2-right">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-1-art10-2-right" over="#st-art10-2-right" under="#st-art10-1-right" type="https://w3id.org/panformal/ns/profile#Inferred"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

@@ -1,0 +1,132 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-12-11;379~art1"
+  },
+  "roles": [
+    {
+      "key": "Employer",
+      "label": "Employer"
+    },
+    {
+      "key": "Freelancer",
+      "label": "Freelancer"
+    }
+  ],
+  "statements": [
+    {
+      "key": "maternity-alts",
+      "question": "Which alternative in lrml:Alternatives 'maternity-alts' applies?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "alternative 1, statement 'literal'",
+          "statement": {
+            "key": "literal",
+            "modality": "obligation",
+            "bearer": "Employer",
+            "auxiliary_party": "Freelancer",
+            "action": {
+              "text": "paybenefit(80_percent_of_five-twelfths_of(income), year)"
+            },
+            "if": {
+              "op": "and",
+              "formulas": [
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "earned(income, subtract(year, 2))"
+                },
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "reported(income, subtract(year, 2))"
+                }
+              ]
+            },
+            "source": {
+              "system_source": "http://example.org#ref1"
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "alternative 2, statement 'freelancer'",
+          "statement": {
+            "key": "freelancer",
+            "modality": "obligation",
+            "bearer": "Employer",
+            "auxiliary_party": "Freelancer",
+            "action": {
+              "text": "paybenefit(80_percent_of_five-twelfths_of(income), year)"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "earned(income, subtract(year, 2))"
+            },
+            "source": {
+              "system_source": "http://example.org#ref1"
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "alternative 3, statement 'employer'",
+          "statement": {
+            "key": "employer",
+            "modality": "obligation",
+            "bearer": "Employer",
+            "auxiliary_party": "Freelancer",
+            "action": {
+              "text": "paybenefit(80_percent_of_five-twelfths_of(income), year)"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "reported(income, subtract(year, 2))"
+            },
+            "source": {
+              "system_source": "http://example.org#ref1"
+            }
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-12-11;379~art1"
+      }
+    },
+    {
+      "key": "tax1",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "reported(income, add(year, 1))"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "earned(income, year)"
+      },
+      "source": {
+        "system_source": "http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-12-11;379~art1"
+      }
+    },
+    {
+      "key": "tax2",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "earned(income, subtract(year, 1))"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "reported(income, year)"
+      },
+      "source": {
+        "system_source": "http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1990-12-11;379~art1"
+      }
+    }
+  ]
+}

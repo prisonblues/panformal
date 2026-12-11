@@ -1,0 +1,1060 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="section 4(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="section 1(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="section 1(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="section 3(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="section 4(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="section 4(2A)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="section 5(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="section 5(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="section 5(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="section 5A(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="section 5A(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-supplier"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-purchaser"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWSNI"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/4/1#selector(type=TextQuoteSelector,exact=Statutory%20interest%20runs%20in%20relation%20to%20a%20qualifying%20debt)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/2#selector(type=TextQuoteSelector,exact=%28in%20this%20Act%20referred%20to%20as%20%E2%80%9Cstatutory%20interest%E2%80%9D%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/1#selector(type=TextQuoteSelector,exact=any%20qualifying%20debt%20created%20by%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/4/2#selector(type=TextQuoteSelector,exact=the%20day%20after%20the%20relevant%20day%20for%20the%20debt)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s1-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/1#selector(type=TextQuoteSelector,exact=It%20is%20an%20implied%20term%20in%20a%20contract%20to%20which%20this%20Act%20applies%20that%20any%20qualifying%20debt%20created%20by%20the%20contract%20carries%20simple%20interest%20subject%20to%20and%20in%20accordance%20with%20this%20Part.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/1#selector(type=TextQuoteSelector,exact=a%20contract%20to%20which%20this%20Act%20applies)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/1#selector(type=TextQuoteSelector,exact=any%20qualifying%20debt%20created%20by%20the%20contract)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/4/2#selector(type=TextQuoteSelector,exact=Statutory%20interest%20starts%20to%20run%20on%20the%20day%20after%20the%20relevant%20day%20for%20the%20debt)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/1/1#selector(type=TextQuoteSelector,exact=carries%20simple%20interest%20subject%20to%20and%20in%20accordance%20with%20this%20Part)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/2#selector(type=TextQuoteSelector,exact=If%20the%20interests%20of%20justice%20require%20that%20the%20supplier%20should%20receive%20no%20statutory%20interest%20for%20a%20period%2C%20statutory%20interest%20shall%20not%20run%20for%20that%20period.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/1#selector(type=TextQuoteSelector,exact=by%20reason%20of%20any%20conduct%20of%20the%20supplier)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/2#selector(type=TextQuoteSelector,exact=If%20the%20interests%20of%20justice%20require%20that%20the%20supplier%20should%20receive%20no%20statutory%20interest%20for%20a%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s5-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/2#selector(type=TextQuoteSelector,exact=statutory%20interest%20shall%20not%20run%20for%20that%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s5-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/4/1#selector(type=TextQuoteSelector,exact=%28unless%20section%205%20applies%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5-3">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/3#selector(type=TextQuoteSelector,exact=If%20the%20interests%20of%20justice%20require%20that%20the%20supplier%20should%20receive%20statutory%20interest%20at%20a%20reduced%20rate%20for%20a%20period%2C%20statutory%20interest%20shall%20run%20at%20such%20rate%20as%20meets%20the%20justice%20of%20the%20case%20for%20that%20period.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/1#selector(type=TextQuoteSelector,exact=by%20reason%20of%20any%20conduct%20of%20the%20supplier)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/3#selector(type=TextQuoteSelector,exact=If%20the%20interests%20of%20justice%20require%20that%20the%20supplier%20should%20receive%20statutory%20interest%20at%20a%20reduced%20rate%20for%20a%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-s5-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5/3#selector(type=TextQuoteSelector,exact=statutory%20interest%20shall%20run%20at%20such%20rate%20as%20meets%20the%20justice%20of%20the%20case%20for%20that%20period)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-s5-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/4/1#selector(type=TextQuoteSelector,exact=%28unless%20section%205%20applies%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5A-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5A-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/1#selector(type=TextQuoteSelector,exact=Once%20statutory%20interest%20begins%20to%20run%20in%20relation%20to%20a%20qualifying%20debt%2C%20the%20supplier%20shall%20be%20entitled%20to%20a%20fixed%20sum%20%28in%20addition%20to%20the%20statutory%20interest%20on%20the%20debt%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5A-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/1#selector(type=TextQuoteSelector,exact=Once%20statutory%20interest%20begins%20to%20run%20in%20relation%20to%20a%20qualifying%20debt)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5A-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/1#selector(type=TextQuoteSelector,exact=the%20supplier%20shall%20be%20entitled%20to%20a%20fixed%20sum%20%28in%20addition%20to%20the%20statutory%20interest%20on%20the%20debt%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5A-2-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5A-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20less%20than%20%C2%A31000%2C%20the%20sum%20of%20%C2%A340%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5A-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20less%20than%20%C2%A31000)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5A-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=the%20sum%20of%20%C2%A340)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5A-2-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5A-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20of%20%C2%A31000%20or%20more%2C%20but%20less%20than%20%C2%A310%2C000%2C%20the%20sum%20of%20%C2%A370%3B)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5A-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20of%20%C2%A31000%20or%20more%2C%20but%20less%20than%20%C2%A310%2C000)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5A-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=the%20sum%20of%20%C2%A370)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-s5A-2-c">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-s5A-2-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20of%20%C2%A310%2C000%20or%20more%2C%20the%20sum%20of%20%C2%A3100.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-s5A-2-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=for%20a%20debt%20of%20%C2%A310%2C000%20or%20more)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-s5A-2-c" sameAs="http://www.legislation.gov.uk/id/ukpga/1998/20/section/5A/2#selector(type=TextQuoteSelector,exact=the%20sum%20of%20%C2%A3100)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-statutory_interest"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#td-statutory_interest"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#tl-qualifying_debt"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:toTarget keyref="#td-qualifying_debt"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#tl-relevant_day"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:toTarget keyref="#td-relevant_day"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s1-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-s1-1"/>
+          <lrml:toTarget keyref="#st-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-s1-1"/>
+          <lrml:toTarget keyref="#at-c.0-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-s1-1"/>
+          <lrml:toTarget keyref="#at-c.1-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-4-s1-1"/>
+          <lrml:toTarget keyref="#ti-0-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-s1-1"/>
+          <lrml:toTarget keyref="#ac-s1-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-1-s5-2"/>
+          <lrml:toTarget keyref="#st-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-s5-2"/>
+          <lrml:toTarget keyref="#at-c.0-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-s5-2"/>
+          <lrml:toTarget keyref="#at-c.1-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-s5-2"/>
+          <lrml:toTarget keyref="#ac-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-s5-2"/>
+          <lrml:toTarget keyref="#re-0-s5-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5-3">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-s5-3"/>
+          <lrml:toTarget keyref="#st-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-2-s5-3"/>
+          <lrml:toTarget keyref="#at-c.0-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-s5-3"/>
+          <lrml:toTarget keyref="#at-c.1-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-s5-3"/>
+          <lrml:toTarget keyref="#ac-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#lq-5-s5-3"/>
+          <lrml:toTarget keyref="#re-0-s5-3"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5A-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-s5A-1"/>
+          <lrml:toTarget keyref="#st-s5A-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5A-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-2-s5A-1"/>
+          <lrml:toTarget keyref="#at-c-s5A-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-s5A-1"/>
+          <lrml:toTarget keyref="#ac-s5A-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5A-2-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-1-s5A-2-a"/>
+          <lrml:toTarget keyref="#st-s5A-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5A-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-2-s5A-2-a"/>
+          <lrml:toTarget keyref="#at-c-s5A-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-3-s5A-2-a"/>
+          <lrml:toTarget keyref="#ac-s5A-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5A-2-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-1-s5A-2-b"/>
+          <lrml:toTarget keyref="#st-s5A-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5A-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-2-s5A-2-b"/>
+          <lrml:toTarget keyref="#at-c-s5A-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-3-s5A-2-b"/>
+          <lrml:toTarget keyref="#ac-s5A-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-s5A-2-c">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-1-s5A-2-c"/>
+          <lrml:toTarget keyref="#st-s5A-2-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-s5A-2-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-2-s5A-2-c"/>
+          <lrml:toTarget keyref="#at-c-s5A-2-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-3-s5A-2-c"/>
+          <lrml:toTarget keyref="#ac-s5A-2-c"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Late Payment of Commercial Debts (Interest) Act 1998</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2025-02-24</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-supplier">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-supplier"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">supplier</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-purchaser">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-purchaser"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">purchaser</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-statutory_interest">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-statutory_interest">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-statutory_interest"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">statutory interest</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-statutory_interest">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-statutory_interest"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-qualifying_debt">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-qualifying_debt">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-qualifying_debt"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">qualifying debt</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-qualifying_debt">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-qualifying_debt"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-relevant_day">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-relevant_day">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-relevant_day"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">the relevant day for the debt</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-relevant_day">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#te-relevant_day"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s1-1">
+      <lrml:appliesAssociations keyref="#as-s1-1"/>
+      <lrml:inScope keyref="#st-s1-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s1-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s1-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s1-1">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s1-1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s1-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the contract is one to which this Act applies</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1998/20/section/2"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-s1-1">
+                      <ruleml:op>
+                        <ruleml:Rel>the debt is a qualifying debt created by the contract</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-s1-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>It is an implied term ... that any qualifying debt ... carries simple interest</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-purchaser">purchaser</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-supplier">supplier</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-s1-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-s1-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-s1-1">
+                              <ruleml:op>
+                                <ruleml:Rel>pay simple interest (statutory interest) on the debt</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-s1-1">
+                              <lrml:hasComment>
+                                <lrml:Comment>the relevant day is worked out under section 4(2A) to (2I), from an agreed payment day or a 30-day or 60-day period; the IR cannot compute it</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>from the day after the relevant day for the debt</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#fromDate"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the relevant day for the debt</ruleml:Ind>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5-2">
+      <lrml:appliesAssociations keyref="#as-s5-2"/>
+      <lrml:inScope keyref="#st-s5-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s5-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5-2">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s5-2">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s5-2">
+                      <ruleml:op>
+                        <ruleml:Rel>there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-s5-2">
+                          <ruleml:op>
+                            <ruleml:Rel>the interests of justice require that the supplier should receive no statutory interest for a period</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s5-2">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall not run for that period</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>statutory interest does not run for that period</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s5-2">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s5-2" over="#st-s5-2" under="#st-s1-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5-3">
+      <lrml:appliesAssociations keyref="#as-s5-3"/>
+      <lrml:inScope keyref="#st-s5-3"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5-3">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s5-3">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5-3">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-s5-3">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-s5-3">
+                      <ruleml:op>
+                        <ruleml:Rel>there is conduct of the supplier by reason of which the interests of justice require that statutory interest be remitted</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-s5-3">
+                          <ruleml:op>
+                            <ruleml:Rel>the interests of justice require that the supplier should receive statutory interest at a reduced rate for a period</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s5-3">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall run at such rate as meets the justice of the case for that period</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>statutory interest runs, for that period, at such rate as meets the justice of the case</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-s5-3">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-s5-3" over="#st-s5-3" under="#st-s1-1"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5A-1">
+      <lrml:appliesAssociations keyref="#as-s5A-1"/>
+      <lrml:inScope keyref="#st-s5A-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5A-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-s5A-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5A-1">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-s5A-1">
+                  <ruleml:op>
+                    <ruleml:Rel>statutory interest has begun to run on the debt (the relevant day for the debt has passed)</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-s5A-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>shall be entitled</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-supplier">supplier</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-late-payment-act-s5a/#pa-purchaser">purchaser</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-s5A-1">
+                      <ruleml:op>
+                        <ruleml:Rel>receive a fixed sum, in addition to the statutory interest</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5A-2-a">
+      <lrml:appliesAssociations keyref="#as-s5A-2-a"/>
+      <lrml:inScope keyref="#st-s5A-2-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5A-2-a">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s5A-2-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5A-2-a" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-s5A-2-a">
+                  <ruleml:op>
+                    <ruleml:Rel>the debt is less than £1000</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s5A-2-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>That sum shall be</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the fixed sum is £40</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5A-2-b">
+      <lrml:appliesAssociations keyref="#as-s5A-2-b"/>
+      <lrml:inScope keyref="#st-s5A-2-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5A-2-b">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s5A-2-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5A-2-b" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-s5A-2-b">
+                  <ruleml:op>
+                    <ruleml:Rel>the debt is £1000 or more, but less than £10,000</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s5A-2-b">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>That sum shall be</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the fixed sum is £70</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-s5A-2-c">
+      <lrml:appliesAssociations keyref="#as-s5A-2-c"/>
+      <lrml:inScope keyref="#st-s5A-2-c"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-s5A-2-c">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-s5A-2-c">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-s5A-2-c" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-s5A-2-c">
+                  <ruleml:op>
+                    <ruleml:Rel>the debt is £10,000 or more</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-s5A-2-c">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>That sum shall be</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>the fixed sum is £100</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

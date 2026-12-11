@@ -1,0 +1,120 @@
+{
+  "from": "model",
+  "to": "json",
+  "panformal": "0.1.0",
+  "writer_version": "3",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 66
+    },
+    "write": {
+      "format": "json",
+      "output_version": "3"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 66,
+    "carried": 66,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "permission": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 9,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.standard": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "override": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 25,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

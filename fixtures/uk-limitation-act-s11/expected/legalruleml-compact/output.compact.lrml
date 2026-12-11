@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-limitation-act-s11/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="section 33(7)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-2" refID="section 11(4)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-3" refID="section 14(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-4" refID="section 11(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-5" refID="section 38(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-6" refID="section 2" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-7" refID="section 5" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-8" refID="section 11(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-9" refID="section 11(1A)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-10" refID="section 11(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+    <lrml:LegalReference refersTo="lr-11" refID="section 33(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-court"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEW"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/4#selector(type=TextQuoteSelector,exact=the%20date%20of%20knowledge%20%28if%20later%29%20of%20the%20person%20injured)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1#selector(type=TextQuoteSelector,exact=damages%20in%20respect%20of%20personal%20injuries)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s2">
+    <lrml:LegalSource key="lq-1-s2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/2#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20tort%20shall%20not%20be%20brought%20after%20the%20expiration%20of%20six%20years%20from%20the%20date%20on%20which%20the%20cause%20of%20action%20accrued.)"/>
+    <lrml:LegalSource key="lq-2-s2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/2#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20tort)"/>
+    <lrml:LegalSource key="lq-3-s2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/2#selector(type=TextQuoteSelector,exact=after%20the%20expiration%20of%20six%20years%20from%20the%20date%20on%20which%20the%20cause%20of%20action%20accrued)"/>
+    <lrml:LegalSource key="lq-4-s2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/2#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20tort%20shall%20not%20be%20brought)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s5">
+    <lrml:LegalSource key="lq-1-s5" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/5#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20simple%20contract%20shall%20not%20be%20brought%20after%20the%20expiration%20of%20six%20years%20from%20the%20date%20on%20which%20the%20cause%20of%20action%20accrued.)"/>
+    <lrml:LegalSource key="lq-2-s5" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/5#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20simple%20contract)"/>
+    <lrml:LegalSource key="lq-3-s5" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/5#selector(type=TextQuoteSelector,exact=after%20the%20expiration%20of%20six%20years%20from%20the%20date%20on%20which%20the%20cause%20of%20action%20accrued)"/>
+    <lrml:LegalSource key="lq-4-s5" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/5#selector(type=TextQuoteSelector,exact=An%20action%20founded%20on%20simple%20contract%20shall%20not%20be%20brought)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s11-2">
+    <lrml:LegalSource key="lq-1-s11-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/2#selector(type=TextQuoteSelector,exact=None%20of%20the%20time%20limits%20given%20in%20the%20preceding%20provisions%20of%20this%20Act%20shall%20apply%20to%20an%20action%20to%20which%20this%20section%20applies.)"/>
+    <lrml:LegalSource key="lq-2-s11-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1#selector(type=TextQuoteSelector,exact=any%20action%20for%20damages%20for%20negligence%2C%20nuisance%20or%20breach%20of%20duty)"/>
+    <lrml:LegalSource key="lq-3-s11-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1#selector(type=TextQuoteSelector,exact=the%20damages%20claimed%20by%20the%20plaintiff%20for%20the%20negligence%2C%20nuisance%20or%20breach%20of%20duty%20consist%20of%20or%20include%20damages%20in%20respect%20of%20personal%20injuries%20to%20the%20plaintiff%20or%20any%20other%20person)"/>
+    <lrml:LegalSource key="lq-4-s11-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1A#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20apply%20to%20any%20action%20brought%20for%20damages%20under%20section%203%20of%20the%20Protection%20from%20Harassment%20Act%201997.)"/>
+    <lrml:LegalSource key="lq-5-s11-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/2#selector(type=TextQuoteSelector,exact=None%20of%20the%20time%20limits%20given%20in%20the%20preceding%20provisions%20of%20this%20Act%20shall%20apply)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s11-3">
+    <lrml:LegalSource key="lq-1-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/3#selector(type=TextQuoteSelector,exact=An%20action%20to%20which%20this%20section%20applies%20shall%20not%20be%20brought%20after%20the%20expiration%20of%20the%20period%20applicable%20in%20accordance%20with%20subsection%20%284%29%20or%20%285%29%20below.)"/>
+    <lrml:LegalSource key="lq-2-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1#selector(type=TextQuoteSelector,exact=any%20action%20for%20damages%20for%20negligence%2C%20nuisance%20or%20breach%20of%20duty)"/>
+    <lrml:LegalSource key="lq-3-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1#selector(type=TextQuoteSelector,exact=the%20damages%20claimed%20by%20the%20plaintiff%20for%20the%20negligence%2C%20nuisance%20or%20breach%20of%20duty%20consist%20of%20or%20include%20damages%20in%20respect%20of%20personal%20injuries%20to%20the%20plaintiff%20or%20any%20other%20person)"/>
+    <lrml:LegalSource key="lq-4-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/1A#selector(type=TextQuoteSelector,exact=This%20section%20does%20not%20apply%20to%20any%20action%20brought%20for%20damages%20under%20section%203%20of%20the%20Protection%20from%20Harassment%20Act%201997.)"/>
+    <lrml:LegalSource key="lq-5-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/4#selector(type=TextQuoteSelector,exact=the%20period%20applicable%20is%20three%20years%20from%E2%80%94)"/>
+    <lrml:LegalSource key="lq-6-s11-3" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/11/3#selector(type=TextQuoteSelector,exact=An%20action%20to%20which%20this%20section%20applies%20shall%20not%20be%20brought)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s33-1">
+    <lrml:LegalSource key="lq-1-s33-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=the%20court%20may%20direct%20that%20those%20provisions%20shall%20not%20apply%20to%20the%20action%2C%20or%20shall%20not%20apply%20to%20any%20specified%20cause%20of%20action%20to%20which%20the%20action%20relates.)"/>
+    <lrml:LegalSource key="lq-2-s33-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=the%20provisions%20of%20section%2011%20%2C%2011A%2C%2011B%20or%2012%20of%20this%20Act%20prejudice%20the%20plaintiff)"/>
+    <lrml:LegalSource key="lq-3-s33-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=If%20it%20appears%20to%20the%20court%20that%20it%20would%20be%20equitable%20to%20allow%20an%20action%20to%20proceed)"/>
+    <lrml:LegalSource key="lq-4-s33-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=the%20court%20may%20direct%20that%20those%20provisions%20shall%20not%20apply%20to%20the%20action)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s33-1-direction">
+    <lrml:LegalSource key="lq-1-s33-1-direction" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=the%20court%20may%20direct%20that%20those%20provisions%20shall%20not%20apply%20to%20the%20action%2C%20or%20shall%20not%20apply%20to%20any%20specified%20cause%20of%20action%20to%20which%20the%20action%20relates.)"/>
+    <lrml:LegalSource key="lq-2-s33-1-direction" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=the%20court%20may%20direct%20that%20those%20provisions%20shall%20not%20apply%20to%20the%20action)"/>
+    <lrml:LegalSource key="lq-3-s33-1-direction" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/58/section/33/1#selector(type=TextQuoteSelector,exact=those%20provisions%20shall%20not%20apply%20to%20the%20action)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:toTarget keyref="#pa-court"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#tl-date_of_knowledge"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:toTarget keyref="#td-date_of_knowledge"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#tl-personal_injuries"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:toTarget keyref="#td-personal_injuries"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-s2"/>
+      <lrml:toTarget keyref="#st-s2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-2-s2"/>
+      <lrml:toTarget keyref="#at-c-s2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-s2"/>
+      <lrml:toTarget keyref="#ti-0-s2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-4-s2"/>
+      <lrml:toTarget keyref="#ac-s2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s5">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s5"/>
+      <lrml:toTarget keyref="#st-s5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-s5"/>
+      <lrml:toTarget keyref="#at-c-s5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-3-s5"/>
+      <lrml:toTarget keyref="#ti-0-s5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s5"/>
+      <lrml:toTarget keyref="#ac-s5"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s11-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-s11-2"/>
+      <lrml:toTarget keyref="#st-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-s11-2"/>
+      <lrml:toTarget keyref="#at-c.0-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-s11-2"/>
+      <lrml:toTarget keyref="#at-c.1-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-s11-2"/>
+      <lrml:toTarget keyref="#at-c.2.0-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-5-s11-2"/>
+      <lrml:toTarget keyref="#ac-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-s11-2"/>
+      <lrml:toTarget keyref="#re-0-s11-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-s11-2"/>
+      <lrml:toTarget keyref="#re-1-s11-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s11-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-1-s11-3"/>
+      <lrml:toTarget keyref="#st-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-s11-3"/>
+      <lrml:toTarget keyref="#at-c.0-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-s11-3"/>
+      <lrml:toTarget keyref="#at-c.1-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-s11-3"/>
+      <lrml:toTarget keyref="#at-c.2.0-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-s11-3"/>
+      <lrml:toTarget keyref="#ti-0-s11-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-6-s11-3"/>
+      <lrml:toTarget keyref="#ac-s11-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s33-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-1-s33-1"/>
+      <lrml:toTarget keyref="#st-s33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-2-s33-1"/>
+      <lrml:toTarget keyref="#at-c.0-s33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-3-s33-1"/>
+      <lrml:toTarget keyref="#at-c.1-s33-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-4-s33-1"/>
+      <lrml:toTarget keyref="#ac-s33-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s33-1-direction">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-1-s33-1-direction"/>
+      <lrml:toTarget keyref="#st-s33-1-direction"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s33-1-direction"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-2-s33-1-direction"/>
+      <lrml:toTarget keyref="#at-c-s33-1-direction"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-3-s33-1-direction"/>
+      <lrml:toTarget keyref="#ac-s33-1-direction"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-11"/>
+      <lrml:appliesSource keyref="#lq-2-s33-1-direction"/>
+      <lrml:toTarget keyref="#re-0-s33-1-direction"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+            <ruleml:Data xsi:type="xs:string">Limitation Act 1980</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+            <ruleml:Data xsi:type="xs:date">2026-06-29</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-court">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#pa-court"/>
+          <ruleml:Data xsi:type="xs:string">the court</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-date_of_knowledge">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-date_of_knowledge">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#te-date_of_knowledge"/>
+            <ruleml:Data xsi:type="xs:string">date of knowledge</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-date_of_knowledge">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#te-date_of_knowledge"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-personal_injuries">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-personal_injuries">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#te-personal_injuries"/>
+            <ruleml:Data xsi:type="xs:string">personal injuries</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-personal_injuries">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#te-personal_injuries"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1980/58"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s2">
+    <lrml:appliesAssociations keyref="#as-s2"/>
+    <lrml:inScope keyref="#st-s2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s2">
+    <lrml:PrescriptiveStatement key="st-s2">
+      <ruleml:Rule key=":ru-s2">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s2">
+            <ruleml:Rel>the action is founded on tort</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s2">
+            <lrml:Paraphrase>shall not be brought</lrml:Paraphrase>
+            <ruleml:Exists key=":ex-s2">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s2">
+                <ruleml:Atom key=":ac-s2">
+                  <ruleml:Rel>bring an action founded on tort</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s2">
+                  <lrml:Paraphrase>after the expiration of six years from the date on which the cause of action accrued</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">6</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>the date on which the cause of action accrued</ruleml:Ind>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s5">
+    <lrml:appliesAssociations keyref="#as-s5"/>
+    <lrml:inScope keyref="#st-s5"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s5">
+    <lrml:PrescriptiveStatement key="st-s5">
+      <ruleml:Rule key=":ru-s5">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s5">
+            <ruleml:Rel>the action is founded on simple contract</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s5">
+            <lrml:Paraphrase>shall not be brought</lrml:Paraphrase>
+            <ruleml:Exists key=":ex-s5">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s5">
+                <ruleml:Atom key=":ac-s5">
+                  <ruleml:Rel>bring an action founded on simple contract</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s5">
+                  <lrml:Paraphrase>after the expiration of six years from the date on which the cause of action accrued</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">6</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>the date on which the cause of action accrued</ruleml:Ind>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s11-2">
+    <lrml:appliesAssociations keyref="#as-s11-2"/>
+    <lrml:inScope keyref="#st-s11-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s11-2">
+    <lrml:ConstitutiveStatement key="st-s11-2">
+      <ruleml:Rule key=":ru-s11-2">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s11-2">
+            <ruleml:Atom key=":at-c.0-s11-2">
+              <ruleml:Rel>the action is for damages for negligence, nuisance or breach of duty</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s11-2">
+              <ruleml:Rel>the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.2-s11-2">
+              <ruleml:Atom key=":at-c.2.0-s11-2">
+                <lrml:Paraphrase>the action is brought for damages under section 3 of the Protection from Harassment Act 1997</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1997/40/section/3"/>
+              </ruleml:Atom>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s11-2">
+            <lrml:Paraphrase>None of the time limits ... shall apply</lrml:Paraphrase>
+            <ruleml:Rel>the time limits in sections 2 to 10 do not apply to the action</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:OverrideStatement key="rs-0-s11-2">
+      <lrml:Override key="re-0-s11-2" over="#st-s11-2" under="#st-s2"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-1-s11-2">
+      <lrml:Override key="re-1-s11-2" over="#st-s11-2" under="#st-s5"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s11-3">
+    <lrml:appliesAssociations keyref="#as-s11-3"/>
+    <lrml:inScope keyref="#st-s11-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s11-3">
+    <lrml:PrescriptiveStatement key="st-s11-3">
+      <ruleml:Rule key=":ru-s11-3">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s11-3">
+            <ruleml:Atom key=":at-c.0-s11-3">
+              <ruleml:Rel>the action is for damages for negligence, nuisance or breach of duty</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s11-3">
+              <ruleml:Rel>the damages claimed consist of or include damages in respect of personal injuries to the plaintiff or any other person</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.2-s11-3">
+              <ruleml:Atom key=":at-c.2.0-s11-3">
+                <lrml:Paraphrase>the action is brought for damages under section 3 of the Protection from Harassment Act 1997</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1997/40/section/3"/>
+              </ruleml:Atom>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Prohibition key="dn-s11-3">
+            <lrml:Paraphrase>shall not be brought</lrml:Paraphrase>
+            <ruleml:Exists key=":ex-s11-3">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s11-3">
+                <ruleml:Atom key=":ac-s11-3">
+                  <ruleml:Rel>bring an action for damages that include damages for personal injuries</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s11-3">
+                  <lrml:Paraphrase>three years from the date on which the cause of action accrued or the date of knowledge (if later) of the person injured</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">3</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&gt;</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>the later of the date on which the cause of action accrued and the date of knowledge of the person injured</ruleml:Ind>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Prohibition>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s33-1">
+    <lrml:appliesAssociations keyref="#as-s33-1"/>
+    <lrml:inScope keyref="#st-s33-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s33-1">
+    <lrml:PrescriptiveStatement key="st-s33-1">
+      <ruleml:Rule key=":ru-s33-1">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s33-1">
+            <ruleml:Atom key=":at-c.0-s33-1">
+              <lrml:Paraphrase>the action is one to which section 11 applies</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#st-s11-2"/>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-s33-1">
+                <ruleml:Rel>it would be equitable to allow the action to proceed, having regard to the prejudice to the plaintiff from section 11 and to the defendant from a direction</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s33-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-limitation-act-s11/#pa-court">the court</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s33-1">
+              <ruleml:Rel>direct that section 11 shall not apply to the action, or to a specified cause of action to which it relates</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s33-1-direction">
+    <lrml:appliesAssociations keyref="#as-s33-1-direction"/>
+    <lrml:inScope keyref="#st-s33-1-direction"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s33-1-direction">
+    <lrml:ConstitutiveStatement key="st-s33-1-direction">
+      <ruleml:Rule key=":ru-s33-1-direction">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s33-1-direction">
+            <ruleml:Rel>the court has directed under section 33(1) that section 11 shall not apply to the action</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s33-1-direction">
+            <lrml:Paraphrase>shall not apply</lrml:Paraphrase>
+            <ruleml:Rel>section 11 does not apply to the action</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:OverrideStatement key="rs-0-s33-1-direction">
+      <lrml:Override key="re-0-s33-1-direction" over="#st-s33-1-direction" under="#st-s11-3"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

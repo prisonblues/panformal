@@ -1,0 +1,158 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+    "title": "Animal Welfare Act 2006",
+    "version_date": "2026-04-06",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "magistrates_court",
+      "label": "magistrates' court"
+    },
+    {
+      "key": "prosecutor",
+      "label": "the prosecutor"
+    }
+  ],
+  "statements": [
+    {
+      "key": "s31-1",
+      "modality": "permission",
+      "bearer": "magistrates_court",
+      "action": {
+        "text": "try an information relating to an offence under this Act",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(1)",
+          "quote": "may try an information relating to an offence under this Act"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information is laid before the end of the period of three years beginning with the date of the commission of the offence",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+              "ref_id": "section 31(1)",
+              "quote": "before the end of the period of three years beginning with the date of the commission of the offence"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information is laid before the end of the period of six months beginning with the date on which evidence which the prosecutor thinks is sufficient to justify the proceedings comes to his knowledge",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+              "ref_id": "section 31(1)",
+              "quote": "before the end of the period of six months beginning with the date on which evidence which the prosecutor thinks is sufficient to justify the proceedings comes to his knowledge"
+            }
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "override",
+          "target": "http://www.legislation.gov.uk/id/ukpga/1980/43/section/127/1",
+          "inferred": false,
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+            "ref_id": "section 31(1)",
+            "quote": "Notwithstanding anything in section 127(1) of the Magistrates' Courts Act 1980 (c. 43)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+        "ref_id": "section 31(1)",
+        "quote": "Notwithstanding anything in section 127(1) of the Magistrates' Courts Act 1980 (c. 43), a magistrates' court may try an information relating to an offence under this Act if the information is laid—"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s31-2-a",
+      "modality": null,
+      "paraphrase": "shall be conclusive evidence of that fact",
+      "bearer": null,
+      "action": {
+        "text": "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "shall be conclusive evidence of that fact"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "a certificate signed by or on behalf of the prosecutor states the date on which the evidence came to the prosecutor's knowledge",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "a certificate signed by or on behalf of the prosecutor and stating the date on which such evidence came to his knowledge"
+        }
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+        "ref_id": "section 31(2)",
+        "quote": "a certificate signed by or on behalf of the prosecutor and stating the date on which such evidence came to his knowledge shall be conclusive evidence of that fact, and"
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    },
+    {
+      "key": "s31-2-b",
+      "modality": null,
+      "paraphrase": "shall be treated as so signed",
+      "bearer": null,
+      "action": {
+        "text": "the certificate is treated as so signed",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "shall be treated as so signed"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "a certificate states that date and purports to be so signed",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+              "ref_id": "section 31(2)",
+              "quote": "a certificate stating that matter and purporting to be so signed"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "the contrary is proved",
+                "source": {
+                  "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+                  "ref_id": "section 31(2)",
+                  "quote": "unless the contrary is proved"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+        "ref_id": "section 31(2)",
+        "quote": "a certificate stating that matter and purporting to be so signed shall be treated as so signed unless the contrary is proved."
+      },
+      "jurisdiction": "https://w3id.org/panformal/ns/profile#extentEW"
+    }
+  ]
+}

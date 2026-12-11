@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-foia-s10/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="section 1(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-2" refID="section 3(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-3" refID="section 10(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-4" refID="section 10(6)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-5" refID="section 1(1)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-6" refID="section 1(1)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-7" refID="section 10(3)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-8" refID="section 10(3)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+    <lrml:LegalReference refersTo="lr-9" refID="section 10(3)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+    <lrml:LegalSource key="ls-2" sameAs="http://www.legislation.gov.uk/id/ukpga/1971/80"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-applicant"/>
+    <lrml:Role key="pa-public_authority"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWSNI"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1#selector(type=TextQuoteSelector,exact=Any%20person%20making%20a%20request%20for%20information%20to%20a%20public%20authority)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=the%20twentieth%20working%20day)"/>
+    <lrml:LegalSource key="rq-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=%E2%80%9Cworking%20day%E2%80%9D%20means)"/>
+    <lrml:LegalSource key="rq-4" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=following%20the%20date%20of%20receipt)"/>
+    <lrml:LegalSource key="rq-5" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=%E2%80%9Cthe%20date%20of%20receipt%E2%80%9D%20means)"/>
+    <lrml:LegalSource key="rq-6" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=a%20bank%20holiday%20under%20the%20Banking%20and%20Financial%20Dealings%20Act%201971)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s1-1">
+    <lrml:LegalSource key="lq-1-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1#selector(type=TextQuoteSelector,exact=Any%20person%20making%20a%20request%20for%20information%20to%20a%20public%20authority%20is%20entitled%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1#selector(type=TextQuoteSelector,exact=Any%20person%20making%20a%20request%20for%20information%20to%20a%20public%20authority)"/>
+    <lrml:LegalSource key="lq-3-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1#selector(type=TextQuoteSelector,exact=is%20entitled)"/>
+    <lrml:LegalSource key="lq-4-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1#selector(type=TextQuoteSelector,exact=information%20of%20the%20description%20specified%20in%20the%20request)"/>
+    <lrml:LegalSource key="lq-5-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1/a#selector(type=TextQuoteSelector,exact=to%20be%20informed%20in%20writing%20by%20the%20public%20authority%20whether%20it%20holds%20information%20of%20the%20description%20specified%20in%20the%20request)"/>
+    <lrml:LegalSource key="lq-6-s1-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/1/1/b#selector(type=TextQuoteSelector,exact=if%20that%20is%20the%20case%2C%20to%20have%20that%20information%20communicated%20to%20him)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s10-1">
+    <lrml:LegalSource key="lq-1-s10-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=Subject%20to%20subsections%20%282%29%20and%20%283%29%2C%20a%20public%20authority%20must%20comply%20with%20section%201%281%29%20promptly%20and%20in%20any%20event%20not%20later%20than%20the%20twentieth%20working%20day%20following%20the%20date%20of%20receipt.)"/>
+    <lrml:LegalSource key="lq-2-s10-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=comply%20with%20section%201%281%29)"/>
+    <lrml:LegalSource key="lq-3-s10-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=promptly)"/>
+    <lrml:LegalSource key="lq-4-s10-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=in%20any%20event%20not%20later%20than%20the%20twentieth%20working%20day%20following%20the%20date%20of%20receipt)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s10-3">
+    <lrml:LegalSource key="lq-1-s10-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=the%20public%20authority%20need%20not%20comply%20with%20section%201%281%29%28a%29%20or%20%28b%29%20until%20such%20time%20as%20is%20reasonable%20in%20the%20circumstances%3B%20but%20this%20subsection%20does%20not%20affect%20the%20time%20by%20which%20any%20notice%20under%20section%2017%281%29%20must%20be%20given.)"/>
+    <lrml:LegalSource key="lq-2-s10-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3/a#selector(type=TextQuoteSelector,exact=section%201%281%29%28a%29%20would%20not%20apply%20if%20the%20condition%20in%20section%202%281%29%28b%29%20were%20satisfied)"/>
+    <lrml:LegalSource key="lq-3-s10-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3/b#selector(type=TextQuoteSelector,exact=section%201%281%29%28b%29%20would%20not%20apply%20if%20the%20condition%20in%20section%202%282%29%28b%29%20were%20satisfied)"/>
+    <lrml:LegalSource key="lq-4-s10-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=until%20such%20time%20as%20is%20reasonable%20in%20the%20circumstances)"/>
+    <lrml:LegalSource key="lq-5-s10-3" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=need%20not%20comply%20with%20section%201%281%29%28a%29%20or%20%28b%29)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s10-3-deferred">
+    <lrml:LegalSource key="lq-1-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=the%20public%20authority%20need%20not%20comply%20with%20section%201%281%29%28a%29%20or%20%28b%29%20until%20such%20time%20as%20is%20reasonable%20in%20the%20circumstances)"/>
+    <lrml:LegalSource key="lq-2-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=comply%20with%20section%201%281%29)"/>
+    <lrml:LegalSource key="lq-3-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3/a#selector(type=TextQuoteSelector,exact=section%201%281%29%28a%29%20would%20not%20apply%20if%20the%20condition%20in%20section%202%281%29%28b%29%20were%20satisfied)"/>
+    <lrml:LegalSource key="lq-4-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3/b#selector(type=TextQuoteSelector,exact=section%201%281%29%28b%29%20would%20not%20apply%20if%20the%20condition%20in%20section%202%282%29%28b%29%20were%20satisfied)"/>
+    <lrml:LegalSource key="lq-5-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=until%20such%20time%20as%20is%20reasonable%20in%20the%20circumstances)"/>
+    <lrml:LegalSource key="lq-6-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/3#selector(type=TextQuoteSelector,exact=comply%20with%20section%201%281%29%28a%29%20or%20%28b%29)"/>
+    <lrml:LegalSource key="lq-7-s10-3-deferred" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/1#selector(type=TextQuoteSelector,exact=Subject%20to%20subsections%20%282%29%20and%20%283%29)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s10-6-working-day">
+    <lrml:LegalSource key="lq-1-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=%E2%80%9Cworking%20day%E2%80%9D%20means%20any%20day%20other%20than%20a%20Saturday%2C%20a%20Sunday%2C%20Christmas%20Day%2C%20Good%20Friday%20or%20a%20day%20which%20is%20a%20bank%20holiday%20under%20the%20Banking%20and%20Financial%20Dealings%20Act%201971%20in%20any%20part%20of%20the%20United%20Kingdom.)"/>
+    <lrml:LegalSource key="lq-2-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=a%20Saturday)"/>
+    <lrml:LegalSource key="lq-3-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=a%20Sunday)"/>
+    <lrml:LegalSource key="lq-4-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=Christmas%20Day)"/>
+    <lrml:LegalSource key="lq-5-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=Good%20Friday)"/>
+    <lrml:LegalSource key="lq-6-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=a%20day%20which%20is%20a%20bank%20holiday%20under%20the%20Banking%20and%20Financial%20Dealings%20Act%201971%20in%20any%20part%20of%20the%20United%20Kingdom)"/>
+    <lrml:LegalSource key="lq-7-s10-6-working-day" sameAs="http://www.legislation.gov.uk/id/ukpga/2000/36/section/10/6#selector(type=TextQuoteSelector,exact=%E2%80%9Cworking%20day%E2%80%9D%20means%20any%20day%20other%20than)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#pa-applicant"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:toTarget keyref="#pa-public_authority"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#tl-working_day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-3"/>
+      <lrml:toTarget keyref="#td-working_day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-4"/>
+      <lrml:toTarget keyref="#tl-date_of_receipt"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-5"/>
+      <lrml:toTarget keyref="#td-date_of_receipt"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#rq-6"/>
+      <lrml:toTarget keyref="#tl-bank_holiday"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#ls-2"/>
+      <lrml:toTarget keyref="#td-bank_holiday"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s1-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-s1-1"/>
+      <lrml:toTarget keyref="#st-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-s1-1"/>
+      <lrml:toTarget keyref="#at-c-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-s1-1"/>
+      <lrml:toTarget keyref="#ac-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-s1-1"/>
+      <lrml:toTarget keyref="#ob-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-5-s1-1"/>
+      <lrml:toTarget keyref="#at-q.0-s1-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-6-s1-1"/>
+      <lrml:toTarget keyref="#at-q.1-s1-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s10-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-s10-1"/>
+      <lrml:toTarget keyref="#st-s10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-s10-1"/>
+      <lrml:toTarget keyref="#at-c-s10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-s10-1"/>
+      <lrml:toTarget keyref="#ti-0-s10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-s10-1"/>
+      <lrml:toTarget keyref="#ti-1-s10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-s10-1"/>
+      <lrml:toTarget keyref="#ac-s10-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s10-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s10-3"/>
+      <lrml:toTarget keyref="#st-s10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-2-s10-3"/>
+      <lrml:toTarget keyref="#at-c.0-s10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-3-s10-3"/>
+      <lrml:toTarget keyref="#at-c.1-s10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-s10-3"/>
+      <lrml:toTarget keyref="#ti-0-s10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-5-s10-3"/>
+      <lrml:toTarget keyref="#ac-s10-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s10-3-deferred">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-s10-3-deferred"/>
+      <lrml:toTarget keyref="#st-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-s10-3-deferred"/>
+      <lrml:toTarget keyref="#at-c.0-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-3-s10-3-deferred"/>
+      <lrml:toTarget keyref="#at-c.1.0-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-4-s10-3-deferred"/>
+      <lrml:toTarget keyref="#at-c.1.1-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-5-s10-3-deferred"/>
+      <lrml:toTarget keyref="#ti-0-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-6-s10-3-deferred"/>
+      <lrml:toTarget keyref="#ac-s10-3-deferred"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-7-s10-3-deferred"/>
+      <lrml:toTarget keyref="#re-0-s10-3-deferred"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s10-6-working-day">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-1-s10-6-working-day"/>
+      <lrml:toTarget keyref="#st-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-s10-6-working-day"/>
+      <lrml:toTarget keyref="#at-c.0.0-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-s10-6-working-day"/>
+      <lrml:toTarget keyref="#at-c.0.1-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-4-s10-6-working-day"/>
+      <lrml:toTarget keyref="#at-c.0.2-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-5-s10-6-working-day"/>
+      <lrml:toTarget keyref="#at-c.0.3-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-6-s10-6-working-day"/>
+      <lrml:toTarget keyref="#at-c.0.4-s10-6-working-day"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-7-s10-6-working-day"/>
+      <lrml:toTarget keyref="#ac-s10-6-working-day"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+            <ruleml:Data xsi:type="xs:string">Freedom of Information Act 2000</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+            <ruleml:Data xsi:type="xs:date">2026-10-08</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-applicant">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-applicant"/>
+          <ruleml:Data xsi:type="xs:string">person making a request for information</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-public_authority">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-public_authority"/>
+          <ruleml:Data xsi:type="xs:string">public authority</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-working_day">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-working_day">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-working_day"/>
+            <ruleml:Data xsi:type="xs:string">working day</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-working_day">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-working_day"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-date_of_receipt">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-date_of_receipt">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-date_of_receipt"/>
+            <ruleml:Data xsi:type="xs:string">the date of receipt</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-date_of_receipt">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-date_of_receipt"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2000/36"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-bank_holiday">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-bank_holiday">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-bank_holiday"/>
+            <ruleml:Data xsi:type="xs:string">bank holiday</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-bank_holiday">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#te-bank_holiday"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1971/80"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s1-1">
+    <lrml:appliesAssociations keyref="#as-s1-1"/>
+    <lrml:inScope keyref="#st-s1-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s1-1">
+    <lrml:PrescriptiveStatement key="st-s1-1">
+      <ruleml:Rule key=":ru-s1-1">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s1-1">
+            <ruleml:Rel>the person has made a request for information to a public authority</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Right key="dn-s1-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-applicant">person making a request for information</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-public_authority">public authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-s1-1">
+              <ruleml:Atom key=":ac-s1-1">
+                <ruleml:Rel>be told in writing whether the authority holds the information and, if it does, have it communicated</ruleml:Rel>
+                <ruleml:Ind key=":ob-s1-1">information of the description specified in the request</ruleml:Ind>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-s1-1">
+                <ruleml:Atom key=":at-q.0-s1-1">
+                  <ruleml:Rel>the authority informs the person in writing whether it holds information of the description specified in the request</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q.1-s1-1">
+                  <ruleml:Rel>if the authority holds the information, it communicates the information to the person</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s10-1">
+    <lrml:appliesAssociations keyref="#as-s10-1"/>
+    <lrml:inScope keyref="#st-s10-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s10-1">
+    <lrml:PrescriptiveStatement key="st-s10-1">
+      <ruleml:Rule key=":ru-s10-1">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s10-1">
+            <lrml:Paraphrase>a request has been made to which section 1(1) applies</lrml:Paraphrase>
+            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#st-s1-1"/>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s10-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-public_authority">public authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-applicant">person making a request for information</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s10-1">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s10-1">
+                <ruleml:Atom key=":ac-s10-1">
+                  <ruleml:Rel>comply with section 1(1)</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-s10-1">
+                    <lrml:Comment>a standard with no number; a person judges what is prompt</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">promptly</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Atom key=":ti-1-s10-1">
+                  <lrml:Paraphrase>not later than the twentieth working day following the date of receipt</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                        <ruleml:Data xsi:type="xs:decimal">20</ruleml:Data>
+                      </ruleml:slot>
+                      <ruleml:slot>
+                        <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                        <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#unitWorkingDay"/>
+                      </ruleml:slot>
+                    </ruleml:Expr>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                    <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                    <ruleml:Ind>the date of receipt</ruleml:Ind>
+                  </ruleml:slot>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s10-3">
+    <lrml:appliesAssociations keyref="#as-s10-3"/>
+    <lrml:inScope keyref="#st-s10-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s10-3">
+    <lrml:PrescriptiveStatement key="st-s10-3">
+      <ruleml:Rule key=":ru-s10-3">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-s10-3">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-s10-3">
+                <ruleml:Rel>an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-s10-3">
+                <ruleml:Rel>an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s10-3">
+            <lrml:Paraphrase>need not comply ... until</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-public_authority">public authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s10-3">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s10-3">
+                <ruleml:Atom key=":ac-s10-3">
+                  <ruleml:Rel>put off complying with section 1(1)(a) or (b), to the extent of the condition</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":ti-0-s10-3">
+                  <lrml:Comment>a judgement ('reasonable in the circumstances'), not a number</lrml:Comment>
+                  <lrml:Paraphrase>until such time as is reasonable in the circumstances</lrml:Paraphrase>
+                  <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#until"/>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s10-3-deferred">
+    <lrml:appliesAssociations keyref="#as-s10-3-deferred"/>
+    <lrml:inScope keyref="#st-s10-3-deferred"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s10-3-deferred">
+    <lrml:PrescriptiveStatement key="st-s10-3-deferred">
+      <ruleml:Rule key=":ru-s10-3-deferred">
+        <lrml:Comment>Where a qualified exemption is engaged, compliance with section 1(1) is due within a reasonable time instead of the twenty working days.</lrml:Comment>
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s10-3-deferred">
+            <ruleml:Atom key=":at-c.0-s10-3-deferred">
+              <lrml:Paraphrase>a request has been made to which section 1(1) applies</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#st-s1-1"/>
+            </ruleml:Atom>
+            <ruleml:Or key=":cn-c.1-s10-3-deferred">
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.1.0-s10-3-deferred">
+                  <ruleml:Rel>an exemption in Part II to which section 2(1)(b) applies is engaged, so that section 1(1)(a) would not apply if the public interest test in section 2(1)(b) were satisfied</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+              <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                <ruleml:Atom key=":at-c.1.1-s10-3-deferred">
+                  <ruleml:Rel>an exemption in Part II to which section 2(2)(b) applies is engaged, so that section 1(1)(b) would not apply if the public interest test in section 2(2)(b) were satisfied</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:Operation>
+            </ruleml:Or>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-s10-3-deferred">
+            <lrml:Paraphrase>need not comply ... until such time as is reasonable in the circumstances</lrml:Paraphrase>
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-public_authority">public authority</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-foia-s10/#pa-applicant">person making a request for information</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-s10-3-deferred">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-s10-3-deferred">
+                <ruleml:Atom key=":ac-s10-3-deferred">
+                  <ruleml:Rel>comply with section 1(1)(a) or (b), so far as the condition relates to it</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-s10-3-deferred">
+                    <lrml:Comment>a judgement ('reasonable in the circumstances'), not a number</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">until such time as is reasonable in the circumstances</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s10-3-deferred">
+      <lrml:Override key="re-0-s10-3-deferred" over="#st-s10-3-deferred" under="#st-s10-1"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s10-6-working-day">
+    <lrml:appliesAssociations keyref="#as-s10-6-working-day"/>
+    <lrml:inScope keyref="#st-s10-6-working-day"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s10-6-working-day">
+    <lrml:ConstitutiveStatement key="st-s10-6-working-day">
+      <ruleml:Rule key=":ru-s10-6-working-day" style="https://w3id.org/panformal/ns/profile#closed">
+        <ruleml:if>
+          <ruleml:Neg key=":cn-c-s10-6-working-day">
+            <ruleml:Or key=":cn-c.0-s10-6-working-day">
+              <ruleml:Atom key=":at-c.0.0-s10-6-working-day">
+                <ruleml:Rel>the day is a Saturday</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.1-s10-6-working-day">
+                <ruleml:Rel>the day is a Sunday</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.2-s10-6-working-day">
+                <ruleml:Rel>the day is Christmas Day</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.3-s10-6-working-day">
+                <ruleml:Rel>the day is Good Friday</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.4-s10-6-working-day">
+                <lrml:Paraphrase>the day is a bank holiday under the Banking and Financial Dealings Act 1971 in any part of the United Kingdom</lrml:Paraphrase>
+                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1971/80"/>
+              </ruleml:Atom>
+            </ruleml:Or>
+          </ruleml:Neg>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s10-6-working-day">
+            <lrml:Paraphrase>means</lrml:Paraphrase>
+            <ruleml:Rel>the day is a working day</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

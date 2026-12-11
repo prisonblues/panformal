@@ -1,0 +1,452 @@
+# Regulation (EU) 2022/2065 (Digital Services Act)
+
+Source: http://data.europa.eu/eli/reg/2022/2065/oj, 2022-10-27, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- ProviderOfHostingServices  # id: "hosting_provider"
+  -- IndividualOrEntitySubmittingANotice  # id: "notifier"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- ProviderOfHostingServices: Absent
+    -- IndividualOrEntitySubmittingANotice: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “hosting service” (id hosting_service).
+# Defined in Article 3, point (g)(iii): "a ‘hosting’ service, consisting of the storage of information provided by, and at the request of, a recipient of the service"
+# Used in Article 16(1): "Providers of hosting services"
+# Term “illegal content” (id illegal_content).
+# Defined in Article 3, point (h): "‘illegal content’ means any information that, in itself or in relation to an activity, including the sale of products or the provision of services, is not in compliance with Union law or the law of any Member\u00a0State which is in compliance with Union law, irrespective of the precise subject matter or nature of that law"
+# Used in Article 16(1): "the individual or entity considers to be illegal content"
+
+declaration scope Reading:
+  ## A judgement: an open-textured standard a person decides.
+  ## "the mechanisms are easy to access"
+  ## From Article 16(1): "easy to access"
+  input the_mechanisms_are_easy_to_access content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the mechanisms are user-friendly"
+  ## From Article 16(1): "user-friendly"
+  input the_mechanisms_are_user_friendly content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the mechanisms allow notices to be submitted exclusively by electronic means"
+  ## From Article 16(1): "shall allow for the submission of notices exclusively by electronic means"
+  input the_mechanisms_allow_notices_to_be content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices"
+  ## From Article 16(2): "shall be such as to facilitate the submission of sufficiently precise and adequately substantiated notices"
+  input the_mechanisms_facilitate_the_submission content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content"
+  ## From Article 16(2): "a sufficiently substantiated explanation of the reasons why the individual or entity alleges the information in question to be illegal content"
+  input a_notice_can_contain_a_sufficiently content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content"
+  ## From Article 16(2): "a clear indication of the exact electronic location of that information"
+  input a_notice_can_contain_a_clear_indication content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a notice can contain the name and email address of the individual or entity submitting it"
+  ## From Article 16(2): "the name and email address of the individual or entity submitting the notice"
+  input a_notice_can_contain_the_name_and_email content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU"
+  ## From Article 16(2): "except in the case of information considered to involve one of the offences referred to in\u00a0Articles\u00a03 to\u00a07 of Directive\u00a02011/93/EU"
+  input the_information_is_considered_to_involve content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete"
+  ## From Article 16(2): "a statement confirming the bona fide belief of the individual or entity submitting the notice that the information and allegations contained therein are accurate and complete"
+  input a_notice_can_contain_a_statement content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice is a notice referred to in Article 16"
+  ## From Article 16(3): "Notices referred to in this Article"
+  input the_notice_is_a_notice_referred_to_in content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination"
+  ## From Article 16(3): "where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination"
+  input the_notice_allows_a_diligent_provider_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice contains the electronic contact information of the individual or entity that submitted it"
+  ## From Article 16(4): "Where the notice contains the electronic contact information of the individual or entity that submitted it"
+  input the_notice_contains_the_electronic content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art16-4 is done without undue delay"
+  ## From Article 16(4): "without undue delay"
+  input art16_4_is_done_without_undue_delay content Answer
+  ## A fact: a supplied fact decides it.
+  ## "an individual or entity has submitted a notice"
+  ## From Article 16(5): "that individual or entity"
+  input an_individual_or_entity_has_submitted_a content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notification gives information on the possibilities for redress in respect of the decision"
+  ## From Article 16(5): "providing information on the possibilities for redress in respect of that decision"
+  input the_notification_gives_information_on content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art16-5.r1 is done without undue delay"
+  ## From Article 16(5): "without undue delay"
+  input art16_5_r1_is_done_without_undue_delay content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art16-5.r2 is done without undue delay"
+  ## From Article 16(5): "without undue delay"
+  input art16_5_r2_is_done_without_undue_delay content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the processing and decisions are diligent, non-arbitrary and objective"
+  ## From Article 16(6): "diligent, non-arbitrary and objective manner"
+  input the_processing_and_decisions_are content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art16-6 is done in a timely manner"
+  ## From Article 16(6): "in a timely"
+  input art16_6_is_done_in_a_timely_manner content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the provider uses automated means for processing notices or for decision-making"
+  ## From Article 16(6): "Where they use automated means for that processing or decision-making"
+  input the_provider_uses_automated_means_for content Answer
+  ## A reference: decided by `art16_5`, supplied here.
+  ## "the provider notifies its decision under paragraph 5"
+  ## From Article 16(6): "the notification referred to in paragraph\u00a05"
+  input the_provider_notifies_its_decision_under content Answer
+  ## Whether "art16-1" holds.
+  output art16_1 content Answer
+  ## Whether what was done meets what "art16-1" requires.
+  output art16_1_requirements content Answer
+  output art16_1_bearer content Party
+  output art16_1_counterparty content Party
+  ## Whether "art16-2" holds.
+  output art16_2 content Answer
+  ## Whether what was done meets what "art16-2" requires.
+  output art16_2_requirements content Answer
+  output art16_2_bearer content Party
+  ## Whether "art16-3" holds.
+  output art16_3 content Answer
+  internal art16_3_conditions content Answer
+  ## Whether "art16-4" holds.
+  output art16_4 content Answer
+  internal art16_4_conditions content Answer
+  ## Whether what was done meets what "art16-4" requires.
+  output art16_4_requirements content Answer
+  output art16_4_bearer content Party
+  output art16_4_counterparty content Party
+  ## Whether "art16-5" holds.
+  output art16_5 content Answer
+  ## Whether "art16-5.r1" holds.
+  output art16_5_r1 content Answer
+  internal art16_5_r1_conditions content Answer
+  ## Whether what was done meets what "art16-5.r1" requires.
+  output art16_5_r1_requirements content Answer
+  output art16_5_r1_bearer content Party
+  output art16_5_r1_counterparty content Party
+  ## Whether "art16-5.r2" holds.
+  output art16_5_r2 content Answer
+  internal art16_5_r2_conditions content Answer
+  ## Whether what was done meets what "art16-5.r2" requires.
+  output art16_5_r2_requirements content Answer
+  output art16_5_r2_bearer content Party
+  output art16_5_r2_counterparty content Party
+  ## Whether "art16-6" holds.
+  output art16_6 content Answer
+  ## Whether what was done meets what "art16-6" requires.
+  output art16_6_requirements content Answer
+  output art16_6_bearer content Party
+  output art16_6_counterparty content Party
+  ## Whether "art16-6-automated" holds.
+  output art16_6_automated content Answer
+  internal art16_6_automated_conditions content Answer
+  output art16_6_automated_bearer content Party
+  output art16_6_automated_counterparty content Party
+```
+
+## Article 16(1) (art16-1)
+
+Providers of hosting services shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content. Those mechanisms shall be easy to access and user-friendly, and shall allow for the submission of notices exclusively by electronic means.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must put
+# mechanisms in place to allow any individual or entity to notify them of specific items
+# of information on their service that the individual or entity considers to be illegal
+# content. `art16_1` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(1): "shall put mechanisms in place to allow any individual or entity to notify them of the presence on their service of specific items of information that the individual or entity considers to be illegal content"
+scope Reading:
+  label art16_1_holds definition art16_1 equals Yes
+
+  definition art16_1_requirements equals
+    all_of of [
+      the_mechanisms_are_easy_to_access;
+      the_mechanisms_are_user_friendly;
+      the_mechanisms_allow_notices_to_be
+    ]
+
+  definition art16_1_bearer equals ProviderOfHostingServices
+  definition art16_1_counterparty equals IndividualOrEntitySubmittingANotice
+```
+
+## Article 16(2) (art16-2)
+
+To that end, the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements:
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must take the
+# necessary measures to enable and to facilitate the submission of notices containing
+# all of the elements in points (a) to (d). `art16_2` says whether it holds.
+# Action from Article 16(2): "the providers of hosting services shall take the necessary measures to enable and to facilitate the submission of notices containing all of the following elements"
+scope Reading:
+  label art16_2_holds definition art16_2 equals Yes
+
+  definition art16_2_requirements equals
+    all_of of [
+      the_mechanisms_facilitate_the_submission;
+      a_notice_can_contain_a_sufficiently;
+      a_notice_can_contain_a_clear_indication;
+      (any_of of [
+        a_notice_can_contain_the_name_and_email;
+        the_information_is_considered_to_involve
+      ]);
+      a_notice_can_contain_a_statement
+    ]
+
+  definition art16_2_bearer equals ProviderOfHostingServices
+```
+
+## Article 16(3) (art16-3)
+
+Notices referred to in this Article shall be considered to give rise to actual knowledge or awareness for the purposes of Article 6 in respect of the specific item of information concerned where they allow a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination.
+
+```catala
+# Constitutive rule: the notice gives rise to actual knowledge or awareness, for the
+# purposes of Article 6, of the specific item of information concerned. `art16_3` says
+# whether it holds.
+# As drafted: “shall be considered to give rise to”.
+# Action from Article 16(3): "shall be considered to give rise to actual knowledge or awareness for the purposes of\u00a0Article\u00a06 in respect of the specific item of information concerned"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art16_3_conditions equals
+    all_of of [
+      the_notice_is_a_notice_referred_to_in;
+      the_notice_allows_a_diligent_provider_of
+    ]
+
+  label art16_3_open definition art16_3 equals Unknown
+
+  label art16_3_holds exception art16_3_open definition art16_3
+    under condition art16_3_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 16(4) (art16-4)
+
+Where the notice contains the electronic contact information of the individual or entity that submitted it, the provider of hosting services shall, without undue delay, send a confirmation of receipt of the notice to that individual or entity.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must send a
+# confirmation of receipt of the notice to the individual or entity that submitted it.
+# `art16_4` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(4): "send a confirmation of receipt of the notice to that individual or entity"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in `art16_4_requirements`.
+# Timing from Article 16(4): "without undue delay"
+scope Reading:
+  definition art16_4_conditions equals the_notice_contains_the_electronic
+
+  label art16_4_open definition art16_4 equals Unknown
+
+  label art16_4_holds exception art16_4_open definition art16_4
+    under condition art16_4_conditions = Yes
+    consequence equals Yes
+
+  definition art16_4_requirements equals art16_4_is_done_without_undue_delay
+
+  definition art16_4_bearer equals ProviderOfHostingServices
+  definition art16_4_counterparty equals IndividualOrEntitySubmittingANotice
+```
+
+## Article 16(5) (art16-5)
+
+The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision.
+
+```catala
+# The text is ambiguous. Each reading is written below, and `art16_5` takes the answer
+# of the primary reading, `art16_5_r1`.
+scope Reading:
+  label art16_5_holds definition art16_5 equals art16_5_r1
+```
+
+### Article 16(5) (art16-5.r1)
+
+Reading r1 (primary). Question: Does paragraph 5 ('also', 'that individual or entity') apply only where the notice contains electronic contact information, as paragraph 4 requires? Answer: yes: 'also' and 'that individual or entity' carry over the condition of paragraph 4
+
+The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must notify
+# the individual or entity of its decision in respect of the information to which the
+# notice relates. `art16_5_r1` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(5): "notify that individual or entity of its decision in respect of the information to which the notice relates"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art16_5_r1_requirements`.
+# Timing from Article 16(5): "without undue delay"
+scope Reading:
+  definition art16_5_r1_conditions equals
+    all_of of [
+      an_individual_or_entity_has_submitted_a;
+      the_notice_contains_the_electronic
+    ]
+
+  label art16_5_r1_open definition art16_5_r1 equals Unknown
+
+  label art16_5_r1_holds exception art16_5_r1_open definition art16_5_r1
+    under condition art16_5_r1_conditions = Yes
+    consequence equals Yes
+
+  definition art16_5_r1_requirements equals
+    all_of of [
+      the_notification_gives_information_on;
+      art16_5_r1_is_done_without_undue_delay
+    ]
+
+  definition art16_5_r1_bearer equals ProviderOfHostingServices
+  definition art16_5_r1_counterparty equals IndividualOrEntitySubmittingANotice
+```
+
+### Article 16(5) (art16-5.r2)
+
+Reading r2 (an alternative). Question: Does paragraph 5 ('also', 'that individual or entity') apply only where the notice contains electronic contact information, as paragraph 4 requires? Answer: no: the decision must be notified for every notice; paragraph 4's condition limits only the confirmation of receipt
+
+The provider shall also, without undue delay, notify that individual or entity of its decision in respect of the information to which the notice relates, providing information on the possibilities for redress in respect of that decision.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must notify
+# the individual or entity of its decision in respect of the information to which the
+# notice relates. `art16_5_r2` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(5): "notify that individual or entity of its decision in respect of the information to which the notice relates"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in
+# `art16_5_r2_requirements`.
+# Timing from Article 16(5): "without undue delay"
+scope Reading:
+  definition art16_5_r2_conditions equals an_individual_or_entity_has_submitted_a
+
+  label art16_5_r2_open definition art16_5_r2 equals Unknown
+
+  label art16_5_r2_holds exception art16_5_r2_open definition art16_5_r2
+    under condition art16_5_r2_conditions = Yes
+    consequence equals Yes
+
+  definition art16_5_r2_requirements equals
+    all_of of [
+      the_notification_gives_information_on;
+      art16_5_r2_is_done_without_undue_delay
+    ]
+
+  definition art16_5_r2_bearer equals ProviderOfHostingServices
+  definition art16_5_r2_counterparty equals IndividualOrEntitySubmittingANotice
+```
+
+## Article 16(6) (art16-6)
+
+Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate, in a timely, diligent, non-arbitrary and objective manner.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must process
+# any notices received under the mechanisms in paragraph 1 and take decisions in respect
+# of the information to which they relate. `art16_6` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(6): "Providers of hosting services shall process any notices that they receive under the mechanisms referred to in paragraph 1 and take their decisions in respect of the information to which the notices relate"
+# Timing (standard): “in a timely manner”; no bound: a standard with no number; a person
+# judges what is timely; carried as a judgement input in `art16_6_requirements`.
+# Timing from Article 16(6): "in a timely"
+scope Reading:
+  label art16_6_holds definition art16_6 equals Yes
+
+  definition art16_6_requirements equals
+    all_of of [the_processing_and_decisions_are; art16_6_is_done_in_a_timely_manner]
+
+  definition art16_6_bearer equals ProviderOfHostingServices
+  definition art16_6_counterparty equals IndividualOrEntitySubmittingANotice
+```
+
+## Article 16(6) (art16-6-automated)
+
+Where they use automated means for that processing or decision-making, they shall include information on such use in the notification referred to in paragraph 5.
+
+```catala
+# Obligation: the provider of hosting services (ProviderOfHostingServices) must include
+# information on the use of automated means in the notification under paragraph 5.
+# `art16_6_automated` says whether it holds.
+# Owed to the individual or entity submitting a notice
+# (IndividualOrEntitySubmittingANotice).
+# Action from Article 16(6): "they shall include information on such use in the notification referred to in paragraph\u00a05"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art16_6_automated_conditions equals
+    all_of of [
+      the_provider_uses_automated_means_for;
+      the_provider_notifies_its_decision_under
+    ]
+
+  label art16_6_automated_open definition art16_6_automated equals Unknown
+
+  label art16_6_automated_holds exception art16_6_automated_open definition art16_6_automated
+    under condition art16_6_automated_conditions = Yes
+    consequence equals Yes
+
+  definition art16_6_automated_bearer equals ProviderOfHostingServices
+  definition art16_6_automated_counterparty equals IndividualOrEntitySubmittingANotice
+```

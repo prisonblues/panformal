@@ -1,0 +1,57 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://docs.oasis-open.org/legalruleml/examples/compactified/ex9-alternatives-compact"
+  },
+  "statements": [
+    {
+      "key": "alt1",
+      "question": "Which alternative in lrml:Alternatives 'alt1' applies?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "alternative 1, statement 'ps1'",
+          "statement": {
+            "key": "ps1",
+            "modality": "obligation",
+            "bearer": null,
+            "action": {
+              "text": "B"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "A"
+            },
+            "source": {
+              "system_source": "http://docs.oasis-open.org/legalruleml/examples/compactified/ex9-alternatives-compact"
+            }
+          }
+        },
+        {
+          "primary": false,
+          "answer": "alternative 2, statement 'cs2'",
+          "statement": {
+            "key": "cs2",
+            "modality": null,
+            "bearer": null,
+            "action": {
+              "text": "B"
+            },
+            "if": {
+              "op": "atom",
+              "kind": "fact",
+              "rel": "A"
+            },
+            "source": {
+              "system_source": "http://docs.oasis-open.org/legalruleml/examples/compactified/ex9-alternatives-compact"
+            }
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://docs.oasis-open.org/legalruleml/examples/compactified/ex9-alternatives-compact"
+      }
+    }
+  ]
+}

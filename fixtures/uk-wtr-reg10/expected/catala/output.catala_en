@@ -1,0 +1,306 @@
+# The Working Time Regulations 1998
+
+Source: http://www.legislation.gov.uk/id/uksi/1998/1833, 2026-10-01, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Worker  # id: "worker"
+  # Defined in regulation 2(1)
+  -- YoungWorker  # id: "young_worker"
+  # Defined in regulation 2(1): "“young worker\" means a worker who has attained the age of 15 but not the age of 18"
+  -- Employer  # id: "employer"
+  # Defined in regulation 2(1)
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Worker: Absent
+    -- YoungWorker: Present content Worker
+    -- Employer: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “compulsory school age” (id compulsory_school_age).
+# Defined in section 8 of http://www.legislation.gov.uk/id/ukpga/1996/56
+# Used in regulation 2(1): "compulsory school age (construed in accordance with section 8 of the Education Act 1996)"
+# Term “school age” (id school_age).
+# Defined in section 31 of http://www.legislation.gov.uk/id/ukpga/1980/44
+# Used in regulation 2(1): "school age (construed in accordance with section 31 of the Education (Scotland) Act 1980)"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the worker has attained the age of 15"
+  ## From regulation 2(1): "has attained the age of 15"
+  input the_worker_has_attained_the_age_of_15 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the worker has attained the age of 18"
+  ## From regulation 2(1): "but not the age of 18"
+  input the_worker_has_attained_the_age_of_18 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the case is one as respects England and Wales"
+  ## From regulation 2(1): "as respects England and Wales"
+  input the_case_is_one_as_respects_england_and content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/1996/56/section/8, supplied here.
+  ## "the worker is over compulsory school age"
+  ## From regulation 2(1): "is over compulsory school age"
+  input the_worker_is_over_compulsory_school_age content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the case is one as respects Scotland"
+  ## From regulation 2(1): "as respects Scotland"
+  input the_case_is_one_as_respects_scotland content Answer
+  ## A reference: decided by http://www.legislation.gov.uk/id/ukpga/1980/44/section/31, supplied here.
+  ## "the worker is over school age"
+  ## From regulation 2(1): "is over school age"
+  input the_worker_is_over_school_age content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the 24-hour period is one during which the worker works for the employer"
+  ## From regulation 10(1): "during which he works for his employer"
+  ## From regulation 10(2): "during which he works for his employer"
+  input the_24_hour_period_is_one_during_which content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the activities involve periods of work that are split up over the day"
+  ## From regulation 10(3): "activities involving periods of work that are split up over the day"
+  input the_activities_involve_periods_of_work content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the activities involve periods of work of short duration"
+  ## From regulation 10(3): "or of short duration"
+  input the_activities_involve_periods_of_work_2 content Answer
+  ## Whether "reg2-young-worker" holds.
+  output reg2_young_worker content Answer
+  internal reg2_young_worker_conditions content Answer
+  ## Whether "reg10-1" holds.
+  output reg10_1 content Answer
+  internal reg10_1_conditions content Answer
+  output reg10_1_bearer content Party
+  output reg10_1_counterparty content Party
+  ## Whether "reg10-2" holds.
+  output reg10_2 content Answer
+  internal reg10_2_conditions content Answer
+  output reg10_2_bearer content Party
+  output reg10_2_counterparty content Party
+  ## Whether "reg10-3" holds.
+  output reg10_3 content Answer
+  internal reg10_3_conditions content Answer
+  ## Whether "reg10-3-interrupted" holds.
+  output reg10_3_interrupted content Answer
+  internal reg10_3_interrupted_conditions content Answer
+  internal reg10_3_interrupted_applies content Answer
+  output reg10_3_interrupted_bearer content Party
+  output reg10_3_interrupted_counterparty content Party
+```
+
+## regulation 2(1) (reg2-young-worker)
+
+“young worker" means a worker who has attained the age of 15 but not the age of 18 and who, as respects England and Wales, is over compulsory school age (construed in accordance with section 8 of the Education Act 1996) and, as respects Scotland, is over school age (construed in accordance with section 31 of the Education (Scotland) Act 1980)
+
+```catala
+# Constitutive rule: the worker is a young worker. `reg2_young_worker` says whether it
+# holds.
+# As drafted: “means”.
+# Action from regulation 2(1): "“young worker\" means a worker"
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg2_young_worker_conditions equals
+    all_of of [
+      the_worker_has_attained_the_age_of_15;
+      (negation of the_worker_has_attained_the_age_of_18);
+      (any_of of [
+        (all_of of [
+          the_case_is_one_as_respects_england_and;
+          the_worker_is_over_compulsory_school_age
+        ]);
+        (all_of of [the_case_is_one_as_respects_scotland; the_worker_is_over_school_age])
+      ])
+    ]
+
+  label reg2_young_worker_holds definition reg2_young_worker equals reg2_young_worker_conditions
+```
+
+## regulation 10(1) (reg10-1)
+
+A worker is entitled to a rest period of not less than eleven consecutive hours in each 24-hour period during which he works for his employer.
+
+```catala
+# Right: the worker (Worker) may have a daily rest period. `reg10_1` says whether it
+# holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the employer (Employer).
+# Action from regulation 10(1): "is entitled to a rest period"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “not less than eleven consecutive hours”; bound >= 11 hours; not a
+# duration output, as Catala has no hours; carried in this comment only.
+# Timing from regulation 10(1): "not less than eleven consecutive hours"
+# Timing (recurring): “in each 24-hour period”; 24 hours; not a duration output, as
+# Catala has no hours; carried in this comment only.
+# Timing from regulation 10(1): "in each 24-hour period"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg10_1_conditions equals the_24_hour_period_is_one_during_which
+
+  label reg10_1_open definition reg10_1 equals Unknown
+
+  label reg10_1_holds exception reg10_1_open definition reg10_1
+    under condition reg10_1_conditions = Yes
+    consequence equals Yes
+
+  definition reg10_1_bearer equals Worker
+  definition reg10_1_counterparty equals Employer
+```
+
+## regulation 10(2) (reg10-2)
+
+Subject to paragraph (3), a young worker is entitled to a rest period of not less than twelve consecutive hours in each 24-hour period during which he works for his employer.
+
+```catala
+# Right: the young worker (YoungWorker) may have a daily rest period. `reg10_2` says
+# whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the employer (Employer).
+# Action from regulation 10(2): "is entitled to a rest period"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “not less than twelve consecutive hours”; bound >= 12 hours; not a
+# duration output, as Catala has no hours; carried in this comment only.
+# Timing from regulation 10(2): "not less than twelve consecutive hours"
+# Timing (recurring): “in each 24-hour period”; 24 hours; not a duration output, as
+# Catala has no hours; carried in this comment only.
+# Timing from regulation 10(2): "in each 24-hour period"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg10_2_conditions equals the_24_hour_period_is_one_during_which
+
+  label reg10_2_open definition reg10_2 equals Unknown
+
+  label reg10_2_holds exception reg10_2_open definition reg10_2
+    under condition reg10_2_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `reg10_3_interrupted`: No when an overrider surely applies.
+  label reg10_2_overridden exception reg10_2_holds definition reg10_2
+    under condition reg10_3_interrupted_applies = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label reg10_2_overridden exception reg10_2_holds definition reg10_2
+    under condition reg10_3_interrupted_applies = Unknown and reg10_2_conditions = Yes
+    consequence equals Unknown
+
+  definition reg10_2_bearer equals YoungWorker
+  definition reg10_2_counterparty equals Employer
+```
+
+## regulation 10(3) (reg10-3)
+
+The minimum rest period provided for in paragraph (2) may be interrupted in the case of activities involving periods of work that are split up over the day or of short duration.
+
+```catala
+# Permission, with no stated bearer: may interrupt the minimum rest period provided for
+# in paragraph (2). `reg10_3` says whether it holds.
+# As drafted: “may be interrupted”.
+# Object: “the minimum rest period provided for in paragraph (2)”.
+# Action from regulation 10(3): "may be interrupted"
+# Object from regulation 10(3): "The minimum rest period provided for in paragraph (2)"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg10_3_conditions equals
+    any_of of [
+      the_activities_involve_periods_of_work;
+      the_activities_involve_periods_of_work_2
+    ]
+
+  label reg10_3_open definition reg10_3 equals Unknown
+
+  label reg10_3_holds exception reg10_3_open definition reg10_3
+    under condition reg10_3_conditions = Yes
+    consequence equals Yes
+```
+
+## regulation 10(3) (reg10-3-interrupted)
+
+The minimum rest period provided for in paragraph (2) may be interrupted in the case of activities involving periods of work that are split up over the day or of short duration.
+
+```catala
+# Right: the young worker (YoungWorker) may have a daily rest period, which may be
+# interrupted. `reg10_3_interrupted` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the employer (Employer).
+# Action from regulation 10(2): "is entitled to a rest period"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “not less than twelve hours in all, not necessarily consecutive”;
+# bound >= 12 hours; not a duration output, as Catala has no hours; carried in this
+# comment only.
+# Timing from regulation 10(3): "The minimum rest period provided for in paragraph (2)"
+# Timing (recurring): “in each 24-hour period”; 24 hours; not a duration output, as
+# Catala has no hours; carried in this comment only.
+# Timing from regulation 10(2): "in each 24-hour period"
+# Overrides `reg10_2` (stated in the text): an exception to `reg10_2`, written in its
+# section.
+# Relation from regulation 10(2): "Subject to paragraph (3)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEWS.
+scope Reading:
+  definition reg10_3_interrupted_conditions equals
+    all_of of [
+      the_24_hour_period_is_one_during_which;
+      (any_of of [
+        the_activities_involve_periods_of_work;
+        the_activities_involve_periods_of_work_2
+      ])
+    ]
+
+  label reg10_3_interrupted_open definition reg10_3_interrupted equals Unknown
+
+  label reg10_3_interrupted_holds exception reg10_3_interrupted_open definition reg10_3_interrupted
+    under condition reg10_3_interrupted_conditions = Yes
+    consequence equals Yes
+
+  definition reg10_3_interrupted_applies equals reg10_3_interrupted_conditions
+
+  definition reg10_3_interrupted_bearer equals YoungWorker
+  definition reg10_3_interrupted_counterparty equals Employer
+```

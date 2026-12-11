@@ -1,0 +1,132 @@
+[
+  {
+    "level": "lost",
+    "construct": "lrml:Agent",
+    "detail": "an agent has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Agent",
+    "detail": "an agent has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Figure",
+    "detail": "a figure (an agent's function) has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Authority",
+    "detail": "the authority that endorses a norm has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Authority",
+    "detail": "the authority that endorses a norm has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Jurisdiction",
+    "detail": "a jurisdiction is read only from a panformal profile document"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Role",
+    "detail": "the role of an actor (an author, say) has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Role",
+    "detail": "the role of an actor (an author, say) has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:Role",
+    "detail": "the role of an actor (an author, say) has no model field"
+  },
+  {
+    "level": "lost",
+    "construct": "lrml:LegalReference",
+    "detail": "nothing applies this source to a statement, and the model holds only the primary source and each statement's own"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Var",
+    "detail": "variables are read as their names: each atom becomes one proposition in words, not a rule over every value of the variable"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Rel",
+    "detail": "a predicate named by an IRI is read as the IRI's last segment"
+  },
+  {
+    "level": "approximated",
+    "construct": "ruleml:Atom",
+    "detail": "an action with other than one Ind argument is read as its words"
+  },
+  {
+    "level": "approximated",
+    "construct": "lrml:Alternatives",
+    "detail": "LegalRuleML has no preferred alternative: the first is read as the primary reading, and the question and answers are made from the keys"
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;N2uEYn7sEgcdXdY8O5zd5W012tUDzr2BfUz-VK84S-8"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "charityHousie.typeOrg with pattern OrganisationType.Charitable"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "charityHousie.proceedsToBenefitingOrganisation >= charityHousie.grossProceeds * 12.5%"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "(charityHousie.totalValueOfExpenses - charityHousie.totalValueOfThePrizes) <= charityHousie.grossProceeds * 12.5%"
+          },
+          {
+            "op": "and",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "charityHousie.totalValueOfThePrizes <= $10,000"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "charityHousie.totalValueOfThePrizes <= charityHousie.grossProceeds * 75%"
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "charityHousie.maxTicketsPerParticipant <= 48"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;N2uEYn7sEgcdXdY8O5zd5W012tUDzr2BfUz-VK84S-8",
+        "quote": "(e)no more than 48 tickets are permitted to be sold to the same participant"
+      }
+    }
+  ]
+}

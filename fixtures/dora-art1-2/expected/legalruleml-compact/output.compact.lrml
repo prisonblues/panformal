@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/dora-art1-2/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 1(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Directive (EU) 2022/2555, Article 4(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Directive (EU) 2022/2555, Article 4(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2022/2554/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art1-2">
+    <lrml:LegalSource key="lq-1-art1-2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_1/par_2/oj#selector(type=TextQuoteSelector,exact=In%20relation%20to%20financial%20entities%20identified%20as%20essential%20or%20important%20entities%20pursuant%20to%20national%20rules%20transposing%20Article%C2%A03%20of%20Directive%20%28EU%29%202022%2F2555%2C%20this%20Regulation%20shall%20be%20considered%20a%20sector-specific%20Union%20legal%20act%20for%20the%20purposes%20of%20Article%C2%A04%20of%20that%20Directive.)"/>
+    <lrml:LegalSource key="lq-2-art1-2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_1/par_2/oj#selector(type=TextQuoteSelector,exact=In%20relation%20to%20financial%20entities%20identified%20as%20essential%20or%20important%20entities%20pursuant%20to%20national%20rules%20transposing%20Article%C2%A03%20of%20Directive%20%28EU%29%202022%2F2555)"/>
+    <lrml:LegalSource key="lq-3-art1-2" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_1/par_2/oj#selector(type=TextQuoteSelector,exact=this%20Regulation%20shall%20be%20considered%20a%20sector-specific%20Union%20legal%20act%20for%20the%20purposes%20of%20Article%C2%A04%20of%20that%20Directive)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art1-2-nis2-risk">
+    <lrml:LegalSource key="lq-1-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=Where%20sector-specific%20Union%20legal%20acts%20require%20essential%20or%20important%20entities%20to%20adopt%20cybersecurity%20risk-management%20measures%20or%20to%20notify%20significant%20incidents%20and%20where%20those%20requirements%20are%20at%20least%20equivalent%20in%20effect%20to%20the%20obligations%20laid%20down%20in%20this%20Directive%2C%20the%20relevant%20provisions%20of%20this%20Directive%2C%20including%20the%20provisions%20on%20supervision%20and%20enforcement%20laid%20down%20in%20Chapter%20VII%2C%20shall%20not%20apply%20to%20such%20entities.)"/>
+    <lrml:LegalSource key="lq-2-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_1/par_2/oj#selector(type=TextQuoteSelector,exact=this%20Regulation%20shall%20be%20considered%20a%20sector-specific%20Union%20legal%20act%20for%20the%20purposes%20of%20Article%C2%A04%20of%20that%20Directive)"/>
+    <lrml:LegalSource key="lq-3-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=Where%20sector-specific%20Union%20legal%20acts%20require%20essential%20or%20important%20entities%20to%20adopt%20cybersecurity%20risk-management%20measures)"/>
+    <lrml:LegalSource key="lq-4-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=cybersecurity%20risk-management%20measures%20are%20at%20least%20equivalent%20in%20effect%20to%20those%20laid%20down%20in%20Article%C2%A021%281%29%20and%C2%A0%282%29)"/>
+    <lrml:LegalSource key="lq-5-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20relevant%20provisions%20of%20this%20Directive%2C%20including%20the%20provisions%20on%20supervision%20and%20enforcement%20laid%20down%20in%20Chapter%20VII%2C%20shall%20not%20apply%20to%20such%20entities)"/>
+  </lrml:LegalSources>
+  <lrml:Sources key="sx-art1-2-nis2-risk">
+    <lrml:Source key="sr-0-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#art_20"/>
+    <lrml:Source key="sr-1-art1-2-nis2-risk" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#art_21"/>
+  </lrml:Sources>
+  <lrml:LegalSources key="lq-art1-2-nis2-reporting">
+    <lrml:LegalSource key="lq-1-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=Where%20sector-specific%20Union%20legal%20acts%20require%20essential%20or%20important%20entities%20to%20adopt%20cybersecurity%20risk-management%20measures%20or%20to%20notify%20significant%20incidents%20and%20where%20those%20requirements%20are%20at%20least%20equivalent%20in%20effect%20to%20the%20obligations%20laid%20down%20in%20this%20Directive%2C%20the%20relevant%20provisions%20of%20this%20Directive%2C%20including%20the%20provisions%20on%20supervision%20and%20enforcement%20laid%20down%20in%20Chapter%20VII%2C%20shall%20not%20apply%20to%20such%20entities.)"/>
+    <lrml:LegalSource key="lq-2-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/reg/2022/2554/art_1/par_2/oj#selector(type=TextQuoteSelector,exact=this%20Regulation%20shall%20be%20considered%20a%20sector-specific%20Union%20legal%20act%20for%20the%20purposes%20of%20Article%C2%A04%20of%20that%20Directive)"/>
+    <lrml:LegalSource key="lq-3-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=or%20to%20notify%20significant%20incidents)"/>
+    <lrml:LegalSource key="lq-4-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20sector-specific%20Union%20legal%20act%20provides%20for%20immediate%20access%2C%20where%20appropriate%20automatic%20and%20direct%2C%20to%20the%20incident%20notifications%20by%20the%20CSIRTs%2C%20the%20competent%20authorities%20or%20the%20single%20points%20of%20contact%20under%20this%20Directive)"/>
+    <lrml:LegalSource key="lq-5-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=requirements%20to%20notify%20significant%20incidents%20are%20at%20least%20equivalent%20in%20effect%20to%20those%20laid%20down%20in%20Article%C2%A023%281%29%20to%20%286%29%20of%20this%20Directive)"/>
+    <lrml:LegalSource key="lq-6-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20relevant%20provisions%20of%20this%20Directive%2C%20including%20the%20provisions%20on%20supervision%20and%20enforcement%20laid%20down%20in%20Chapter%20VII%2C%20shall%20not%20apply%20to%20such%20entities)"/>
+  </lrml:LegalSources>
+  <lrml:Sources key="sx-art1-2-nis2-reporting">
+    <lrml:Source key="sr-0-art1-2-nis2-reporting" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#art_23"/>
+  </lrml:Sources>
+  <lrml:Associations key="as-art1-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art1-2"/>
+      <lrml:toTarget keyref="#st-art1-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art1-2"/>
+      <lrml:toTarget keyref="#at-c-art1-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art1-2"/>
+      <lrml:toTarget keyref="#ac-art1-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art1-2-nis2-risk">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#st-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#at-c.0-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#at-c.1-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#at-c.2-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#ac-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#re-0-art1-2-nis2-risk"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-art1-2-nis2-risk"/>
+      <lrml:toTarget keyref="#re-1-art1-2-nis2-risk"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art1-2-nis2-reporting">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#st-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#at-c.0-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#at-c.1-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#at-c.2-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#at-c.3-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-6-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#ac-art1-2-nis2-reporting"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-6-art1-2-nis2-reporting"/>
+      <lrml:toTarget keyref="#re-0-art1-2-nis2-reporting"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art1-2/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EU) 2022/2554 (Digital Operational Resilience Act)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+            <ruleml:Data xsi:type="xs:date">2022-12-27</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2554/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art1-2">
+    <lrml:appliesAssociations keyref="#as-art1-2"/>
+    <lrml:inScope keyref="#st-art1-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art1-2">
+    <lrml:ConstitutiveStatement key="st-art1-2">
+      <ruleml:Rule key=":ru-art1-2">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-art1-2">
+            <ruleml:Rel>the financial entity is identified as an essential or important entity under national rules transposing Article 3 of Directive (EU) 2022/2555</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art1-2">
+            <lrml:Paraphrase>shall be considered</lrml:Paraphrase>
+            <ruleml:Rel>this Regulation is a sector-specific Union legal act for the purposes of Article 4 of Directive (EU) 2022/2555</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art1-2-nis2-risk">
+    <lrml:appliesAssociations keyref="#as-art1-2-nis2-risk"/>
+    <lrml:inScope keyref="#st-art1-2-nis2-risk"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art1-2-nis2-risk">
+    <lrml:ConstitutiveStatement key="st-art1-2-nis2-risk">
+      <ruleml:Rule key=":ru-art1-2-nis2-risk">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art1-2-nis2-risk">
+            <ruleml:Atom key=":at-c.0-art1-2-nis2-risk">
+              <lrml:Paraphrase>this Regulation is a sector-specific Union legal act for the entity under Article 1(2)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art1-2/#st-art1-2"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art1-2-nis2-risk">
+              <ruleml:Rel>this Regulation requires the entity to adopt cybersecurity risk-management measures</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.2-art1-2-nis2-risk">
+                <ruleml:Rel>those measures are at least equivalent in effect to those laid down in Article 21(1) and (2) of Directive (EU) 2022/2555</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art1-2-nis2-risk">
+            <lrml:Paraphrase>shall not apply</lrml:Paraphrase>
+            <ruleml:Rel>Articles 20 and 21 of Directive (EU) 2022/2555, as transposed, on cybersecurity risk-management measures, do not apply to the financial entity</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:OverrideStatement key="rs-0-art1-2-nis2-risk">
+      <lrml:Override key="re-0-art1-2-nis2-risk" over="#st-art1-2-nis2-risk" under="#sr-0-art1-2-nis2-risk"/>
+    </lrml:OverrideStatement>
+    <lrml:OverrideStatement key="rs-1-art1-2-nis2-risk">
+      <lrml:Override key="re-1-art1-2-nis2-risk" over="#st-art1-2-nis2-risk" under="#sr-1-art1-2-nis2-risk"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art1-2-nis2-reporting">
+    <lrml:appliesAssociations keyref="#as-art1-2-nis2-reporting"/>
+    <lrml:inScope keyref="#st-art1-2-nis2-reporting"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art1-2-nis2-reporting">
+    <lrml:ConstitutiveStatement key="st-art1-2-nis2-reporting">
+      <ruleml:Rule key=":ru-art1-2-nis2-reporting">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art1-2-nis2-reporting">
+            <ruleml:Atom key=":at-c.0-art1-2-nis2-reporting">
+              <lrml:Paraphrase>this Regulation is a sector-specific Union legal act for the entity under Article 1(2)</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dora-art1-2/#st-art1-2"/>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art1-2-nis2-reporting">
+              <ruleml:Rel>this Regulation requires the entity to notify significant incidents</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.2-art1-2-nis2-reporting">
+              <ruleml:Rel>this Regulation provides for immediate access, where appropriate automatic and direct, to the incident notifications by the CSIRTs, the competent authorities or the single points of contact under Directive (EU) 2022/2555</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.3-art1-2-nis2-reporting">
+                <ruleml:Rel>its requirements to notify significant incidents are at least equivalent in effect to those laid down in Article 23(1) to (6) of Directive (EU) 2022/2555</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art1-2-nis2-reporting">
+            <lrml:Paraphrase>shall not apply</lrml:Paraphrase>
+            <ruleml:Rel>Article 23 of Directive (EU) 2022/2555, as transposed, on reporting significant incidents, does not apply to the financial entity</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+    <lrml:OverrideStatement key="rs-0-art1-2-nis2-reporting">
+      <lrml:Override key="re-0-art1-2-nis2-reporting" over="#st-art1-2-nis2-reporting" under="#sr-0-art1-2-nis2-reporting"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

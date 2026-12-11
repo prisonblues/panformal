@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/dsa-art16/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 16(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 3, point (g)(iii)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 3, point (h)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-4" refID="Article 16(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-5" refID="Article 16(3)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-6" refID="Article 16(4)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-7" refID="Article 16(5)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+    <lrml:LegalReference refersTo="lr-8" refID="Article 16(6)" refIDSystemSource="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-hosting_provider"/>
+    <lrml:Role key="pa-notifier"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="register-quotes">
+    <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=Providers%20of%20hosting%20services)"/>
+    <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/oj#selector(type=TextQuoteSelector,exact=a%20%E2%80%98hosting%E2%80%99%20service%2C%20consisting%20of%20the%20storage%20of%20information%20provided%20by%2C%20and%20at%20the%20request%20of%2C%20a%20recipient%20of%20the%20service)"/>
+    <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=the%20individual%20or%20entity%20considers%20to%20be%20illegal%20content)"/>
+    <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/reg/2022/2065/oj#selector(type=TextQuoteSelector,exact=%E2%80%98illegal%20content%E2%80%99%20means%20any%20information%20that%2C%20in%20itself%20or%20in%20relation%20to%20an%20activity%2C%20including%20the%20sale%20of%20products%20or%20the%20provision%20of%20services%2C%20is%20not%20in%20compliance%20with%20Union%20law%20or%20the%20law%20of%20any%20Member%C2%A0State%20which%20is%20in%20compliance%20with%20Union%20law%2C%20irrespective%20of%20the%20precise%20subject%20matter%20or%20nature%20of%20that%20law)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-1">
+    <lrml:LegalSource key="lq-1-art16-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=Providers%20of%20hosting%20services%20shall%20put%20mechanisms%20in%20place%20to%20allow%20any%20individual%20or%20entity%20to%20notify%20them%20of%20the%20presence%20on%20their%20service%20of%20specific%20items%20of%20information%20that%20the%20individual%20or%20entity%20considers%20to%20be%20illegal%20content.%20Those%20mechanisms%20shall%20be%20easy%20to%20access%20and%20user-friendly%2C%20and%20shall%20allow%20for%20the%20submission%20of%20notices%20exclusively%20by%20electronic%20means.)"/>
+    <lrml:LegalSource key="lq-2-art16-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20put%20mechanisms%20in%20place%20to%20allow%20any%20individual%20or%20entity%20to%20notify%20them%20of%20the%20presence%20on%20their%20service%20of%20specific%20items%20of%20information%20that%20the%20individual%20or%20entity%20considers%20to%20be%20illegal%20content)"/>
+    <lrml:LegalSource key="lq-3-art16-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=easy%20to%20access)"/>
+    <lrml:LegalSource key="lq-4-art16-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=user-friendly)"/>
+    <lrml:LegalSource key="lq-5-art16-1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20allow%20for%20the%20submission%20of%20notices%20exclusively%20by%20electronic%20means)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-2">
+    <lrml:LegalSource key="lq-1-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=To%20that%20end%2C%20the%20providers%20of%20hosting%20services%20shall%20take%20the%20necessary%20measures%20to%20enable%20and%20to%20facilitate%20the%20submission%20of%20notices%20containing%20all%20of%20the%20following%20elements%3A)"/>
+    <lrml:LegalSource key="lq-2-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=the%20providers%20of%20hosting%20services%20shall%20take%20the%20necessary%20measures%20to%20enable%20and%20to%20facilitate%20the%20submission%20of%20notices%20containing%20all%20of%20the%20following%20elements)"/>
+    <lrml:LegalSource key="lq-3-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20such%20as%20to%20facilitate%20the%20submission%20of%20sufficiently%20precise%20and%20adequately%20substantiated%20notices)"/>
+    <lrml:LegalSource key="lq-4-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=a%20sufficiently%20substantiated%20explanation%20of%20the%20reasons%20why%20the%20individual%20or%20entity%20alleges%20the%20information%20in%20question%20to%20be%20illegal%20content)"/>
+    <lrml:LegalSource key="lq-5-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=a%20clear%20indication%20of%20the%20exact%20electronic%20location%20of%20that%20information)"/>
+    <lrml:LegalSource key="lq-6-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=the%20name%20and%20email%20address%20of%20the%20individual%20or%20entity%20submitting%20the%20notice)"/>
+    <lrml:LegalSource key="lq-7-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=except%20in%20the%20case%20of%20information%20considered%20to%20involve%20one%20of%20the%20offences%20referred%20to%20in%C2%A0Articles%C2%A03%20to%C2%A07%20of%20Directive%C2%A02011%2F93%2FEU)"/>
+    <lrml:LegalSource key="lq-8-art16-2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_2/oj#selector(type=TextQuoteSelector,exact=a%20statement%20confirming%20the%20bona%20fide%20belief%20of%20the%20individual%20or%20entity%20submitting%20the%20notice%20that%20the%20information%20and%20allegations%20contained%20therein%20are%20accurate%20and%20complete)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-3">
+    <lrml:LegalSource key="lq-1-art16-3" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_3/oj#selector(type=TextQuoteSelector,exact=Notices%20referred%20to%20in%20this%20Article%20shall%20be%20considered%20to%20give%20rise%20to%20actual%20knowledge%20or%20awareness%20for%20the%20purposes%20of%C2%A0Article%C2%A06%20in%20respect%20of%20the%20specific%20item%20of%20information%20concerned%20where%20they%20allow%20a%20diligent%20provider%20of%20hosting%20services%20to%20identify%20the%20illegality%20of%20the%20relevant%20activity%20or%20information%20without%20a%20detailed%20legal%20examination.)"/>
+    <lrml:LegalSource key="lq-2-art16-3" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_3/oj#selector(type=TextQuoteSelector,exact=Notices%20referred%20to%20in%20this%20Article)"/>
+    <lrml:LegalSource key="lq-3-art16-3" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_3/oj#selector(type=TextQuoteSelector,exact=where%20they%20allow%20a%20diligent%20provider%20of%20hosting%20services%20to%20identify%20the%20illegality%20of%20the%20relevant%20activity%20or%20information%20without%20a%20detailed%20legal%20examination)"/>
+    <lrml:LegalSource key="lq-4-art16-3" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_3/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20give%20rise%20to%20actual%20knowledge%20or%20awareness%20for%20the%20purposes%20of%C2%A0Article%C2%A06%20in%20respect%20of%20the%20specific%20item%20of%20information%20concerned)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-4">
+    <lrml:LegalSource key="lq-1-art16-4" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_4/oj#selector(type=TextQuoteSelector,exact=Where%20the%20notice%20contains%20the%20electronic%20contact%20information%20of%20the%20individual%20or%20entity%20that%20submitted%20it%2C%20the%20provider%20of%20hosting%20services%20shall%2C%20without%20undue%20delay%2C%20send%20a%20confirmation%20of%20receipt%20of%20the%20notice%20to%20that%20individual%20or%20entity.)"/>
+    <lrml:LegalSource key="lq-2-art16-4" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_4/oj#selector(type=TextQuoteSelector,exact=Where%20the%20notice%20contains%20the%20electronic%20contact%20information%20of%20the%20individual%20or%20entity%20that%20submitted%20it)"/>
+    <lrml:LegalSource key="lq-3-art16-4" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_4/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-4-art16-4" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_4/oj#selector(type=TextQuoteSelector,exact=send%20a%20confirmation%20of%20receipt%20of%20the%20notice%20to%20that%20individual%20or%20entity)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-5">
+    <lrml:LegalSource key="lq-1-art16-5" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=The%20provider%20shall%20also%2C%20without%20undue%20delay%2C%20notify%20that%20individual%20or%20entity%20of%20its%20decision%20in%20respect%20of%20the%20information%20to%20which%20the%20notice%20relates%2C%20providing%20information%20on%20the%20possibilities%20for%20redress%20in%20respect%20of%20that%20decision.)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-5.r1">
+    <lrml:LegalSource key="lq-1-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=The%20provider%20shall%20also%2C%20without%20undue%20delay%2C%20notify%20that%20individual%20or%20entity%20of%20its%20decision%20in%20respect%20of%20the%20information%20to%20which%20the%20notice%20relates%2C%20providing%20information%20on%20the%20possibilities%20for%20redress%20in%20respect%20of%20that%20decision.)"/>
+    <lrml:LegalSource key="lq-2-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=that%20individual%20or%20entity)"/>
+    <lrml:LegalSource key="lq-3-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_4/oj#selector(type=TextQuoteSelector,exact=Where%20the%20notice%20contains%20the%20electronic%20contact%20information%20of%20the%20individual%20or%20entity%20that%20submitted%20it)"/>
+    <lrml:LegalSource key="lq-4-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-5-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=notify%20that%20individual%20or%20entity%20of%20its%20decision%20in%20respect%20of%20the%20information%20to%20which%20the%20notice%20relates)"/>
+    <lrml:LegalSource key="lq-6-art16-5.r1" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=providing%20information%20on%20the%20possibilities%20for%20redress%20in%20respect%20of%20that%20decision)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-5.r2">
+    <lrml:LegalSource key="lq-1-art16-5.r2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=The%20provider%20shall%20also%2C%20without%20undue%20delay%2C%20notify%20that%20individual%20or%20entity%20of%20its%20decision%20in%20respect%20of%20the%20information%20to%20which%20the%20notice%20relates%2C%20providing%20information%20on%20the%20possibilities%20for%20redress%20in%20respect%20of%20that%20decision.)"/>
+    <lrml:LegalSource key="lq-2-art16-5.r2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=that%20individual%20or%20entity)"/>
+    <lrml:LegalSource key="lq-3-art16-5.r2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=without%20undue%20delay)"/>
+    <lrml:LegalSource key="lq-4-art16-5.r2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=notify%20that%20individual%20or%20entity%20of%20its%20decision%20in%20respect%20of%20the%20information%20to%20which%20the%20notice%20relates)"/>
+    <lrml:LegalSource key="lq-5-art16-5.r2" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_5/oj#selector(type=TextQuoteSelector,exact=providing%20information%20on%20the%20possibilities%20for%20redress%20in%20respect%20of%20that%20decision)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-6">
+    <lrml:LegalSource key="lq-1-art16-6" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=Providers%20of%20hosting%20services%20shall%20process%20any%20notices%20that%20they%20receive%20under%20the%20mechanisms%20referred%20to%20in%20paragraph%201%20and%20take%20their%20decisions%20in%20respect%20of%20the%20information%20to%20which%20the%20notices%20relate%2C%20in%20a%20timely%2C%20diligent%2C%20non-arbitrary%20and%20objective%20manner.)"/>
+    <lrml:LegalSource key="lq-2-art16-6" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=in%20a%20timely)"/>
+    <lrml:LegalSource key="lq-3-art16-6" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=Providers%20of%20hosting%20services%20shall%20process%20any%20notices%20that%20they%20receive%20under%20the%20mechanisms%20referred%20to%20in%20paragraph%201%20and%20take%20their%20decisions%20in%20respect%20of%20the%20information%20to%20which%20the%20notices%20relate)"/>
+    <lrml:LegalSource key="lq-4-art16-6" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=diligent%2C%20non-arbitrary%20and%20objective%20manner)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art16-6-automated">
+    <lrml:LegalSource key="lq-1-art16-6-automated" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=Where%20they%20use%20automated%20means%20for%20that%20processing%20or%20decision-making%2C%20they%20shall%20include%20information%20on%20such%20use%20in%20the%20notification%20referred%20to%20in%20paragraph%C2%A05.)"/>
+    <lrml:LegalSource key="lq-2-art16-6-automated" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=Where%20they%20use%20automated%20means%20for%20that%20processing%20or%20decision-making)"/>
+    <lrml:LegalSource key="lq-3-art16-6-automated" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=the%20notification%20referred%20to%20in%20paragraph%C2%A05)"/>
+    <lrml:LegalSource key="lq-4-art16-6-automated" sameAs="http://data.europa.eu/eli/reg/2022/2065/art_16/par_6/oj#selector(type=TextQuoteSelector,exact=they%20shall%20include%20information%20on%20such%20use%20in%20the%20notification%20referred%20to%20in%20paragraph%C2%A05)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="register-associations">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-1"/>
+      <lrml:toTarget keyref="#tl-hosting_service"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#rq-2"/>
+      <lrml:toTarget keyref="#td-hosting_service"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#rq-3"/>
+      <lrml:toTarget keyref="#tl-illegal_content"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#rq-4"/>
+      <lrml:toTarget keyref="#td-illegal_content"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art16-1"/>
+      <lrml:toTarget keyref="#st-art16-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art16-1"/>
+      <lrml:toTarget keyref="#ac-art16-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art16-1"/>
+      <lrml:toTarget keyref="#at-q.0-art16-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-art16-1"/>
+      <lrml:toTarget keyref="#at-q.1-art16-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-5-art16-1"/>
+      <lrml:toTarget keyref="#at-q.2-art16-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-1-art16-2"/>
+      <lrml:toTarget keyref="#st-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-2-art16-2"/>
+      <lrml:toTarget keyref="#ac-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-art16-2"/>
+      <lrml:toTarget keyref="#at-q.0-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-4-art16-2"/>
+      <lrml:toTarget keyref="#at-q.1-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-5-art16-2"/>
+      <lrml:toTarget keyref="#at-q.2-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-6-art16-2"/>
+      <lrml:toTarget keyref="#at-q.3.0-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-7-art16-2"/>
+      <lrml:toTarget keyref="#at-q.3.1-art16-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-8-art16-2"/>
+      <lrml:toTarget keyref="#at-q.4-art16-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-1-art16-3"/>
+      <lrml:toTarget keyref="#st-art16-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-2-art16-3"/>
+      <lrml:toTarget keyref="#at-c.0-art16-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-3-art16-3"/>
+      <lrml:toTarget keyref="#at-c.1-art16-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-4-art16-3"/>
+      <lrml:toTarget keyref="#ac-art16-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-4">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-art16-4"/>
+      <lrml:toTarget keyref="#st-art16-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-2-art16-4"/>
+      <lrml:toTarget keyref="#at-c-art16-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art16-4"/>
+      <lrml:toTarget keyref="#ti-0-art16-4"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-4-art16-4"/>
+      <lrml:toTarget keyref="#ac-art16-4"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-5">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-art16-5"/>
+      <lrml:toTarget keyref="#al-art16-5"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-5.r1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-art16-5.r1"/>
+      <lrml:toTarget keyref="#st-art16-5.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-art16-5.r1"/>
+      <lrml:toTarget keyref="#at-c.0-art16-5.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-3-art16-5.r1"/>
+      <lrml:toTarget keyref="#at-c.1-art16-5.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-art16-5.r1"/>
+      <lrml:toTarget keyref="#ti-0-art16-5.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-5-art16-5.r1"/>
+      <lrml:toTarget keyref="#ac-art16-5.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-6-art16-5.r1"/>
+      <lrml:toTarget keyref="#at-q-art16-5.r1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-5.r2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-art16-5.r2"/>
+      <lrml:toTarget keyref="#st-art16-5.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-art16-5.r2"/>
+      <lrml:toTarget keyref="#at-c-art16-5.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-3-art16-5.r2"/>
+      <lrml:toTarget keyref="#ti-0-art16-5.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-art16-5.r2"/>
+      <lrml:toTarget keyref="#ac-art16-5.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-5-art16-5.r2"/>
+      <lrml:toTarget keyref="#at-q-art16-5.r2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-6">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-art16-6"/>
+      <lrml:toTarget keyref="#st-art16-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-2-art16-6"/>
+      <lrml:toTarget keyref="#ti-0-art16-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-3-art16-6"/>
+      <lrml:toTarget keyref="#ac-art16-6"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-4-art16-6"/>
+      <lrml:toTarget keyref="#at-q-art16-6"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art16-6-automated">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-art16-6-automated"/>
+      <lrml:toTarget keyref="#st-art16-6-automated"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-2-art16-6-automated"/>
+      <lrml:toTarget keyref="#at-c.0-art16-6-automated"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-3-art16-6-automated"/>
+      <lrml:toTarget keyref="#at-c.1-art16-6-automated"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-4-art16-6-automated"/>
+      <lrml:toTarget keyref="#ac-art16-6-automated"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EU) 2022/2065 (Digital Services Act)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+            <ruleml:Data xsi:type="xs:date">2022-10-27</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-hosting_provider">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider"/>
+          <ruleml:Data xsi:type="xs:string">provider of hosting services</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-notifier">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier"/>
+          <ruleml:Data xsi:type="xs:string">individual or entity submitting a notice</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-hosting_service">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-hosting_service">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#te-hosting_service"/>
+            <ruleml:Data xsi:type="xs:string">hosting service</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-hosting_service">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#te-hosting_service"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="te-illegal_content">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom key=":tl-illegal_content">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#te-illegal_content"/>
+            <ruleml:Data xsi:type="xs:string">illegal content</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom key=":td-illegal_content">
+            <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+            <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#te-illegal_content"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2022/2065/oj"/>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-1">
+    <lrml:appliesAssociations keyref="#as-art16-1"/>
+    <lrml:inScope keyref="#st-art16-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-1">
+    <lrml:PrescriptiveStatement key="st-art16-1">
+      <ruleml:Rule key=":ru-art16-1">
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-art16-1">
+              <ruleml:Atom key=":ac-art16-1">
+                <ruleml:Rel>put mechanisms in place to allow any individual or entity to notify them of specific items of information on their service that the individual or entity considers to be illegal content</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-art16-1">
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.0-art16-1">
+                    <ruleml:Rel>the mechanisms are easy to access</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.1-art16-1">
+                    <ruleml:Rel>the mechanisms are user-friendly</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Atom key=":at-q.2-art16-1">
+                  <ruleml:Rel>the mechanisms allow notices to be submitted exclusively by electronic means</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-2">
+    <lrml:appliesAssociations keyref="#as-art16-2"/>
+    <lrml:inScope keyref="#st-art16-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-2">
+    <lrml:PrescriptiveStatement key="st-art16-2">
+      <ruleml:Rule key=":ru-art16-2">
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-2">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:And key=":ct-art16-2">
+              <ruleml:Atom key=":ac-art16-2">
+                <ruleml:Rel>take the necessary measures to enable and to facilitate the submission of notices containing all of the elements in points (a) to (d)</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:And key=":cn-q-art16-2">
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.0-art16-2">
+                    <ruleml:Rel>the mechanisms facilitate the submission of sufficiently precise and adequately substantiated notices</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.1-art16-2">
+                    <ruleml:Rel>a notice can contain a sufficiently substantiated explanation of the reasons why the information is alleged to be illegal content</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q.2-art16-2">
+                    <ruleml:Rel>a notice can contain a clear indication of the exact electronic location of the information and, where necessary, additional information to identify the illegal content</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Or key=":cn-q.3-art16-2">
+                  <ruleml:Atom key=":at-q.3.0-art16-2">
+                    <ruleml:Rel>a notice can contain the name and email address of the individual or entity submitting it</ruleml:Rel>
+                  </ruleml:Atom>
+                  <ruleml:Atom key=":at-q.3.1-art16-2">
+                    <ruleml:Rel>the information is considered to involve one of the offences referred to in Articles 3 to 7 of Directive 2011/93/EU</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Or>
+                <ruleml:Atom key=":at-q.4-art16-2">
+                  <ruleml:Rel>a notice can contain a statement confirming the notifier's bona fide belief that the information and allegations in it are accurate and complete</ruleml:Rel>
+                </ruleml:Atom>
+              </ruleml:And>
+            </ruleml:And>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-3">
+    <lrml:appliesAssociations keyref="#as-art16-3"/>
+    <lrml:inScope keyref="#st-art16-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-3">
+    <lrml:ConstitutiveStatement key="st-art16-3">
+      <ruleml:Rule key=":ru-art16-3">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art16-3">
+            <ruleml:Atom key=":at-c.0-art16-3">
+              <ruleml:Rel>the notice is a notice referred to in Article 16</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art16-3">
+                <ruleml:Rel>the notice allows a diligent provider of hosting services to identify the illegality of the relevant activity or information without a detailed legal examination</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art16-3">
+            <lrml:Paraphrase>shall be considered to give rise to</lrml:Paraphrase>
+            <ruleml:Rel>the notice gives rise to actual knowledge or awareness, for the purposes of Article 6, of the specific item of information concerned</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-4">
+    <lrml:appliesAssociations keyref="#as-art16-4"/>
+    <lrml:inScope keyref="#st-art16-4"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-4">
+    <lrml:PrescriptiveStatement key="st-art16-4">
+      <ruleml:Rule key=":ru-art16-4">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-art16-4">
+            <ruleml:Rel>the notice contains the electronic contact information of the individual or entity that submitted it</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-4">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art16-4">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art16-4">
+                <ruleml:Atom key=":ac-art16-4">
+                  <ruleml:Rel>send a confirmation of receipt of the notice to the individual or entity that submitted it</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art16-4">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Alternatives key="al-art16-5">
+    <lrml:Comment>Does paragraph 5 ('also', 'that individual or entity') apply only where the notice contains electronic contact information, as paragraph 4 requires?</lrml:Comment>
+    <lrml:hasAlternative keyref="#st-art16-5.r1"/>
+    <lrml:hasAlternative keyref="#st-art16-5.r2"/>
+  </lrml:Alternatives>
+  <lrml:Context key="cx-art16-5">
+    <lrml:appliesAssociations keyref="#as-art16-5"/>
+    <lrml:appliesAlternatives keyref="#al-art16-5"/>
+  </lrml:Context>
+  <lrml:Context key="cx-art16-5.r1">
+    <lrml:appliesAssociations keyref="#as-art16-5.r1"/>
+    <lrml:inScope keyref="#st-art16-5.r1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-5.r1">
+    <lrml:PrescriptiveStatement key="st-art16-5.r1" type="https://w3id.org/panformal/ns/profile#PrimaryReading">
+      <lrml:Comment>yes: 'also' and 'that individual or entity' carry over the condition of paragraph 4</lrml:Comment>
+      <ruleml:Rule key=":ru-art16-5.r1">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art16-5.r1">
+            <ruleml:Atom key=":at-c.0-art16-5.r1">
+              <ruleml:Rel>an individual or entity has submitted a notice</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art16-5.r1">
+              <ruleml:Rel>the notice contains the electronic contact information of the individual or entity that submitted it</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-5.r1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art16-5.r1">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art16-5.r1">
+                <ruleml:Atom key=":ac-art16-5.r1">
+                  <ruleml:Rel>notify the individual or entity of its decision in respect of the information to which the notice relates</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q-art16-5.r1">
+                  <ruleml:Rel>the notification gives information on the possibilities for redress in respect of the decision</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art16-5.r1">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-5.r2">
+    <lrml:appliesAssociations keyref="#as-art16-5.r2"/>
+    <lrml:inScope keyref="#st-art16-5.r2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-5.r2">
+    <lrml:PrescriptiveStatement key="st-art16-5.r2">
+      <lrml:Comment>no: the decision must be notified for every notice; paragraph 4's condition limits only the confirmation of receipt</lrml:Comment>
+      <ruleml:Rule key=":ru-art16-5.r2">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-art16-5.r2">
+            <ruleml:Rel>an individual or entity has submitted a notice</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-5.r2">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art16-5.r2">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art16-5.r2">
+                <ruleml:Atom key=":ac-art16-5.r2">
+                  <ruleml:Rel>notify the individual or entity of its decision in respect of the information to which the notice relates</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Atom key=":at-q-art16-5.r2">
+                  <ruleml:Rel>the notification gives information on the possibilities for redress in respect of the decision</ruleml:Rel>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art16-5.r2">
+                    <lrml:Comment>a standard with no number; a person judges what is undue</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">without undue delay</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-6">
+    <lrml:appliesAssociations keyref="#as-art16-6"/>
+    <lrml:inScope keyref="#st-art16-6"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-6">
+    <lrml:PrescriptiveStatement key="st-art16-6">
+      <ruleml:Rule key=":ru-art16-6">
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-6">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Exists key=":ex-art16-6">
+              <ruleml:Var>occurrence</ruleml:Var>
+              <ruleml:And key=":ct-art16-6">
+                <ruleml:Atom key=":ac-art16-6">
+                  <ruleml:Rel>process any notices received under the mechanisms in paragraph 1 and take decisions in respect of the information to which they relate</ruleml:Rel>
+                  <ruleml:Var>occurrence</ruleml:Var>
+                </ruleml:Atom>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":at-q-art16-6">
+                    <ruleml:Rel>the processing and decisions are diligent, non-arbitrary and objective</ruleml:Rel>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:Atom key=":ti-0-art16-6">
+                    <lrml:Comment>a standard with no number; a person judges what is timely</lrml:Comment>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                    <ruleml:Var>occurrence</ruleml:Var>
+                    <ruleml:Data xsi:type="xs:string">in a timely manner</ruleml:Data>
+                  </ruleml:Atom>
+                </ruleml:Operation>
+              </ruleml:And>
+            </ruleml:Exists>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art16-6-automated">
+    <lrml:appliesAssociations keyref="#as-art16-6-automated"/>
+    <lrml:inScope keyref="#st-art16-6-automated"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art16-6-automated">
+    <lrml:PrescriptiveStatement key="st-art16-6-automated">
+      <ruleml:Rule key=":ru-art16-6-automated">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art16-6-automated">
+            <ruleml:Atom key=":at-c.0-art16-6-automated">
+              <ruleml:Rel>the provider uses automated means for processing notices or for decision-making</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art16-6-automated">
+              <lrml:Paraphrase>the provider notifies its decision under paragraph 5</lrml:Paraphrase>
+              <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#al-art16-5"/>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art16-6-automated">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-hosting_provider">provider of hosting services</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:slot>
+              <lrml:AuxiliaryParty/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/dsa-art16/#pa-notifier">individual or entity submitting a notice</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art16-6-automated">
+              <ruleml:Rel>include information on the use of automated means in the notification under paragraph 5</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

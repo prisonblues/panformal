@@ -1,0 +1,1998 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/nis2-art3/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="Article 6(38)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="Article 3(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="Article 3(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="Article 6(22)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="Article 3(1)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="Annex, Article 2(1)" refIDSystemSource="http://data.europa.eu/eli/reco/2003/361/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="Article 3(1)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="Article 3(1)(c)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="Article 3(1)(d)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="Article 3(1)(e)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="Article 3(1)(f)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="Article 3(1)(g)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="Article 3(3)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-14" refID="Article 3(4)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-15" refID="Article 3(4)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-16" refID="Article 3(4)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-17" refID="Article 3(4)(c)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-18" refID="Article 3(4)(d)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-19" refID="Article 3(6)" refIDSystemSource="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-essential_entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-important_entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-domain_registration_entity"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-member_state"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-competent_authority"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-commission"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_6/par_38/oj#selector(type=TextQuoteSelector,exact=%E2%80%98entity%E2%80%99%20means%20a%20natural%20or%20legal%20person%20created%20and%20recognised%20as%20such%20under%20the%20national%20law%20of%20its%20place%20of%20establishment%2C%20which%20may%2C%20acting%20under%20its%20own%20name%2C%20exercise%20rights%20and%20be%20subject%20to%20obligations)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=the%20following%20entities%20shall%20be%20considered%20to%20be%20essential%20entities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-3" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=entities%20of%20a%20type%20referred%20to%20in%20Annex%20I%20or%20II%20which%20do%20not%20qualify%20as%20essential%20entities%20pursuant%20to%20paragraph%201%20of%20this%20Article%20shall%20be%20considered%20to%20be%20important%20entities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-4" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_6/par_22/oj#selector(type=TextQuoteSelector,exact=%E2%80%98entity%20providing%20domain%20name%20registration%20services%E2%80%99%20means%20a%20registrar%20or%20an%20agent%20acting%20on%20behalf%20of%20registrars%2C%20such%20as%20a%20privacy%20or%20proxy%20registration%20service%20provider%20or%20reseller)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-5" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20ceilings%20for%20medium-sized%20enterprises%20provided%20for%20in%20Article%C2%A02%281%29%20of%20the%20Annex%20to%20Recommendation%202003%2F361%2FEC)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-6" sameAs="http://data.europa.eu/eli/reco/2003/361/oj#selector(type=TextQuoteSelector,exact=The%20category%20of%20micro%2C%20small%20and%20medium-sized%20enterprises%20%28SMEs%29%20is%20made%20up%20of%20enterprises%20which%20employ%20fewer%20than%20250%20persons%20and%20which%20have%20an%20annual%20turnover%20not%20exceeding%20EUR%2050%20million%2C%20and%2For%20an%20annual%20balance%20sheet%20total%20not%20exceeding%20EUR%2043%20million.)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=For%20the%20purposes%20of%20this%20Directive%2C%20the%20following%20entities%20shall%20be%20considered%20to%20be%20essential%20entities%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=entities%20of%20a%20type%20referred%20to%20in%20Annex%20I,prefix=%28a%29%20)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=exceed%20the%20ceilings%20for%20medium-sized%20enterprises%20provided%20for%20in%20Article%C2%A02%281%29%20of%20the%20Annex%20to%20Recommendation%202003%2F361%2FEC)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=qualified%20trust%20service%20providers)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=top-level%20domain%20name%20registries)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=DNS%20service%20providers%2C%20regardless%20of%20their%20size)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=providers%20of%20public%20electronic%20communications%20networks%20or%20of%20publicly%20available%20electronic%20communications%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=qualify%20as%20medium-sized%20enterprises%20under%20Article%C2%A02%20of%20the%20Annex%20to%20Recommendation%202003%2F361%2FEC)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-9-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=public%20administration%20entities%20referred%20to%20in%20Article%C2%A02%282%29%2C%20point%20%28f%29%28i%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-10-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=entities%20of%20a%20type%20referred%20to%20in%20Annex%20I%20or%20II)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-11-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=identified%20by%20a%20Member%20State%20as%20essential%20entities%20pursuant%20to%20Article%C2%A02%282%29%2C%20points%20%28b%29%20to%20%28e%29)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-12-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=entities%20identified%20as%20critical%20entities%20under%20Directive%20%28EU%29%202022%2F2557)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-13-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=if%20the%20Member%20State%20so%20provides)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-14-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=entities%20which%20that%20Member%20State%20identified%20before%C2%A016%C2%A0January%202023%20as%20operators%20of%20essential%20services%20in%20accordance%20with%20Directive%20%28EU%29%202016%2F1148%20or%20national%20law)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-15-art3-1" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20be%20essential%20entities)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-2">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=For%20the%20purposes%20of%20this%20Directive%2C%20entities%20of%20a%20type%20referred%20to%20in%20Annex%20I%20or%20II%20which%20do%20not%20qualify%20as%20essential%20entities%20pursuant%20to%20paragraph%201%20of%20this%20Article%20shall%20be%20considered%20to%20be%20important%20entities.%20This%20includes%20entities%20identified%20by%20Member%20States%20as%20important%20entities%20pursuant%20to%20Article%C2%A02%282%29%2C%20points%20%28b%29%20to%20%28e%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=For%20the%20purposes%20of%20this%20Directive)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=entities%20of%20a%20type%20referred%20to%20in%20Annex%20I%20or%20II)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=which%20do%20not%20qualify%20as%20essential%20entities%20pursuant%20to%20paragraph%201%20of%20this%20Article)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=This%20includes%20entities%20identified%20by%20Member%20States%20as%20important%20entities%20pursuant%20to%20Article%C2%A02%282%29%2C%20points%20%28b%29%20to%20%28e%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-2" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20considered%20to%20be%20important%20entities)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-list">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-list" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=By%2017%C2%A0April%202025%2C%20Member%20States%20shall%20establish%20a%20list%20of%20essential%20and%20important%20entities%20as%20well%20as%20entities%20providing%20domain%20name%20registration%20services.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-list" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=By%2017%C2%A0April%202025)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-list" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=establish%20a%20list%20of%20essential%20and%20important%20entities%20as%20well%20as%20entities%20providing%20domain%20name%20registration%20services)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-review">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-review" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20review%20and%2C%20where%20appropriate%2C%20update%20that%20list%20on%20a%20regular%20basis%20and%20at%20least%20every%20two%20years%20thereafter.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-review" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=on%20a%20regular%20basis)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-review" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=at%20least%20every%20two%20years%20thereafter)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-review" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20review)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-3-update">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-3-update" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20review%20and%2C%20where%20appropriate%2C%20update%20that%20list%20on%20a%20regular%20basis%20and%20at%20least%20every%20two%20years%20thereafter.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-3-update" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=where%20appropriate)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-3-update" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=on%20a%20regular%20basis)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-3-update" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=at%20least%20every%20two%20years%20thereafter)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-3-update" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=update%20that%20list)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-4-submit">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=For%20the%20purpose%20of%20establishing%20the%20list%20referred%20to%20in%20paragraph%203%2C%20Member%20States%20shall%20require%20the%20entities%20referred%20to%20in%20that%20paragraph%20to%20submit%20at%20least%20the%20following%20information%20to%20the%20competent%20authorities%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=essential%20and%20important%20entities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=entities%20providing%20domain%20name%20registration%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=submit%20at%20least%20the%20following%20information%20to%20the%20competent%20authorities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20name%20of%20the%20entity)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=the%20address%20and%20up-to-date%20contact%20details%2C%20including%20email%20addresses%2C%20IP%20ranges%20and%20telephone%20numbers)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20the%20relevant%20sector%20and%20subsector%20referred%20to%20in%20Annex%20I%20or%20II)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-art3-4-submit" sameAs="http://data.europa.eu/eli/dir/2022/2555/oj#selector(type=TextQuoteSelector,exact=where%20applicable%2C%20a%20list%20of%20the%20Member%20States%20where%20they%20provide%20services%20falling%20within%20the%20scope%20of%20this%20Directive)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-4-changes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=The%20entities%20referred%20to%20in%20paragraph%203%20shall%20notify%20any%20changes%20to%20the%20details%20submitted%20pursuant%20to%20the%20first%20subparagraph%20of%20this%20paragraph%20without%20delay%2C%20and%2C%20in%20any%20event%2C%20within%20two%20weeks%20of%20the%20date%20of%20the%20change.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=essential%20and%20important%20entities)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_3/oj#selector(type=TextQuoteSelector,exact=entities%20providing%20domain%20name%20registration%20services)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=any%20changes%20to%20the%20details%20submitted%20pursuant%20to%20the%20first%20subparagraph%20of%20this%20paragraph)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=without%20delay)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=in%20any%20event%2C%20within%20two%20weeks%20of%20the%20date%20of%20the%20change)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-art3-4-changes" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_4/oj#selector(type=TextQuoteSelector,exact=notify%20any%20changes%20to%20the%20details%20submitted%20pursuant%20to%20the%20first%20subparagraph%20of%20this%20paragraph)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art3-6">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art3-6" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_6/oj#selector(type=TextQuoteSelector,exact=Until%2017%C2%A0April%202025%20and%20upon%20request%20of%20the%20Commission%2C%20Member%20States%20may%20notify%20the%20Commission%20of%20the%20names%20of%20the%20essential%20and%20important%20entities%20referred%20to%20in%20paragraph%205%2C%20point%20%28b%29.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art3-6" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_6/oj#selector(type=TextQuoteSelector,exact=upon%20request%20of%20the%20Commission)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art3-6" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_6/oj#selector(type=TextQuoteSelector,exact=Until%2017%C2%A0April%202025)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art3-6" sameAs="http://data.europa.eu/eli/dir/2022/2555/art_3/par_6/oj#selector(type=TextQuoteSelector,exact=notify%20the%20Commission%20of%20the%20names%20of%20the%20essential%20and%20important%20entities%20referred%20to%20in%20paragraph%205%2C%20point%20%28b%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasTimes>
+    <lrml:Times key="ts-art3-6">
+      <lrml:hasTime>
+        <ruleml:Time key=":tm-0-art3-6">
+          <lrml:hasComment>
+            <lrml:Comment>a calendar date, not a period</lrml:Comment>
+          </lrml:hasComment>
+          <ruleml:arg index="1">
+            <ruleml:Data xsi:type="xs:date">2025-04-17</ruleml:Data>
+          </ruleml:arg>
+        </ruleml:Time>
+      </lrml:hasTime>
+    </lrml:Times>
+  </lrml:hasTimes>
+  <lrml:hasTemporalCharacteristics>
+    <lrml:TemporalCharacteristics key="cs-art3-6">
+      <lrml:hasTemporalCharacteristic>
+        <lrml:TemporalCharacteristic key="tc-0-art3-6">
+          <lrml:hasComment>
+            <lrml:Comment>Until 17 April 2025</lrml:Comment>
+          </lrml:hasComment>
+          <lrml:forStatus iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable"/>
+          <lrml:hasStatusDevelopment iri="http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Ends"/>
+          <lrml:atTime keyref="#tm-0-art3-6"/>
+        </lrml:TemporalCharacteristic>
+      </lrml:hasTemporalCharacteristic>
+    </lrml:TemporalCharacteristics>
+  </lrml:hasTemporalCharacteristics>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#pa-entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#pa-essential_entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-3"/>
+          <lrml:toTarget keyref="#pa-important_entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#rq-4"/>
+          <lrml:toTarget keyref="#pa-domain_registration_entity"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#rq-5"/>
+          <lrml:toTarget keyref="#tl-medium_sized_enterprise"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#rq-6"/>
+          <lrml:toTarget keyref="#td-medium_sized_enterprise"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-art3-1"/>
+          <lrml:toTarget keyref="#st-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-art3-1"/>
+          <lrml:toTarget keyref="#at-c.0.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-3-art3-1"/>
+          <lrml:toTarget keyref="#at-c.0.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-art3-1"/>
+          <lrml:toTarget keyref="#at-c.1.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-5-art3-1"/>
+          <lrml:toTarget keyref="#at-c.1.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-6-art3-1"/>
+          <lrml:toTarget keyref="#at-c.1.2-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-7-art3-1"/>
+          <lrml:toTarget keyref="#at-c.2.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-8-art3-1"/>
+          <lrml:toTarget keyref="#at-c.2.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-9-art3-1"/>
+          <lrml:toTarget keyref="#at-c.3-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-10-art3-1"/>
+          <lrml:toTarget keyref="#at-c.4.0.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-10-art3-1"/>
+          <lrml:toTarget keyref="#at-c.4.0.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-11-art3-1"/>
+          <lrml:toTarget keyref="#at-c.4.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-12-art3-1"/>
+          <lrml:toTarget keyref="#at-c.5-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-13-art3-1"/>
+          <lrml:toTarget keyref="#at-c.6.0-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-14-art3-1"/>
+          <lrml:toTarget keyref="#at-c.6.1-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-15-art3-1"/>
+          <lrml:toTarget keyref="#ac-art3-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-2">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-1-art3-2"/>
+          <lrml:toTarget keyref="#st-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-2-art3-2"/>
+          <lrml:toTarget keyref="#at-c.0.0-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art3-2"/>
+          <lrml:toTarget keyref="#at-c.0.1.0-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-3-art3-2"/>
+          <lrml:toTarget keyref="#at-c.0.1.1-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-4-art3-2"/>
+          <lrml:toTarget keyref="#at-c.0.2.0-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-5-art3-2"/>
+          <lrml:toTarget keyref="#at-c.1-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#lq-6-art3-2"/>
+          <lrml:toTarget keyref="#ac-art3-2"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-list">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-list"/>
+          <lrml:toTarget keyref="#st-art3-3-list"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-list"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-list"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-list"/>
+          <lrml:toTarget keyref="#ac-art3-3-list"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-review">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-review"/>
+          <lrml:toTarget keyref="#st-art3-3-review"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-review"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-review"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-review"/>
+          <lrml:toTarget keyref="#ti-1-art3-3-review"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-review"/>
+          <lrml:toTarget keyref="#ac-art3-3-review"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-3-update">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-1-art3-3-update"/>
+          <lrml:toTarget keyref="#st-art3-3-update"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-3-update"/>
+          <lrml:toTarget keyref="#at-c-art3-3-update"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art3-3-update"/>
+          <lrml:toTarget keyref="#ti-0-art3-3-update"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-4-art3-3-update"/>
+          <lrml:toTarget keyref="#ti-1-art3-3-update"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-5-art3-3-update"/>
+          <lrml:toTarget keyref="#ac-art3-3-update"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-4-submit">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-1-art3-4-submit"/>
+          <lrml:toTarget keyref="#st-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-c.0-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-c.1-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-c.2-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-4-art3-4-submit"/>
+          <lrml:toTarget keyref="#ac-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-5-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-q.0-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-6-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-q.1-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-17"/>
+          <lrml:appliesSource keyref="#lq-7-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-q.2-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-18"/>
+          <lrml:appliesSource keyref="#lq-8-art3-4-submit"/>
+          <lrml:toTarget keyref="#at-q.3-art3-4-submit"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-4-changes">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-1-art3-4-changes"/>
+          <lrml:toTarget keyref="#st-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-4-changes"/>
+          <lrml:toTarget keyref="#at-c.0.0-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-2-art3-4-changes"/>
+          <lrml:toTarget keyref="#at-c.0.1-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-art3-4-changes"/>
+          <lrml:toTarget keyref="#at-c.0.2-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-4-art3-4-changes"/>
+          <lrml:toTarget keyref="#at-c.1-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-5-art3-4-changes"/>
+          <lrml:toTarget keyref="#ti-0-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-6-art3-4-changes"/>
+          <lrml:toTarget keyref="#ti-1-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-7-art3-4-changes"/>
+          <lrml:toTarget keyref="#ac-art3-4-changes"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art3-6">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-1-art3-6"/>
+          <lrml:toTarget keyref="#st-art3-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-2-art3-6"/>
+          <lrml:toTarget keyref="#at-c-art3-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-3-art3-6"/>
+          <lrml:toTarget keyref="#tc-0-art3-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesTemporalCharacteristic keyref="#tc-0-art3-6"/>
+          <lrml:toTarget keyref="#st-art3-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-19"/>
+          <lrml:appliesSource keyref="#lq-4-art3-6"/>
+          <lrml:toTarget keyref="#ac-art3-6"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">Directive (EU) 2022/2555 (NIS 2 Directive)</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2022-12-27</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-entity">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">entity</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-essential_entity">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-essential_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">essential entity</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-essential_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-important_entity">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-important_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">important entity</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-important_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-domain_registration_entity">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-domain_registration_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">entity providing domain name registration services</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-domain_registration_entity"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-member_state">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-member_state"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">Member State</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-competent_authority">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-competent_authority"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">competent authority</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-commission">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-commission"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">Commission</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-medium_sized_enterprise">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-medium_sized_enterprise">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#te-medium_sized_enterprise"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">medium-sized enterprise</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-medium_sized_enterprise">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#te-medium_sized_enterprise"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://data.europa.eu/eli/reco/2003/361/oj"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-1">
+      <lrml:appliesAssociations keyref="#as-art3-1"/>
+      <lrml:inScope keyref="#st-art3-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art3-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-1" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art3-1">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c.0-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0.0-art3-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity is of a type referred to in Annex I</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#anx_I"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.0.1-art3-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity exceeds the ceilings for medium-sized enterprises provided for in Article 2(1) of the Annex to Recommendation 2003/361/EC</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reco/2003/361/oj"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-c.1-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1.0-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the entity is a qualified trust service provider</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.1.1-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the entity is a top-level domain name registry</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Atom key=":at-c.1.2-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the entity is a DNS service provider</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:And key=":cn-c.2-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.2.0-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the entity provides public electronic communications networks or publicly available electronic communications services</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.2.1-art3-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity qualifies as a medium-sized enterprise under Article 2 of the Annex to Recommendation 2003/361/EC</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/reco/2003/361/oj"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="4">
+                    <ruleml:Atom key=":at-c.3-art3-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the entity is a public administration entity referred to in Article 2(2), point (f)(i)</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2.f.i"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="5">
+                    <ruleml:And key=":cn-c.4-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Or key=":cn-c.4.0-art3-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.4.0.0-art3-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the entity is of a type referred to in Annex I</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#anx_I"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-c.4.0.1-art3-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the entity is of a type referred to in Annex II</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#anx_II"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Or>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.4.1-art3-1">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>a Member State has identified the entity as an essential entity pursuant to Article 2(2), points (b) to (e)</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="6">
+                    <ruleml:Atom key=":at-c.5-art3-1">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the entity is identified as a critical entity under Directive (EU) 2022/2557</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2557/oj"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="7">
+                    <ruleml:And key=":cn-c.6-art3-1">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.6.0-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the Member State so provides</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.6.1-art3-1">
+                          <ruleml:op>
+                            <ruleml:Rel>the Member State identified the entity before 16 January 2023 as an operator of essential services in accordance with Directive (EU) 2016/1148 or national law</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art3-1">
+                  <ruleml:op>
+                    <ruleml:Rel>be considered to be an essential entity</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-2">
+      <lrml:appliesAssociations keyref="#as-art3-2"/>
+      <lrml:inScope keyref="#st-art3-2"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-2">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-art3-2">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-2">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art3-2">
+                  <ruleml:formula index="1">
+                    <ruleml:And key=":cn-c.0-art3-2">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0.0-art3-2">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity falls within the scope of this Directive under Article 2</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#art_2"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Or key=":cn-c.0.1-art3-2">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.0.1.0-art3-2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the entity is of a type referred to in Annex I</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#anx_I"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-c.0.1.1-art3-2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the entity is of a type referred to in Annex II</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#anx_II"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Or>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Neg key=":cn-c.0.2-art3-2">
+                          <ruleml:strong>
+                            <ruleml:Atom key=":at-c.0.2.0-art3-2">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>the entity qualifies as an essential entity under paragraph 1</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#st-art3-1"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:strong>
+                        </ruleml:Neg>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-2">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>a Member State has identified the entity as an important entity pursuant to Article 2(2), points (b) to (e)</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="http://data.europa.eu/eli/dir/2022/2555/oj#art_2.2"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-art3-2">
+                  <ruleml:op>
+                    <ruleml:Rel>be considered to be an important entity</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-list">
+      <lrml:appliesAssociations keyref="#as-art3-3-list"/>
+      <lrml:inScope keyref="#st-art3-3-list"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-list">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-list">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-list">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-3-list">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-list">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-list">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-list">
+                              <ruleml:op>
+                                <ruleml:Rel>establish a list of essential and important entities and of entities providing domain name registration services</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-art3-3-list">
+                              <lrml:hasComment>
+                                <lrml:Comment>a calendar date, not a period</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>By 17 April 2025</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#inXSDDate"/>
+                                <ruleml:Data xsi:type="xs:date">2025-04-17</ruleml:Data>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-review">
+      <lrml:appliesAssociations keyref="#as-art3-3-review"/>
+      <lrml:inScope keyref="#st-art3-3-review"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-review">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-review">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-review">
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-3-review">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-review">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-review">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-review">
+                              <ruleml:op>
+                                <ruleml:Rel>review the list</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art3-3-review">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is regular</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">on a regular basis</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art3-3-review">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>at least every two years thereafter</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">2</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the establishment of the list, due by 17 April 2025 ('thereafter')</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-3-update">
+      <lrml:appliesAssociations keyref="#as-art3-3-update"/>
+      <lrml:inScope keyref="#st-art3-3-update"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-3-update">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-3-update">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-3-update">
+              <ruleml:if>
+                <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c-art3-3-update">
+                      <ruleml:op>
+                        <ruleml:Rel>an update of the list is appropriate</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Operation>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-3-update">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-3-update">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-3-update">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-3-update">
+                              <ruleml:op>
+                                <ruleml:Rel>update the list</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art3-3-update">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is regular</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">on a regular basis</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art3-3-update">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>at least every two years thereafter</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">2</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the establishment of the list, due by 17 April 2025 ('thereafter')</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-4-submit">
+      <lrml:appliesAssociations keyref="#as-art3-4-submit"/>
+      <lrml:inScope keyref="#st-art3-4-submit"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-4-submit">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-4-submit">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-4-submit">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-art3-4-submit">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-art3-4-submit">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the entity is an essential entity</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#st-art3-1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-4-submit">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>the entity is an important entity</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#st-art3-2"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-art3-4-submit">
+                      <ruleml:op>
+                        <ruleml:Rel>the entity provides domain name registration services</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-4-submit">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>Member States shall require the entities referred to in that paragraph to submit</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity">entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-competent_authority">competent authority</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:And key=":ct-art3-4-submit">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":ac-art3-4-submit">
+                          <ruleml:op>
+                            <ruleml:Rel>submit at least the following information to the competent authorities</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:And key=":cn-q-art3-4-submit">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-q.0-art3-4-submit">
+                              <ruleml:op>
+                                <ruleml:Rel>the information includes the name of the entity</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":at-q.1-art3-4-submit">
+                              <ruleml:op>
+                                <ruleml:Rel>the information includes the address and up-to-date contact details, including email addresses, IP ranges and telephone numbers</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":at-q.2-art3-4-submit">
+                              <ruleml:op>
+                                <ruleml:Rel>where applicable, the information includes the relevant sector and subsector referred to in Annex I or II</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="4">
+                            <ruleml:Atom key=":at-q.3-art3-4-submit">
+                              <ruleml:op>
+                                <ruleml:Rel>where applicable, the information includes a list of the Member States where the entity provides services falling within the scope of this Directive</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-4-changes">
+      <lrml:appliesAssociations keyref="#as-art3-4-changes"/>
+      <lrml:inScope keyref="#st-art3-4-changes"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-4-changes">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-4-changes">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-4-changes">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art3-4-changes">
+                  <ruleml:formula index="1">
+                    <ruleml:Or key=":cn-c.0-art3-4-changes">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0.0-art3-4-changes">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity is an essential entity</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#st-art3-1"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.0.1-art3-4-changes">
+                          <lrml:hasParaphrase>
+                            <lrml:Paraphrase>the entity is an important entity</lrml:Paraphrase>
+                          </lrml:hasParaphrase>
+                          <ruleml:op>
+                            <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                          </ruleml:op>
+                          <ruleml:arg index="1">
+                            <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#st-art3-2"/>
+                          </ruleml:arg>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Atom key=":at-c.0.2-art3-4-changes">
+                          <ruleml:op>
+                            <ruleml:Rel>the entity provides domain name registration services</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-art3-4-changes">
+                      <ruleml:op>
+                        <ruleml:Rel>a detail submitted under the first subparagraph has changed</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art3-4-changes">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-entity">entity</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-art3-4-changes">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-art3-4-changes">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-art3-4-changes">
+                              <ruleml:op>
+                                <ruleml:Rel>notify any changes to the details submitted under the first subparagraph</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                              <ruleml:formula index="1">
+                                <ruleml:Atom key=":ti-0-art3-4-changes">
+                                  <lrml:hasComment>
+                                    <lrml:Comment>a standard with no number; a person judges what is without delay</lrml:Comment>
+                                  </lrml:hasComment>
+                                  <ruleml:op>
+                                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#standard"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Var>occurrence</ruleml:Var>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Data xsi:type="xs:string">without delay</ruleml:Data>
+                                  </ruleml:arg>
+                                </ruleml:Atom>
+                              </ruleml:formula>
+                            </ruleml:Operation>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-art3-4-changes">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in any event, within two weeks of the date of the change</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">2</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitWeek"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the date of the change</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://data.europa.eu/eli/reg/1971/1182/oj"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art3-6">
+      <lrml:appliesAssociations keyref="#as-art3-6"/>
+      <lrml:inScope keyref="#st-art3-6"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art3-6">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art3-6">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art3-6">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-art3-6">
+                  <ruleml:op>
+                    <ruleml:Rel>the Commission has requested the names</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-art3-6">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-member_state">Member State</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/nis2-art3/#pa-commission">Commission</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art3-6">
+                      <ruleml:op>
+                        <ruleml:Rel>notify the Commission of the names of the essential and important entities referred to in paragraph 5, point (b)</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

@@ -1,0 +1,926 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/nis2-art23-4/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/dir/2022/2555/oj",
+    "title": "Directive (EU) 2022/2555 (NIS 2 Directive)",
+    "version_date": "2022-12-27",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "entity",
+      "label": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(38)",
+        "quote": "‘entity’ means a natural or legal person created and recognised as such under the national law of its place of establishment, which may, acting under its own name, exercise rights and be subject to obligations"
+      }
+    },
+    {
+      "key": "essential_or_important_entity",
+      "label": "essential or important entity",
+      "sub_class_of": "entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 3(1) and (2)"
+      }
+    },
+    {
+      "key": "trust_service_provider",
+      "label": "trust service provider",
+      "sub_class_of": "essential_or_important_entity",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(25)",
+        "quote": "‘trust service provider’ means a trust service provider as defined in Article 3, point (19), of Regulation (EU) No 910/2014"
+      }
+    },
+    {
+      "key": "csirt_or_competent_authority",
+      "label": "CSIRT or, where applicable, competent authority"
+    }
+  ],
+  "terms": [
+    {
+      "key": "incident",
+      "label": "incident",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(6)",
+        "quote": "‘incident’ means an event compromising the availability, authenticity, integrity or confidentiality of stored, transmitted or processed data or of the services offered by, or accessible via, network and information systems"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(3)",
+        "quote": "An incident"
+      }
+    },
+    {
+      "key": "significant_incident",
+      "label": "significant incident",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(3)",
+        "quote": "An incident shall be considered to be significant if:"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(1)",
+        "quote": "(significant incident)"
+      }
+    },
+    {
+      "key": "trust_service_provider",
+      "label": "trust service provider",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/reg/2014/910/oj",
+        "ref_id": "Article 3(19)",
+        "quote": "‘trust service provider’ means a natural or a legal person who provides one or more trust services either as a qualified or as a non-qualified trust service provider"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 6(25)",
+        "quote": "‘trust service provider’ means a trust service provider as defined in Article 3, point (19), of Regulation (EU) No 910/2014"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art23-3",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "be considered to be a significant incident",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(3)",
+          "quote": "shall be considered to be significant"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "there is an incident",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(3)",
+              "quote": "An incident"
+            }
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "the incident has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 23(3)(a)",
+                  "quote": "it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned"
+                }
+              },
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "the incident has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage",
+                "source": {
+                  "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+                  "ref_id": "Article 23(3)(b)",
+                  "quote": "it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(3)",
+        "quote": "An incident shall be considered to be significant if:"
+      }
+    },
+    {
+      "key": "art23-4-a",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that ... the entities concerned submit",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "submit an early warning to the CSIRT or, where applicable, the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)",
+          "quote": "submit to the CSIRT or, where applicable, the competent authority"
+        }
+      },
+      "object": {
+        "text": "an early warning",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(a)",
+          "quote": "an early warning"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the incident is a significant incident",
+        "target": "art23-3",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(1)",
+          "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+        }
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "where applicable, the early warning indicates whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(a)",
+          "quote": "where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(a)",
+            "quote": "without undue delay",
+            "prefix": "(a) "
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event within 24 hours of becoming aware of the significant incident",
+          "duration": {
+            "numeric_duration": 24,
+            "unit_type": "hour"
+          },
+          "comparator": "<=",
+          "has_beginning": "becoming aware of the significant incident",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(a)",
+            "quote": "in any event within 24 hours of becoming aware of the significant incident",
+            "prefix": "(a) without undue delay and "
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(a)",
+        "quote": "without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning, which, where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact;"
+      }
+    },
+    {
+      "key": "art23-4-b",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that ... the entities concerned submit",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "submit an incident notification to the CSIRT or, where applicable, the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)",
+          "quote": "submit to the CSIRT or, where applicable, the competent authority"
+        }
+      },
+      "object": {
+        "text": "an incident notification",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(b)",
+          "quote": "an incident notification"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the incident is a significant incident",
+        "target": "art23-3",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(1)",
+          "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where applicable, the incident notification updates the information referred to in point (a)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "where applicable, shall update the information referred to in point (a)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the incident notification indicates an initial assessment of the significant incident, including its severity and impact",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "indicate an initial assessment of the significant incident, including its severity and impact"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where available, the incident notification indicates the indicators of compromise",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "where available, the indicators of compromise"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(b)",
+            "quote": "without undue delay",
+            "prefix": "(b) "
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event within 72 hours of becoming aware of the significant incident",
+          "duration": {
+            "numeric_duration": 72,
+            "unit_type": "hour"
+          },
+          "comparator": "<=",
+          "has_beginning": "becoming aware of the significant incident",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(b)",
+            "quote": "in any event within 72 hours of becoming aware of the significant incident"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(b)",
+        "quote": "without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification, which, where applicable, shall update the information referred to in point (a) and indicate an initial assessment of the significant incident, including its severity and impact, as well as, where available, the indicators of compromise;"
+      }
+    },
+    {
+      "key": "art23-4-c",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that ... the entities concerned submit",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "submit an intermediate report on relevant status updates to the CSIRT or, where applicable, the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)",
+          "quote": "submit to the CSIRT or, where applicable, the competent authority"
+        }
+      },
+      "object": {
+        "text": "an intermediate report on relevant status updates",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(c)",
+          "quote": "an intermediate report on relevant status updates"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the incident is a significant incident",
+            "target": "art23-3",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(1)",
+              "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "a CSIRT or, where applicable, the competent authority has requested an intermediate report",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(c)",
+              "quote": "upon the request of a CSIRT or, where applicable, the competent authority"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(c)",
+        "quote": "upon the request of a CSIRT or, where applicable, the competent authority, an intermediate report on relevant status updates;"
+      }
+    },
+    {
+      "key": "art23-4-d",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that ... the entities concerned submit",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "submit a final report to the CSIRT or, where applicable, the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)",
+          "quote": "submit to the CSIRT or, where applicable, the competent authority"
+        }
+      },
+      "object": {
+        "text": "a final report",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(d)",
+          "quote": "a final report",
+          "prefix": "(d) "
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "the incident is a significant incident",
+        "target": "art23-3",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(1)",
+          "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+        }
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the final report includes a detailed description of the incident, including its severity and impact",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(i)",
+              "quote": "a detailed description of the incident, including its severity and impact"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes the type of threat or root cause that is likely to have triggered the incident",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(ii)",
+              "quote": "the type of threat or root cause that is likely to have triggered the incident"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes applied and ongoing mitigation measures",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(iii)",
+              "quote": "applied and ongoing mitigation measures"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes where applicable, the cross-border impact of the incident",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(iv)",
+              "quote": "where applicable, the cross-border impact of the incident"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "not later than one month after the submission of the incident notification under point (b)",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the submission of the incident notification under point (b)",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(d)",
+            "quote": "not later than one month after the submission of the incident notification under point (b)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(d)",
+        "quote": "a final report not later than one month after the submission of the incident notification under point (b), including the following:"
+      }
+    },
+    {
+      "key": "art23-4-e-progress",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that entities concerned provide",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "provide a progress report",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(e)",
+          "quote": "provide a progress report"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the incident is a significant incident",
+            "target": "art23-3",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(1)",
+              "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the incident is ongoing at the time of the submission of the final report referred to in point (d)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(e)",
+              "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d)"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "at that time",
+          "duration": null,
+          "comment": "the report is due when the final report under point (d) would be submitted; the point states no period of its own",
+          "has_beginning": "the time of the submission of the final report referred to in point (d)",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(e)",
+            "quote": "a progress report at that time"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(e)",
+        "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d), Member States shall ensure that entities concerned provide a progress report at that time and a final report within one month of their handling of the incident."
+      }
+    },
+    {
+      "key": "art23-4-e-final",
+      "modality": "obligation",
+      "paraphrase": "Member States shall ensure that entities concerned provide",
+      "bearer": "essential_or_important_entity",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "provide a final report",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4)(e)",
+          "quote": "a final report within one month of their handling of the incident"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the incident is a significant incident",
+            "target": "art23-3",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(1)",
+              "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the incident is ongoing at the time of the submission of the final report referred to in point (d)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(e)",
+              "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d)"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the final report includes a detailed description of the incident, including its severity and impact",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(i)",
+              "quote": "a detailed description of the incident, including its severity and impact"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes the type of threat or root cause that is likely to have triggered the incident",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(ii)",
+              "quote": "the type of threat or root cause that is likely to have triggered the incident"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes applied and ongoing mitigation measures",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(iii)",
+              "quote": "applied and ongoing mitigation measures"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the final report includes where applicable, the cross-border impact of the incident",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(d)(iv)",
+              "quote": "where applicable, the cross-border impact of the incident"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "within one month of their handling of the incident",
+          "duration": {
+            "numeric_duration": 1,
+            "unit_type": "month"
+          },
+          "comparator": "<=",
+          "has_beginning": "the end of the entity's handling of the incident",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(e)",
+            "quote": "within one month of their handling of the incident"
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art23-4-d",
+          "inferred": true,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4)(e)",
+            "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4)(e)",
+        "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d), Member States shall ensure that entities concerned provide a progress report at that time and a final report within one month of their handling of the incident."
+      }
+    },
+    {
+      "key": "art23-4-tsp",
+      "modality": "obligation",
+      "bearer": "trust_service_provider",
+      "auxiliary_party": "csirt_or_competent_authority",
+      "action": {
+        "text": "notify the CSIRT or, where applicable, the competent authority",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(4), second subparagraph",
+          "quote": "notify the CSIRT or, where applicable, the competent authority"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the incident is a significant incident",
+            "target": "art23-3",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(1)",
+              "quote": "any incident that has a significant impact on the provision of their services as referred to in paragraph 3 (significant incident)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the significant incident has an impact on the provision of the provider's trust services",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4), second subparagraph",
+              "quote": "with regard to significant incidents that have an impact on the provision of its trust services"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where applicable, the incident notification updates the information referred to in point (a)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "where applicable, shall update the information referred to in point (a)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the incident notification indicates an initial assessment of the significant incident, including its severity and impact",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "indicate an initial assessment of the significant incident, including its severity and impact"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "where available, the incident notification indicates the indicators of compromise",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(4)(b)",
+              "quote": "where available, the indicators of compromise"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4), second subparagraph",
+            "quote": "without undue delay",
+            "prefix": "authority, "
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event within 24 hours of becoming aware of the significant incident",
+          "duration": {
+            "numeric_duration": 24,
+            "unit_type": "hour"
+          },
+          "comparator": "<=",
+          "has_beginning": "becoming aware of the significant incident",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4), second subparagraph",
+            "quote": "in any event within 24 hours of becoming aware of the significant incident",
+            "prefix": "authority, without undue delay and "
+          }
+        }
+      ],
+      "relations": [
+        {
+          "type": "override",
+          "target": "art23-4-b",
+          "inferred": false,
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(4), second subparagraph",
+            "quote": "By way of derogation from the first subparagraph, point (b)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(4), second subparagraph",
+        "quote": "By way of derogation from the first subparagraph, point (b), a trust service provider shall, with regard to significant incidents that have an impact on the provision of its trust services, notify the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware of the significant incident."
+      }
+    },
+    {
+      "key": "art23-5-response",
+      "modality": "obligation",
+      "bearer": "csirt_or_competent_authority",
+      "auxiliary_party": "essential_or_important_entity",
+      "action": {
+        "text": "provide a response to the notifying entity, including initial feedback on the significant incident",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(5)",
+          "quote": "a response to the notifying entity, including initial feedback on the significant incident"
+        }
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the CSIRT or the competent authority has received the early warning referred to in paragraph 4, point (a)",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(5)",
+          "quote": "receiving the early warning referred to in paragraph 4, point (a)"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(5)",
+            "quote": "without undue delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)",
+          "duration": {
+            "numeric_duration": 24,
+            "unit_type": "hour"
+          },
+          "comparator": "<=",
+          "has_beginning": "receiving the early warning referred to in paragraph 4, point (a)",
+          "conforms_to": "eu-1182-71",
+          "qualifier": "where possible",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(5)",
+            "quote": "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(5)",
+        "quote": "The CSIRT or the competent authority shall provide, without undue delay and where possible within 24 hours of receiving the early warning referred to in paragraph 4, point (a), a response to the notifying entity, including initial feedback on the significant incident and, upon request of the entity, guidance or operational advice on the implementation of possible mitigation measures."
+      }
+    },
+    {
+      "key": "art23-5-guidance",
+      "modality": "obligation",
+      "bearer": "csirt_or_competent_authority",
+      "auxiliary_party": "essential_or_important_entity",
+      "action": {
+        "text": "provide guidance or operational advice on the implementation of possible mitigation measures",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+          "ref_id": "Article 23(5)",
+          "quote": "guidance or operational advice on the implementation of possible mitigation measures"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the CSIRT or the competent authority has received the early warning referred to in paragraph 4, point (a)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(5)",
+              "quote": "receiving the early warning referred to in paragraph 4, point (a)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the entity has requested guidance or operational advice",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+              "ref_id": "Article 23(5)",
+              "quote": "upon request of the entity"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(5)",
+            "quote": "without undue delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)",
+          "duration": {
+            "numeric_duration": 24,
+            "unit_type": "hour"
+          },
+          "comparator": "<=",
+          "has_beginning": "receiving the early warning referred to in paragraph 4, point (a)",
+          "conforms_to": "eu-1182-71",
+          "qualifier": "where possible",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+            "ref_id": "Article 23(5)",
+            "quote": "within 24 hours of receiving the early warning referred to in paragraph 4, point (a)"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2022/2555/oj",
+        "ref_id": "Article 23(5)",
+        "quote": "The CSIRT or the competent authority shall provide, without undue delay and where possible within 24 hours of receiving the early warning referred to in paragraph 4, point (a), a response to the notifying entity, including initial feedback on the significant incident and, upon request of the entity, guidance or operational advice on the implementation of possible mitigation measures."
+      }
+    }
+  ]
+}

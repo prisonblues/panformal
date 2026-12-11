@@ -1,0 +1,390 @@
+# Directive (EU) 2015/2302 on package travel and linked travel arrangements
+
+Source: http://data.europa.eu/eli/dir/2015/2302/oj, 2015-12-11, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- Organiser  # id: "organiser"
+  # Defined in Article 3, point (8): "‘organiser’ means a trader who combines and sells or offers for sale packages, either directly or through another trader or together with another trader, or the trader who transmits the traveller's data to another trader in accordance with point (b)(v) of point 2"
+  -- Traveller  # id: "traveller"
+  # Defined in Article 3, point (6): "‘traveller’ means any person who is seeking to conclude a contract, or is entitled to travel on the basis of a contract concluded, within the scope of this Directive"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- Organiser: Absent
+    -- Traveller: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “package travel contract” (id package_travel_contract).
+# Defined in Article 3, point (3): "‘package travel contract’ means a contract on the package as a whole or, if the package is provided under separate contracts, all contracts covering travel services included in the package"
+# Used in Article 12(3): "The organiser may terminate the package travel contract and provide the traveller with a full refund of any payments made for the package"
+# Term “start of the package” (id start_of_the_package).
+# Defined in Article 3, point (4): "‘start of the package’ means the beginning of the performance of travel services included in the package"
+# Used in Article 12(3): "20 days before the start of the package"
+
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the number of persons enrolled is smaller than the minimum number stated in the contract"
+  ## From Article 12(3): "the number of persons enrolled for the package is smaller than the minimum number stated in the contract"
+  input the_number_of_persons_enrolled_is content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the organiser notifies the traveller of the termination within the period fixed in the contract"
+  ## From Article 12(3): "the organiser notifies the traveller of the termination of the contract within the period fixed in the contract"
+  input the_organiser_notifies_the_traveller_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the trip lasts more than six days"
+  ## From Article 12(3): "in the case of trips lasting more than six days"
+  input the_trip_lasts_more_than_six_days content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice is given not later than 20 days before the start of the package"
+  ## From Article 12(3): "20 days before the start of the package"
+  input the_notice_is_given_not_later_than_20 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the trip lasts between two and six days"
+  ## From Article 12(3): "in the case of trips lasting between two and six days"
+  input the_trip_lasts_between_two_and_six_days content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice is given not later than seven days before the start of the package"
+  ## From Article 12(3): "seven days before the start of the package"
+  input the_notice_is_given_not_later_than_seven content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the trip lasts less than two days"
+  ## From Article 12(3): "in the case of trips lasting less than two days"
+  input the_trip_lasts_less_than_two_days content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice is given not later than 48 hours before the start of the package"
+  ## From Article 12(3): "48 hours before the start of the package"
+  input the_notice_is_given_not_later_than_48 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances"
+  ## From Article 12(3): "the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances"
+  input the_organiser_is_prevented_from content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the organiser notifies the traveller of the termination without undue delay"
+  ## From Article 12(3): "notifies the traveller of the termination of the contract without undue delay"
+  input the_organiser_notifies_the_traveller_of_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the notice is given before the start of the package"
+  ## From Article 12(3): "without undue delay before the start of the package"
+  input the_notice_is_given_before_the_start_of content Answer
+  ## A reference: decided by `art12_3_a_i`, supplied here.
+  ## "the organiser terminates under point (a)(i)"
+  ## From Article 12(3): "shall not be liable for additional compensation, if:"
+  input the_organiser_terminates_under_point_a_i content Answer
+  ## A reference: decided by `art12_3_a_ii`, supplied here.
+  ## "the organiser terminates under point (a)(ii)"
+  ## From Article 12(3): "shall not be liable for additional compensation, if:"
+  input the_organiser_terminates_under_point_a content Answer
+  ## A reference: decided by `art12_3_a_iii`, supplied here.
+  ## "the organiser terminates under point (a)(iii)"
+  ## From Article 12(3): "shall not be liable for additional compensation, if:"
+  input the_organiser_terminates_under_point_a_2 content Answer
+  ## A reference: decided by `art12_3_b`, supplied here.
+  ## "the organiser terminates under point (b)"
+  ## From Article 12(3): "shall not be liable for additional compensation, if:"
+  input the_organiser_terminates_under_point_b content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2015/2302/oj#art_12.1, supplied here.
+  ## "the traveller terminates the contract under Article 12(1)"
+  ## From Article 12(4): "with respect to paragraph 1"
+  input the_traveller_terminates_the_contract content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2015/2302/oj#art_12.2, supplied here.
+  ## "the traveller terminates the contract under Article 12(2)"
+  ## From Article 12(4): "any refunds required under paragraphs 2 and 3"
+  input the_traveller_terminates_the_contract_2 content Answer
+  ## A reference: decided by `art12_3_a_i`, supplied here.
+  ## "the organiser terminates the contract under Article 12(3), point (a)(i)"
+  ## From Article 12(4): "any refunds required under paragraphs 2 and 3"
+  input the_organiser_terminates_the_contract content Answer
+  ## A reference: decided by `art12_3_a_ii`, supplied here.
+  ## "the organiser terminates the contract under Article 12(3), point (a)(ii)"
+  ## From Article 12(4): "any refunds required under paragraphs 2 and 3"
+  input the_organiser_terminates_the_contract_2 content Answer
+  ## A reference: decided by `art12_3_a_iii`, supplied here.
+  ## "the organiser terminates the contract under Article 12(3), point (a)(iii)"
+  ## From Article 12(4): "any refunds required under paragraphs 2 and 3"
+  input the_organiser_terminates_the_contract_3 content Answer
+  ## A reference: decided by `art12_3_b`, supplied here.
+  ## "the organiser terminates the contract under Article 12(3), point (b)"
+  ## From Article 12(4): "any refunds required under paragraphs 2 and 3"
+  input the_organiser_terminates_the_contract_4 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "where the traveller terminated under paragraph 1, the termination fee deducted is the appropriate one"
+  ## From Article 12(4): "minus the appropriate termination fee"
+  input where_the_traveller_terminated_under content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "art12-4 is done without undue delay"
+  ## From Article 12(4): "without undue delay"
+  input art12_4_is_done_without_undue_delay content Answer
+  ## Whether "art12-3-a-i" holds.
+  output art12_3_a_i content Answer
+  internal art12_3_a_i_conditions content Answer
+  output art12_3_a_i_bearer content Party
+  output art12_3_a_i_counterparty content Party
+  ## Whether "art12-3-a-ii" holds.
+  output art12_3_a_ii content Answer
+  internal art12_3_a_ii_conditions content Answer
+  output art12_3_a_ii_bearer content Party
+  output art12_3_a_ii_counterparty content Party
+  ## Whether "art12-3-a-iii" holds.
+  output art12_3_a_iii content Answer
+  internal art12_3_a_iii_conditions content Answer
+  output art12_3_a_iii_bearer content Party
+  output art12_3_a_iii_counterparty content Party
+  ## Whether "art12-3-b" holds.
+  output art12_3_b content Answer
+  internal art12_3_b_conditions content Answer
+  output art12_3_b_bearer content Party
+  output art12_3_b_counterparty content Party
+  ## Whether "art12-3-no-compensation" holds.
+  output art12_3_no_compensation content Answer
+  internal art12_3_no_compensation_conditions content Answer
+  output art12_3_no_compensation_bearer content Party
+  output art12_3_no_compensation_counterparty content Party
+  ## Whether "art12-4" holds.
+  output art12_4 content Answer
+  internal art12_4_conditions content Answer
+  ## Whether what was done meets what "art12-4" requires.
+  output art12_4_requirements content Answer
+  output art12_4_bearer content Party
+  output art12_4_counterparty content Party
+  output art12_4_deadline content duration
+```
+
+## Article 12(3) (art12-3-a-i)
+
+(i) 20 days before the start of the package in the case of trips lasting more than six days;
+
+```catala
+# Permission: the organiser (Organiser) may terminate the package travel contract.
+# `art12_3_a_i` says whether it holds.
+# Owed to the traveller (Traveller).
+# Action from Article 12(3): "The organiser may terminate the package travel contract"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_a_i_conditions equals
+    all_of of [
+      the_number_of_persons_enrolled_is;
+      the_organiser_notifies_the_traveller_of;
+      the_trip_lasts_more_than_six_days;
+      the_notice_is_given_not_later_than_20
+    ]
+
+  label art12_3_a_i_open definition art12_3_a_i equals Unknown
+
+  label art12_3_a_i_holds exception art12_3_a_i_open definition art12_3_a_i
+    under condition art12_3_a_i_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_a_i_bearer equals Organiser
+  definition art12_3_a_i_counterparty equals Traveller
+```
+
+## Article 12(3) (art12-3-a-ii)
+
+(ii) seven days before the start of the package in the case of trips lasting between two and six days;
+
+```catala
+# Permission: the organiser (Organiser) may terminate the package travel contract.
+# `art12_3_a_ii` says whether it holds.
+# Owed to the traveller (Traveller).
+# Action from Article 12(3): "The organiser may terminate the package travel contract"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_a_ii_conditions equals
+    all_of of [
+      the_number_of_persons_enrolled_is;
+      the_organiser_notifies_the_traveller_of;
+      the_trip_lasts_between_two_and_six_days;
+      the_notice_is_given_not_later_than_seven
+    ]
+
+  label art12_3_a_ii_open definition art12_3_a_ii equals Unknown
+
+  label art12_3_a_ii_holds exception art12_3_a_ii_open definition art12_3_a_ii
+    under condition art12_3_a_ii_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_a_ii_bearer equals Organiser
+  definition art12_3_a_ii_counterparty equals Traveller
+```
+
+## Article 12(3) (art12-3-a-iii)
+
+(iii) 48 hours before the start of the package in the case of trips lasting less than two days;
+
+```catala
+# Permission: the organiser (Organiser) may terminate the package travel contract.
+# `art12_3_a_iii` says whether it holds.
+# Owed to the traveller (Traveller).
+# Action from Article 12(3): "The organiser may terminate the package travel contract"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_a_iii_conditions equals
+    all_of of [
+      the_number_of_persons_enrolled_is;
+      the_organiser_notifies_the_traveller_of;
+      the_trip_lasts_less_than_two_days;
+      the_notice_is_given_not_later_than_48
+    ]
+
+  label art12_3_a_iii_open definition art12_3_a_iii equals Unknown
+
+  label art12_3_a_iii_holds exception art12_3_a_iii_open definition art12_3_a_iii
+    under condition art12_3_a_iii_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_a_iii_bearer equals Organiser
+  definition art12_3_a_iii_counterparty equals Traveller
+```
+
+## Article 12(3) (art12-3-b)
+
+(b) the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances and notifies the traveller of the termination of the contract without undue delay before the start of the package.
+
+```catala
+# Permission: the organiser (Organiser) may terminate the package travel contract.
+# `art12_3_b` says whether it holds.
+# Owed to the traveller (Traveller).
+# Action from Article 12(3): "The organiser may terminate the package travel contract"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_b_conditions equals
+    all_of of [
+      the_organiser_is_prevented_from;
+      the_organiser_notifies_the_traveller_of_2;
+      the_notice_is_given_before_the_start_of
+    ]
+
+  label art12_3_b_open definition art12_3_b equals Unknown
+
+  label art12_3_b_holds exception art12_3_b_open definition art12_3_b
+    under condition art12_3_b_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_b_bearer equals Organiser
+  definition art12_3_b_counterparty equals Traveller
+```
+
+## Article 12(3) (art12-3-no-compensation)
+
+but shall not be liable for additional compensation, if:
+
+```catala
+# Permission: the organiser (Organiser) may not pay additional compensation.
+# `art12_3_no_compensation` says whether it holds.
+# As drafted: “shall not be liable for”.
+# Owed to the traveller (Traveller).
+# Action from Article 12(3): "shall not be liable for additional compensation"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art12_3_no_compensation_conditions equals
+    any_of of [
+      the_organiser_terminates_under_point_a_i;
+      the_organiser_terminates_under_point_a;
+      the_organiser_terminates_under_point_a_2;
+      the_organiser_terminates_under_point_b
+    ]
+
+  label art12_3_no_compensation_open definition art12_3_no_compensation equals Unknown
+
+  label art12_3_no_compensation_holds exception art12_3_no_compensation_open definition art12_3_no_compensation
+    under condition art12_3_no_compensation_conditions = Yes
+    consequence equals Yes
+
+  definition art12_3_no_compensation_bearer equals Organiser
+  definition art12_3_no_compensation_counterparty equals Traveller
+```
+
+## Article 12(4) (art12-4)
+
+The organiser shall provide any refunds required under paragraphs 2 and 3 or, with respect to paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee. Such refunds or reimbursements shall be made to the traveller without undue delay and in any event not later than 14 days after the package travel contract is terminated.
+
+```catala
+# Obligation: the organiser (Organiser) must provide any refunds required under
+# paragraphs 2 and 3 or, for a termination under paragraph 1, reimburse any payments
+# made by or on behalf of the traveller for the package minus the appropriate
+# termination fee. `art12_4` says whether it holds.
+# Owed to the traveller (Traveller).
+# Action from Article 12(4): "The organiser shall provide any refunds required under paragraphs 2 and 3 or, with respect to paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (standard): “without undue delay”; no bound: a standard with no number; a
+# person judges what is undue; carried as a judgement input in `art12_4_requirements`.
+# Timing from Article 12(4): "without undue delay"
+# Timing (deadline): “in any event not later than 14 days after the package travel
+# contract is terminated”; bound <= 14 days; runs from “the termination of the package
+# travel contract”; counted under eu-1182-71; carried as `art12_4_deadline`.
+# Timing from Article 12(4): "in any event not later than 14 days after the package travel contract is terminated"
+scope Reading:
+  definition art12_4_conditions equals
+    any_of of [
+      the_traveller_terminates_the_contract;
+      the_traveller_terminates_the_contract_2;
+      the_organiser_terminates_the_contract;
+      the_organiser_terminates_the_contract_2;
+      the_organiser_terminates_the_contract_3;
+      the_organiser_terminates_the_contract_4
+    ]
+
+  label art12_4_open definition art12_4 equals Unknown
+
+  label art12_4_holds exception art12_4_open definition art12_4
+    under condition art12_4_conditions = Yes
+    consequence equals Yes
+
+  definition art12_4_requirements equals
+    all_of of [
+      where_the_traveller_terminated_under;
+      art12_4_is_done_without_undue_delay
+    ]
+
+  definition art12_4_bearer equals Organiser
+  definition art12_4_counterparty equals Traveller
+
+  definition art12_4_deadline equals 14 day
+```

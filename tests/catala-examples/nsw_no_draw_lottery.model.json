@@ -1,0 +1,56 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;LJ-yOT_ejijFHvAn6JG1Q2OL7DQqDc10yaSv183NWUY"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "noDrawLottery.typeOrg with pattern OrganisationType.Charitable"
+              },
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "noDrawLottery.typeOrg with pattern OrganisationType.NonProfit"
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "noDrawLottery.proceedsToBenefitingOrg >= noDrawLottery.grossProceeds * 40%"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "noDrawLottery.totalValueOfThePrizes <= $5,000"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "noDrawLottery.maxTickets <= 3000"
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;LJ-yOT_ejijFHvAn6JG1Q2OL7DQqDc10yaSv183NWUY",
+        "quote": "(d) the total number of tickets produced or obtained for sale for the lottery does\nnot exceed 3,000."
+      }
+    }
+  ]
+}

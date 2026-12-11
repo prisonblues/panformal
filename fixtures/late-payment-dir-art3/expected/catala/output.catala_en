@@ -1,0 +1,589 @@
+# Directive 2011/7/EU on combating late payment in commercial transactions (recast)
+
+Source: http://data.europa.eu/eli/dir/2011/7/oj, 2011-02-23, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- MemberState  # id: "member_state"
+  -- Creditor  # id: "creditor"
+  -- Debtor  # id: "debtor"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- MemberState: Absent
+    -- Creditor: Absent
+    -- Debtor: Absent
+```
+
+```catala
+# Catala has no defined terms, so they are listed here.
+# Term “commercial transactions” (id commercial_transactions).
+# Defined in Article 2, point (1): "‘commercial transactions’ means transactions between undertakings or between undertakings and public authorities which lead to the delivery of goods or the provision of services for remuneration"
+# Used in Article 3(1): "in commercial transactions between undertakings"
+# Term “undertaking” (id undertaking).
+# Defined in Article 2, point (3): "‘undertaking’ means any organisation, other than a public authority, acting in the course of its independent economic or professional activity, even where that activity is carried out by a single person"
+# Used in Article 3(1): "in commercial transactions between undertakings"
+# Term “late payment” (id late_payment).
+# Defined in Article 2, point (4): "‘late payment’ means payment not made within the contractual or statutory period of payment and where the conditions laid down in Article 3(1) or Article 4(1) are satisfied"
+# Used in Article 3(1): "interest for late payment"
+# Term “interest for late payment” (id interest_for_late_payment).
+# Defined in Article 2, point (5): "‘interest for late payment’ means statutory interest for late payment or interest at a rate agreed upon between undertakings, subject to Article 7"
+# Used in Article 3(1): "the creditor is entitled to interest for late payment"
+# Term “reference rate” (id reference_rate).
+# Defined in Article 2, point (7): "‘reference rate’ means either of the following:"
+# Used in Article 3(2): "the applicable reference rate"
+# Term “amount due” (id amount_due).
+# Defined in Article 2, point (8): "‘amount due’ means the principal sum which should have been paid within the contractual or statutory period of payment, including the applicable taxes, duties, levies or charges specified in the invoice or the equivalent request for payment"
+# Used in Article 3(1)(b): "the creditor has not received the amount due on time"
+
+declaration scope Reading:
+  ## A reference: decided by `art3_1`, supplied here.
+  ## "national law gives the creditor the entitlement to interest set out in Article 3(1)"
+  ## From Article 3(1): "the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied"
+  input national_law_gives_the_creditor_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the transaction is a commercial transaction between undertakings"
+  ## From Article 3(1): "in commercial transactions between undertakings"
+  input the_transaction_is_a_commercial content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the creditor has fulfilled its contractual and legal obligations"
+  ## From Article 3(1)(a): "the creditor has fulfilled its contractual and legal obligations"
+  input the_creditor_has_fulfilled_its content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the creditor has not received the amount due on time"
+  ## From Article 3(1)(b): "the creditor has not received the amount due on time"
+  input the_creditor_has_not_received_the_amount content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the debtor is not responsible for the delay"
+  ## From Article 3(1)(b): "unless the debtor is not responsible for the delay"
+  input the_debtor_is_not_responsible_for_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "for the first semester of the year concerned, the reference rate is the rate in force on 1 January of that year"
+  ## From Article 3(2)(a): "for the first semester of the year concerned shall be the rate in force on 1 January of that year"
+  input for_the_first_semester_of_the_year content Answer
+  ## A fact: a supplied fact decides it.
+  ## "for the second semester of the year concerned, the reference rate is the rate in force on 1 July of that year"
+  ## From Article 3(2)(b): "for the second semester of the year concerned shall be the rate in force on 1 July of that year"
+  input for_the_second_semester_of_the_year content Answer
+  ## A reference: decided by `art3_3_a`, supplied here.
+  ## "national law gives the entitlement in point (a)"
+  ## From Article 3(3)(a): "that the creditor is entitled to interest for late payment from the day following"
+  input national_law_gives_the_entitlement_in content Answer
+  ## A reference: decided by `art3_3_b_i`, supplied here.
+  ## "national law gives the entitlement in point (b)(i)"
+  ## From Article 3(3)(b)(i): "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment"
+  input national_law_gives_the_entitlement_in_2 content Answer
+  ## A reference: decided by `art3_3_b_ii`, supplied here.
+  ## "national law gives the entitlement in point (b)(ii)"
+  ## From Article 3(3)(b)(ii): "30 calendar days after the date of receipt of the goods or services"
+  input national_law_gives_the_entitlement_in_3 content Answer
+  ## A reference: decided by `art3_3_b_iii`, supplied here.
+  ## "national law gives the entitlement in point (b)(iii)"
+  ## From Article 3(3)(b)(iii): "30 calendar days after the date of the receipt of the goods or services"
+  input national_law_gives_the_entitlement_in_4 content Answer
+  ## A reference: decided by `art3_3_b_iv`, supplied here.
+  ## "national law gives the entitlement in point (b)(iv)"
+  ## From Article 3(3)(b)(iv): "30 calendar days after that date"
+  input national_law_gives_the_entitlement_in_5 content Answer
+  ## A reference: decided by `art3_1`, supplied here.
+  ## "the conditions set out in Article 3(1) are satisfied"
+  ## From Article 3(3): "Where the conditions set out in paragraph 1 are satisfied"
+  input the_conditions_set_out_in_article_3_1 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the date or period for payment is fixed in the contract"
+  ## From Article 3(3)(a): "the date or the end of the period for payment fixed in the contract"
+  input the_date_or_period_for_payment_is_fixed content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the date or period for payment is not fixed in the contract"
+  ## From Article 3(3)(b): "where the date or period for payment is not fixed in the contract"
+  input the_date_or_period_for_payment_is_not content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the date of the receipt of the invoice or the equivalent request for payment is uncertain"
+  ## From Article 3(3)(b)(ii): "where the date of the receipt of the invoice or the equivalent request for payment is uncertain"
+  input the_date_of_the_receipt_of_the_invoice content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services"
+  ## From Article 3(3)(b)(iii): "where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services"
+  input the_debtor_receives_the_invoice_or_the content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a procedure of acceptance or verification of the conformity of the goods or services with the contract is provided for by statute or in the contract"
+  ## From Article 3(3)(b)(iv): "where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract"
+  input a_procedure_of_acceptance_or content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the debtor receives the invoice or the equivalent request for payment earlier than or on the date on which the acceptance or verification takes place"
+  ## From Article 3(3)(b)(iv): "if the debtor receives the invoice or the equivalent request for payment earlier or on the date on which such acceptance or verification takes place"
+  input the_debtor_receives_the_invoice_or_the_2 content Answer
+  ## A reference: decided by `art6_1`, supplied here.
+  ## "national law gives the entitlement to the fixed sum set out in Article 6(1)"
+  ## From Article 6(1): "the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40"
+  input national_law_gives_the_entitlement_to content Answer
+  ## A reference: decided by `art3_1`, supplied here.
+  ## "interest for late payment becomes payable in a commercial transaction in accordance with Article 3"
+  ## From Article 6(1): "where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4"
+  input interest_for_late_payment_becomes content Answer
+  ## A reference: decided by http://data.europa.eu/eli/dir/2011/7/oj#art_4, supplied here.
+  ## "interest for late payment becomes payable in a commercial transaction in accordance with Article 4"
+  ## From Article 6(1): "where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4"
+  input interest_for_late_payment_becomes_2 content Answer
+  ## Whether "art3-1-ms" holds.
+  output art3_1_ms content Answer
+  ## Whether what was done meets what "art3-1-ms" requires.
+  output art3_1_ms_requirements content Answer
+  output art3_1_ms_bearer content Party
+  ## Whether "art3-1" holds.
+  output art3_1 content Answer
+  internal art3_1_scope content Answer
+  internal art3_1_conditions content Answer
+  output art3_1_bearer content Party
+  output art3_1_counterparty content Party
+  ## Whether "art3-2" holds.
+  output art3_2 content Answer
+  ## Whether what was done meets what "art3-2" requires.
+  output art3_2_requirements content Answer
+  output art3_2_bearer content Party
+  ## Whether "art3-3-ms" holds.
+  output art3_3_ms content Answer
+  ## Whether what was done meets what "art3-3-ms" requires.
+  output art3_3_ms_requirements content Answer
+  output art3_3_ms_bearer content Party
+  ## Whether "art3-3-a" holds.
+  output art3_3_a content Answer
+  internal art3_3_a_conditions content Answer
+  output art3_3_a_bearer content Party
+  output art3_3_a_counterparty content Party
+  ## Whether "art3-3-b-i" holds.
+  output art3_3_b_i content Answer
+  internal art3_3_b_i_conditions content Answer
+  output art3_3_b_i_bearer content Party
+  output art3_3_b_i_counterparty content Party
+  output art3_3_b_i_period content duration
+  ## Whether "art3-3-b-ii" holds.
+  output art3_3_b_ii content Answer
+  internal art3_3_b_ii_conditions content Answer
+  internal art3_3_b_ii_applies content Answer
+  output art3_3_b_ii_bearer content Party
+  output art3_3_b_ii_counterparty content Party
+  output art3_3_b_ii_period content duration
+  ## Whether "art3-3-b-iii" holds.
+  output art3_3_b_iii content Answer
+  internal art3_3_b_iii_conditions content Answer
+  internal art3_3_b_iii_applies content Answer
+  output art3_3_b_iii_bearer content Party
+  output art3_3_b_iii_counterparty content Party
+  output art3_3_b_iii_period content duration
+  ## Whether "art3-3-b-iv" holds.
+  output art3_3_b_iv content Answer
+  internal art3_3_b_iv_conditions content Answer
+  internal art3_3_b_iv_applies content Answer
+  output art3_3_b_iv_bearer content Party
+  output art3_3_b_iv_counterparty content Party
+  output art3_3_b_iv_period content duration
+  ## Whether "art6-1-ms" holds.
+  output art6_1_ms content Answer
+  ## Whether what was done meets what "art6-1-ms" requires.
+  output art6_1_ms_requirements content Answer
+  output art6_1_ms_bearer content Party
+  ## Whether "art6-1" holds.
+  output art6_1 content Answer
+  internal art6_1_conditions content Answer
+  output art6_1_bearer content Party
+  output art6_1_counterparty content Party
+```
+
+## Article 3(1) (art3-1-ms)
+
+Member States shall ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied:
+
+```catala
+# Obligation: the Member State (MemberState) must ensure that, in commercial
+# transactions between undertakings, the creditor is entitled to interest for late
+# payment. `art3_1_ms` says whether it holds.
+# Action from Article 3(1): "Member States shall ensure that, in commercial transactions between undertakings, the creditor is entitled to interest for late payment"
+scope Reading:
+  label art3_1_ms_holds definition art3_1_ms equals Yes
+
+  definition art3_1_ms_requirements equals national_law_gives_the_creditor_the
+
+  definition art3_1_ms_bearer equals MemberState
+```
+
+## Article 3(1) (art3-1)
+
+the creditor is entitled to interest for late payment without the necessity of a reminder, where the following conditions are satisfied: (a) the creditor has fulfilled its contractual and legal obligations; and (b) the creditor has not received the amount due on time, unless the debtor is not responsible for the delay.
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment without the
+# necessity of a reminder. `art3_1` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(1): "the creditor is entitled to interest for late payment without the necessity of a reminder"
+# Object from Article 3(1): "interest for late payment"
+# Outside its scope it is Unknown, whatever its conditions say.
+# Its conditions are closed (necessary as well as sufficient): when they fail it does
+# not hold.
+scope Reading:
+  definition art3_1_scope equals the_transaction_is_a_commercial
+
+  definition art3_1_conditions equals
+    all_of of [
+      the_creditor_has_fulfilled_its;
+      the_creditor_has_not_received_the_amount;
+      (negation of the_debtor_is_not_responsible_for_the)
+    ]
+
+  label art3_1_open definition art3_1 equals Unknown
+
+  label art3_1_holds exception art3_1_open definition art3_1
+    under condition art3_1_scope = Yes
+    consequence equals art3_1_conditions
+
+  definition art3_1_bearer equals Creditor
+  definition art3_1_counterparty equals Debtor
+```
+
+## Article 3(2) (art3-2)
+
+Member States shall ensure that the applicable reference rate: (a) for the first semester of the year concerned shall be the rate in force on 1 January of that year; (b) for the second semester of the year concerned shall be the rate in force on 1 July of that year.
+
+```catala
+# Obligation: the Member State (MemberState) must ensure that the applicable reference
+# rate is the rate in force on the first day of each semester. `art3_2` says whether it
+# holds.
+# Action from Article 3(2): "Member States shall ensure that the applicable reference rate"
+# Timing (recurring): “each semester of the year concerned, from 1 January and from 1
+# July”; no bound: 'Semester' means a half-year, but the text states no number. It names
+# the two dates on which the rate is taken instead; carried in this comment only.
+# Timing from Article 3(2): "for the first semester of the year concerned"
+scope Reading:
+  label art3_2_holds definition art3_2 equals Yes
+
+  definition art3_2_requirements equals
+    all_of of [for_the_first_semester_of_the_year; for_the_second_semester_of_the_year]
+
+  definition art3_2_bearer equals MemberState
+```
+
+## Article 3(3) (art3-3-ms)
+
+Where the conditions set out in paragraph 1 are satisfied, Member States shall ensure the following:
+
+```catala
+# Obligation: the Member State (MemberState) must ensure the following. `art3_3_ms` says
+# whether it holds.
+# Action from Article 3(3): "Member States shall ensure the following"
+scope Reading:
+  label art3_3_ms_holds definition art3_3_ms equals Yes
+
+  definition art3_3_ms_requirements equals
+    all_of of [
+      national_law_gives_the_entitlement_in;
+      national_law_gives_the_entitlement_in_2;
+      national_law_gives_the_entitlement_in_3;
+      national_law_gives_the_entitlement_in_4;
+      national_law_gives_the_entitlement_in_5
+    ]
+
+  definition art3_3_ms_bearer equals MemberState
+```
+
+## Article 3(3)(a) (art3-3-a)
+
+that the creditor is entitled to interest for late payment from the day following the date or the end of the period for payment fixed in the contract;
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment. `art3_3_a` says
+# whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(3)(a): "that the creditor is entitled to interest for late payment from the day following the date or the end of the period for payment fixed in the contract"
+# Object from Article 3(3): "interest for late payment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (from_date): “from the day following the date or the end of the period for
+# payment fixed in the contract”; no bound: The start is a date the contract fixes, not
+# a length of time the text states; runs from “the date or the end of the period for
+# payment fixed in the contract”; counted under eu-1182-71; carried in this comment
+# only.
+# Timing from Article 3(3)(a): "from the day following the date or the end of the period for payment fixed in the contract"
+scope Reading:
+  definition art3_3_a_conditions equals
+    all_of of [
+      the_conditions_set_out_in_article_3_1;
+      the_date_or_period_for_payment_is_fixed
+    ]
+
+  label art3_3_a_open definition art3_3_a equals Unknown
+
+  label art3_3_a_holds exception art3_3_a_open definition art3_3_a
+    under condition art3_3_a_conditions = Yes
+    consequence equals Yes
+
+  definition art3_3_a_bearer equals Creditor
+  definition art3_3_a_counterparty equals Debtor
+```
+
+## Article 3(3)(b)(i) (art3-3-b-i)
+
+30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment;
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment. `art3_3_b_i`
+# says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(3)(b): "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"
+# Object from Article 3(3): "interest for late payment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “30 calendar days following the date of receipt by the debtor of the
+# invoice or an equivalent request for payment”; bound > 30 days; runs from “the date of
+# receipt by the debtor of the invoice or an equivalent request for payment”; counted
+# under eu-1182-71; carried as `art3_3_b_i_period`.
+# Timing from Article 3(3)(b)(i): "30 calendar days following the date of receipt by the debtor of the invoice or an equivalent request for payment"
+scope Reading:
+  definition art3_3_b_i_conditions equals
+    all_of of [
+      the_conditions_set_out_in_article_3_1;
+      the_date_or_period_for_payment_is_not
+    ]
+
+  label art3_3_b_i_open definition art3_3_b_i equals Unknown
+
+  label art3_3_b_i_holds exception art3_3_b_i_open definition art3_3_b_i
+    under condition art3_3_b_i_conditions = Yes
+    consequence equals Yes
+
+  # Overridden by `art3_3_b_ii`, `art3_3_b_iii`, `art3_3_b_iv`: No when an overrider
+  # surely applies.
+  label art3_3_b_i_overridden exception art3_3_b_i_holds definition art3_3_b_i
+    under condition any_of of [art3_3_b_ii_applies; art3_3_b_iii_applies;
+      art3_3_b_iv_applies] = Yes
+    consequence equals No
+
+  # An override that is still Unknown turns a Yes into Unknown.
+  label art3_3_b_i_overridden exception art3_3_b_i_holds definition art3_3_b_i
+    under condition any_of of [art3_3_b_ii_applies; art3_3_b_iii_applies;
+      art3_3_b_iv_applies] = Unknown and art3_3_b_i_conditions = Yes
+    consequence equals Unknown
+
+  definition art3_3_b_i_bearer equals Creditor
+  definition art3_3_b_i_counterparty equals Debtor
+
+  definition art3_3_b_i_period equals 30 day
+```
+
+## Article 3(3)(b)(ii) (art3-3-b-ii)
+
+where the date of the receipt of the invoice or the equivalent request for payment is uncertain, 30 calendar days after the date of receipt of the goods or services;
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment. `art3_3_b_ii`
+# says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(3)(b): "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"
+# Object from Article 3(3): "interest for late payment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “30 calendar days after the date of receipt of the goods or
+# services”; bound > 30 days; runs from “the date of receipt of the goods or services”;
+# counted under eu-1182-71; carried as `art3_3_b_ii_period`.
+# Timing from Article 3(3)(b)(ii): "30 calendar days after the date of receipt of the goods or services"
+# Overrides `art3_3_b_i` (inferred by the reading): an exception to `art3_3_b_i`,
+# written in its section.
+# Relation from Article 3(3)(b)(ii): "where the date of the receipt of the invoice or the equivalent request for payment is uncertain"
+scope Reading:
+  definition art3_3_b_ii_conditions equals
+    all_of of [
+      the_conditions_set_out_in_article_3_1;
+      the_date_or_period_for_payment_is_not;
+      the_date_of_the_receipt_of_the_invoice
+    ]
+
+  label art3_3_b_ii_open definition art3_3_b_ii equals Unknown
+
+  label art3_3_b_ii_holds exception art3_3_b_ii_open definition art3_3_b_ii
+    under condition art3_3_b_ii_conditions = Yes
+    consequence equals Yes
+
+  definition art3_3_b_ii_applies equals art3_3_b_ii_conditions
+
+  definition art3_3_b_ii_bearer equals Creditor
+  definition art3_3_b_ii_counterparty equals Debtor
+
+  definition art3_3_b_ii_period equals 30 day
+```
+
+## Article 3(3)(b)(iii) (art3-3-b-iii)
+
+where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services, 30 calendar days after the date of the receipt of the goods or services;
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment. `art3_3_b_iii`
+# says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(3)(b): "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"
+# Object from Article 3(3): "interest for late payment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “30 calendar days after the date of the receipt of the goods or
+# services”; bound > 30 days; runs from “the date of the receipt of the goods or
+# services”; counted under eu-1182-71; carried as `art3_3_b_iii_period`.
+# Timing from Article 3(3)(b)(iii): "30 calendar days after the date of the receipt of the goods or services"
+# Overrides `art3_3_b_i` (inferred by the reading): an exception to `art3_3_b_i`,
+# written in its section.
+# Relation from Article 3(3)(b)(iii): "where the debtor receives the invoice or the equivalent request for payment earlier than the goods or the services"
+scope Reading:
+  definition art3_3_b_iii_conditions equals
+    all_of of [
+      the_conditions_set_out_in_article_3_1;
+      the_date_or_period_for_payment_is_not;
+      the_debtor_receives_the_invoice_or_the
+    ]
+
+  label art3_3_b_iii_open definition art3_3_b_iii equals Unknown
+
+  label art3_3_b_iii_holds exception art3_3_b_iii_open definition art3_3_b_iii
+    under condition art3_3_b_iii_conditions = Yes
+    consequence equals Yes
+
+  definition art3_3_b_iii_applies equals art3_3_b_iii_conditions
+
+  definition art3_3_b_iii_bearer equals Creditor
+  definition art3_3_b_iii_counterparty equals Debtor
+
+  definition art3_3_b_iii_period equals 30 day
+```
+
+## Article 3(3)(b)(iv) (art3-3-b-iv)
+
+where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract and if the debtor receives the invoice or the equivalent request for payment earlier or on the date on which such acceptance or verification takes place, 30 calendar days after that date.
+
+```catala
+# Right: the creditor (Creditor) may receive interest for late payment. `art3_3_b_iv`
+# says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “interest for late payment”.
+# Action from Article 3(3)(b): "that the creditor is entitled to interest for late payment upon the expiry of any of the following time limits"
+# Object from Article 3(3): "interest for late payment"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Timing (period): “30 calendar days after that date”; bound > 30 days; runs from “the
+# date on which the acceptance or verification takes place”; counted under eu-1182-71;
+# carried as `art3_3_b_iv_period`.
+# Timing from Article 3(3)(b)(iv): "30 calendar days after that date"
+# Overrides `art3_3_b_i` (inferred by the reading): an exception to `art3_3_b_i`,
+# written in its section.
+# Relation from Article 3(3)(b)(iv): "where a procedure of acceptance or verification, by which the conformity of the goods or services with the contract is to be ascertained, is provided for by statute or in the contract"
+scope Reading:
+  definition art3_3_b_iv_conditions equals
+    all_of of [
+      the_conditions_set_out_in_article_3_1;
+      the_date_or_period_for_payment_is_not;
+      a_procedure_of_acceptance_or;
+      the_debtor_receives_the_invoice_or_the_2
+    ]
+
+  label art3_3_b_iv_open definition art3_3_b_iv equals Unknown
+
+  label art3_3_b_iv_holds exception art3_3_b_iv_open definition art3_3_b_iv
+    under condition art3_3_b_iv_conditions = Yes
+    consequence equals Yes
+
+  definition art3_3_b_iv_applies equals art3_3_b_iv_conditions
+
+  definition art3_3_b_iv_bearer equals Creditor
+  definition art3_3_b_iv_counterparty equals Debtor
+
+  definition art3_3_b_iv_period equals 30 day
+```
+
+## Article 6(1) (art6-1-ms)
+
+Member States shall ensure that, where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4, the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40.
+
+```catala
+# Obligation: the Member State (MemberState) must ensure that the creditor is entitled
+# to obtain from the debtor a fixed sum of at least EUR 40. `art6_1_ms` says whether it
+# holds.
+# Action from Article 6(1): "Member States shall ensure that"
+scope Reading:
+  label art6_1_ms_holds definition art6_1_ms equals Yes
+
+  definition art6_1_ms_requirements equals national_law_gives_the_entitlement_to
+
+  definition art6_1_ms_bearer equals MemberState
+```
+
+## Article 6(1) (art6-1)
+
+where interest for late payment becomes payable in commercial transactions in accordance with Article 3 or 4, the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40.
+
+```catala
+# Right: the creditor (Creditor) may obtain from the debtor a fixed sum. `art6_1` says
+# whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Owed to the debtor (Debtor).
+# Object: “a fixed sum of EUR 40, as a minimum”.
+# Action from Article 6(1): "the creditor is entitled to obtain from the debtor, as a minimum, a fixed sum of EUR 40"
+# Object from Article 6(1): "as a minimum, a fixed sum of EUR 40"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art6_1_conditions equals
+    any_of of [interest_for_late_payment_becomes; interest_for_late_payment_becomes_2]
+
+  label art6_1_open definition art6_1 equals Unknown
+
+  label art6_1_holds exception art6_1_open definition art6_1
+    under condition art6_1_conditions = Yes
+    consequence equals Yes
+
+  definition art6_1_bearer equals Creditor
+  definition art6_1_counterparty equals Debtor
+```

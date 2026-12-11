@@ -1,0 +1,164 @@
+# Animal Welfare Act 2006
+
+Source: http://www.legislation.gov.uk/id/ukpga/2006/45, 2026-04-06, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- MagistratesCourt  # id: "magistrates_court"
+  -- TheProsecutor  # id: "prosecutor"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- MagistratesCourt: Absent
+    -- TheProsecutor: Absent
+```
+
+```catala
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the information is laid before the end of the period of three years beginning with the date of the commission of the offence"
+  ## From section 31(1): "before the end of the period of three years beginning with the date of the commission of the offence"
+  input the_information_is_laid_before_the_end content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the information is laid before the end of the period of six months beginning with the date on which evidence which the prosecutor thinks is sufficient to justify the proceedings comes to his knowledge"
+  ## From section 31(1): "before the end of the period of six months beginning with the date on which evidence which the prosecutor thinks is sufficient to justify the proceedings comes to his knowledge"
+  input the_information_is_laid_before_the_end_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a certificate signed by or on behalf of the prosecutor states the date on which the evidence came to the prosecutor's knowledge"
+  ## From section 31(2): "a certificate signed by or on behalf of the prosecutor and stating the date on which such evidence came to his knowledge"
+  input a_certificate_signed_by_or_on_behalf_of content Answer
+  ## A fact: a supplied fact decides it.
+  ## "a certificate states that date and purports to be so signed"
+  ## From section 31(2): "a certificate stating that matter and purporting to be so signed"
+  input a_certificate_states_that_date_and content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the contrary is proved"
+  ## From section 31(2): "unless the contrary is proved"
+  input the_contrary_is_proved content Answer
+  ## Whether "s31-1" holds.
+  output s31_1 content Answer
+  internal s31_1_conditions content Answer
+  output s31_1_bearer content Party
+  ## Whether "s31-2-a" holds.
+  output s31_2_a content Answer
+  internal s31_2_a_conditions content Answer
+  ## Whether "s31-2-b" holds.
+  output s31_2_b content Answer
+  internal s31_2_b_conditions content Answer
+```
+
+## section 31(1) (s31-1)
+
+Notwithstanding anything in section 127(1) of the Magistrates' Courts Act 1980 (c. 43), a magistrates' court may try an information relating to an offence under this Act if the information is laid—
+
+```catala
+# Permission: the magistrates' court (MagistratesCourt) may try an information relating
+# to an offence under this Act. `s31_1` says whether it holds.
+# Action from section 31(1): "may try an information relating to an offence under this Act"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Overrides http://www.legislation.gov.uk/id/ukpga/1980/43/section/127/1 (stated in the
+# text): it is outside this document, so only this comment carries it.
+# Relation from section 31(1): "Notwithstanding anything in section 127(1) of the Magistrates' Courts Act 1980 (c. 43)"
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s31_1_conditions equals
+    all_of of [
+      the_information_is_laid_before_the_end;
+      the_information_is_laid_before_the_end_2
+    ]
+
+  label s31_1_open definition s31_1 equals Unknown
+
+  label s31_1_holds exception s31_1_open definition s31_1
+    under condition s31_1_conditions = Yes
+    consequence equals Yes
+
+  definition s31_1_bearer equals MagistratesCourt
+```
+
+## section 31(2) (s31-2-a)
+
+a certificate signed by or on behalf of the prosecutor and stating the date on which such evidence came to his knowledge shall be conclusive evidence of that fact, and
+
+```catala
+# Constitutive rule: the certificate is conclusive evidence of the date on which the
+# evidence came to the prosecutor's knowledge. `s31_2_a` says whether it holds.
+# As drafted: “shall be conclusive evidence of that fact”.
+# Action from section 31(2): "shall be conclusive evidence of that fact"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s31_2_a_conditions equals a_certificate_signed_by_or_on_behalf_of
+
+  label s31_2_a_open definition s31_2_a equals Unknown
+
+  label s31_2_a_holds exception s31_2_a_open definition s31_2_a
+    under condition s31_2_a_conditions = Yes
+    consequence equals Yes
+```
+
+## section 31(2) (s31-2-b)
+
+a certificate stating that matter and purporting to be so signed shall be treated as so signed unless the contrary is proved.
+
+```catala
+# Constitutive rule: the certificate is treated as so signed. `s31_2_b` says whether it
+# holds.
+# As drafted: “shall be treated as so signed”.
+# Action from section 31(2): "shall be treated as so signed"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+# Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
+scope Reading:
+  definition s31_2_b_conditions equals
+    all_of of [a_certificate_states_that_date_and; (negation of the_contrary_is_proved)]
+
+  label s31_2_b_open definition s31_2_b equals Unknown
+
+  label s31_2_b_holds exception s31_2_b_open definition s31_2_b
+    under condition s31_2_b_conditions = Yes
+    consequence equals Yes
+```

@@ -1,0 +1,73 @@
+name: release
+
+# Publishes to PyPI with Trusted Publishing (OIDC): no API token is stored anywhere.
+# Before the first release, add this repository and this workflow as a pending
+# publisher for "panformal" on pypi.org (and on test.pypi.org for the rehearsal), each
+# with the environment named below.
+#
+#   Rehearsal:  run this workflow by hand (Actions > release > Run workflow), which
+#               publishes to TestPyPI.
+#   Release:    push a tag v<version> that matches pyproject.toml, which publishes
+#               to PyPI.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The tag must match the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(uv version --short)
+          test "${GITHUB_REF_NAME}" = "v${version}" \
+            || { echo "tag ${GITHUB_REF_NAME} does not match version ${version}"; exit 1; }
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: uv build
+      - name: Smoke test the built wheel in a clean environment
+        run: |
+          uv venv /tmp/smoke
+          uv pip install --python /tmp/smoke dist/*.whl
+          /tmp/smoke/bin/panformal --list-formats
+          /tmp/smoke/bin/panformal check fixtures/gdpr-art33-1/reading.lrml
+          /tmp/smoke/bin/panformal fixtures/gdpr-art33-1/reading.lrml -t l4 -o /tmp/out.l4 --accept approx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v6
+      - run: uv publish --publish-url https://test.pypi.org/legacy/ --trusted-publishing always dist/*
+
+  pypi:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v6
+      - run: uv publish --trusted-publishing always dist/*

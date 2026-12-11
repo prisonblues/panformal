@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="section 31(1)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/45"/>
+    <lrml:LegalReference refersTo="lr-2" refID="section 31(2)" refIDSystemSource="http://www.legislation.gov.uk/id/ukpga/2006/45"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-magistrates_court"/>
+    <lrml:Role key="pa-prosecutor"/>
+  </lrml:Roles>
+  <lrml:Jurisdictions key="jurisdictions">
+    <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEW"/>
+  </lrml:Jurisdictions>
+  <lrml:LegalSources key="lq-s31-1">
+    <lrml:LegalSource key="lq-1-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/1#selector(type=TextQuoteSelector,exact=Notwithstanding%20anything%20in%20section%20127%281%29%20of%20the%20Magistrates%27%20Courts%20Act%201980%20%28c.%2043%29%2C%20a%20magistrates%27%20court%20may%20try%20an%20information%20relating%20to%20an%20offence%20under%20this%20Act%20if%20the%20information%20is%20laid%E2%80%94)"/>
+    <lrml:LegalSource key="lq-2-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/1#selector(type=TextQuoteSelector,exact=before%20the%20end%20of%20the%20period%20of%20three%20years%20beginning%20with%20the%20date%20of%20the%20commission%20of%20the%20offence)"/>
+    <lrml:LegalSource key="lq-3-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/1#selector(type=TextQuoteSelector,exact=before%20the%20end%20of%20the%20period%20of%20six%20months%20beginning%20with%20the%20date%20on%20which%20evidence%20which%20the%20prosecutor%20thinks%20is%20sufficient%20to%20justify%20the%20proceedings%20comes%20to%20his%20knowledge)"/>
+    <lrml:LegalSource key="lq-4-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/1#selector(type=TextQuoteSelector,exact=may%20try%20an%20information%20relating%20to%20an%20offence%20under%20this%20Act)"/>
+    <lrml:LegalSource key="lq-5-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/1#selector(type=TextQuoteSelector,exact=Notwithstanding%20anything%20in%20section%20127%281%29%20of%20the%20Magistrates%27%20Courts%20Act%201980%20%28c.%2043%29)"/>
+  </lrml:LegalSources>
+  <lrml:Sources key="sx-s31-1">
+    <lrml:Source key="sr-0-s31-1" sameAs="http://www.legislation.gov.uk/id/ukpga/1980/43/section/127/1"/>
+  </lrml:Sources>
+  <lrml:LegalSources key="lq-s31-2-a">
+    <lrml:LegalSource key="lq-1-s31-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=a%20certificate%20signed%20by%20or%20on%20behalf%20of%20the%20prosecutor%20and%20stating%20the%20date%20on%20which%20such%20evidence%20came%20to%20his%20knowledge%20shall%20be%20conclusive%20evidence%20of%20that%20fact%2C%20and)"/>
+    <lrml:LegalSource key="lq-2-s31-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=a%20certificate%20signed%20by%20or%20on%20behalf%20of%20the%20prosecutor%20and%20stating%20the%20date%20on%20which%20such%20evidence%20came%20to%20his%20knowledge)"/>
+    <lrml:LegalSource key="lq-3-s31-2-a" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=shall%20be%20conclusive%20evidence%20of%20that%20fact)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-s31-2-b">
+    <lrml:LegalSource key="lq-1-s31-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=a%20certificate%20stating%20that%20matter%20and%20purporting%20to%20be%20so%20signed%20shall%20be%20treated%20as%20so%20signed%20unless%20the%20contrary%20is%20proved.)"/>
+    <lrml:LegalSource key="lq-2-s31-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=a%20certificate%20stating%20that%20matter%20and%20purporting%20to%20be%20so%20signed)"/>
+    <lrml:LegalSource key="lq-3-s31-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=unless%20the%20contrary%20is%20proved)"/>
+    <lrml:LegalSource key="lq-4-s31-2-b" sameAs="http://www.legislation.gov.uk/id/ukpga/2006/45/section/31/2#selector(type=TextQuoteSelector,exact=shall%20be%20treated%20as%20so%20signed)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="as-s31-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-s31-1"/>
+      <lrml:toTarget keyref="#st-s31-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s31-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-s31-1"/>
+      <lrml:toTarget keyref="#at-c.0-s31-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-s31-1"/>
+      <lrml:toTarget keyref="#at-c.1-s31-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-s31-1"/>
+      <lrml:toTarget keyref="#ac-s31-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-5-s31-1"/>
+      <lrml:toTarget keyref="#re-0-s31-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s31-2-a">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-s31-2-a"/>
+      <lrml:toTarget keyref="#st-s31-2-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s31-2-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-s31-2-a"/>
+      <lrml:toTarget keyref="#at-c-s31-2-a"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s31-2-a"/>
+      <lrml:toTarget keyref="#ac-s31-2-a"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-s31-2-b">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-s31-2-b"/>
+      <lrml:toTarget keyref="#st-s31-2-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesJurisdiction keyref="#ju-1"/>
+      <lrml:toTarget keyref="#st-s31-2-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-s31-2-b"/>
+      <lrml:toTarget keyref="#at-c.0-s31-2-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s31-2-b"/>
+      <lrml:toTarget keyref="#at-c.1.0-s31-2-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-4-s31-2-b"/>
+      <lrml:toTarget keyref="#ac-s31-2-b"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/45"/>
+            <ruleml:Data xsi:type="xs:string">Animal Welfare Act 2006</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/45"/>
+            <ruleml:Data xsi:type="xs:date">2026-04-06</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/2006/45"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-magistrates_court">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/#pa-magistrates_court"/>
+          <ruleml:Data xsi:type="xs:string">magistrates' court</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-prosecutor">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/#pa-prosecutor"/>
+          <ruleml:Data xsi:type="xs:string">the prosecutor</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s31-1">
+    <lrml:appliesAssociations keyref="#as-s31-1"/>
+    <lrml:inScope keyref="#st-s31-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s31-1">
+    <lrml:PrescriptiveStatement key="st-s31-1">
+      <ruleml:Rule key=":ru-s31-1">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s31-1">
+            <ruleml:Atom key=":at-c.0-s31-1">
+              <ruleml:Rel>the information is laid before the end of the period of three years beginning with the date of the commission of the offence</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-s31-1">
+              <ruleml:Rel>the information is laid before the end of the period of six months beginning with the date on which evidence which the prosecutor thinks is sufficient to justify the proceedings comes to his knowledge</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Permission key="dn-s31-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-animal-welfare-act-s31/#pa-magistrates_court">magistrates' court</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-s31-1">
+              <ruleml:Rel>try an information relating to an offence under this Act</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Permission>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+    <lrml:OverrideStatement key="rs-0-s31-1">
+      <lrml:Override key="re-0-s31-1" over="#st-s31-1" under="#sr-0-s31-1"/>
+    </lrml:OverrideStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s31-2-a">
+    <lrml:appliesAssociations keyref="#as-s31-2-a"/>
+    <lrml:inScope keyref="#st-s31-2-a"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s31-2-a">
+    <lrml:ConstitutiveStatement key="st-s31-2-a">
+      <ruleml:Rule key=":ru-s31-2-a">
+        <ruleml:if>
+          <ruleml:Atom key=":at-c-s31-2-a">
+            <ruleml:Rel>a certificate signed by or on behalf of the prosecutor states the date on which the evidence came to the prosecutor's knowledge</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s31-2-a">
+            <lrml:Paraphrase>shall be conclusive evidence of that fact</lrml:Paraphrase>
+            <ruleml:Rel>the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-s31-2-b">
+    <lrml:appliesAssociations keyref="#as-s31-2-b"/>
+    <lrml:inScope keyref="#st-s31-2-b"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-s31-2-b">
+    <lrml:ConstitutiveStatement key="st-s31-2-b">
+      <ruleml:Rule key=":ru-s31-2-b">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-s31-2-b">
+            <ruleml:Atom key=":at-c.0-s31-2-b">
+              <ruleml:Rel>a certificate states that date and purports to be so signed</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Neg key=":cn-c.1-s31-2-b">
+              <ruleml:Atom key=":at-c.1.0-s31-2-b">
+                <ruleml:Rel>the contrary is proved</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Neg>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-s31-2-b">
+            <lrml:Paraphrase>shall be treated as so signed</lrml:Paraphrase>
+            <ruleml:Rel>the certificate is treated as so signed</ruleml:Rel>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

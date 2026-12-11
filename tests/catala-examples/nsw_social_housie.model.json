@@ -1,0 +1,77 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "socialHousie.socialPurposeOnly",
+            "source": {
+              "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+              "ref_id": "(3) Social housie"
+            }
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "socialHousie.applicationOf2007Licence",
+                "source": {
+                  "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+                  "ref_id": "(3) Social housie"
+                }
+              }
+            ]
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "socialHousie.totalValuePrizePerSession <= $40",
+            "source": {
+              "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+              "ref_id": "(3) Social housie"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "socialHousie.jackpotPrizeValue <= $200",
+            "source": {
+              "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+              "ref_id": "(3) Social housie"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "socialHousie.investmentReturn",
+            "source": {
+              "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+              "ref_id": "(3) Social housie"
+            }
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;xkyBNfZ-Cbg0cjXg7q-dP59-Sma3hQTPwHb1wcyceLk",
+        "ref_id": "(3) Social housie",
+        "quote": "(e) the total amount invested by participants in a session of the gaming\nactivity,after the costs of prizes and expenses of conducting the session are\ndeducted,is returned to participants."
+      }
+    }
+  ]
+}

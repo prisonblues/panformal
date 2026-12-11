@@ -1,0 +1,66 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;gy8cdXGdnPL9TmzOiiEHrCwjYEN9tIdOEPMy_eGDTtg"
+  },
+  "statements": [
+    {
+      "key": "authorized",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "authorized"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "clubBingo.registeredClub"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "clubBingo.totalValuePrizePerGame <= $70"
+          },
+          {
+            "op": "or",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "clubBingo.bonusPrizeMaxValue <= $70"
+              },
+              {
+                "op": "neg",
+                "formulas": [
+                  {
+                    "op": "atom",
+                    "kind": "fact",
+                    "rel": "clubBingo.bonusPrizeOffered"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "fact",
+                "rel": "clubBingo.prizeContent"
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "ni:///sha-256;gy8cdXGdnPL9TmzOiiEHrCwjYEN9tIdOEPMy_eGDTtg",
+        "quote": "(d)  none of the prizes consist of or include money."
+      }
+    }
+  ]
+}

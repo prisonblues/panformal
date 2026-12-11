@@ -1,0 +1,110 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+  },
+  "roles": [
+    {
+      "key": "Spouse1",
+      "label": "Spouse1"
+    },
+    {
+      "key": "Spouse2",
+      "label": "Spouse2"
+    }
+  ],
+  "statements": [
+    {
+      "key": "wedding_ceremony",
+      "description": "Breach by Spouse1 because failed to exchange vows",
+      "modality": "obligation",
+      "bearer": "Spouse1",
+      "action": {
+        "text": "exchange vows"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 1",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    },
+    {
+      "key": "wedding_ceremony.hence",
+      "description": "Breach by Spouse2 because failed to exchange vows",
+      "modality": "obligation",
+      "bearer": "Spouse2",
+      "action": {
+        "text": "exchange vows"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "holds",
+        "rel": "wedding_ceremony is fulfilled",
+        "target": "wedding_ceremony"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 1",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    },
+    {
+      "key": "love_obligation.1",
+      "modality": "obligation",
+      "bearer": "Spouse1",
+      "action": {
+        "text": "love and cherish"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    },
+    {
+      "key": "love_obligation.2",
+      "modality": "obligation",
+      "bearer": "Spouse2",
+      "action": {
+        "text": "love and cherish"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    },
+    {
+      "key": "fidelity_clause.1",
+      "description": "Breach by Spouse1 because was unfaithful",
+      "modality": "prohibition",
+      "bearer": "Spouse1",
+      "action": {
+        "text": "be unfaithful"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    },
+    {
+      "key": "fidelity_clause.2",
+      "description": "Breach by Spouse2 because was unfaithful",
+      "modality": "prohibition",
+      "bearer": "Spouse2",
+      "action": {
+        "text": "be unfaithful"
+      },
+      "source": {
+        "system_source": "ni:///sha-256;kP4eRs2fnMQsG8N-6techOzC6XiqV_waOWDsXdqe3_o"
+      }
+    }
+  ]
+}

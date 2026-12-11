@@ -1,0 +1,144 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "http://www.legislation.gov.uk/ukpga/2004/34",
+    "title": "Housing Act 2004",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "landlord",
+      "label": "landlord"
+    },
+    {
+      "key": "tenant",
+      "label": "tenant"
+    }
+  ],
+  "statements": [
+    {
+      "key": "s213-3",
+      "description": "The deposit has to go into an authorised scheme within 30 days.",
+      "modality": "obligation",
+      "bearer": "landlord",
+      "action": {
+        "text": "comply with the initial requirements of an authorised scheme",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+          "ref_id": "section 213(3)",
+          "quote": "the initial requirements of an authorised scheme must be complied with by the landlord"
+        }
+      },
+      "object": {
+        "text": "the deposit"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the landlord has received a tenancy deposit for an assured tenancy",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+          "ref_id": "section 213(3)",
+          "quote": "Where a landlord receives a tenancy deposit"
+        }
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "within 30 days of receiving the deposit",
+          "duration": {
+            "numeric_duration": 30,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the date on which the deposit is received",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+            "ref_id": "section 213(3)",
+            "quote": "within the period of 30 days beginning with the date on which it is received"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+        "ref_id": "section 213(3)",
+        "quote": "the initial requirements of an authorised scheme must be complied with by the landlord in relation to the deposit"
+      }
+    },
+    {
+      "key": "s213-5",
+      "description": "The prescribed information, also within 30 days.",
+      "modality": "obligation",
+      "bearer": "landlord",
+      "auxiliary_party": "tenant",
+      "action": {
+        "text": "give the prescribed information about the scheme and the deposit"
+      },
+      "if": {
+        "op": "atom",
+        "kind": "fact",
+        "rel": "the landlord has received a tenancy deposit for an assured tenancy",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+          "ref_id": "section 213(3)",
+          "quote": "Where a landlord receives a tenancy deposit"
+        }
+      },
+      "requirements": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the information is in the prescribed form"
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the information is in a form substantially to the same effect",
+            "source": {
+              "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+              "ref_id": "section 213(6)(a)",
+              "quote": "in a form substantially to the same effect"
+            }
+          }
+        ]
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "within 30 days of receiving the deposit",
+          "duration": {
+            "numeric_duration": 30,
+            "unit_type": "day"
+          },
+          "has_beginning": "the date on which the deposit is received",
+          "source": {
+            "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+            "ref_id": "section 213(6)(b)",
+            "quote": "within the period of 30 days beginning with the date on which the deposit is received by the landlord"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+        "ref_id": "section 213(5)",
+        "quote": "A landlord who has received such a tenancy deposit must give the tenant and any relevant person such information"
+      }
+    },
+    {
+      "key": "s213-7",
+      "description": "Nobody may take a deposit in a form other than money.",
+      "modality": "prohibition",
+      "bearer": null,
+      "action": {
+        "text": "require a deposit which consists of property other than money"
+      },
+      "source": {
+        "system_source": "http://www.legislation.gov.uk/ukpga/2004/34",
+        "ref_id": "section 213(7)",
+        "quote": "require a deposit which consists of property other than money"
+      }
+    }
+  ]
+}

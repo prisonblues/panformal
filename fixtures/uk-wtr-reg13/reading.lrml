@@ -1,0 +1,1472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/uk-wtr-reg13/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:hasLegalReferences>
+    <lrml:LegalReferences key="legal-references">
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-1" refID="regulation 2(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-2" refID="regulation 13(1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-3" refID="regulation 13(3)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-4" refID="regulation 13(A1)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-5" refID="regulation 13(A1)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-6" refID="regulation 13(A1)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-7" refID="regulation 13(9)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-8" refID="regulation 13(9)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-9" refID="regulation 13(9)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-10" refID="regulation 13(14)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-11" refID="regulation 13(15)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-12" refID="regulation 13(17)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-13" refID="regulation 13(16)(a)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-14" refID="regulation 13(16)(b)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-15" refID="regulation 13(16)(c)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+      <lrml:hasLegalReference>
+        <lrml:LegalReference refersTo="lr-16" refID="regulation 13(18)" refIDSystemSource="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+      </lrml:hasLegalReference>
+    </lrml:LegalReferences>
+  </lrml:hasLegalReferences>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="legal-sources">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="ls-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasRoles>
+    <lrml:Roles key="roles">
+      <lrml:hasRole>
+        <lrml:Role key="pa-worker"/>
+      </lrml:hasRole>
+      <lrml:hasRole>
+        <lrml:Role key="pa-employer"/>
+      </lrml:hasRole>
+    </lrml:Roles>
+  </lrml:hasRoles>
+  <lrml:hasJurisdictions>
+    <lrml:Jurisdictions key="jurisdictions">
+      <lrml:hasJurisdiction>
+        <lrml:Jurisdiction key="ju-1" sameAs="https://w3id.org/panformal/ns/profile#extentEWS"/>
+      </lrml:hasJurisdiction>
+    </lrml:Jurisdictions>
+  </lrml:hasJurisdictions>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="register-quotes">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/1#selector(type=TextQuoteSelector,exact=in%20each%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="rq-2" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/3#selector(type=TextQuoteSelector,exact=A%20worker%E2%80%99s%20leave%20year%2C%20for%20the%20purposes%20of%20this%20regulation%2C%20begins%E2%80%94)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-A1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-A1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to%E2%80%94)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-A1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1/a#selector(type=TextQuoteSelector,exact=a%20worker%20in%20respect%20of%20any%20leave%20years%20beginning%20before%201st%20April%202024)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-A1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1/b#selector(type=TextQuoteSelector,exact=a%20worker%20to%20whom%20regulation%2015B%20does%20not%20apply)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-A1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1/b#selector(type=TextQuoteSelector,exact=in%20respect%20of%20any%20leave%20years%20beginning%20on%20or%20after%201st%20April%202024)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-A1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-1">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/1#selector(type=TextQuoteSelector,exact=Subject%20to%20paragraph%20%285%29%2C%20a%20worker%20is%20entitled%20to%20four%20weeks%27%20annual%20leave%20in%20each%20leave%20year.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/1#selector(type=TextQuoteSelector,exact=four%20weeks%27%20annual%20leave)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/1#selector(type=TextQuoteSelector,exact=in%20each%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-1" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/1#selector(type=TextQuoteSelector,exact=is%20entitled%20to%20four%20weeks%27%20annual%20leave)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-9">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-9" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9#selector(type=TextQuoteSelector,exact=Leave%20to%20which%20a%20worker%20is%20entitled%20under%20this%20regulation%20may%20be%20taken%20in%20instalments)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-9" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-9" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9#selector(type=TextQuoteSelector,exact=may%20be%20taken%20in%20instalments)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-9" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9#selector(type=TextQuoteSelector,exact=Leave%20to%20which%20a%20worker%20is%20entitled%20under%20this%20regulation)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-9-a">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-9-a" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/a#selector(type=TextQuoteSelector,exact=subject%20to%20the%20exceptions%20in%20paragraphs%20%2814%29%2C%20%2815%29%20and%20%2817%29%20%2C%20it%20may%20only%20be%20taken%20in%20the%20leave%20year%20in%20respect%20of%20which%20it%20is%20due)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-9-a" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-9-a" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/a#selector(type=TextQuoteSelector,exact=it%20may%20only%20be%20taken%20in%20the%20leave%20year%20in%20respect%20of%20which%20it%20is%20due)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-9-a" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9#selector(type=TextQuoteSelector,exact=Leave%20to%20which%20a%20worker%20is%20entitled%20under%20this%20regulation)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-9-b">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-9-b" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/b#selector(type=TextQuoteSelector,exact=it%20may%20not%20be%20replaced%20by%20a%20payment%20in%20lieu%20except%20where%20the%20worker%E2%80%99s%20employment%20is%20terminated.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-9-b" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-9-b" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/b#selector(type=TextQuoteSelector,exact=except%20where%20the%20worker%E2%80%99s%20employment%20is%20terminated)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-9-b" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/b#selector(type=TextQuoteSelector,exact=it%20may%20not%20be%20replaced%20by%20a%20payment%20in%20lieu)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-9-b" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9#selector(type=TextQuoteSelector,exact=Leave%20to%20which%20a%20worker%20is%20entitled%20under%20this%20regulation)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-14">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/14#selector(type=TextQuoteSelector,exact=Where%2C%20as%20a%20result%20of%20taking%20a%20period%20of%20statutory%20leave%20in%20any%20leave%20year%2C%20a%20worker%20is%20unable%20to%20take%20some%20or%20all%20of%20the%20annual%20leave%20to%20which%20the%20worker%20is%20entitled%20in%20that%20leave%20year%20under%20this%20regulation%2C%20the%20worker%20is%20entitled%20to%20carry%20forward%20such%20untaken%20leave%20into%20the%20following%20leave%20year.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/14#selector(type=TextQuoteSelector,exact=as%20a%20result%20of%20taking%20a%20period%20of%20statutory%20leave%20in%20any%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/14#selector(type=TextQuoteSelector,exact=a%20worker%20is%20unable%20to%20take%20some%20or%20all%20of%20the%20annual%20leave%20to%20which%20the%20worker%20is%20entitled%20in%20that%20leave%20year%20under%20this%20regulation)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/14#selector(type=TextQuoteSelector,exact=the%20worker%20is%20entitled%20to%20carry%20forward%20such%20untaken%20leave%20into%20the%20following%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-reg13-14" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/a#selector(type=TextQuoteSelector,exact=subject%20to%20the%20exceptions%20in%20paragraphs%20%2814%29%2C%20%2815%29%20and%20%2817%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-15">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/15#selector(type=TextQuoteSelector,exact=Where%2C%20as%20a%20result%20of%20taking%20a%20period%20of%20sick%20leave%20in%20any%20leave%20year%2C%20a%20worker%20is%20unable%20to%20take%20some%20or%20all%20of%20the%20annual%20leave%20to%20which%20the%20worker%20is%20entitled%20in%20that%20leave%20year%20under%20this%20regulation%2C%20the%20worker%20is%20entitled%20to%20carry%20forward%20such%20untaken%20leave%20into%20the%20following%20leave%20year%20provided%20it%20is%20taken%20by%20the%20end%20of%20the%20period%20of%2018%20months%20from%20the%20end%20of%20the%20leave%20year%20in%20which%20the%20entitlement%20originally%20arose.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/15#selector(type=TextQuoteSelector,exact=as%20a%20result%20of%20taking%20a%20period%20of%20sick%20leave%20in%20any%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/15#selector(type=TextQuoteSelector,exact=a%20worker%20is%20unable%20to%20take%20some%20or%20all%20of%20the%20annual%20leave%20to%20which%20the%20worker%20is%20entitled%20in%20that%20leave%20year%20under%20this%20regulation)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/15#selector(type=TextQuoteSelector,exact=provided%20it%20is%20taken%20by%20the%20end%20of%20the%20period%20of%2018%20months%20from%20the%20end%20of%20the%20leave%20year%20in%20which%20the%20entitlement%20originally%20arose)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/15#selector(type=TextQuoteSelector,exact=the%20worker%20is%20entitled%20to%20carry%20forward%20such%20untaken%20leave%20into%20the%20following%20leave%20year)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-reg13-15" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/a#selector(type=TextQuoteSelector,exact=subject%20to%20the%20exceptions%20in%20paragraphs%20%2814%29%2C%20%2815%29%20and%20%2817%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-reg13-17">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/17#selector(type=TextQuoteSelector,exact=Where%20this%20paragraph%20applies%20and%20subject%20to%20paragraph%20%2818%29%2C%20the%20worker%20is%20entitled%20to%20carry%20forward%20any%20leave%20to%20which%20the%20worker%20is%20entitled%20under%20this%20regulation%20which%20is%20untaken%20in%20that%20leave%20year%20or%20has%20been%20taken%20but%20not%20paid%20in%20accordance%20with%20regulation%2016.)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/A1#selector(type=TextQuoteSelector,exact=This%20regulation%20applies%20to)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/16/a#selector(type=TextQuoteSelector,exact=recognise%20a%20worker%E2%80%99s%20right%20to%20annual%20leave%20under%20this%20regulation%20or%20to%20payment%20for%20that%20leave%20in%20accordance%20with%20regulation%2016)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/16/b#selector(type=TextQuoteSelector,exact=give%20the%20worker%20a%20reasonable%20opportunity%20to%20take%20the%20leave%20to%20which%20the%20worker%20is%20entitled%20under%20this%20regulation%20or%20encourage%20them%20to%20do%20so)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-5-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/16/c#selector(type=TextQuoteSelector,exact=inform%20the%20worker%20that%20any%20leave%20not%20taken%20by%20the%20end%20of%20the%20leave%20year%2C%20which%20cannot%20be%20carried%20forward%2C%20will%20be%20lost)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-6-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/18#selector(type=TextQuoteSelector,exact=cannot%20be%20carried%20forward%20beyond%20the%20end%20of%20the%20first%20full%20leave%20year%20in%20which%20paragraph%20%2817%29%20does%20not%20apply)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-7-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/17#selector(type=TextQuoteSelector,exact=the%20worker%20is%20entitled%20to%20carry%20forward%20any%20leave%20to%20which%20the%20worker%20is%20entitled%20under%20this%20regulation%20which%20is%20untaken%20in%20that%20leave%20year%20or%20has%20been%20taken%20but%20not%20paid%20in%20accordance%20with%20regulation%2016)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-8-reg13-17" sameAs="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/13/9/a#selector(type=TextQuoteSelector,exact=subject%20to%20the%20exceptions%20in%20paragraphs%20%2814%29%2C%20%2815%29%20and%20%2817%29)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasAssociations>
+    <lrml:Associations key="register-associations">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-worker"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-1"/>
+          <lrml:toTarget keyref="#pa-employer"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#rq-1"/>
+          <lrml:toTarget keyref="#tl-leave_year"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-3"/>
+          <lrml:appliesSource keyref="#rq-2"/>
+          <lrml:toTarget keyref="#td-leave_year"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-A1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-A1"/>
+          <lrml:toTarget keyref="#st-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-5"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-A1"/>
+          <lrml:toTarget keyref="#at-c.0-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-A1"/>
+          <lrml:toTarget keyref="#at-c.1.0.0-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-6"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-A1"/>
+          <lrml:toTarget keyref="#at-c.1.1-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-A1"/>
+          <lrml:toTarget keyref="#ac-reg13-A1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-1">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-1"/>
+          <lrml:toTarget keyref="#st-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-1"/>
+          <lrml:toTarget keyref="#at-c-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-1"/>
+          <lrml:toTarget keyref="#ti-0-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-1"/>
+          <lrml:toTarget keyref="#ti-1-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-1"/>
+          <lrml:toTarget keyref="#ac-reg13-1"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-9">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-9"/>
+          <lrml:toTarget keyref="#st-reg13-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-9"/>
+          <lrml:toTarget keyref="#at-c-reg13-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-9"/>
+          <lrml:toTarget keyref="#ac-reg13-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-9"/>
+          <lrml:toTarget keyref="#ob-reg13-9"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-9-a">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-9-a"/>
+          <lrml:toTarget keyref="#st-reg13-9-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-9-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-9-a"/>
+          <lrml:toTarget keyref="#at-c-reg13-9-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-9-a"/>
+          <lrml:toTarget keyref="#ac-reg13-9-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-9-a"/>
+          <lrml:toTarget keyref="#ob-reg13-9-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-9-b">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-9-b"/>
+          <lrml:toTarget keyref="#st-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-9-b"/>
+          <lrml:toTarget keyref="#at-c.0-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-9-b"/>
+          <lrml:toTarget keyref="#at-c.1.0-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-9-b"/>
+          <lrml:toTarget keyref="#ac-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-7"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-9-b"/>
+          <lrml:toTarget keyref="#ob-reg13-9-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-14">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-14"/>
+          <lrml:toTarget keyref="#st-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-14"/>
+          <lrml:toTarget keyref="#at-c.0-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-14"/>
+          <lrml:toTarget keyref="#at-c.1-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-14"/>
+          <lrml:toTarget keyref="#at-c.2-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-14"/>
+          <lrml:toTarget keyref="#ac-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-6-reg13-14"/>
+          <lrml:toTarget keyref="#re-0-reg13-14"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-15">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-15"/>
+          <lrml:toTarget keyref="#st-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-15"/>
+          <lrml:toTarget keyref="#at-c.0-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-15"/>
+          <lrml:toTarget keyref="#at-c.1-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-15"/>
+          <lrml:toTarget keyref="#at-c.2-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-15"/>
+          <lrml:toTarget keyref="#ti-0-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-11"/>
+          <lrml:appliesSource keyref="#lq-6-reg13-15"/>
+          <lrml:toTarget keyref="#ac-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-7-reg13-15"/>
+          <lrml:toTarget keyref="#re-0-reg13-15"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-reg13-17">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-1-reg13-17"/>
+          <lrml:toTarget keyref="#st-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesJurisdiction keyref="#ju-1"/>
+          <lrml:toTarget keyref="#st-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-4"/>
+          <lrml:appliesSource keyref="#lq-2-reg13-17"/>
+          <lrml:toTarget keyref="#at-c.0-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-13"/>
+          <lrml:appliesSource keyref="#lq-3-reg13-17"/>
+          <lrml:toTarget keyref="#at-c.1.0-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-14"/>
+          <lrml:appliesSource keyref="#lq-4-reg13-17"/>
+          <lrml:toTarget keyref="#at-c.1.1-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-15"/>
+          <lrml:appliesSource keyref="#lq-5-reg13-17"/>
+          <lrml:toTarget keyref="#at-c.1.2-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-16"/>
+          <lrml:appliesSource keyref="#lq-6-reg13-17"/>
+          <lrml:toTarget keyref="#ti-0-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-12"/>
+          <lrml:appliesSource keyref="#lq-7-reg13-17"/>
+          <lrml:toTarget keyref="#ac-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-8-reg13-17"/>
+          <lrml:toTarget keyref="#re-0-reg13-17"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasStatements>
+    <lrml:Statements key="register">
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-document">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-source">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">The Working Time Regulations 1998</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:date">2026-10-01</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="3">
+                <ruleml:Atom>
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-worker">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-worker"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">worker</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="fs-pa-employer">
+          <lrml:hasTemplate>
+            <ruleml:Atom>
+              <ruleml:op>
+                <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+              </ruleml:op>
+              <ruleml:arg index="1">
+                <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-employer"/>
+              </ruleml:arg>
+              <ruleml:arg index="2">
+                <ruleml:Data xsi:type="xs:string">employer</ruleml:Data>
+              </ruleml:arg>
+            </ruleml:Atom>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:FactualStatement key="te-leave_year">
+          <lrml:hasTemplate>
+            <ruleml:And>
+              <ruleml:formula index="1">
+                <ruleml:Atom key=":tl-leave_year">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#te-leave_year"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Data xsi:type="xs:string">leave year</ruleml:Data>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+              <ruleml:formula index="2">
+                <ruleml:Atom key=":td-leave_year">
+                  <ruleml:op>
+                    <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#isDefinedBy"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#te-leave_year"/>
+                  </ruleml:arg>
+                  <ruleml:arg index="2">
+                    <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:formula>
+            </ruleml:And>
+          </lrml:hasTemplate>
+        </lrml:FactualStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-A1">
+      <lrml:appliesAssociations keyref="#as-reg13-A1"/>
+      <lrml:inScope keyref="#st-reg13-A1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-A1">
+      <lrml:hasStatement>
+        <lrml:ConstitutiveStatement key="st-reg13-A1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-A1" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:Or key=":cn-c-reg13-A1">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg13-A1">
+                      <ruleml:op>
+                        <ruleml:Rel>the leave year began before 1 April 2024</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:And key=":cn-c.1-reg13-A1">
+                      <ruleml:formula index="1">
+                        <ruleml:Neg key=":cn-c.1.0-reg13-A1">
+                          <ruleml:strong>
+                            <ruleml:Atom key=":at-c.1.0.0-reg13-A1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>regulation 15B applies to the worker</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/uksi/1998/1833/regulation/15B"/>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:strong>
+                        </ruleml:Neg>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Atom key=":at-c.1.1-reg13-A1">
+                          <ruleml:op>
+                            <ruleml:Rel>the leave year began on or after 1 April 2024</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:And>
+                  </ruleml:formula>
+                </ruleml:Or>
+              </ruleml:if>
+              <ruleml:then>
+                <ruleml:Atom key=":ac-reg13-A1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>applies to</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel>regulation 13 applies to the worker in respect of the leave year</ruleml:Rel>
+                  </ruleml:op>
+                </ruleml:Atom>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:ConstitutiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-1">
+      <lrml:appliesAssociations keyref="#as-reg13-1"/>
+      <lrml:inScope keyref="#st-reg13-1"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-1">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-1">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-1">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-reg13-1">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg13-1">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-worker">worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-employer">employer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg13-1">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg13-1">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg13-1">
+                              <ruleml:op>
+                                <ruleml:Rel>take annual leave</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg13-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>four weeks'</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#period"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">4</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitWeek"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="3">
+                            <ruleml:Atom key=":ti-1-reg13-1">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>in each leave year</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#recurring"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">1</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitYear"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-9">
+      <lrml:appliesAssociations keyref="#as-reg13-9"/>
+      <lrml:inScope keyref="#st-reg13-9"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-9">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-9">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-9">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-reg13-9">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Permission key="dn-reg13-9">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may be taken</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-reg13-9">
+                      <ruleml:op>
+                        <ruleml:Rel>take the leave in instalments</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-reg13-9">leave to which a worker is entitled under this regulation</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Permission>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-9-a">
+      <lrml:appliesAssociations keyref="#as-reg13-9-a"/>
+      <lrml:inScope keyref="#st-reg13-9-a"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-9-a">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-9-a">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-9-a">
+              <ruleml:if>
+                <ruleml:Atom key=":at-c-reg13-9-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:op>
+                    <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                  </ruleml:op>
+                  <ruleml:arg index="1">
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                  </ruleml:arg>
+                </ruleml:Atom>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="dn-reg13-9-a">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may only be taken in</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-reg13-9-a">
+                      <ruleml:op>
+                        <ruleml:Rel>take the leave outside the leave year in respect of which it is due</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-reg13-9-a">leave to which a worker is entitled under this regulation</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-9-b">
+      <lrml:appliesAssociations keyref="#as-reg13-9-b"/>
+      <lrml:inScope keyref="#st-reg13-9-b"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-9-b">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-9-b">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-9-b" style="https://w3id.org/panformal/ns/profile#closed">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg13-9-b">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg13-9-b">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Neg key=":cn-c.1-reg13-9-b">
+                      <ruleml:strong>
+                        <ruleml:Atom key=":at-c.1.0-reg13-9-b">
+                          <ruleml:op>
+                            <ruleml:Rel>the worker's employment is terminated</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:strong>
+                    </ruleml:Neg>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Prohibition key="dn-reg13-9-b">
+                  <lrml:hasParaphrase>
+                    <lrml:Paraphrase>may not be replaced by</lrml:Paraphrase>
+                  </lrml:hasParaphrase>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-reg13-9-b">
+                      <ruleml:op>
+                        <ruleml:Rel>replace the leave by a payment in lieu</ruleml:Rel>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind key=":ob-reg13-9-b">leave to which a worker is entitled under this regulation</ruleml:Ind>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Prohibition>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-14">
+      <lrml:appliesAssociations keyref="#as-reg13-14"/>
+      <lrml:inScope keyref="#st-reg13-14"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-14">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-14">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-14">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg13-14">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg13-14">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-reg13-14">
+                      <ruleml:op>
+                        <ruleml:Rel>the worker took a period of statutory leave in the leave year</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-reg13-14">
+                      <ruleml:op>
+                        <ruleml:Rel>as a result, the worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg13-14">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-worker">worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-reg13-14">
+                      <ruleml:op>
+                        <ruleml:Rel>carry the untaken leave forward into the following leave year</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-reg13-14">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-reg13-14" over="#st-reg13-14" under="#st-reg13-9-a"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-15">
+      <lrml:appliesAssociations keyref="#as-reg13-15"/>
+      <lrml:inScope keyref="#st-reg13-15"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-15">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-15">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-15">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg13-15">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg13-15">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Atom key=":at-c.1-reg13-15">
+                      <ruleml:op>
+                        <ruleml:Rel>the worker took a period of sick leave in the leave year</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="3">
+                    <ruleml:Atom key=":at-c.2-reg13-15">
+                      <ruleml:op>
+                        <ruleml:Rel>as a result, the worker is unable to take some or all of the annual leave to which the worker is entitled in that leave year under this regulation</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg13-15">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-worker">worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg13-15">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg13-15">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg13-15">
+                              <ruleml:op>
+                                <ruleml:Rel>carry the untaken leave forward into the following leave year</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg13-15">
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>by the end of the period of 18 months from the end of the leave year in which the entitlement originally arose</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#until"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasDuration"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="http://www.w3.org/2006/time#Duration"/>
+                                  </ruleml:op>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#numericDuration"/>
+                                    <ruleml:Data xsi:type="xs:decimal">18</ruleml:Data>
+                                  </ruleml:slot>
+                                  <ruleml:slot>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitType"/>
+                                    <ruleml:Ind iri="http://www.w3.org/2006/time#unitMonth"/>
+                                  </ruleml:slot>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#comparator"/>
+                                <ruleml:Data xsi:type="xs:string">&lt;=</ruleml:Data>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
+                                <ruleml:Ind>the end of the leave year in which the entitlement originally arose</ruleml:Ind>
+                              </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="http://purl.org/dc/terms/conformsTo"/>
+                                <ruleml:Ind iri="http://www.legislation.gov.uk/id/ukpga/1978/30"/>
+                              </ruleml:slot>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-reg13-15">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-reg13-15" over="#st-reg13-15" under="#st-reg13-9-a"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-reg13-17">
+      <lrml:appliesAssociations keyref="#as-reg13-17"/>
+      <lrml:inScope keyref="#st-reg13-17"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-reg13-17">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-reg13-17">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-reg13-17">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-reg13-17">
+                  <ruleml:formula index="1">
+                    <ruleml:Atom key=":at-c.0-reg13-17">
+                      <lrml:hasParaphrase>
+                        <lrml:Paraphrase>regulation 13 applies to the worker for the leave year</lrml:Paraphrase>
+                      </lrml:hasParaphrase>
+                      <ruleml:op>
+                        <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#holds"/>
+                      </ruleml:op>
+                      <ruleml:arg index="1">
+                        <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#st-reg13-A1"/>
+                      </ruleml:arg>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Or key=":cn-c.1-reg13-17">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1.0-reg13-17">
+                          <ruleml:op>
+                            <ruleml:Rel>in the leave year, the employer failed to recognise the worker's right to annual leave under this regulation or to payment for that leave in accordance with regulation 16</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                      <ruleml:formula index="2">
+                        <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":at-c.1.1-reg13-17">
+                              <ruleml:op>
+                                <ruleml:Rel>in the leave year, the employer failed to give the worker a reasonable opportunity to take the leave, or to encourage them to do so</ruleml:Rel>
+                              </ruleml:op>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:Operation>
+                      </ruleml:formula>
+                      <ruleml:formula index="3">
+                        <ruleml:Atom key=":at-c.1.2-reg13-17">
+                          <ruleml:op>
+                            <ruleml:Rel>in the leave year, the employer failed to inform the worker that leave not taken by the end of the leave year, which cannot be carried forward, will be lost</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Or>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Right key="dn-reg13-17">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-worker">worker</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <lrml:AuxiliaryParty/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/uk-wtr-reg13/#pa-employer">employer</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Exists key=":ex-reg13-17">
+                      <ruleml:declare>
+                        <ruleml:Var>occurrence</ruleml:Var>
+                      </ruleml:declare>
+                      <ruleml:formula>
+                        <ruleml:And key=":ct-reg13-17">
+                          <ruleml:formula index="1">
+                            <ruleml:Atom key=":ac-reg13-17">
+                              <ruleml:op>
+                                <ruleml:Rel>carry forward leave that is untaken in that leave year, or taken but not paid in accordance with regulation 16</ruleml:Rel>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                          <ruleml:formula index="2">
+                            <ruleml:Atom key=":ti-0-reg13-17">
+                              <lrml:hasComment>
+                                <lrml:Comment>the limit is the end of a leave year fixed by an event (the first full leave year in which paragraph (17) does not apply), not a number</lrml:Comment>
+                              </lrml:hasComment>
+                              <lrml:hasParaphrase>
+                                <lrml:Paraphrase>beyond the end of the first full leave year in which paragraph (17) does not apply</lrml:Paraphrase>
+                              </lrml:hasParaphrase>
+                              <ruleml:op>
+                                <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#until"/>
+                              </ruleml:op>
+                              <ruleml:arg index="1">
+                                <ruleml:Var>occurrence</ruleml:Var>
+                              </ruleml:arg>
+                            </ruleml:Atom>
+                          </ruleml:formula>
+                        </ruleml:And>
+                      </ruleml:formula>
+                    </ruleml:Exists>
+                  </ruleml:formula>
+                </lrml:Right>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+      <lrml:hasStatement>
+        <lrml:OverrideStatement key="rs-0-reg13-17">
+          <lrml:hasTemplate>
+            <lrml:Override key="re-0-reg13-17" over="#st-reg13-17" under="#st-reg13-9-a"/>
+          </lrml:hasTemplate>
+        </lrml:OverrideStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+</lrml:LegalRuleML>

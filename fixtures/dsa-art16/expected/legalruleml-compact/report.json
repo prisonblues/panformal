@@ -1,0 +1,130 @@
+{
+  "from": "model",
+  "to": "legalruleml-compact",
+  "panformal": "0.1.0",
+  "writer_version": "7",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 113
+    },
+    "write": {
+      "format": "legalruleml-compact",
+      "output_version": "7"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 113,
+    "carried": 113,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "term": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 8,
+        "approximated": 0,
+        "lost": 0
+      },
+      "auxiliary_party": {
+        "carried": 6,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 12,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 7,
+        "approximated": 0,
+        "lost": 0
+      },
+      "holds": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "requirements": {
+        "carried": 5,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.standard": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 41,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

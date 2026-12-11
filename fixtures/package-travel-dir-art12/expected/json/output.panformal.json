@@ -1,0 +1,506 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/package-travel-dir-art12/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/dir/2015/2302/oj",
+    "title": "Directive (EU) 2015/2302 on package travel and linked travel arrangements",
+    "version_date": "2015-12-11",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "organiser",
+      "label": "organiser",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 3, point (8)",
+        "quote": "‘organiser’ means a trader who combines and sells or offers for sale packages, either directly or through another trader or together with another trader, or the trader who transmits the traveller's data to another trader in accordance with point (b)(v) of point 2"
+      }
+    },
+    {
+      "key": "traveller",
+      "label": "traveller",
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 3, point (6)",
+        "quote": "‘traveller’ means any person who is seeking to conclude a contract, or is entitled to travel on the basis of a contract concluded, within the scope of this Directive"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "key": "package_travel_contract",
+      "label": "package travel contract",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 3, point (3)",
+        "quote": "‘package travel contract’ means a contract on the package as a whole or, if the package is provided under separate contracts, all contracts covering travel services included in the package"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "The organiser may terminate the package travel contract and provide the traveller with a full refund of any payments made for the package"
+      }
+    },
+    {
+      "key": "start_of_the_package",
+      "label": "start of the package",
+      "is_defined_by": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 3, point (4)",
+        "quote": "‘start of the package’ means the beginning of the performance of travel services included in the package"
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "20 days before the start of the package"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "key": "art12-3-a-i",
+      "modality": "permission",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "terminate the package travel contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The organiser may terminate the package travel contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the number of persons enrolled is smaller than the minimum number stated in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the number of persons enrolled for the package is smaller than the minimum number stated in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the organiser notifies the traveller of the termination within the period fixed in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the organiser notifies the traveller of the termination of the contract within the period fixed in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trip lasts more than six days",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "in the case of trips lasting more than six days"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the notice is given not later than 20 days before the start of the package",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "20 days before the start of the package"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "(i) 20 days before the start of the package in the case of trips lasting more than six days;"
+      }
+    },
+    {
+      "key": "art12-3-a-ii",
+      "modality": "permission",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "terminate the package travel contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The organiser may terminate the package travel contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the number of persons enrolled is smaller than the minimum number stated in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the number of persons enrolled for the package is smaller than the minimum number stated in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the organiser notifies the traveller of the termination within the period fixed in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the organiser notifies the traveller of the termination of the contract within the period fixed in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trip lasts between two and six days",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "in the case of trips lasting between two and six days"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the notice is given not later than seven days before the start of the package",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "seven days before the start of the package"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "(ii) seven days before the start of the package in the case of trips lasting between two and six days;"
+      }
+    },
+    {
+      "key": "art12-3-a-iii",
+      "modality": "permission",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "terminate the package travel contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The organiser may terminate the package travel contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the number of persons enrolled is smaller than the minimum number stated in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the number of persons enrolled for the package is smaller than the minimum number stated in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the organiser notifies the traveller of the termination within the period fixed in the contract",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the organiser notifies the traveller of the termination of the contract within the period fixed in the contract"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the trip lasts less than two days",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "in the case of trips lasting less than two days"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the notice is given not later than 48 hours before the start of the package",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "48 hours before the start of the package"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "(iii) 48 hours before the start of the package in the case of trips lasting less than two days;"
+      }
+    },
+    {
+      "key": "art12-3-b",
+      "modality": "permission",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "terminate the package travel contract",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "The organiser may terminate the package travel contract"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the organiser notifies the traveller of the termination without undue delay",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "notifies the traveller of the termination of the contract without undue delay"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the notice is given before the start of the package",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "without undue delay before the start of the package"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "(b) the organiser is prevented from performing the contract because of unavoidable and extraordinary circumstances and notifies the traveller of the termination of the contract without undue delay before the start of the package."
+      }
+    },
+    {
+      "key": "art12-3-no-compensation",
+      "modality": "permission",
+      "paraphrase": "shall not be liable for",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "not pay additional compensation",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(3)",
+          "quote": "shall not be liable for additional compensation"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates under point (a)(i)",
+            "target": "art12-3-a-i",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "shall not be liable for additional compensation, if:"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates under point (a)(ii)",
+            "target": "art12-3-a-ii",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "shall not be liable for additional compensation, if:"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates under point (a)(iii)",
+            "target": "art12-3-a-iii",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "shall not be liable for additional compensation, if:"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates under point (b)",
+            "target": "art12-3-b",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(3)",
+              "quote": "shall not be liable for additional compensation, if:"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(3)",
+        "quote": "but shall not be liable for additional compensation, if:"
+      }
+    },
+    {
+      "key": "art12-4",
+      "modality": "obligation",
+      "bearer": "organiser",
+      "auxiliary_party": "traveller",
+      "action": {
+        "text": "provide any refunds required under paragraphs 2 and 3 or, for a termination under paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(4)",
+          "quote": "The organiser shall provide any refunds required under paragraphs 2 and 3 or, with respect to paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the traveller terminates the contract under Article 12(1)",
+            "target": "http://data.europa.eu/eli/dir/2015/2302/oj#art_12.1",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "with respect to paragraph 1"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the traveller terminates the contract under Article 12(2)",
+            "target": "http://data.europa.eu/eli/dir/2015/2302/oj#art_12.2",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "any refunds required under paragraphs 2 and 3"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates the contract under Article 12(3), point (a)(i)",
+            "target": "art12-3-a-i",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "any refunds required under paragraphs 2 and 3"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates the contract under Article 12(3), point (a)(ii)",
+            "target": "art12-3-a-ii",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "any refunds required under paragraphs 2 and 3"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates the contract under Article 12(3), point (a)(iii)",
+            "target": "art12-3-a-iii",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "any refunds required under paragraphs 2 and 3"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the organiser terminates the contract under Article 12(3), point (b)",
+            "target": "art12-3-b",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+              "ref_id": "Article 12(4)",
+              "quote": "any refunds required under paragraphs 2 and 3"
+            }
+          }
+        ]
+      },
+      "requirements": {
+        "op": "atom",
+        "kind": "judgement",
+        "rel": "where the traveller terminated under paragraph 1, the termination fee deducted is the appropriate one",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+          "ref_id": "Article 12(4)",
+          "quote": "minus the appropriate termination fee"
+        }
+      },
+      "times": [
+        {
+          "kind": "standard",
+          "paraphrase": "without undue delay",
+          "duration": null,
+          "comment": "a standard with no number; a person judges what is undue",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+            "ref_id": "Article 12(4)",
+            "quote": "without undue delay"
+          }
+        },
+        {
+          "kind": "deadline",
+          "paraphrase": "in any event not later than 14 days after the package travel contract is terminated",
+          "duration": {
+            "numeric_duration": 14,
+            "unit_type": "day"
+          },
+          "comparator": "<=",
+          "has_beginning": "the termination of the package travel contract",
+          "conforms_to": "eu-1182-71",
+          "source": {
+            "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+            "ref_id": "Article 12(4)",
+            "quote": "in any event not later than 14 days after the package travel contract is terminated"
+          }
+        }
+      ],
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2015/2302/oj",
+        "ref_id": "Article 12(4)",
+        "quote": "The organiser shall provide any refunds required under paragraphs 2 and 3 or, with respect to paragraph 1, reimburse any payments made by or on behalf of the traveller for the package minus the appropriate termination fee. Such refunds or reimbursements shall be made to the traveller without undue delay and in any event not later than 14 days after the package travel contract is terminated."
+      }
+    }
+  ]
+}
