@@ -34,6 +34,13 @@ def read(text: str, log: ImportLog | None = None) -> dict:
             if not broken:
                 raise
             raise ValueError(f"cannot read a document that breaks the profile: {exc!r}") from None
+    from ._structure import attached, preserve
+
+    if attached(original):
+        from ._read_foreign import _refuse_defeaters
+
+        _refuse_defeaters(original)
+        return preserve(original)
     places = locations(original)
     return read_foreign(compactify(original), text, log, places)
 

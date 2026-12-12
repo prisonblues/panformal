@@ -9,7 +9,8 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from .convert import ConversionResult, convert, read_with_imports
+from . import _native, formats
+from .convert import ConversionResult, _finish, convert, read_with_imports
 from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_OK, Accept
 
 if TYPE_CHECKING:
@@ -164,6 +165,15 @@ class Converter:
         items, targets = list(items), list(targets)
         options = Options(validate, strict, verify)
         if self.workers == 1 or len(items) <= 1:
+            if (
+                items
+                and targets
+                and _native.fingerprint()
+                and all(isinstance(x, dict) for x in items)
+            ):
+                bulk = _bulk(items, targets, options, self.cache)
+                if bulk is not None:
+                    return bulk
             return BatchResult([_one(item, targets, options, self.cache) for item in items])
         jobs = [(item, targets, options) for item in items]
         # Big enough chunks to keep each process busy between messages, small enough
@@ -229,6 +239,32 @@ def _job(job: tuple[Item, list[str], Options]) -> tuple[ItemResult, list[tuple[s
     recorder = _Recorder(store) if store is not None else None
     result = _one(*job, recorder)
     return result, recorder.puts if recorder is not None else []
+
+
+def _bulk(
+    docs: list[dict], targets: list[str], options: Options, store: "VerifyCache | None"
+) -> BatchResult | None:
+    """One native call per batch of models. Keep custom formats and errors on the normal path."""
+    from .model import canonical
+
+    builtins = {t: formats.FORMATS.get(t) for t in targets}
+    if any(fmt is None or not formats.builtin(fmt) for fmt in builtins.values()):
+        return None
+    rows = _native.write_many(docs, targets)
+    if rows is None:
+        return None
+    results = []
+    for doc, row in zip(docs, rows, strict=True):
+        if row is None:
+            results.append(_one(doc, targets, options, store))
+            continue
+        model = canonical(doc)
+        conversions = {
+            t: _finish(model, builtins[t], written, "model", None, options.verify, False, store)
+            for t, written in zip(targets, row, strict=True)
+        }
+        results.append(ItemResult(conversions=conversions))
+    return BatchResult(results)
 
 
 def _one(

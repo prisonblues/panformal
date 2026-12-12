@@ -1,0 +1,35 @@
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```

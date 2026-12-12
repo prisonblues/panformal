@@ -1,0 +1,41 @@
+% How to use this program
+%
+% Each condition is an input. Supply it as a finding, `finding(judgement(x)).` when it
+% holds or `finding(-judgement(x)).` when it does not, in a file that includes this one:
+%
+%     #include('this-file.pl').
+%     finding(judgement(x)).
+%     ?- applies(s).
+%
+% An input nobody supplies is unknown, and nothing follows from it. Nothing here
+% defaults an input, and a judgement is always a person's to make. `performed(s)`
+% says whether a duty was done (or a right honoured), as and when the statement says;
+% s(CASP) does not compute deadlines. Supply it the same way.
+%
+% Findings that contradict each other (`finding(fact(x)).` and `finding(-fact(x)).`)
+% are not used: the input stays unknown, and `?- conflicting_input(I).` names it. So a
+% query that fails because evidence conflicts can be told from one that fails for
+% want of evidence. (An input may also be given as a bare fact, `fact(x).`; then
+% contradictory facts leave no model at all, and nothing can report them.)
+%
+% A text that s(CASP) would change (a leading c_, d_, n_ or _, or a last _ part that
+% starts with a digit) is written padded(' text '): the text with a space at each end.
+%
+% Add the fact `choose(abduction).` to let s(CASP) assume inputs nobody supplied. An
+% answer that assumes one holds `hypothetical`, and lists each assumption as
+% assume_true(...) or assume_false(...), in the model and in the justification: it is
+% assumed for this answer only, never found. Ask `?- applies(s), findings_only.` for
+% answers that rest on findings alone.
+%
+% An ambiguous statement has several readings, and none is used until one is chosen:
+% `choose(reading(s, r)).` for one statement, or `choose(primary_readings).` for the
+% primary reading of every statement where no other is chosen. Choosing two readings
+% of one statement violates a constraint, so that run has no model.
+%
+% Belnap values: `applies(s)` proved is true; `-applies(s)` proved is false; neither
+% proved is neither. Closed conditions ("only if", "means") derive `-applies(s)` when
+% they fail; open ones never do. An override is an exception: an overridden statement
+% applies only when the conditions of each exception to it are told false (`-ab(s)`),
+% and is false once those of one are told true. An exception nobody has judged leaves
+% the statement unproved. Overrides in a cycle are a conflict: `conflict(t, s)` is
+% proved when both apply.

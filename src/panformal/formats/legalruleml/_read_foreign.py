@@ -130,11 +130,16 @@ def _refuse_defeaters(root: "_Element") -> None:
     The model has no such statement: reading one as an ordinary statement would assert
     its head. DefeasibleStrength and StrictStrength are read as nothing (DECISIONS D19).
     """
+    prefixes = {n.get("pre"): n.get("refID") for n in root.iter(lrml("Prefix"))}
     for node in root.iter(lrml("Defeater"), ruleml("Rule"), lrml("appliesStrength")):
+        iri = node.get("iri", "")
+        prefix, _, suffix = iri.partition(":")
+        if prefix in prefixes and prefixes[prefix]:
+            iri = prefixes[prefix] + suffix
         if (
             local_name(node) == "Defeater"
             or node.get("strength") == "defeater"
-            or _tail(node.get("iri") or "") == "Defeater"
+            or iri == vocab.LRML_VOCAB + "Defeater"
         ):
             raise ValueError(
                 "a defeater (lrml:Defeater, @strength='defeater' or a Context or Association "

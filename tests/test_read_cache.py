@@ -18,6 +18,7 @@ from panformal import (
     ImportRefused,
     InvalidDocument,
     MemoryCache,
+    __version__,
     cache,
     convert,
     convert_many,
@@ -193,7 +194,7 @@ def test_read_and_verify_entries_cannot_be_taken_for_each_other(tmp_path):
     got = read_with_imports(text, "legalruleml", cache=store)
     result = convert(got.doc, "lean", verify_cache=store)
     verify_key = result.report.stages["verify"]["key"]
-    read_key = cache.read_key(text, FORMATS["legalruleml"], "0.1.0", CONVERT_OPTIONS)
+    read_key = cache.read_key(text, FORMATS["legalruleml"], __version__, CONVERT_OPTIONS)
     assert (tmp_path / "read" / read_key[5:7] / f"{read_key[5:]}.json").exists()
     assert (tmp_path / verify_key[:2] / f"{verify_key}.json").exists()
     log = ImportLog("legalruleml")
@@ -213,7 +214,7 @@ def test_the_directory_cache_refuses_a_read_key_that_is_not_a_digest(tmp_path):
 
 
 def _key(text: str, **how: bool) -> str:
-    return cache.read_key(text, FORMATS["legalruleml"], "0.1.0", CONVERT_OPTIONS | how)
+    return cache.read_key(text, FORMATS["legalruleml"], __version__, CONVERT_OPTIONS | how)
 
 
 def test_a_damaged_entry_is_a_miss_and_is_rewritten(tmp_path):

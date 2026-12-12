@@ -1,7 +1,6 @@
-# panformal: specification (draft 0)
+# PanFormal specification
 
-Draft for the first implementation. Where it says "decide", the first agent should
-propose an answer and record it in `docs/DECISIONS.md` before building on it.
+See [DECISIONS.md](DECISIONS.md) for the design history and [PROFILE.md](PROFILE.md) for the normative profile.
 
 ## 1. Architecture
 
@@ -14,7 +13,7 @@ source text ──reader──▶ model ──writer──▶ target text
 - One reader and/or writer per format, each a self-contained module.
 - The model (internal; section 2) is the only thing readers produce and writers
   consume. A writer never looks at the source format.
-- Every reader and writer declares a **coverage table**: for each model construct,
+- Every built-in writer declares a **coverage table**: for each model construct,
   `full`, `partial` (with a note) or `none`. The loss report and the docs are
   generated from these tables.
 
@@ -29,9 +28,9 @@ stored and exchanged in it; every fixture is one (`fixtures/<name>/reading.lrml`
 **The same content is published as JSON, for programs** (format `json`, DECISIONS
 D15), as pandoc publishes its document tree beside its text formats. Its schema is
 [`src/panformal/model/schema.json`](../src/panformal/model/schema.json), versioned by
-the profile version (`profile_version`, now `0.2`). Every key stands for a profile
-element or term; PROFILE.md section 16 maps each one. Profile to JSON to profile, and
-back, are exact.
+the profile version (`profile_version`, currently `0.1`). Section 16 of
+PROFILE.md maps the keys. The optional `ruleml` extension has its own
+version and preserves foreign structure outside the profile (section 17).
 
 **Inside panformal, readers and writers share that content as plain dicts and lists**
 (the model), so the writers for other formats never think in XML. Where the JSON
@@ -104,14 +103,15 @@ the primary one and reports the others as lost.
 
 | Format | Read | Write | Notes |
 |---|---|---|---|
-| panformal JSON (`json`) | phase 2 | phase 2 | The profile's content as JSON, for programs (D15). |
-| LegalRuleML Core 1.0 (XML) | M1 | M1 | Writes the panformal profile, the canonical form (D14), in both serializations, validated against the OASIS schema. Reads the profile exactly and other LegalRuleML as D7 describes. |
-| Lean 4 | none | M2 | Emits a model of the rules on a small kernel library (`Panformal.Kernel`): Belnap values, condition trees, statements, parties. Generated code must compile with no `sorry`. It is a model of the input reading; it proves nothing about the law. |
-| L4 | M4 | M3 | Regulative rules (party, modality, deadline, conditions, exceptions), checked by L4's own checker. The reader is pure Python for a documented subset and refuses the rest (D9, D12). |
-| Akoma Ntoso | M5 | none | Structure only: provision identifiers and text, to supply or check provenance. Not a rule format. |
-| Catala | later | done | A literate scope; overrides are Catala exceptions; typechecked by the Catala compiler (D10). |
-| s(CASP) / Prolog | later | done | Executable rules with justifications; judgements can be abduced (D11). |
-| Product JSON formats | when published | when published | Only from published documentation (see SCOPE, clean room). |
+| PanFormal JSON | yes | yes | Profile model and foreign structure extension |
+| LegalRuleML Core 1.0 | yes | yes | Normalized and compact XML, with separate profile and structural checks |
+| Lean 4 | kernel data | yes | Generated data on `Panformal.Kernel` |
+| L4 | subset | yes | Regulative rules checked with L4 tooling |
+| Catala | subset | yes | Literate scope with exceptions |
+| s(CASP) | subset | yes | Executable rules and justifications |
+
+Structural interchange preserves constraints without asserting that they can be
+executed. The four executable targets refuse documents with a `ruleml` tree.
 
 ## 4. The loss report
 
@@ -119,7 +119,7 @@ Written alongside every conversion (`--report out.json`, or to stderr as text):
 
 ```json
 {
-  "from": "legalruleml", "to": "l4", "panformal": "0.1.0",
+  "from": "legalruleml", "to": "l4", "panformal": "0.2.0",
   "lost": [
     { "construct": "readings", "where": "statements[3]", "detail": "L4 output carries the primary reading only" }
   ],
@@ -243,15 +243,17 @@ code is the worst of the batch: 5, then 1, then 3, then 4, then 0.
 - **M2:** the Lean 4 writer and `Panformal.Kernel`, with the fixtures compiling.
 - **M3:** the L4 writer, checked by L4's tools.
 - **M4:** an L4 reader. Done, with Catala and s(CASP) writers ahead of plan.
-- **Next:** Akoma Ntoso provenance, readers for Catala and s(CASP), and the gaps in
-  section 9.
+- Later milestones added Lean, Catala and s(CASP) readers, batch conversion,
+  caching, structural interchange and optional Rust acceleration.
 
 ## 8. Technology
 
-Decided in DECISIONS D1 and D2. The original suggestion was Python 3.13 managed with `uv`, `ruff` for lint and format, `lxml` for XML
-and RELAX NG/XSD validation, `jsonschema` for the JSON form, `pytest`. A Rust port can come
-later if speed or a single binary matters. Licence: Apache-2.0 suggested (it carries a
-patent grant). Record both choices in `docs/DECISIONS.md`.
+The Python API and CLI require Python 3.12 or later. XML handling uses
+`lxml`, and the reference schema validator uses `jsonschema`. The optional
+[Rust library](RUST.md) implements validation, all seven built-in writers
+and generated Lean and JSON verification. Python supplies the general
+readers, diagnostics, ledger, plugins and foreign interchange. Both builds
+use the same model and run against the same fixtures.
 
 ## 9. Open questions
 

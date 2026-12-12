@@ -9,6 +9,7 @@ from .convert import VERSION as __version__
 from .convert import ConversionResult, ReadResult, convert, read, read_with_imports
 from .formats import FORMATS
 from .formats.legalruleml._check import check as check_profile
+from .formats.legalruleml._structure import read_structure
 from .model import InvalidDocument, Issue, validate
 from .report import Critical, ImportEntry, ImportLog, ImportRefused, LossReport, SteelThreadBroken
 
@@ -36,5 +37,6 @@ __all__ = [
     "convert_many",
     "read",
     "read_with_imports",
+    "read_structure",
     "validate",
 ]

@@ -32,6 +32,7 @@ Contents:
 14. Reading a profile document without knowing the profile
 15. Where LegalRuleML is silent, and what the profile decides
 16. The JSON form
+17. Foreign structure in JSON
 
 ## 1. What a profile document is
 
@@ -1020,3 +1021,77 @@ Three keys use short names for model values that are not IRIs: `modality` holds
 `conforms_to` holds `eu-1182-71` or `uk-interpretation-act-1978` (the acts
 `http://data.europa.eu/eli/reg/1971/1182/oj` and
 `http://www.legislation.gov.uk/id/ukpga/1978/30`).
+
+Foreign interchange adds the following keys (§17). They describe the original
+foreign tree, which is outside the profile.
+
+| JSON key | On | Meaning |
+|---|---|---|
+| `ruleml` | document | foreign structure and projection metadata |
+| `version` | ruleml | interchange extension version |
+| `root` | ruleml | LegalRuleML document element |
+| `unresolved` | ruleml | local references already unresolved at import |
+| `unprojected` | ruleml | reason no projection was made |
+| `name` | node | expanded element name |
+| `attributes` | node | attributes by expanded name |
+| `children` | node | child elements in document order |
+| `text` | node | literal element text |
+| `tail` | node | mixed content following the element |
+| `binding` | node | reference to an editable text field |
+| `statement` | binding | key of the statement that owns the leaf |
+| `field` | binding | action or object |
+
+## 17. Foreign structure in JSON
+
+An optional top-level `ruleml` object carries foreign LegalRuleML. Its own
+`version` is 1. The surrounding `profile_version` still describes the shape of
+the convenience fields. It makes no claim that the foreign XML follows this
+profile. A document with the profile type still goes through §13, including
+when read with `panformal.read_structure`.
+
+Use `panformal.read_structure(xml)` for structural interchange of foreign
+OASIS documents. The ordinary LegalRuleML reader also selects this path for
+schema-valid foreign documents with a slot attached to an Atom or Expr.
+It retains the existing defeater refusal. For other foreign inputs the ordinary
+reader continues to use the existing projection and import log.
+
+The authoritative formula is the compact tree at `ruleml.root`. Each node has
+an expanded XML `name`, optional `attributes`, ordered `children` and, where
+present, `text` and mixed-content `tail`. Attribute names and qualified
+`xsi:type` values use expanded names. Prefix spelling, indentation, XML comments
+and schema location hints are outside the model. Ordered arguments, slots,
+variables, keys, references, annotations and nested expressions stay where
+they occur. No event or duration inside a term becomes a new duty or deadline.
+Out-of-order indices that cannot be represented positionally are refused.
+
+A simple outer Rel or Ind can have a `binding` instead of text. The binding
+names the owning statement key and its action or object field. Edit the
+corresponding field's text to change that leaf. Validation rebuilds the XML,
+checks the schema and compares its projection with the model. It refuses stale
+projections, missing owners and newly dangling local references. Pre-existing
+unresolved local references are recorded in `unresolved`. If a projection is
+unavailable, `unprojected` gives the reason and the statement list is empty.
+
+| Target | Structural coverage | Execution of foreign constraints |
+|---|---|---|
+| JSON | Versioned tree | Unsupported |
+| Normalized and compact LegalRuleML | Rebuilt and schema checked, outside this profile | Unsupported |
+| L4, Lean, Catala, s(CASP) | Refused with paths to the affected slots or root | Unsupported |
+
+The report's `ledger.ruleml` records structural preservation and unsupported
+execution separately from carried, approximated and lost profile occurrences.
+A lossless interchange report establishes no executable interpretation.
+Read-back compares the whole tree, including any attached constraints.
+A form that cannot be reconstructed validly fails conversion.
+
+Existing profile documents require no migration. Readers that only understand
+the earlier closed JSON schema must reject this extension. Never strip the
+field to downgrade a model. Re-import the original XML to recover structure
+omitted by a previous projection.
+
+The interchange tests cover ten vendored OASIS files (five pairs) through
+JSON and both XML forms. All ten preserve structure. None is certified for
+foreign execution. In a separate local check, four independent producer
+files (two profile readings, each in both forms) survived JSON and both XML
+forms, with identical bytes in the original form. This only checks what the
+producer supplied. It cannot detect information lost before export.

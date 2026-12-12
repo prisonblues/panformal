@@ -63,7 +63,11 @@ def test_check_exits_0_for_a_conformant_file_and_1_otherwise(tmp_path, capsys):
 
 def test_coverage_prints_every_construct(capsys):
     assert main(["coverage", "-t", "l4"]) == 0
-    assert len(capsys.readouterr().out.splitlines()) == len(formats.FORMATS["l4"].coverage)
+    lines = capsys.readouterr().out.splitlines()
+    assert [line.split()[0] for line in lines] == [*formats.FORMATS["l4"].coverage, "ruleml"]
+    assert lines[-1].split()[1] == "refused"
+    assert main(["coverage", "-t", "json"]) == 0
+    assert capsys.readouterr().out.splitlines()[-1].split()[:2] == ["ruleml", "structural"]
 
 
 def test_unknown_format_is_an_error(capsys):

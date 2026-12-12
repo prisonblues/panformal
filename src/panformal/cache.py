@@ -27,6 +27,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
+from . import _native
 from .report import Critical, ImportEntry, ImportLog
 
 if TYPE_CHECKING:
@@ -141,6 +142,7 @@ def code_fingerprint() -> str:
         if path.is_file() and "__pycache__" not in path.parts:
             digest.update(path.relative_to(root).as_posix().encode() + b"\0")
             digest.update(hashlib.sha256(path.read_bytes()).digest())
+    digest.update(_native.fingerprint())
     return digest.hexdigest()
 
 

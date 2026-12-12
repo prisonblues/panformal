@@ -1,6 +1,6 @@
 [project]
 name = "panformal"
-version = "0.1.0"
+version = "0.2.0"
 description = "Convert legal rules between formal languages, reporting every loss"
 readme = "README.md"
 license = "Apache-2.0"
@@ -50,3 +50,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.build-backend]
+source-include = ["Cargo.toml", "Cargo.lock", "rust/**", "docs/RUST.md", "CHANGELOG.md"]
+source-exclude = ["**/__pycache__/**", "**/*.pyc"]

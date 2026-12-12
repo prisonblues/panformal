@@ -13,7 +13,7 @@ import base64
 import hashlib
 from typing import TYPE_CHECKING
 
-from ... import vocab
+from ... import _native, vocab
 from ...model import canonical, dump, is_external
 from .. import Written
 from ._parts import Parts, edge, new, sub
@@ -34,11 +34,19 @@ TEMPORAL_FIELDS = {"kind", "paraphrase", "comment", "date", "source"}
 
 
 def write_normalized(doc: dict) -> Written:
-    return _write(doc, compact=False)
+    if "ruleml" in doc:
+        from ._structure import write_structure
+
+        return write_structure(doc, compact=False)
+    return _native.write(doc, "legalruleml") or _write(doc, compact=False)
 
 
 def write_compact(doc: dict) -> Written:
-    return _write(doc, compact=True)
+    if "ruleml" in doc:
+        from ._structure import write_structure
+
+        return write_structure(doc, compact=True)
+    return _native.write(doc, "legalruleml-compact") or _write(doc, compact=True)
 
 
 def base_of(doc: dict) -> str:

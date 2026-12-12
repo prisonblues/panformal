@@ -93,6 +93,7 @@ FORMAT = Format(
     extensions=(".lrml", ".lrml.xml"),
     reader=read,
     writer=write_normalized,
+    structural=True,
     output_version=OUTPUT_VERSION,
     coverage=COVERAGE,
 )
@@ -103,6 +104,7 @@ COMPACT_FORMAT = Format(
     extensions=(".compact.lrml",),
     reader=read,
     writer=write_compact,
+    structural=True,
     output_version=OUTPUT_VERSION,
     coverage=COVERAGE,
 )

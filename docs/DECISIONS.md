@@ -2889,3 +2889,23 @@ rehearsal; a tag `v<version>` matching `pyproject.toml` publishes to PyPI after 
 tests pass and the built wheel passes a smoke test in a clean environment.
 
 (Decided 12 December 2026.)
+
+## D29. Optional native acceleration and foreign interchange
+
+The package version moves to 0.2.0. The profile remains at 0.1. The existing
+profile serializations and writer version markers stay unchanged. The pinned
+conversion reports change only in the package version.
+
+The Linux wheel bundles a Rust library behind the Python API. The portable
+wheel supplies the same API. The installed native wheel must match the
+portable implementation on output bytes, fragments, loss reports and exit
+codes. The verifier reads generated Lean and JSON independently and delegates
+inconclusive results to the general verifier. Cache identities include the
+native library. See [RUST.md](RUST.md) for the build and checks.
+
+The optional JSON extension `ruleml.version = 1` carries a foreign document's
+structure independently of its projection. A reported structural round trip
+makes no assertion about execution. The executable writers refuse documents
+with this extension. Profile claims retain the same conformance checks.
+[PROFILE.md §17](PROFILE.md#17-foreign-structure-in-json) describes the
+migration and supported edits.

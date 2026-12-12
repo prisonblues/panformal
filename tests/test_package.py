@@ -11,7 +11,8 @@ import panformal
 
 def test_version_matches_pyproject():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    assert panformal.__version__ == project["version"]
+    rust = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]
+    assert panformal.__version__ == project["version"] == rust["version"]
 
 
 def test_import_is_cheap():

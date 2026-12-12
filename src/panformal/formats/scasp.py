@@ -27,6 +27,7 @@ import unicodedata
 from collections import deque
 from dataclasses import dataclass, field
 
+from .. import _native
 from ..model import cycles
 from ..report import ImportLog
 from . import Format, Support, Written
@@ -928,6 +929,16 @@ def _inputs(ctx: _Context) -> list[str]:
 
 
 def write(doc: dict) -> Written:
+    if "ruleml" in doc:
+        from .legalruleml._structure import unsupported
+
+        raise unsupported(doc, "scasp")
+    if result := _native.write(doc, "scasp"):
+        return result
+    return _write_python(doc)
+
+
+def _write_python(doc: dict) -> Written:
     ctx = _context(doc)
     sections = [_header(doc), "\n".join(_roles(ctx)), "\n".join(_terms(ctx)), _prelude()]
     sections.append("\n".join(_inputs(ctx)))

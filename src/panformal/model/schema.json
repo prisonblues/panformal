@@ -39,6 +39,32 @@
       "items": {
         "$ref": "#/$defs/statement"
       }
+    },
+    "ruleml": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "root"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "root": {
+          "$ref": "#/$defs/ruleml_node"
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unprojected": {
+          "type": "string"
+        }
+      },
+      "description": "Foreign LegalRuleML structure for interchange only. The model fields are a projection and cannot be executed independently."
     }
   },
   "$defs": {
@@ -684,6 +710,62 @@
             "question"
           ]
         }
+      }
+    },
+    "ruleml_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statement",
+            "field"
+          ],
+          "properties": {
+            "statement": {
+              "$ref": "#/$defs/id"
+            },
+            "field": {
+              "enum": [
+                "action",
+                "object"
+              ]
+            }
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "tail": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruleml_node"
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "binding",
+          "text"
+        ]
       }
     }
   }

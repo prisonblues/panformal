@@ -193,6 +193,8 @@ def _coverage(argv: list[str]) -> int:
     for construct, support in fmt.coverage.items():
         note = f"  {support.note}" if support.note else ""
         print(f"{construct:<{width}}  {support.level:<7}{note}".rstrip())
+    level = "structural" if fmt.structural else "refused"
+    print(f"{'ruleml':<{width}}  {level}  foreign RuleML is unevaluated")
     return EXIT_OK
 
 

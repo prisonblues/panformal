@@ -1,0 +1,26 @@
+[package]
+name = "panformal"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "rust/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+unicode-normalization = "0.1"
+regex = "1"
+sha2 = "0.10"
+base64 = "0.22"
+indexmap = "2"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[[bin]]
+name = "panformal-render"
+path = "rust/render.rs"

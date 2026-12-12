@@ -285,7 +285,27 @@ def check_written(
     change that none of them accounts for is a `Critical` failure: the writer's table
     claimed something the writer did not do, or the reader dropped it.
     """
+    if fmt.name in ("lean", "json") and "ruleml" not in doc:
+        from . import _native, formats
+
+        if formats.builtin(fmt) and _native.verified(doc, fmt.name, text, not_carried):
+            return {"done": True, "result": "ok", "read_back_entries": 0}, []
     log = ImportLog(fmt.name)
+    if "ruleml" in doc and fmt.name in ("legalruleml", "legalruleml-compact"):
+        from .formats.legalruleml._structure import read_structure
+
+        try:
+            back = read_structure(text)
+        except ValueError as exc:
+            return {"done": True, "result": "failed"}, [
+                Critical("verify", "ruleml", "ruleml", str(exc))
+            ]
+        changed = differences(doc, back)
+        if changed:
+            return {"done": True, "result": "failed"}, [
+                Critical("verify", "ruleml", changed[0], "foreign structure changed on read-back")
+            ]
+        return {"done": True, "result": "ok", "read_back_entries": 0}, []
     source = fmt.coverage_text(text) if fmt.coverage_text else text
     try:
         back = fmt.reader(source, log)

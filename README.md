@@ -20,9 +20,26 @@ rules in [docs/PROFILE.md](https://github.com/prisonblues/panformal/blob/main/do
 against them. For programs, the same content is also published as JSON (`-t json`),
 as pandoc publishes its document tree with `-t json`.
 
-Status: early. LegalRuleML and L4 (read and write), and Lean 4, Catala and
-s(CASP) (write), work, and are tested against 28 readings of EU and UK law. The
-profile may still change before 1.0.
+## Install
+
+Use Python 3.12 or newer. The command below installs the latest published release.
+
+```sh
+python -m pip install panformal
+panformal --list-formats
+```
+
+This checkout targets **0.2.0**. A compatible Linux x86-64 wheel bundles the
+Rust accelerator in the same Python package. The portable wheel uses Python.
+Both expose the same CLI and API. See [Running with Rust](https://github.com/prisonblues/panformal/blob/main/docs/RUST.md)
+for local builds, the standalone renderer and reproducible benchmarks.
+
+The project is pre-1.0. The current LegalRuleML profile is **0.1**.
+For schema-valid foreign LegalRuleML, `panformal.read_structure(xml)` preserves
+the formula tree for JSON and XML interchange. Foreign slots attached to an
+Atom or Expr also select structural interchange in the ordinary reader.
+Executable targets refuse these documents because omitting their constraints
+could change the rule. See [foreign structure in JSON](https://github.com/prisonblues/panformal/blob/main/docs/PROFILE.md#17-foreign-structure-in-json).
 
 ## Formats
 
@@ -36,8 +53,9 @@ profile may still change before 1.0.
 | Catala | `catala` | yes (a subset) | yes | the Catala compiler (typecheck, and runs in the tests) |
 | s(CASP) | `scasp` | yes (a subset) | yes | s(CASP) in SWI-Prolog (loads, and queries in the tests) |
 
-Every checker runs in CI, and a missing tool fails the build rather than skipping.
-Readers refuse what they cannot read, with a line number, rather than guess.
+Dedicated CI jobs require the external checkers. A normal conversion checks
+its output by reading it back. It does not run a compiler or solver. Use
+`read_with_imports` to inspect approximations and losses from permissive input.
 
 Every writer publishes a coverage table (`panformal coverage -t l4`) saying, for
 each construct of the model, whether it carries it in full, in part or not at all.
@@ -216,9 +234,10 @@ panformal rules.l4 -t legalruleml --lrml-form compact
 A conversion that loses something exits 3, and one that only approximates
 something (carries it in a weaker form) exits 4. `--accept approx` or
 `--accept loss` says what the caller tolerates. Output and report are written
-either way.
+either way. A refused conversion exits 1. The acceptance flags cannot
+override a refusal to omit foreign constraints.
 
-Every conversion also accounts for each construct occurrence (carried, approximated
+Each completed conversion accounts for each construct occurrence (carried, approximated
 or lost) and reads its own output back to check that what it calls carried came
 back. If that check fails, panformal has a bug: it exits 5 and names the place.
 `--no-verify` skips the reading back, for bulk runs. See
@@ -234,6 +253,32 @@ input again gives back the same model without reading it, and converting the sam
 reading again skips the reading back but still checks that the output is byte for byte
 the one that was verified. A host that converts batch after batch can keep one pool of
 processes with `Converter`. See [DECISIONS D26 and D27](https://github.com/prisonblues/panformal/blob/main/docs/DECISIONS.md).
+
+To convert a batch of models in the current process, use `workers=1`.
+The native wheel validates and renders the models together. Verification
+stays on by default. Each successful conversion includes its loss report.
+
+```python
+from panformal import convert_many
+
+batch = convert_many([doc], ["lean"], workers=1)
+if not batch.errors and not batch.critical:
+    lean = batch.items[0].conversions["lean"]
+    print(lean.report.to_dict())
+```
+
+## Development
+
+```sh
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q -rs
+```
+
+The test summary lists any missing external tools. The
+[native checks](https://github.com/prisonblues/panformal/blob/main/docs/RUST.md#checking-equivalence)
+also compare output bytes, statement fragments, reports and exit codes.
 
 ## Read more
 

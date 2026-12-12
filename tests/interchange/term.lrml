@@ -1,0 +1,33 @@
+<lrml:LegalRuleML
+    xmlns:r="http://ruleml.org/spec"
+    xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/">
+  <lrml:LegalSources>
+    <lrml:LegalSource key="museum" sameAs="urn:example:museum"/>
+  </lrml:LegalSources>
+  <lrml:Statements>
+    <lrml:PrescriptiveStatement key="s1">
+      <r:Rule>
+        <r:if>
+          <r:Atom><r:Rel>onLoan</r:Rel></r:Atom>
+        </r:if>
+        <r:then>
+          <lrml:Obligation>
+            <r:Atom key=":a1">
+              <r:Rel>archive</r:Rel>
+              <r:Ind>logbook</r:Ind>
+              <r:slot>
+                <r:Ind iri="urn:example:inspection"/>
+                <r:Expr>
+                  <r:Fun iri="urn:example:sampleAfter"/>
+                  <r:Ind>curator</r:Ind>
+                  <r:Ind>arrival</r:Ind>
+                  <r:Data>PT6H</r:Data>
+                </r:Expr>
+              </r:slot>
+            </r:Atom>
+          </lrml:Obligation>
+        </r:then>
+      </r:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

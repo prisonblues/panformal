@@ -15,6 +15,7 @@ from functools import cache
 from importlib.resources import files
 from typing import TYPE_CHECKING, Literal
 
+from .. import _native
 from ..vocab import JSON_SCHEMA_ID
 
 if TYPE_CHECKING:
@@ -54,13 +55,23 @@ def _validator() -> "Draft202012Validator":
 
 def validate(doc: object) -> list[Issue]:
     """Return every problem with `doc`. An empty list means it is valid."""
+    if _native.is_clean(doc):
+        return []
     schema_issues = [
         Issue("error", format_path(e.absolute_path), e.message)
         for e in sorted(_validator().iter_errors(doc), key=lambda e: list(map(str, e.path)))
     ]
     if schema_issues:
         return schema_issues
-    return _Consistency(doc).check()
+    issues = _Consistency(doc).check()
+    if "ruleml" in doc and not any(i.level == "error" for i in issues):
+        from ..formats.legalruleml._structure import check_structure
+
+        try:
+            check_structure(doc)
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            issues.append(Issue("error", "ruleml", str(exc)))
+    return issues
 
 
 def check(doc: object) -> None:

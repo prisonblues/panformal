@@ -8,8 +8,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from . import _native, formats
 from . import cache as entries
-from . import formats
 from .constructs import CONSTRUCTS, occurrences
 from .ledger import Ledger, account, count_imports
 from .model import canonical, check
@@ -19,7 +19,7 @@ from .verify import check_written
 if TYPE_CHECKING:
     from .cache import VerifyCache
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 @dataclass(frozen=True)
@@ -167,12 +167,43 @@ def convert(
     fmt = formats.get(to)
     if fmt.writer is None:
         raise ValueError(f"format {to!r} cannot be written")
+    # One native call validates and renders the original model. Keep the
+    # reference path for diagnostics, extension documents and custom writers.
+    if validate and formats.builtin(fmt) and (written := _native.write(doc, fmt.name)):
+        return _finish(
+            canonical(doc),
+            fmt,
+            written,
+            source_format,
+            imports,
+            verify,
+            raise_critical,
+            verify_cache,
+        )
     if validate:
         check(doc)
     # Writers see one spelling per meaning, so output depends only on what the model
     # says, never on its key order or on empty optional fields (D1, D26).
     doc = canonical(doc)
+    if "ruleml" in doc and not fmt.structural:
+        from .formats.legalruleml._structure import unsupported
+
+        raise unsupported(doc, fmt.name)
     written = fmt.writer(doc)
+    return _finish(doc, fmt, written, source_format, imports, verify, raise_critical, verify_cache)
+
+
+def _finish(
+    doc: dict,
+    fmt: formats.Format,
+    written: formats.Written,
+    source_format: str,
+    imports: ImportLog | None,
+    verify: bool,
+    raise_critical: bool,
+    verify_cache: "VerifyCache | None",
+) -> ConversionResult:
+    """Use the same accounting and verification for individual and bulk writes."""
     report = loss_report(doc, fmt, source_format)
     if imports is not None:
         report.add_imports(imports)
@@ -182,6 +213,9 @@ def convert(
     checked, critical = _verify(doc, written.text, fmt, ledger, verify, verify_cache)
     report.stages = _stages(fmt, source_format, imports, ledger, checked)
     report.ledger = ledger.to_dict()
+    if "ruleml" in doc:
+        report.ledger["ruleml"] = {"structure": "preserved", "execution": "unsupported"}
+        report.stages["write"]["profile"] = "foreign"
     report.critical = (imports.critical if imports else []) + ledger.critical + critical
     if report.critical and raise_critical:
         raise SteelThreadBroken(report.critical, report)

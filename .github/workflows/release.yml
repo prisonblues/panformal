@@ -15,8 +15,15 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +44,17 @@ jobs:
           /tmp/smoke/bin/panformal --list-formats
           /tmp/smoke/bin/panformal check fixtures/gdpr-art33-1/reading.lrml
           /tmp/smoke/bin/panformal fixtures/gdpr-art33-1/reading.lrml -t l4 -o /tmp/out.l4 --accept approx
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-wheel
+          path: dist/
+      - name: Check distribution metadata and release versions
+        run: |
+          uvx --from 'twine>=6,<7' twine check --strict dist/*
+          version=$(uv version --short)
+          test -f "dist/panformal-$version.tar.gz"
+          test -f "dist/panformal-$version-py3-none-any.whl"
+          test -f dist/panformal-"$version"-py3-none-*manylinux*x86_64.whl
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -58,7 +76,7 @@ jobs:
       - run: uv publish --publish-url https://test.pypi.org/legacy/ --trusted-publishing always dist/*
 
   pypi:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     environment: pypi

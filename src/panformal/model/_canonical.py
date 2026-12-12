@@ -37,7 +37,18 @@ def canonical(doc: dict) -> dict:
         if field in out:
             out[field] = [convert(item) for item in out[field]]
     out["statements"] = [_statement(s) for s in doc["statements"]]
+    if "ruleml" in doc:
+        out["ruleml"] = _ordered(doc["ruleml"])
     return out
+
+
+def _ordered(value):
+    """Order arbitrary expanded names deterministically, retaining argument order."""
+    if isinstance(value, dict):
+        return {k: _ordered(value[k]) for k in sorted(value)}
+    if isinstance(value, list):
+        return [_ordered(v) for v in value]
+    return value
 
 
 def _pick(value: dict, order: tuple[str, ...]) -> dict:

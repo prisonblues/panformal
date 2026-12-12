@@ -39,6 +39,9 @@ class Format:
     # of it: the check after writing reads back only this (DECISIONS D25).
     coverage_text: Callable[[str], str] | None = None
 
+    # Foreign structure is carried independently of the projected constructs.
+    structural: bool = False
+
     def __post_init__(self) -> None:
         if self.writer is None:
             return
@@ -62,7 +65,14 @@ def _registry() -> dict[str, Format]:
     return {f.name: f for f in formats}
 
 
-FORMATS: dict[str, Format] = _registry()
+_BUILTINS = _registry()
+FORMATS: dict[str, Format] = _BUILTINS.copy()
+
+
+def builtin(fmt: Format) -> bool:
+    """A plugin or a replacement writer must always run its own code."""
+    return _BUILTINS.get(fmt.name) is fmt
+
 
 # Formats from other packages register under this entry-point group, each naming a
 # Format object, for example in pyproject.toml:

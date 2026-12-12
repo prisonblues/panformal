@@ -2,7 +2,12 @@ name: ci
 
 on:
   push:
+    branches: ["**"]
   pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -19,6 +24,38 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Check the locked Rust build
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --release
+          cargo build --locked --release
+      - name: Build the Linux wheel and determine its manylinux compatibility
+        run: |
+          uv run --no-project --with 'wheel==0.46.3' python rust/build_wheel.py
+          uvx --from 'auditwheel>=6,<7' --with patchelf auditwheel repair -w wheelhouse dist/*linux*.whl
+      - name: Test the installed wheel against the reference implementation
+        run: |
+          uv sync --locked --no-install-project
+          uv pip install --no-deps wheelhouse/*manylinux*x86_64.whl
+          uv pip check
+          .venv/bin/python -c 'from panformal import _native; assert _native.fingerprint()'
+          .venv/bin/panformal check fixtures/gdpr-art33-1/reading.lrml
+          .venv/bin/python rust/compare.py --check --renderer target/release/panformal-render
+          .venv/bin/python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-wheel
+          path: wheelhouse/*manylinux*x86_64.whl
+          if-no-files-found: error
 
   lean:
     # Compile every fixture's Lean output against Panformal.Kernel.

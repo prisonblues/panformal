@@ -10,6 +10,7 @@ import re
 import unicodedata
 from decimal import Decimal
 
+from .. import _native
 from ..report import ImportLog
 from . import Format, Support, Written
 
@@ -442,6 +443,16 @@ def _assign_names(w: _Writer) -> None:
 
 
 def write(doc: dict) -> Written:
+    if "ruleml" in doc:
+        from .legalruleml._structure import unsupported
+
+        raise unsupported(doc, "lean")
+    if result := _native.write(doc, "lean"):
+        return result
+    return _write_python(doc)
+
+
+def _write_python(doc: dict) -> Written:
     w = _Writer(doc)
     _assign_names(w)
     namespace = namespace_for(doc["primary_source"]["same_as"])

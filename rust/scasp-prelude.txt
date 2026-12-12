@@ -1,0 +1,35 @@
+% Inputs, and the switches a user may add as facts.
+choose(nothing).
+finding(nothing).
+#pred choose(abduction) :: 'inputs nobody supplied may be assumed'.
+#pred choose(primary_readings) :: 'the primary reading is used where no other is chosen'.
+#pred finding(X) :: 'a person has found, and supplied, @(X)'.
+#pred conflicting_input(X) :: 'the findings conflict: they say both that @(X) holds and that it does not'.
+#pred hypothetical :: 'this answer is hypothetical: it assumes inputs nobody has found'.
+#pred findings_only :: 'this answer rests on findings only, and assumes nothing'.
+#abducible hypothetical.
+#abducible assume_true(X).
+#abducible assume_false(X).
+#pred assume_true(X) :: 'for this answer only, @(X) is assumed (not found) to hold'.
+#pred assume_false(X) :: 'for this answer only, @(X) is assumed (not found) not to hold'.
+findings_only :- not hypothetical.
+fact(X) :- finding(fact(X)), not finding(-fact(X)).
+-fact(X) :- finding(-fact(X)), not finding(fact(X)).
+fact(X) :- choose(abduction), hypothetical, not finding(fact(X)), not finding(-fact(X)), assume_true(fact(X)).
+-fact(X) :- choose(abduction), hypothetical, not finding(fact(X)), not finding(-fact(X)), assume_false(fact(X)).
+conflicting_input(fact(X)) :- finding(fact(X)), finding(-fact(X)).
+judgement(X) :- finding(judgement(X)), not finding(-judgement(X)).
+-judgement(X) :- finding(-judgement(X)), not finding(judgement(X)).
+judgement(X) :- choose(abduction), hypothetical, not finding(judgement(X)), not finding(-judgement(X)), assume_true(judgement(X)).
+-judgement(X) :- choose(abduction), hypothetical, not finding(judgement(X)), not finding(-judgement(X)), assume_false(judgement(X)).
+conflicting_input(judgement(X)) :- finding(judgement(X)), finding(-judgement(X)).
+reference(X) :- finding(reference(X)), not finding(-reference(X)).
+-reference(X) :- finding(-reference(X)), not finding(reference(X)).
+reference(X) :- choose(abduction), hypothetical, not finding(reference(X)), not finding(-reference(X)), assume_true(reference(X)).
+-reference(X) :- choose(abduction), hypothetical, not finding(reference(X)), not finding(-reference(X)), assume_false(reference(X)).
+conflicting_input(reference(X)) :- finding(reference(X)), finding(-reference(X)).
+performed(X) :- finding(performed(X)), not finding(-performed(X)).
+-performed(X) :- finding(-performed(X)), not finding(performed(X)).
+performed(X) :- choose(abduction), hypothetical, not finding(performed(X)), not finding(-performed(X)), assume_true(performed(X)).
+-performed(X) :- choose(abduction), hypothetical, not finding(performed(X)), not finding(-performed(X)), assume_false(performed(X)).
+conflicting_input(performed(X)) :- finding(performed(X)), finding(-performed(X)).

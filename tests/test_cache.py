@@ -16,6 +16,7 @@ from panformal import (
     DirectoryCache,
     MemoryCache,
     SteelThreadBroken,
+    __version__,
     cache,
     convert,
     formats,
@@ -164,7 +165,7 @@ def test_an_entry_for_another_key_is_a_miss():
     store, doc = MemoryCache(), load_reading(ART33)
     key = _verify(convert(doc, "lean", verify_cache=store))["key"]
     lean_entry = store.get(key)
-    l4_key = cache.key(doc, FORMATS["l4"], "0.1.0")
+    l4_key = cache.key(doc, FORMATS["l4"], __version__)
     store.put(l4_key, lean_entry)
     assert _verify(convert(doc, "l4", verify_cache=store))["cached"] is False
 

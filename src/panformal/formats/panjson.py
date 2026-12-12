@@ -9,6 +9,7 @@ profile document (DECISIONS D14, D15). The output is the canonical model (one sp
 for each meaning), so profile -> json -> profile and json -> profile -> json are exact.
 """
 
+from .. import _native
 from ..constructs import CONSTRUCTS
 from ..model import canonical, dump, load
 from ..report import ImportLog
@@ -18,6 +19,12 @@ OUTPUT_VERSION = "3"
 
 
 def write(doc: dict) -> Written:
+    if "ruleml" not in doc and (result := _native.write(doc, "json")):
+        return result
+    return _write_python(doc)
+
+
+def _write_python(doc: dict) -> Written:
     out = canonical(doc)
     fragments = {s["key"]: dump(s) for s in out["statements"]}
     return Written(text=dump(out), fragments=fragments)
@@ -38,6 +45,7 @@ FORMAT = Format(
     extensions=(".panformal.json",),
     reader=read,
     writer=write,
+    structural=True,
     output_version=OUTPUT_VERSION,
     coverage={name: Support("full") for name in CONSTRUCTS},
 )

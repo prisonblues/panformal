@@ -23,6 +23,7 @@ import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from .. import _native
 from ..model import cycles
 from ..report import ImportLog
 from . import Format, Support, Written
@@ -974,6 +975,16 @@ def read(text: str, log: ImportLog) -> dict:
 
 
 def write(doc: dict) -> Written:
+    if "ruleml" in doc:
+        from .legalruleml._structure import unsupported
+
+        raise unsupported(doc, "catala")
+    if result := _native.write(doc, "catala"):
+        return result
+    return _write_python(doc)
+
+
+def _write_python(doc: dict) -> Written:
     ctx = _context(doc)
     fragments = {s["key"]: _statement(ctx, s) for s in doc["statements"]}
     sections = [_header(doc), _declarations(ctx)]
