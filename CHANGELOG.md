@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## Unreleased
+
+- Lean now supports separate answers to different questions about one provision
+  through `Inputs.referenceFor`. The existing `Inputs.reference` supplies a fallback.
+  The new field has a default. Lean code using the three-argument `Inputs.mk` or
+  positional `⟨…⟩` constructor should use [named fields](lean/README.md) instead.
+  Generated models and the exchange profile are unchanged.
+
+## 0.2.0
 
 - Added a Linux x86-64 wheel with Rust validation and rendering for all seven
   output formats. Python users keep the existing API and CLI. A portable

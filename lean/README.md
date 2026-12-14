@@ -60,6 +60,10 @@ report.
   `decide`: De Morgan, double negation, `neither` as the identity for `join`.
 - `Inputs`: facts, judgements and the outcomes of other provisions, supplied by a
   person. Anything not supplied is `neither`; a judgement is never defaulted.
+  Use `inputs.referenceFor "venue listed" "urn:example:register" .true` to
+  answer one question about a register. Other questions about the same register
+  stay open unless answered separately or through
+  `inputs.reference "urn:example:register" value`.
 - `Cond`: condition trees with `fact`, `judgement` and `reference` atoms.
 - `Party` (with its parent), `Term`, `Source`, `TimeItem`, `Relation`, `Statement`,
   `Reading`, `Ambiguous`, `Norm` and `Document`.
@@ -71,3 +75,11 @@ report.
 
 Timing and relations are data. The kernel does not compute deadlines and does not
 resolve overrides or conflicts between statements.
+
+## Updating Lean callers from 0.2.0
+
+The new `referenceAnswers` field defaults to no question-specific answers.
+Existing uses of `({} : Inputs)`, named fields and `.reference` continue to work.
+If you constructed inputs with `Inputs.mk f j r` or `⟨f, j, r⟩`, use
+`{ facts := f, judgements := j, references := r : Inputs }` so Lean supplies the
+default. Generated models need no changes.

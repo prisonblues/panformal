@@ -308,8 +308,10 @@ A statement's conditions are the `ruleml:if` of its `ruleml:Rule`. They are buil
   default or a free boolean.
 - **A reference** (`pf:holds`) is decided by another provision. The target is the IRI
   of a statement in this document (`<base>#st-<s>`, or `<base>#al-<s>` for an ambiguous
-  one) or the IRI of a provision elsewhere. Its identity is the target, so its words are
-  only for people.
+  one) or the IRI of a provision elsewhere. The target identifies the reference
+  in RuleML. Executable models also use the words as an input label so a person
+  can answer two questions about the same provision separately
+  ([reference inputs](SEMANTICS.md#1-the-reference-semantics)).
 
 Negation is `ruleml:Neg`, strong negation. `ruleml:Naf` (negation as failure) would make
 a judgement nobody has made yet count as "not met".

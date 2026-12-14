@@ -25,6 +25,12 @@ takes the value it is given, and `neither` when nobody gives one. Nothing defaul
 input. A judgement is a person's to make: when nobody makes it, it is `neither`, and it
 can never decide a statement by itself.
 
+**Reference inputs.** The target identifies the provision consulted. The words
+identify the question asked of that provision. In the Article 6(1) fixture, for
+example, points (a) and (b) both cite Annex I. Coverage of a product and the need
+for a third-party assessment are separate questions. An answer to one leaves the
+other unknown. Repeated uses of the same words and target share an answer.
+
 **Operators.** On the pairs:
 
 - not (t, f) = (f, t);
@@ -82,6 +88,7 @@ checks each row against the same rules written as formulas (`FORMULAS` in
 | Case | What it covers |
 |---|---|
 | `atoms` | each kind of atom (fact, judgement, reference) in all four values, through and, or and not; closed and open |
+| `shared-target` | two questions for one register, each on its own and both together |
 | `scope` | a closed and an open statement with a scope, in all sixteen pairs of scope and condition values |
 | `override` | an override and an exception to it (a chained override) |
 | `scoped-override` | an overriding statement with a scope: its trigger is scope and conditions |
@@ -118,6 +125,11 @@ in all four values, exactly as section 1 says: every row of `atoms`, `scope` and
 choice of reading are kept as data and not evaluated, so `Norm.applies` gives a
 statement's own value, and an ambiguous statement's is its primary reading's. To get
 another reading's value, evaluate that reading's own definition.
+
+Use `Inputs.referenceFor text target value` to answer a particular question.
+`Inputs.reference target value` supplies one answer for every question about the
+target without its own answer. A specific answer, including `.neither`, takes
+precedence in either order.
 
 ### Catala
 

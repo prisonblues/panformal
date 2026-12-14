@@ -432,9 +432,36 @@ def unsupplied_case() -> Case:
     return Case("unsupplied", doc, {"j": UJ, "x": UX}, statements, rows)
 
 
+# Two independent questions for the same register, each used twice.
+def shared_target_case() -> Case:
+    venue = Input("holds", "venue listed", target="urn:example:register")
+    organiser = Input("holds", "organiser listed", target=venue.target)
+    v, o = atom(venue), atom(organiser)
+    doc = document(
+        rule("venue", **{"if": v}, closed=True),
+        rule("organiser", **{"if": o}, closed=True),
+        rule("eligible", **{"if": both("and", v, o)}, closed=True),
+    )
+    statements = ["venue", "organiser", "eligible"]
+    rows = table(
+        ["v", "o"],
+        statements,
+        """
+        t t | t t t
+        t f | t f f
+        f t | f t f
+        t n | t n n
+        n t | n t n
+        b t | b t b
+        """,
+    )
+    return Case("shared-target", doc, {"v": venue, "o": organiser}, statements, rows)
+
+
 def all_cases() -> list[Case]:
     return [
         atoms_case(),
+        shared_target_case(),
         scope_case(),
         override_case(),
         scoped_override_case(),

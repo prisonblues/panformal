@@ -73,6 +73,11 @@ FORMULAS = {
         "not": b_not(g["r"]),
         "open": sufficient(b_and(g["x"], g["j"])),
     },
+    "shared-target": lambda g: {
+        "venue": g["v"],
+        "organiser": g["o"],
+        "eligible": b_and(g["v"], g["o"]),
+    },
     "scope": lambda g: {
         "closed": within(g["s"], g["c"]),
         "open": sufficient(within(g["s"], g["c"])),
@@ -168,9 +173,11 @@ def lean_inputs(case: Case, given: dict) -> str:
     for name, item in case.inputs.items():
         if given[name] == "n":
             continue
-        setter = LEAN_SETTER.get(item.kind, "reference")
-        key = item.target if item.kind == "holds" else item.text
-        inputs = f"({inputs}.{setter} {json.dumps(key)} {LEAN_VALUE[given[name]]})"
+        setter = LEAN_SETTER.get(item.kind, "referenceFor")
+        key = json.dumps(item.text)
+        if item.kind == "holds":
+            key += " " + json.dumps(item.target)
+        inputs = f"({inputs}.{setter} {key} {LEAN_VALUE[given[name]]})"
     return inputs
 
 

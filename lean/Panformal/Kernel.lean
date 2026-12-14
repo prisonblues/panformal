@@ -108,12 +108,13 @@ def Assignment.unset : Assignment := fun _ => .neither
 def Assignment.set (v : Assignment) (key : String) (value : Belnap) : Assignment :=
   fun k => if k = key then value else v k
 
-/-- What a person supplies. Facts and judgements are keyed by the condition's words,
-references by the provision they name. -/
+/-- What a person supplies. References can ask different questions of one provision.
+An explicit answer to a question takes precedence over a provision-wide answer. -/
 structure Inputs where
   facts : Assignment := Assignment.unset
   judgements : Assignment := Assignment.unset
   references : Assignment := Assignment.unset
+  referenceAnswers : String → String → Option Belnap := fun _ _ => none
 
 def Inputs.fact (i : Inputs) (text : String) (value : Belnap) : Inputs :=
   { i with facts := i.facts.set text value }
@@ -121,8 +122,14 @@ def Inputs.fact (i : Inputs) (text : String) (value : Belnap) : Inputs :=
 def Inputs.judge (i : Inputs) (text : String) (value : Belnap) : Inputs :=
   { i with judgements := i.judgements.set text value }
 
+/-- Supply one answer for every question about this provision without its own answer. -/
 def Inputs.reference (i : Inputs) (ref : String) (value : Belnap) : Inputs :=
   { i with references := i.references.set ref value }
+
+/-- Answer a particular question. Even an explicit `neither` overrides a wider answer. -/
+def Inputs.referenceFor (i : Inputs) (text ref : String) (value : Belnap) : Inputs :=
+  { i with referenceAnswers := fun t r =>
+      if t = text ∧ r = ref then some value else i.referenceAnswers t r }
 
 /-! ## Condition trees -/
 
@@ -142,7 +149,7 @@ mutual
 def Cond.eval (i : Inputs) : Cond → Belnap
   | .fact text => i.facts text
   | .judgement text => i.judgements text
-  | .reference _ ref => i.references ref
+  | .reference text ref => (i.referenceAnswers text ref).getD (i.references ref)
   | .and cs => Cond.evalAll i cs
   | .or cs => Cond.evalAny i cs
   | .not c => (c.eval i).not

@@ -307,3 +307,27 @@ def test_open_conditions_give_neither_and_judgements_wait_for_a_person(built_ker
 def test_closed_conditions_give_false_and_parties_keep_their_hierarchy(built_kernel, tmp_path):
     text = convert(_awkward(), "lean").text
     _compile(built_kernel, text + AWKWARD_CHECKS, tmp_path / "Model.lean")
+
+
+def test_article_6_questions_sharing_annex_i_can_be_answered_separately(built_kernel, tmp_path):
+    doc = load_reading("ai-act-art6")
+    covered, assessment = doc["statements"][0]["if"]["formulas"]
+    assert covered["target"] == assessment["target"]
+    target = lean_string(covered["target"])
+    first = lean_string(covered["rel"])
+    second = lean_string(assessment["rel"])
+    checks = f"""
+open Eli_reg_2024_1689_oj
+
+def coveredOnly := ({{}} : Inputs).referenceFor {first} {target} .true
+#guard art6_1.applies coveredOnly = .neither
+#guard (Cond.reference {first} "urn:example:other").eval coveredOnly = .neither
+#guard art6_1.applies (coveredOnly.referenceFor {second} {target} .true) = .true
+
+def fallback := ({{}} : Inputs).reference {target} .true
+#guard art6_1.applies fallback = .true
+#guard art6_1.applies (fallback.referenceFor {second} {target} .false) = .neither
+#guard art6_1.applies (({{}} : Inputs).referenceFor {second} {target} .neither
+    |>.reference {target} .true) = .neither
+"""
+    _compile(built_kernel, convert(doc, "lean").text + checks, tmp_path / "Model.lean")
