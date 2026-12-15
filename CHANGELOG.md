@@ -1,6 +1,30 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.3.0
+
+- **Lossless Lean 4 format (D30, output version 5).** `Panformal.Kernel` now
+  carries `SourceLink` provenance, `Document.base`, `Party.sourced`,
+  `Cond.sourced`, `Term.definedBy`/`source`, `TimeItem.source`,
+  `Relation.source`, `Statement.description`/`actionSource`/`objectSource`/
+  `source`/`jurisdiction`, and `Ambiguous.source`/`jurisdiction` as Lean data,
+  with transparency theorems `Cond.eval_sourced`, `Party.isA_sourced_left` and
+  `Party.isA_sourced_right`. Every construct in the `lean` coverage table is
+  `full` across both the Python reference implementation and the Rust
+  accelerator.
+- **Lean and validation fixes.** Isolated generated Lean modules under
+  `Panformal.Reading.<name>` to avoid collisions with Lean stdlib namespaces;
+  checked `primary_source.same_as`, `primary_source.version_date`, trailing
+  newlines in keys/dates, and non-finite float durations in validation;
+  canonicalized integral float durations; made Lean role reading iterative;
+  refused inexact hand-written Lean decimals and duplicate provenance/norm
+  definitions; and closed silent comment-loss paths in `lean_read.py`.
+- **Compatibility.** Named Lean structure literals and `Party.mk` remain
+  source-compatible because new fields default to `none`; positional `⟨…⟩`
+  construction and exhaustive matches over `Party`/`Cond` require updating for
+  the new fields and `.sourced` constructors. The LegalRuleML profile version
+  remains 0.1.
+
+## 0.2.0
 
 - Added a Linux x86-64 wheel with Rust validation and rendering for all seven
   output formats. Python users keep the existing API and CLI. A portable

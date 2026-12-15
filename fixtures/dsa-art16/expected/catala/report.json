@@ -1,7 +1,7 @@
 {
   "from": "model",
   "to": "catala",
-  "panformal": "0.2.0",
+  "panformal": "0.3.0",
   "writer_version": "5",
   "lost": [
     {
