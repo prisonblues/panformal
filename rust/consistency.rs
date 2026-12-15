@@ -5,7 +5,9 @@ use serde_json::Value as V;
 use std::collections::{HashMap, HashSet};
 
 fn date(s: &str) -> bool {
-    // The schema has already established YYYY-MM-DD.
+    if s.len() != 10 {
+        return false;
+    }
     let year = s[..4].parse::<u32>().unwrap();
     let month = s[5..7].parse::<usize>().unwrap();
     let day = s[8..].parse::<u32>().unwrap();
@@ -35,9 +37,10 @@ fn strings(v: &V) -> bool {
             .any(|c| matches!(c,'\0'..='\x08'|'\x0b'|'\x0c'|'\x0e'..='\x1f'|'\u{fffe}'|'\u{ffff}')),
         V::Array(a) => a.iter().all(strings),
         V::Object(m) => m.iter().all(|(k, x)| {
-            if matches!(k.as_str(), "base" | "system_source") {
+            if matches!(k.as_str(), "base" | "system_source" | "same_as") {
                 let iri = text(x);
                 if !iri.contains(':')
+                    || iri.chars().any(char::is_whitespace)
                     || ((k == "base" || m.contains_key("quote")) && iri.contains('#'))
                 {
                     return false;
@@ -59,6 +62,12 @@ fn formula(v: &V, ids: &HashSet<&str>) -> bool {
 }
 
 pub fn clean(doc: &V, allow_warnings: bool) -> bool {
+    if doc["primary_source"]["version_date"]
+        .as_str()
+        .is_some_and(|s| !date(s))
+    {
+        return false;
+    }
     let mut roles = HashMap::new();
     for r in items(&doc["roles"]) {
         if roles.insert(key(r), r["sub_class_of"].as_str()).is_some() {
@@ -120,10 +129,12 @@ pub fn clean(doc: &V, allow_warnings: bool) -> bool {
         if s["closed"] == true && s["if"].is_null() {
             return false;
         }
-        if items(&s["times"])
-            .iter()
-            .any(|t| t["date"].as_str().is_some_and(|s| !date(s)))
-        {
+        if items(&s["times"]).iter().any(|t| {
+            t["date"].as_str().is_some_and(|s| !date(s))
+                || t["duration"]["numeric_duration"].as_f64().is_some_and(|n| {
+                    !n.is_finite() || (n.fract() == 0.0 && n >= 9_007_199_254_740_992.0)
+                })
+        }) {
             return false;
         }
         for f in ["scope", "if", "requirements"] {

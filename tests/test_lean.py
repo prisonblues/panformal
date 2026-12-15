@@ -200,11 +200,17 @@ def test_comment_text_cannot_open_or_close_a_comment():
 
 
 def test_namespace_comes_from_the_source_path():
-    assert namespace_for("http://data.europa.eu/eli/reg/2016/679/oj") == "Eli_reg_2016_679_oj"
-    assert namespace_for("http://www.legislation.gov.uk/ukpga/2010/15") == "Ukpga_2010_15"
-    assert namespace_for("urn:lex:eu:2016") == "Urn_lex_eu_2016"
-    assert namespace_for("2016/679") == "Doc_2016_679"
-    assert namespace_for("panformal") == "Panformal_"
+    assert (
+        namespace_for("http://data.europa.eu/eli/reg/2016/679/oj")
+        == "Panformal.Reading.Eli_reg_2016_679_oj"
+    )
+    assert (
+        namespace_for("http://www.legislation.gov.uk/ukpga/2010/15")
+        == "Panformal.Reading.Ukpga_2010_15"
+    )
+    assert namespace_for("urn:lex:eu:2016") == "Panformal.Reading.Urn_lex_eu_2016"
+    assert namespace_for("2016/679") == "Panformal.Reading.Doc_2016_679"
+    assert namespace_for("panformal") == "Panformal.Reading.Panformal_"
 
 
 def test_parent_party_is_defined_before_its_child():
@@ -269,31 +275,31 @@ UNLIKELY = (
 )
 
 ART33_CHECKS = f"""
-open Eli_reg_2016_679_oj in
+open Panformal.Reading.Eli_reg_2016_679_oj in
 example : art33_1.applies {{}} = .neither := by decide
 
-open Eli_reg_2016_679_oj in
+open Panformal.Reading.Eli_reg_2016_679_oj in
 example :
     art33_1.applies (({{}} : Inputs).fact "there is a personal data breach" .true
       |>.judge "{UNLIKELY}" .false)
       = .true := by decide
 
-open Eli_reg_2016_679_oj in
+open Panformal.Reading.Eli_reg_2016_679_oj in
 example : art33_1.applies (({{}} : Inputs).fact "there is a personal data breach" .false)
     = .neither := by decide
 """
 
 AWKWARD_CHECKS = """
-open Ukpga_2099_1 in
+open Panformal.Reading.Ukpga_2099_1 in
 example : a_b.applies {} = .neither := by decide
 
-open Ukpga_2099_1 in
+open Panformal.Reading.Ukpga_2099_1 in
 example : a_b.applies (({} : Inputs).fact "x" .true) = .false := by decide
 
-open Ukpga_2099_1 in
+open Panformal.Reading.Ukpga_2099_1 in
 example : Statement_.isA def_ = true := by decide
 
-open Ukpga_2099_1 in
+open Panformal.Reading.Ukpga_2099_1 in
 example : document.norms.length = 3 := by decide
 """
 
@@ -307,3 +313,33 @@ def test_open_conditions_give_neither_and_judgements_wait_for_a_person(built_ker
 def test_closed_conditions_give_false_and_parties_keep_their_hierarchy(built_kernel, tmp_path):
     text = convert(_awkward(), "lean").text
     _compile(built_kernel, text + AWKWARD_CHECKS, tmp_path / "Model.lean")
+
+
+@pytest.mark.parametrize(
+    ("source_iri", "term_key"),
+    [
+        ("https://example.org/prod", "mk"),
+        ("https://example.org/int", "ofNat"),
+        ("https://example.org/array", "size"),
+        ("https://example.org/lean", "Name"),
+    ],
+)
+def test_generated_namespaces_do_not_collide_with_lean_stdlib(
+    source_iri, term_key, built_kernel, tmp_path
+):
+    doc = {
+        "profile_version": "0.1",
+        "primary_source": {"same_as": source_iri},
+        "terms": [{"key": term_key, "label": "a term"}],
+        "statements": [
+            {
+                "key": "s1",
+                "modality": "obligation",
+                "bearer": None,
+                "action": {"text": "act"},
+                "source": {"system_source": source_iri},
+            }
+        ],
+    }
+    assert validate(doc) == []
+    _compile(built_kernel, convert(doc, "lean").text, tmp_path / "Collide.lean")

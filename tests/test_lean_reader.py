@@ -270,6 +270,45 @@ def test_a_persons_block_comment_prose_is_not_reported():
     assert read_with_imports(text, "lean").imports.empty
 
 
+def test_quote_comments_on_non_text_fields_and_records_are_reported_lost():
+    text = PREAMBLE + (
+        'def t : Term := { /- "lost on term" -/ id := "t", term := "term" }\n'
+        'def s : Statement := {\n  id := "s", kind := .obligation, bearer := none,\n'
+        '  action := "act",\n  /- "lost on conditions" -/ conditions := none }\n'
+    )
+    result = read_with_imports(text, "lean")
+    lost = [(e.construct, e.where, e.model) for e in result.imports.lost]
+    assert lost == [
+        ("Lean comment", "line 4", ("term", "terms[0]")),
+        ("Lean comment", "line 8", ("rule.if", "statements[0].if")),
+    ]
+
+
+def test_deep_party_hierarchy_reads_without_recursion_error():
+    depth = 1100
+    roles = [{"key": "p0", "label": "party 0", "sub_class_of": None}] + [
+        {"key": f"p{i}", "label": f"party {i}", "sub_class_of": f"p{i - 1}"}
+        for i in range(1, depth)
+    ]
+    doc = {
+        "profile_version": "0.1",
+        "primary_source": {"same_as": "urn:example:deep"},
+        "roles": roles,
+        "statements": [
+            {
+                "key": "s1",
+                "modality": "obligation",
+                "bearer": f"p{depth - 1}",
+                "action": {"text": "act"},
+                "source": {"system_source": "urn:example:deep"},
+            }
+        ],
+    }
+    back = read(convert(doc, "lean", verify=False).text, "lean")
+    assert len(back["roles"]) == depth
+    assert back["roles"][-1]["sub_class_of"] == f"p{depth - 2}"
+
+
 def test_string_escapes_are_read_as_lean_reads_them():
     action = r"say \"hi\"\u00a0now\\then \x41\tdone, \
         joined"
@@ -460,6 +499,27 @@ REFUSED = {
     "unlisted statement": (
         TWO + 'def d : Document := { source := { id := "urn:x" }, norms := [.single a] }\n',
         "`b` is defined but is not in the Document",
+    ),
+    "inexact decimal": (
+        _statement(
+            ', timing := [{ kind := .period, text := "t",'
+            " bound := some ⟨⟨90071992547409931, 1⟩, .week⟩ }]"
+        ),
+        "cannot be represented without loss",
+    ),
+    "explicit document repeats reading as norm": (
+        _ambiguous(("r1", "r2"), ("q", "q")) + 'def d : Document := { source := { id := "urn:x" },'
+        " norms := [.single a, .ambiguous amb] }\n",
+        "the statement id 'a' is used twice",
+    ),
+    "duplicate defined in": (
+        '/-- Defined in Art. 1: "a"\n\nDefined in Art. 2: "b" -/\n'
+        'def p : Party := .mk "p" "p" none\n' + _statement(),
+        "more than one `Defined in` paragraph",
+    ),
+    "duplicate jurisdiction": (
+        "/-- Jurisdiction: urn:a\n\nJurisdiction: urn:b -/\n" + _statement(),
+        "more than one jurisdiction paragraph",
     ),
     "other import": ("", "only Panformal.Kernel is read"),
 }

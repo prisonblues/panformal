@@ -8,6 +8,7 @@ them.
 """
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -95,9 +96,12 @@ def is_external(ref: str) -> bool:
 # Characters XML 1.0 forbids, which no statute text needs: C0 controls other than
 # tab, newline and carriage return, lone surrogates, and U+FFFE and U+FFFF.
 _ILLEGAL_CHARACTER = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+_ID = re.compile(r"[A-Za-z][A-Za-z0-9_.-]*")
 
 
 def _is_calendar_date(text: str) -> bool:
+    if len(text) != 10:
+        return False
     try:
         date.fromisoformat(text)
     except ValueError:
@@ -113,6 +117,9 @@ class _Consistency:
         self.roles = {r["key"]: i for i, r in enumerate(doc.get("roles", []))}
 
     def check(self) -> list[Issue]:
+        version_date = self.doc["primary_source"].get("version_date")
+        if version_date is not None and not _is_calendar_date(version_date):
+            self._error("primary_source.version_date", f"{version_date!r} is not a real date")
         self._unique("roles", self.doc.get("roles", []))
         self._unique("terms", self.doc.get("terms", []))
         self._role_hierarchy()
@@ -132,9 +139,14 @@ class _Consistency:
         if isinstance(value, dict):
             for key, child in value.items():
                 path = f"{where}.{key}" if where else key
-                if key in ("base", "system_source") and isinstance(child, str):
+                if key in ("base", "system_source", "same_as") and isinstance(child, str):
                     whole = key == "base" or "quote" in value
-                    if ":" not in child or (whole and "#" in child):
+                    bad = (
+                        ":" not in child
+                        or any(c.isspace() for c in child)
+                        or (whole and "#" in child)
+                    )
+                    if bad:
                         rule = "an absolute IRI" + (" without a fragment" if whole else "")
                         self._error(path, f"{child!r} is not {rule}")
                 else:
@@ -163,9 +175,12 @@ class _Consistency:
         seen: dict[str, str] = {}
 
         def add(statement: dict, where: str) -> None:
-            if statement["key"] in seen:
-                self._error(f"{where}.key", f"duplicate statement key {statement['key']!r}")
-            seen.setdefault(statement["key"], where)
+            key = statement["key"]
+            if not _ID.fullmatch(key):
+                self._error(f"{where}.key", f"key {key!r} is not a valid id")
+            if key in seen:
+                self._error(f"{where}.key", f"duplicate statement key {key!r}")
+            seen.setdefault(key, where)
             for k, alternative in enumerate(statement.get("alternatives", [])):
                 add(alternative["statement"], f"{where}.alternatives[{k}].statement")
 
@@ -176,9 +191,12 @@ class _Consistency:
     def _unique(self, field: str, items: list[dict]) -> None:
         seen: set[str] = set()
         for i, item in enumerate(items):
-            if item["key"] in seen:
-                self._error(f"{field}[{i}].key", f"duplicate key {item['key']!r}")
-            seen.add(item["key"])
+            key = item["key"]
+            if not _ID.fullmatch(key):
+                self._error(f"{field}[{i}].key", f"key {key!r} is not a valid id")
+            if key in seen:
+                self._error(f"{field}[{i}].key", f"duplicate key {key!r}")
+            seen.add(key)
 
     def _role_hierarchy(self) -> None:
         roles = self.doc.get("roles", [])
@@ -210,6 +228,16 @@ class _Consistency:
         for j, item in enumerate(statement.get("times", [])):
             if "date" in item and not _is_calendar_date(item["date"]):
                 self._error(f"{where}.times[{j}].date", f"{item['date']!r} is not a real date")
+            duration = item.get("duration")
+            if (
+                duration
+                and isinstance(duration["numeric_duration"], float)
+                and not math.isfinite(duration["numeric_duration"])
+            ):
+                self._error(
+                    f"{where}.times[{j}].duration.numeric_duration",
+                    "duration must be a finite number",
+                )
         for field in ("scope", "if", "requirements"):
             if statement.get(field):
                 self._formula(statement[field], f"{where}.{field}")

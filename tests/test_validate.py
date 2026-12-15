@@ -238,3 +238,52 @@ def test_a_conforming_profile_document_can_still_read_to_an_invalid_model():
     assert doc["statements"][0]["action"]["text"] == ""
     with pytest.raises(InvalidDocument, match="should be non-empty"):
         read_with_imports(text, "legalruleml")
+
+
+def test_primary_source_iri_version_date_keys_and_finite_durations():
+    doc = minimal()
+    doc["primary_source"]["same_as"] = "local"
+    doc["primary_source"]["version_date"] = "2020-01-01\n"
+    doc["statements"][0]["key"] = "s1\n"
+    doc["roles"][0]["key"] = "p\n"
+    doc["statements"][0]["bearer"] = "p\n"
+    doc["statements"][1]["bearer"] = "p\n"
+    where = {w for w, _ in errors(doc)}
+    assert {
+        "primary_source.same_as",
+        "primary_source.version_date",
+        "statements[0].key",
+        "roles[0].key",
+    } <= where
+
+    doc = minimal()
+    doc["primary_source"]["version_date"] = "2025-02-30"
+    assert errors(doc) == [("primary_source.version_date", "'2025-02-30' is not a real date")]
+
+    doc = minimal()
+    doc["statements"][0]["times"] = [
+        {
+            "kind": "deadline",
+            "paraphrase": "forever",
+            "duration": {"numeric_duration": float("inf"), "unit_type": "day"},
+        }
+    ]
+    assert errors(doc) == [
+        ("statements[0].times[0].duration.numeric_duration", "duration must be a finite number")
+    ]
+
+
+def test_large_integral_float_durations_canonicalise_and_round_trip():
+    for value in (1e23, 1.2345678901234567e20):
+        doc = minimal()
+        doc["statements"][0]["times"] = [
+            {
+                "kind": "deadline",
+                "paraphrase": "a long time",
+                "duration": {"numeric_duration": value, "unit_type": "day"},
+            }
+        ]
+        assert validate(doc) == []
+        result = convert(doc, "lean")
+        assert result.report.critical == []
+        assert result.report.stages["verify"]["result"] == "ok"

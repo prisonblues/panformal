@@ -5,6 +5,9 @@ object's keys follow the schema's order. Two documents that mean the same thing 
 dump to the same JSON, which is what the LegalRuleML reader gives back.
 """
 
+import math
+from decimal import Decimal
+
 DOCUMENT = ("profile_version", "base", "primary_source", "roles", "terms", "statements")
 LEGAL_SOURCE = ("same_as", "title", "version_date", "language")
 LINK = ("system_source", "ref_id", "quote", "prefix")
@@ -124,7 +127,13 @@ def _formula(node: dict) -> dict:
 def _time(item: dict) -> dict:
     out = _with_source(item, TIME)
     if out.get("duration"):
-        out["duration"] = _pick(out["duration"], DURATION)
+        duration = _pick(out["duration"], DURATION)
+        value = duration["numeric_duration"]
+        if isinstance(value, float) and math.isfinite(value):
+            exact = Decimal(repr(value))
+            if exact == exact.to_integral_value():
+                duration["numeric_duration"] = int(exact)
+        out["duration"] = duration
     return out
 
 

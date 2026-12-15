@@ -56,6 +56,16 @@ pub fn canonical(kind: &str, v: V) -> V {
                 {
                     continue;
                 }
+                if field == "numeric_duration"
+                    && let Some(n) = value.as_f64()
+                    && n.is_finite()
+                    && n.fract() == 0.0
+                    && n >= 0.0
+                    && n < 9_007_199_254_740_992.0
+                {
+                    out.insert(field.into(), V::from(n as u64));
+                    continue;
+                }
                 out.insert(field.into(), canonical(field, value));
             }
             V::Object(out)

@@ -14,7 +14,7 @@ from .. import _native
 from ..report import ImportLog
 from . import Format, Support, Written
 
-OUTPUT_VERSION = "3"
+OUTPUT_VERSION = "4"
 
 # Words Lean 4 will not take as a definition name here: keywords, commands, and core
 # names that would clash. Found by trying each word as a definition with Lean 4.29.
@@ -122,14 +122,16 @@ class Names:
 
 
 def namespace_for(source_id: str) -> str:
-    """A Lean namespace from the source id: for a URL, its path without the host."""
+    """A Lean namespace from the source id, under `Panformal.Reading` so generated names
+    never collide with Lean's own namespaces (`Lean`, `Prod`, `Int`, `Array`, ...)."""
     match = re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://[^/]*/*(.*)$", source_id)
     body = match.group(1) if match and match.group(1) else source_id
     body = re.sub(r"[^A-Za-z0-9]+", "_", body).strip("_") or "Source"
     if body[0].isdigit():
         body = "Doc_" + body
     name = body[0].upper() + body[1:]
-    return name + "_" if name in RESERVED else name
+    leaf = name + "_" if name in RESERVED else name
+    return f"Panformal.Reading.{leaf}"
 
 
 def _option(value: str | None) -> str:

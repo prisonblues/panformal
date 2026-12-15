@@ -69,7 +69,7 @@ fn namespace(id: &str) -> String {
     if RESERVED.contains(n.as_str()) {
         n.push('_');
     }
-    n
+    format!("Panformal.Reading.{n}")
 }
 
 struct Writer<'a> {

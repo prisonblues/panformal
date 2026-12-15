@@ -10,8 +10,10 @@ are logged as lost (DECISIONS D21), with their place in the model where they hav
 
 import base64
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 
 from ..model import VERSION, canonical
 from ..report import ImportLog
@@ -398,10 +400,16 @@ class Builder:
     def __init__(self, notes: Notes) -> None:
         self.notes = notes
         self.roles: dict[str, dict] = {}
+        self.role_index: dict[str, int] = {}
+        self.seen_parties: dict[int, str] = {}
         self.keys: dict[str, int] = {}
         self.term_keys: set[str] = set()
         self.targets: list[tuple[str, int]] = []
         self.unread_at: dict[tuple[int, str], Model] = {}  # (line, construct): model place
+
+    def unread_loose(self, obj: Obj, model: Model) -> None:
+        for comments in obj.loose.values():
+            self.unread(comments, model, linked=False)
 
     def unread(
         self, comments: tuple[Comment, ...], model: Model, keep: tuple = (), linked: bool = True
@@ -422,30 +430,54 @@ class Builder:
                     self.unread_at.setdefault((c.line, "Lean doc comment"), model)
 
     def role(self, party: Obj) -> str:
-        key = _check_id(party.fields[0], party.line, "the party id")
-        role: dict = {"key": key, "label": party.fields[1]}
-        known = self.roles.setdefault(key, role)  # keep the order parties are listed in
-        where = f"roles[{list(self.roles).index(key)}]"
-        self.unread(party.comments, ("role", where), ("Defined in ",), linked=False)
-        parent = party.fields[2]
-        role["sub_class_of"] = None if parent is None else self.role(parent)
-        if link := self.defined_in(party.comments, "Defined in "):
-            role["source"] = link
-        if known is not role and known != role:
-            raise LeanError(party.line, f"two different parties have the id {key!r}")
-        return key
+        if id(party) in self.seen_parties:
+            return self.seen_parties[id(party)]
+        chain: list[Obj] = []
+        current: Obj | None = party
+        parent_key: str | None = None
+        while current is not None:
+            if id(current) in self.seen_parties:
+                parent_key = self.seen_parties[id(current)]
+                break
+            chain.append(current)
+            current = current.fields[2]
+        # Reserve keys in top-down order so roles keep the order they are listed in.
+        for node in chain:
+            key = _check_id(node.fields[0], node.line, "the party id")
+            if key not in self.role_index:
+                self.role_index[key] = len(self.roles)
+                self.roles[key] = {}
+        for node in reversed(chain):
+            key = node.fields[0]
+            where = f"roles[{self.role_index[key]}]"
+            role: dict = {"key": key, "label": node.fields[1], "sub_class_of": parent_key}
+            self.unread(node.comments, ("role", where), ("Defined in ",), linked=False)
+            if link := self.defined_in(node.comments, "Defined in "):
+                role["source"] = link
+            known = self.roles[key]
+            if not known:
+                known.update(role)
+            elif known != role:
+                raise LeanError(node.line, f"two different parties have the id {key!r}")
+            self.seen_parties[id(node)] = key
+            parent_key = key
+        assert parent_key is not None
+        return parent_key
 
     def defined_in(self, comments: tuple[Comment, ...], keyword: str) -> dict | None:
         found = [
-            self.notes.link(p.removeprefix(keyword), line, keyword=True)
+            (self.notes.link(p.removeprefix(keyword), line, keyword=True), line)
             for p, line in self.notes.paragraphs(comments)
             if p.startswith(keyword)
         ]
-        return found[0] if found else None
+        if len(found) > 1:
+            raise LeanError(found[1][1], f"more than one `{keyword.strip()}` paragraph")
+        return found[0][0] if found else None
 
     def term(self, term: Obj) -> dict:
         where = f"terms[{len(self.term_keys)}]"
         self.unread(term.comments, ("term", where), ("Defined in ", "Used in "), linked=False)
+        self.unread_loose(term, ("term", where))
         out = {"key": _check_id(term.fields["id"], term.line, "the term id")}
         if out["key"] in self.term_keys:
             raise LeanError(term.line, f"two terms have the id {out['key']!r}")
@@ -468,6 +500,8 @@ class Builder:
                 paragraphs = paragraphs[:start]
         for text, line in paragraphs:
             if match := re.fullmatch(r"Jurisdiction: (.+)", text, re.S):
+                if "jurisdiction" in out:
+                    raise LeanError(line, "a statement has more than one jurisdiction paragraph")
                 out["jurisdiction"] = match.group(1)
             elif not READING_NOTE.fullmatch(text):
                 link = self.notes.link(text, line)
@@ -529,7 +563,7 @@ class Builder:
                 continue
             construct, place = places.get(name, (None, ""))
             model = (construct, where + place) if construct else modality
-            self.unread(comments, None if name in ("timing", "relations") else model)
+            self.unread(comments, None if name in ("timing", "relations") else model, linked=False)
 
     def text(self, value: str, comments: tuple[Comment, ...], model: Model) -> dict:
         link = self.notes.one(comments)
@@ -574,6 +608,7 @@ class Builder:
             out["date"] = f"{d['year']:04d}-{d['month']:02d}-{d['day']:02d}"
         link = self.notes.one(item.comments)
         self.unread(item.comments, (f"time.{out['kind']}", where))
+        self.unread_loose(item, (f"time.{out['kind']}", where))
         return out if link is None else out | {"source": link}
 
     def relation(self, item: Obj, where: str) -> dict:
@@ -584,6 +619,7 @@ class Builder:
         if link := self.notes.one(item.comments):
             out["source"] = link
         self.unread(item.comments, (out["type"], where))
+        self.unread_loose(item, (out["type"], where))
         if not out["inferred"] and "quote" not in out.get("source", {}):
             message = "basis := .text needs a quote in a comment; or use .inferred"
             raise LeanError(item.line, message)
@@ -604,12 +640,14 @@ class Builder:
                 message = f'reading {k} must have the id "r{k}": the model numbers readings'
                 raise LeanError(reading.line, message)
             alternatives.append(self.alternative(reading, f"{where}.alternatives[{k - 1}]"))
+        self.unread_loose(obj, ("alternatives", where))
         out = {"key": key, "question": questions.pop(), "alternatives": alternatives}
         return out | self.statement_notes(obj, where)
 
     def alternative(self, reading: Obj, where: str) -> dict:
         f = reading.fields
         self.unread(reading.comments, ("alternatives", where), linked=False)
+        self.unread_loose(reading, ("alternatives", where))
         statement = self.statement(f["statement"], f"{where}.statement")
         return {"primary": f["primary"], "answer": f["answer"], "statement": statement}
 
@@ -617,7 +655,17 @@ class Builder:
 def _duration(bound: Obj) -> dict:
     value = bound.fields["value"].fields
     digits, places = value["digits"], value["places"]
-    number = digits if places == 0 else float(f"{digits}e-{places}")
+    if places == 0:
+        number: int | float = digits
+    else:
+        exact = Decimal(digits).scaleb(-places)
+        as_float = float(exact)
+        if not math.isfinite(as_float) or Decimal(repr(as_float)) != exact:
+            raise LeanError(
+                bound.line,
+                f"decimal {exact} cannot be represented without loss as a JSON number",
+            )
+        number = int(exact) if exact == exact.to_integral_value() else as_float
     unit = bound.fields["unit"].ctor
     return {"numeric_duration": number, "unit_type": _SNAKE.get(unit, unit)}
 
@@ -725,12 +773,12 @@ def _primary_source(source: Obj | None, text: str) -> dict:
     return out | {"language": f["language"]}
 
 
-def _statements(builder: Builder, norms: list) -> list[dict]:
+def _statements(builder: Builder, norms: list, *, has_document: bool) -> list[dict]:
     ambiguous = [obj for kind, obj in norms if kind == "ambiguous"]
     readings = {id(r.fields["statement"]) for a in ambiguous for r in a.fields["readings"]}
     out = []
     for kind, obj in norms:
-        if kind == "single" and id(obj) in readings:
+        if not has_document and kind == "single" and id(obj) in readings:
             continue  # with no Document, a reading's statement is not a norm of its own
         where = f"statements[{len(out)}]"
         read = builder.statement if kind == "single" else builder.ambiguous
@@ -772,12 +820,13 @@ def read(text: str, log: ImportLog | None = None) -> dict:
     for party in contents.parties:
         builder.role(party)
     terms = [builder.term(t) for t in contents.terms]
-    statements = _statements(builder, contents.norms)
+    statements = _statements(builder, contents.norms, has_document=contents.document is not None)
     if any(d.type == "Document" for d in reader.module.defs):
         _unlisted(values, builder)
     for part in (contents.source, contents.document):
         if part is not None:
             builder.unread(part.comments, None, linked=False)
+            builder.unread_loose(part, None)
     _log_unread(log, builder, reader.unreached())
     doc = {"profile_version": VERSION, "primary_source": primary}
     doc |= {"roles": list(builder.roles.values()), "terms": terms, "statements": statements}

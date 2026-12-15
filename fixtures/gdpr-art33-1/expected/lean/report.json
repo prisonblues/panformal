@@ -2,7 +2,7 @@
   "from": "model",
   "to": "lean",
   "panformal": "0.2.0",
-  "writer_version": "3",
+  "writer_version": "4",
   "lost": [
     {
       "construct": "base",
@@ -71,7 +71,7 @@
     },
     "write": {
       "format": "lean",
-      "output_version": "3"
+      "output_version": "4"
     },
     "verify": {
       "done": true,

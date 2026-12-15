@@ -130,7 +130,7 @@ fn verification_reads_output_and_respects_the_exact_ledger_path() {
         ("some p", "some missing"),
         ("norms := [.single s]", "norms := []"),
         ("source := source", "source := s"),
-        ("output version 3", "output version 9"),
+        ("output version 4", "output version 9"),
     ] {
         let changed = lean.replace(before, after);
         assert_ne!(changed, lean);
