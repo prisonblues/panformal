@@ -98,7 +98,7 @@ def test_lean_gives_neither_outside_the_scope(built_kernel, tmp_path):  # noqa: 
     scope_only = f"high_risk.applies {_lean_inputs((True, None, None))}"
     checks.append("example : high_risk.applies {} = .neither := by decide")
     checks.append(f"example : {scope_only} = .true := by decide")
-    checks = [f"open Act in\n{check}" for check in checks]
+    checks = [f"open Panformal.Reading.Act in\n{check}" for check in checks]
     _compile(built_kernel, text + "\n" + "\n".join(checks) + "\n", tmp_path / "Scope.lean")
 
 

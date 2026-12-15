@@ -60,8 +60,7 @@ pub fn canonical(kind: &str, v: V) -> V {
                     && let Some(n) = value.as_f64()
                     && n.is_finite()
                     && n.fract() == 0.0
-                    && n >= 0.0
-                    && n < 9_007_199_254_740_992.0
+                    && (0.0..9_007_199_254_740_992.0).contains(&n)
                 {
                     out.insert(field.into(), V::from(n as u64));
                     continue;

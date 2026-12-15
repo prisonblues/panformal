@@ -451,11 +451,18 @@ pub fn write(doc: &V) -> Written {
                 || "none".into(),
                 |id| format!("(some {})", w.name("roles", id)),
             );
-            let mut party = format!(".mk {} {} {parent}", quote(key(r)), quote(text(&r["label"])));
+            let mut party = format!(
+                ".mk {} {} {parent}",
+                quote(key(r)),
+                quote(text(&r["label"]))
+            );
             if !r["source"].is_null() {
                 party = format!(".sourced ({party}) {}", w.source_link(&r["source"]));
             }
-            sections.push(format!("def {} : Party := {party}", w.name("roles", key(r))));
+            sections.push(format!(
+                "def {} : Party := {party}",
+                w.name("roles", key(r))
+            ));
         }
     }
     for t in items(&doc["terms"]) {

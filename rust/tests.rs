@@ -133,7 +133,12 @@ fn verification_reads_output_and_respects_the_exact_ledger_path() {
         assert_ne!(changed, lean);
         assert!(!super::verified(&doc, "lean", &changed, &[]), "{before}");
     }
-    assert!(!super::verified(&doc, "lean", &format!("{lean}garbage"), &[]));
+    assert!(!super::verified(
+        &doc,
+        "lean",
+        &format!("{lean}garbage"),
+        &[]
+    ));
     let raw = doc.to_string();
     assert!(super::verified(&doc, "json", &raw, &[]));
     assert!(!super::verified(
