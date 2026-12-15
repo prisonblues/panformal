@@ -1,9 +1,10 @@
 """Lean 4: a model of the reading as data on the Panformal.Kernel library.
 
-One Lean file per model document. Roles, terms and statements become definitions named
-from their model keys. Quotes and sources go into comments. The kernel is in `lean/` at
-the top of the repository; see lean/README.md and DECISIONS D8. The reader, for these
-files and for files a person writes on the kernel, is lean_read (D18).
+One Lean file per model document. Roles, terms, statements, provenance, descriptions,
+jurisdictions and the reading's base IRI are all carried as data on `Panformal.Kernel`.
+The kernel is in `lean/` at the top of the repository; see lean/README.md and DECISIONS
+D8, D18 and D30. The reader, for these files and for files a person writes on the kernel,
+is lean_read.
 """
 
 import re
@@ -14,7 +15,7 @@ from .. import _native
 from ..report import ImportLog
 from . import Format, Support, Written
 
-OUTPUT_VERSION = "4"
+OUTPUT_VERSION = "5"
 
 # Words Lean 4 will not take as a definition name here: keywords, commands, and core
 # names that would clash. Found by trying each word as a definition with Lean 4.29.
@@ -37,9 +38,9 @@ LEAN_KEYWORDS = frozenset(
 # would shadow it. test_lean checks that the kernel's own names are all here.
 KERNEL_NAMES = frozenset(
     """
-    Panformal Belnap Assignment Inputs Cond Party Term Source TimeKind TimeUnit Comparator
-    Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation Statement
-    Reading Ambiguous Norm Document some none true false source document
+    Panformal Belnap Assignment Inputs SourceLink Cond Party Term Source TimeKind TimeUnit
+    Comparator Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation
+    Statement Reading Ambiguous Norm Document some none true false source document
     """.split()  # noqa: SIM905 (a word list reads better as text)
 )
 
@@ -142,17 +143,26 @@ def _opt_string(value: str | None) -> str:
     return _option(None if value is None else lean_string(value))
 
 
+def _has_link_fields(link: dict, doc_source: str) -> bool:
+    return (
+        link["system_source"] != doc_source
+        or "ref_id" in link
+        or "quote" in link
+        or "prefix" in link
+    )
+
+
 def _source_link(link: dict, doc_source: str) -> str:
-    parts = []
-    if link.get("ref_id"):
-        parts.append(link["ref_id"])
+    fields = []
     if link["system_source"] != doc_source:
-        parts.append(link["system_source"])
-    head = ", ".join(parts)
+        fields.append(f"source := some {lean_string(link['system_source'])}")
+    if "ref_id" in link:
+        fields.append(f"ref := some {lean_string(link['ref_id'])}")
     if "quote" in link:
-        quote = f'"{link["quote"]}"'
-        head = f"{head}: {quote}" if head else quote
-    return comment_text(head or link["system_source"])
+        fields.append(f"quote := some {lean_string(link['quote'])}")
+    if "prefix" in link:
+        fields.append(f"quotePrefix := some {lean_string(link['prefix'])}")
+    return "{ " + ", ".join(fields) + " }" if fields else "{}"
 
 
 class _Writer:
@@ -164,14 +174,8 @@ class _Writer:
     def name(self, space: str, ident: str) -> str:
         return self.names.by_id[space, ident]
 
-    def comment(self, link: dict | None, indent: str) -> list[str]:
-        if not link:
-            return []
-        return [f"{indent}/- {_source_link(link, self.source_id)} -/"]
-
-    def doc_comment(self, lines: list[str]) -> str:
-        body = "\n".join(lines)
-        return f"/-- {body} -/" if body else ""
+    def link(self, link: dict) -> str:
+        return _source_link(link, self.source_id)
 
 
 def _header(doc: dict, namespace: str) -> str:
@@ -194,7 +198,7 @@ This file is a model of one reading of the source text, written as data on the
 `Panformal.Kernel` library. It proves nothing about the law. It records how the
 reading's author read the text, and `Statement.applies` evaluates that reading on
 inputs a person supplies. Judgements are never defaulted: one not supplied is
-`neither`. Quotes and provenance are in comments.
+`neither`. Quotes, provenance, descriptions and jurisdictions are carried as data.
 -/
 
 open Panformal
@@ -234,27 +238,23 @@ def _role_def(w: _Writer, role: dict) -> str:
     name = w.name("party", role["key"])
     parent = role.get("sub_class_of")
     parent_lean = "none" if parent is None else f"(some {w.name('party', parent)})"
-    lines = []
-    if role.get("source"):
-        defined = _source_link(role["source"], w.source_id)
-        lines.append(w.doc_comment([f"Defined in {defined}"]))
     label = lean_string(role["label"])
-    lines.append(f"def {name} : Party := .mk {lean_string(role['key'])} {label} {parent_lean}")
-    return "\n".join(lines)
+    party = f".mk {lean_string(role['key'])} {label} {parent_lean}"
+    if role.get("source"):
+        party = f".sourced ({party}) {w.link(role['source'])}"
+    return f"def {name} : Party := {party}"
 
 
 def _term_def(w: _Writer, term: dict) -> str:
-    notes = []
-    if term.get("is_defined_by"):
-        notes.append(f"Defined in {_source_link(term['is_defined_by'], w.source_id)}")
-    if term.get("source"):
-        notes.append(f"Used in {_source_link(term['source'], w.source_id)}")
-    lines = [w.doc_comment(["\n\n".join(notes)])] if notes else []
-    lines += [
+    lines = [
         f"def {w.name('term', term['key'])} : Term where",
         f"  id := {lean_string(term['key'])}",
         f"  term := {lean_string(term['label'])}",
     ]
+    if term.get("is_defined_by"):
+        lines.append(f"  definedBy := some {w.link(term['is_defined_by'])}")
+    if term.get("source"):
+        lines.append(f"  source := some {w.link(term['source'])}")
     return "\n".join(lines)
 
 
@@ -265,7 +265,9 @@ def _condition(w: _Writer, node: dict, indent: str) -> list[str]:
         code = f".{_ATOM_KINDS[node['kind']]} {lean_string(node['rel'])}"
         if node["kind"] == "holds":
             code += " " + lean_string(node["target"])
-        return w.comment(node.get("source"), indent) + [indent + code]
+        if node.get("source"):
+            return [f"{indent}.sourced {w.link(node['source'])}", f"{indent}  ({code})"]
+        return [indent + code]
     inner = indent + "  "
     if op == "neg":
         lines = [f"{indent}.not ("] + _condition(w, node["formulas"][0], inner)
@@ -295,7 +297,7 @@ def _decimal(value: float | int) -> str:
     return f"⟨{number}, {-exponent}⟩"
 
 
-def _time_fields(item: dict) -> list[str]:
+def _time_fields(w: _Writer, item: dict) -> list[str]:
     fields = [f"kind := .{_CAMEL.get(item['kind'], item['kind'])}"]
     fields.append(f"text := {lean_string(item['paraphrase'])}")
     duration = item.get("duration")
@@ -315,69 +317,74 @@ def _time_fields(item: dict) -> list[str]:
     if item.get("date"):
         year, month, day = (int(x) for x in item["date"].split("-"))
         fields.append(f"date := some ⟨{year}, {month}, {day}⟩")
+    if item.get("source"):
+        fields.append(f"source := some {w.link(item['source'])}")
     return fields
 
 
-def _list_field(w: _Writer, field: str, items: list[dict], render) -> list[str]:
-    """A list of structure instances, one per item, each after its source comment."""
+def _list_field(field: str, items: list[dict], render) -> list[str]:
+    """A list of structure instances, one per item."""
     if not items:
         return [f"  {field} := []"]
     lines = [f"  {field} := ["]
     for k, item in enumerate(items):
-        lines += w.comment(item.get("source"), "    ")
         fields = render(item)
         lines.append("    { " + (",\n      ".join(fields)) + " }")
         lines[-1] += "," if k < len(items) - 1 else "]"
     return lines
 
 
-def _relation_fields(relation: dict) -> list[str]:
-    return [
+def _relation_fields(w: _Writer, relation: dict) -> list[str]:
+    fields = [
         f"type := .{_RELATION_TYPES[relation['type']]}",
         f"target := {lean_string(relation['target'])}",
         f"basis := .{'inferred' if relation['inferred'] else 'text'}",
     ]
+    if relation.get("source"):
+        fields.append(f"source := some {w.link(relation['source'])}")
+    return fields
 
 
 def _party_ref(w: _Writer, party: str | None) -> str:
     return "none" if party is None else f"some {w.name('party', party)}"
 
 
-def _text_field(w: _Writer, field: str, value: dict | None) -> list[str]:
+def _text_field(w: _Writer, field: str, source_field: str, value: dict | None) -> list[str]:
     if value is None:
         return [f"  {field} := none"]
     text = lean_string(value["text"])
     rendered = text if field == "action" else f"some {text}"
-    return w.comment(value.get("source"), "  ") + [f"  {field} := {rendered}"]
+    lines = [f"  {field} := {rendered}"]
+    if value.get("source"):
+        lines.append(f"  {source_field} := some {w.link(value['source'])}")
+    return lines
 
 
-def _statement_doc(w: _Writer, statement: dict, extra: list[str]) -> str:
-    notes = extra + [_source_link(statement["source"], w.source_id)]
-    if statement.get("jurisdiction"):
-        notes.append(comment_text(f"Jurisdiction: {statement['jurisdiction']}"))
-    if statement.get("description"):  # last: every paragraph after its label is its own
-        notes.append(comment_text(f"Description: {statement['description']}"))
-    return w.doc_comment(["\n\n".join(notes)])
-
-
-def _statement_def(w: _Writer, statement: dict, extra: list[str]) -> str:
-    lines = [_statement_doc(w, statement, extra)]
-    lines.append(f"def {w.name('statement', statement['key'])} : Statement where")
+def _statement_def(w: _Writer, statement: dict) -> str:
+    lines = [f"def {w.name('statement', statement['key'])} : Statement where"]
     lines.append(f"  id := {lean_string(statement['key'])}")
+    if statement.get("description"):
+        lines.append(f"  description := some {lean_string(statement['description'])}")
     lines.append(f"  kind := .{statement['modality'] or 'constitutive'}")
     lines.append(f"  asDrafted := {_opt_string(statement.get('paraphrase'))}")
     lines.append(f"  bearer := {_party_ref(w, statement['bearer'])}")
     lines.append(f"  counterparty := {_party_ref(w, statement.get('auxiliary_party'))}")
-    lines += _text_field(w, "action", statement["action"])
-    lines += _text_field(w, "object", statement.get("object"))
+    lines += _text_field(w, "action", "actionSource", statement["action"])
+    lines += _text_field(w, "object", "objectSource", statement.get("object"))
     if statement.get("scope"):
         lines += _tree_field(w, "scope", statement["scope"])
     lines += _tree_field(w, "conditions", statement.get("if"))
     closed = "true" if statement.get("closed") else "false"
     lines.append(f"  conditionsClosed := {closed}")
     lines += _tree_field(w, "requirements", statement.get("requirements"))
-    lines += _list_field(w, "timing", statement.get("times", []), _time_fields)
-    lines += _list_field(w, "relations", statement.get("relations", []), _relation_fields)
+    lines += _list_field("timing", statement.get("times", []), lambda i: _time_fields(w, i))
+    lines += _list_field(
+        "relations", statement.get("relations", []), lambda r: _relation_fields(w, r)
+    )
+    if _has_link_fields(statement["source"], w.source_id):
+        lines.append(f"  source := some {w.link(statement['source'])}")
+    if statement.get("jurisdiction"):
+        lines.append(f"  jurisdiction := some {lean_string(statement['jurisdiction'])}")
     return "\n".join(lines)
 
 
@@ -394,18 +401,19 @@ def _reading_fields(w: _Writer, question: str, k: int, alternative: dict) -> lis
 def _ambiguous_defs(w: _Writer, statement: dict) -> str:
     parts = []
     alternatives = statement["alternatives"]
-    for k, alt in enumerate(alternatives, 1):
-        role = "the primary reading" if alt["primary"] else "an alternative reading"
-        note = comment_text(f"Reading r{k} of {statement['key']}, {role}.")
-        parts.append(_statement_def(w, alt["statement"], [note]))
-    lines = [_statement_doc(w, statement, [])]
-    lines.append(f"def {w.name('statement', statement['key'])} : Ambiguous where")
+    for alt in alternatives:
+        parts.append(_statement_def(w, alt["statement"]))
+    lines = [f"def {w.name('statement', statement['key'])} : Ambiguous where"]
     lines.append(f"  id := {lean_string(statement['key'])}")
     question = statement["question"]
     position = {id(a): k for k, a in enumerate(alternatives, 1)}
     lines += _list_field(
-        w, "readings", alternatives, lambda a: _reading_fields(w, question, position[id(a)], a)
+        "readings", alternatives, lambda a: _reading_fields(w, question, position[id(a)], a)
     )
+    if _has_link_fields(statement["source"], w.source_id):
+        lines.append(f"  source := some {w.link(statement['source'])}")
+    if statement.get("jurisdiction"):
+        lines.append(f"  jurisdiction := some {lean_string(statement['jurisdiction'])}")
     parts.append("\n".join(lines))
     return "\n\n".join(parts)
 
@@ -422,15 +430,16 @@ def _document_def(w: _Writer) -> str:
     party_names = [w.name("party", r["key"]) for r in w.doc.get("roles", [])]
     term_names = [w.name("term", t["key"]) for t in w.doc.get("terms", [])]
     norms = [_norm(w, s) for s in w.doc["statements"]]
-    return "\n".join(
-        [
-            "def document : Document where",
-            "  source := source",
-            f"  parties := {listed(party_names)}",
-            f"  terms := {listed(term_names)}",
-            f"  norms := {listed(norms)}",
-        ]
-    )
+    lines = ["def document : Document where"]
+    if w.doc.get("base"):
+        lines.append(f"  base := some {lean_string(w.doc['base'])}")
+    lines += [
+        "  source := source",
+        f"  parties := {listed(party_names)}",
+        f"  terms := {listed(term_names)}",
+        f"  norms := {listed(norms)}",
+    ]
+    return "\n".join(lines)
 
 
 def _assign_names(w: _Writer) -> None:
@@ -467,7 +476,7 @@ def _write_python(doc: dict) -> Written:
         if "alternatives" in statement:
             fragments[statement["key"]] = _ambiguous_defs(w, statement) + "\n"
         else:
-            fragments[statement["key"]] = _statement_def(w, statement, []) + "\n"
+            fragments[statement["key"]] = _statement_def(w, statement) + "\n"
     sections += [f.rstrip("\n") for f in fragments.values()]
     sections += [_document_def(w), f"end {namespace}"]
     return Written(text="\n\n".join(sections) + "\n", fragments=fragments)
@@ -480,27 +489,23 @@ def read(text: str, log: ImportLog) -> dict:
     return read_lean(text, log)
 
 
-_AS_COMMENT = "carried in a comment, not as data"
 _AS_DATA = "kept as data; the kernel does not act on it"
 _TIME_AS_DATA = "kept exactly as data; the kernel does not compute dates or deadlines"
 
 COVERAGE: dict[str, Support] = {
-    "base": Support("none", "Lean has no place for the reading's own IRI"),
+    "base": Support("full"),
     "legal_source": Support("full"),
     "role": Support("full"),
     "role.sub_class_of": Support("full"),
-    "role.source": Support("partial", f"where a party is defined is {_AS_COMMENT}"),
-    "term": Support(
-        "partial",
-        f"the id and the words as data; where the term is defined or used is {_AS_COMMENT}",
-    ),
-    "term.defined_by": Support("partial", f"the defining document and provision are {_AS_COMMENT}"),
+    "role.source": Support("full"),
+    "term": Support("full"),
+    "term.defined_by": Support("full"),
     "obligation": Support("full"),
     "prohibition": Support("full"),
     "permission": Support("full"),
     "right": Support("full"),
     "constitutive_statement": Support("full"),
-    "description": Support("partial", f"a paragraph of the statement's doc comment, {_AS_COMMENT}"),
+    "description": Support("full"),
     "paraphrase": Support("full"),
     "bearer": Support("full"),
     "no_bearer": Support("full"),
@@ -543,12 +548,8 @@ COVERAGE: dict[str, Support] = {
     "alternatives": Support(
         "full", "every reading is its own definition; Norm.applies uses the primary one"
     ),
-    "association": Support(
-        "partial",
-        f"the citation, the source's IRI and the quote are {_AS_COMMENT}; the words before "
-        "a quote that recurs (its prefix) are not written",
-    ),
-    "jurisdiction": Support("partial", f"the jurisdiction's IRI is {_AS_COMMENT}"),
+    "association": Support("full"),
+    "jurisdiction": Support("full"),
 }
 
 FORMAT = Format(

@@ -181,11 +181,11 @@ logic, so a judgement nobody has made yet evaluates to `neither`, not `false`:
 ```lean
   conditions := some (
     .and [
-      /- Article 33(1): "In the case of a personal data breach" -/
-      .fact "there is a personal data breach",
+      .sourced { ref := some "Article 33(1)", quote := some "In the case of a personal data breach" }
+        (.fact "there is a personal data breach"),
       .not (
-        /- Article 33(1): "unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons" -/
-        .judgement "the breach is unlikely to result in a risk to the rights and freedoms of natural persons")])
+        .sourced { ref := some "Article 33(1)", quote := some "unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons" }
+          (.judgement "the breach is unlikely to result in a risk to the rights and freedoms of natural persons"))])
   conditionsClosed := false
 ```
 
@@ -227,7 +227,7 @@ panformal check rules.lrml                    # the profile's conformance rules
 panformal rules.lrml -t json -o rules.panformal.json
 panformal coverage -t l4
 panformal rules.lrml -t l4 -o out.l4 --report loss.json
-panformal rules.lrml -t lean --accept approx   # read LegalRuleML, write Lean
+panformal rules.lrml -t lean -o Rules.lean     # read LegalRuleML, write Lean (lossless)
 panformal rules.l4 -t legalruleml --lrml-form compact
 ```
 

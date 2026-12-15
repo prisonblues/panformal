@@ -112,41 +112,53 @@ impl<'a> Writer<'a> {
         &self.names[&(space, id)]
     }
 
-    fn link(&self, v: &V) -> String {
-        let system = text(&v["system_source"]);
-        let mut parts = vec![];
-        let id = text(&v["ref_id"]);
-        if !id.is_empty() {
-            parts.push(id);
-        }
-        if system != self.source {
-            parts.push(system);
-        }
-        let mut s = parts.join(", ");
-        if let Some(q) = v["quote"].as_str() {
-            if !s.is_empty() {
-                s.push_str(": ");
-            }
-            write!(s, "\"{q}\"").unwrap();
-        }
-        comment(if s.is_empty() { system } else { &s })
+    fn has_link_fields(&self, v: &V) -> bool {
+        text(&v["system_source"]) != self.source
+            || !v["ref_id"].is_null()
+            || !v["quote"].is_null()
+            || !v["prefix"].is_null()
     }
 
-    fn note(&self, v: &V, pad: &str, out: &mut String) {
-        if !v["source"].is_null() {
-            writeln!(out, "{pad}/- {} -/", self.link(&v["source"])).unwrap();
+    fn source_link(&self, v: &V) -> String {
+        let mut fields = vec![];
+        let system = text(&v["system_source"]);
+        if system != self.source {
+            fields.push(format!("source := some {}", quote(system)));
+        }
+        if let Some(r) = v["ref_id"].as_str() {
+            fields.push(format!("ref := some {}", quote(r)));
+        }
+        if let Some(q) = v["quote"].as_str() {
+            fields.push(format!("quote := some {}", quote(q)));
+        }
+        if let Some(p) = v["prefix"].as_str() {
+            fields.push(format!("quotePrefix := some {}", quote(p)));
+        }
+        if fields.is_empty() {
+            "{}".into()
+        } else {
+            format!("{{ {} }}", fields.join(", "))
         }
     }
 
     fn condition(&self, v: &V, pad: &str, out: &mut String) {
         let op = text(&v["op"]);
         if op == "atom" {
-            self.note(v, pad, out);
             let kind = text(&v["kind"]);
             let name = if kind == "holds" { "reference" } else { kind };
-            write!(out, "{pad}.{name} {}", quote(text(&v["rel"]))).unwrap();
+            let mut code = format!(".{name} {}", quote(text(&v["rel"])));
             if kind == "holds" {
-                write!(out, " {}", quote(text(&v["target"]))).unwrap();
+                write!(code, " {}", quote(text(&v["target"]))).unwrap();
+            }
+            if !v["source"].is_null() {
+                write!(
+                    out,
+                    "{pad}.sourced {}\n{pad}  ({code})",
+                    self.source_link(&v["source"])
+                )
+                .unwrap();
+            } else {
+                write!(out, "{pad}{code}").unwrap();
             }
             return;
         }
@@ -179,32 +191,23 @@ impl<'a> Writer<'a> {
                 out.push(',');
             }
             out.push('\n');
-            self.note(v, "    ", out);
             write!(out, "    {{ {} }}", render(i + 1, v).join(",\n      ")).unwrap();
         }
         out.push(']');
     }
 
-    fn doc(&self, s: &V, mut notes: Vec<String>) -> String {
-        notes.push(self.link(&s["source"]));
-        for (field, label) in [
-            ("jurisdiction", "Jurisdiction"),
-            ("description", "Description"),
-        ] {
-            if let Some(value) = s[field].as_str() {
-                notes.push(format!("{label}: {}", comment(value)));
-            }
-        }
-        format!("/-- {} -/", notes.join("\n\n"))
-    }
-
-    fn single(&self, s: &V, notes: Vec<String>) -> String {
-        let mut out = self.doc(s, notes);
-        write!(
-            out,
-            "\ndef {} : Statement where\n  id := {}\n  kind := .{}\n  asDrafted := {}",
+    fn single(&self, s: &V) -> String {
+        let mut out = format!(
+            "def {} : Statement where\n  id := {}",
             self.name("statements", key(s)),
             quote(key(s)),
+        );
+        if let Some(desc) = s["description"].as_str() {
+            write!(out, "\n  description := some {}", quote(desc)).unwrap();
+        }
+        write!(
+            out,
+            "\n  kind := .{}\n  asDrafted := {}",
             s["modality"].as_str().unwrap_or("constitutive"),
             opt(&s["paraphrase"])
         )
@@ -216,16 +219,22 @@ impl<'a> Writer<'a> {
             );
             write!(out, "\n  {label} := {val}").unwrap();
         }
-        for field in ["action", "object"] {
-            out.push('\n');
-            self.note(&s[field], "  ", &mut out);
+        for (field, source_field) in [("action", "actionSource"), ("object", "objectSource")] {
             let value = &s[field]["text"];
             let expr = if field == "action" {
                 quote(text(value))
             } else {
                 opt(value)
             };
-            write!(out, "  {field} := {expr}").unwrap();
+            write!(out, "\n  {field} := {expr}").unwrap();
+            if !s[field]["source"].is_null() {
+                write!(
+                    out,
+                    "\n  {source_field} := some {}",
+                    self.source_link(&s[field]["source"])
+                )
+                .unwrap();
+            }
         }
         for (field, label) in [
             ("scope", "scope"),
@@ -247,9 +256,15 @@ impl<'a> Writer<'a> {
                 write!(out, "\n  conditionsClosed := {}", s["closed"] == true).unwrap();
             }
         }
-        self.list(&mut out, "timing", &s["times"], |_, v| time_fields(v));
+        self.list(&mut out, "timing", &s["times"], |_, v| {
+            let mut fields = time_fields(v);
+            if !v["source"].is_null() {
+                fields.push(format!("source := some {}", self.source_link(&v["source"])));
+            }
+            fields
+        });
         self.list(&mut out, "relations", &s["relations"], |_, v| {
-            vec![
+            let mut fields = vec![
                 format!(
                     "type := .{}",
                     if v["type"] == "override" {
@@ -267,30 +282,31 @@ impl<'a> Writer<'a> {
                         "text"
                     }
                 ),
-            ]
+            ];
+            if !v["source"].is_null() {
+                fields.push(format!("source := some {}", self.source_link(&v["source"])));
+            }
+            fields
         });
+        if self.has_link_fields(&s["source"]) {
+            write!(out, "\n  source := some {}", self.source_link(&s["source"])).unwrap();
+        }
+        if let Some(j) = s["jurisdiction"].as_str() {
+            write!(out, "\n  jurisdiction := some {}", quote(j)).unwrap();
+        }
         out
     }
 
     fn statement(&self, s: &V) -> String {
         if s["alternatives"].is_null() {
-            return self.single(s, vec![]);
+            return self.single(s);
         }
         let mut parts = Vec::new();
-        for (i, alt) in items(&s["alternatives"]).iter().enumerate() {
-            let role = if alt["primary"] == true {
-                "the primary reading"
-            } else {
-                "an alternative reading"
-            };
-            parts.push(self.single(
-                &alt["statement"],
-                vec![format!("Reading r{} of {}, {role}.", i + 1, key(s))],
-            ));
+        for alt in items(&s["alternatives"]) {
+            parts.push(self.single(&alt["statement"]));
         }
         let mut out = format!(
-            "{}\ndef {} : Ambiguous where\n  id := {}",
-            self.doc(s, vec![]),
+            "def {} : Ambiguous where\n  id := {}",
             self.name("statements", key(s)),
             quote(key(s))
         );
@@ -306,6 +322,12 @@ impl<'a> Writer<'a> {
                 ),
             ]
         });
+        if self.has_link_fields(&s["source"]) {
+            write!(out, "\n  source := some {}", self.source_link(&s["source"])).unwrap();
+        }
+        if let Some(j) = s["jurisdiction"].as_str() {
+            write!(out, "\n  jurisdiction := some {}", quote(j)).unwrap();
+        }
         parts.push(out);
         parts.join("\n\n")
     }
@@ -425,41 +447,36 @@ pub fn write(doc: &V) -> Written {
             current = by_id.get(text(&r["sub_class_of"])).copied();
         }
         for r in chain.into_iter().rev() {
-            let note = if r["source"].is_null() {
-                String::new()
-            } else {
-                format!("/-- Defined in {} -/\n", w.link(&r["source"]))
-            };
             let parent = r["sub_class_of"].as_str().map_or_else(
                 || "none".into(),
                 |id| format!("(some {})", w.name("roles", id)),
             );
-            sections.push(format!(
-                "{note}def {} : Party := .mk {} {} {parent}",
-                w.name("roles", key(r)),
-                quote(key(r)),
-                quote(text(&r["label"]))
-            ));
+            let mut party = format!(".mk {} {} {parent}", quote(key(r)), quote(text(&r["label"])));
+            if !r["source"].is_null() {
+                party = format!(".sourced ({party}) {}", w.source_link(&r["source"]));
+            }
+            sections.push(format!("def {} : Party := {party}", w.name("roles", key(r))));
         }
     }
     for t in items(&doc["terms"]) {
-        let mut notes = vec![];
-        for (field, label) in [("is_defined_by", "Defined"), ("source", "Used")] {
-            if !t[field].is_null() {
-                notes.push(format!("{label} in {}", w.link(&t[field])));
-            }
-        }
-        let note = if notes.is_empty() {
-            String::new()
-        } else {
-            format!("/-- {} -/\n", notes.join("\n\n"))
-        };
-        sections.push(format!(
-            "{note}def {} : Term where\n  id := {}\n  term := {}",
+        let mut term = format!(
+            "def {} : Term where\n  id := {}\n  term := {}",
             w.name("terms", key(t)),
             quote(key(t)),
             quote(text(&t["label"]))
-        ));
+        );
+        if !t["is_defined_by"].is_null() {
+            write!(
+                term,
+                "\n  definedBy := some {}",
+                w.source_link(&t["is_defined_by"])
+            )
+            .unwrap();
+        }
+        if !t["source"].is_null() {
+            write!(term, "\n  source := some {}", w.source_link(&t["source"])).unwrap();
+        }
+        sections.push(term);
     }
     let mut fragments = vec![];
     let mut norms = vec![];
@@ -481,7 +498,15 @@ pub fn write(doc: &V) -> Written {
             .collect::<Vec<_>>()
             .join(", ")
     };
-    sections.push(format!("def document : Document where\n  source := source\n  parties := [{}]\n  terms := [{}]\n  norms := [{}]",names("roles"),names("terms"),norms.join(", ")));
+    let base = doc["base"]
+        .as_str()
+        .map_or(String::new(), |b| format!("\n  base := some {}", quote(b)));
+    sections.push(format!(
+        "def document : Document where{base}\n  source := source\n  parties := [{}]\n  terms := [{}]\n  norms := [{}]",
+        names("roles"),
+        names("terms"),
+        norms.join(", ")
+    ));
     sections.push(format!("end {ns}"));
     Written {
         text: sections.join("\n\n") + "\n",

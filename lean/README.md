@@ -46,11 +46,10 @@ Lean would, for a documented subset of the language (definitions, structure inst
 constructors, lists and literals), and refuses anything else with its line number.
 Theorems, examples and `#` commands are skipped: they check the data, they are not data.
 
-Comments carry only provenance and words for people. In the writer's output the reader
-reads them in the writer's form; in a person's file a doc comment before a statement is
-its source when it is a quote, and otherwise the statement's description (D20). What a
-round trip cannot carry (the reading's own IRI, a quote's prefix) is named in the loss
-report.
+Provenance, descriptions, jurisdictions and the reading's base IRI are carried as data
+on the kernel's types, so a round trip through panformal's Lean writer is lossless
+(DECISIONS D30). In a hand-written file that omits those fields, the reader still reads
+quotes and descriptions from comments (D20).
 
 ## What the kernel holds
 
@@ -60,9 +59,16 @@ report.
   `decide`: De Morgan, double negation, `neither` as the identity for `join`.
 - `Inputs`: facts, judgements and the outcomes of other provisions, supplied by a
   person. Anything not supplied is `neither`; a judgement is never defaulted.
-- `Cond`: condition trees with `fact`, `judgement` and `reference` atoms.
-- `Party` (with its parent), `Term`, `Source`, `TimeItem`, `Relation`, `Statement`,
-  `Reading`, `Ambiguous`, `Norm` and `Document`.
+- `SourceLink`: provenance as data (`source`, `ref`, `quote`, `quotePrefix`), where
+  `source := none` means the document's own source.
+- `Cond`: condition trees with `fact`, `judgement` and `reference` atoms, optionally
+  wrapped with `sourced` for provenance (`Cond.eval` unwraps it; proved by
+  `Cond.eval_sourced`).
+- `Party` (with its parent, and optional `sourced` provenance; `Party.isA` unwraps it,
+  proved by `Party.isA_sourced_left` and `Party.isA_sourced_right`), `Term` (with
+  `definedBy` and `source`), `Source`, `TimeItem`, `Relation`, `Statement` (with
+  `description`, `actionSource`, `objectSource`, `source` and `jurisdiction`), `Reading`,
+  `Ambiguous`, `Norm` and `Document` (with `base`).
 - `Statement.applies`: no scope and no conditions gives `true`. Closed conditions
   ("only if", "means") decide it both ways, but only within the statement's scope
   (`Belnap.within`): where the scope fails or is unknown the answer is `neither`. Open

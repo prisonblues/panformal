@@ -59,12 +59,16 @@ def _awkward_times() -> list[dict]:
 def _awkward_statement() -> dict:
     return {
         "key": "a-b",
+        "description": "Line one.\nLine two with -/ and /- inside.",
         "modality": "prohibition",
         "paraphrase": "must not",
         "bearer": "Statement",
         "auxiliary_party": "def",
-        "action": {"text": 'say "hi" there \\ now\nplease', "source": _source("a -/ b /- c")},
-        "object": {"text": "the​object"},
+        "action": {
+            "text": 'say "hi" there \\ now\nplease',
+            "source": _source("a -/ b /- c") | {"prefix": "before "},
+        },
+        "object": {"text": "the​object", "source": {"system_source": SOURCE}},
         "if": {
             "op": "neg",
             "formulas": [
@@ -124,9 +128,15 @@ def _awkward() -> dict:
     }
     return {
         "profile_version": "0.1",
+        "base": "https://example.org/reading/awkward",
         "primary_source": {"same_as": SOURCE, "title": "An Act with a -/ in its title"},
         "roles": [
-            {"key": "Statement", "label": "child of def", "sub_class_of": "def"},
+            {
+                "key": "Statement",
+                "label": "child of def",
+                "sub_class_of": "def",
+                "source": {"system_source": SOURCE, "ref_id": "s. 1"},
+            },
             {
                 "key": "def",
                 "label": "keyword",
@@ -298,6 +308,15 @@ example : a_b.applies (({} : Inputs).fact "x" .true) = .false := by decide
 
 open Panformal.Reading.Ukpga_2099_1 in
 example : Statement_.isA def_ = true := by decide
+
+open Panformal.Reading.Ukpga_2099_1 in
+example : Statement_.isA Statement_ = true := by decide
+
+open Panformal.Reading.Ukpga_2099_1 in
+example : Statement_.source = some { ref := some "s. 1" } := rfl
+
+open Panformal.Reading.Ukpga_2099_1 in
+example : document.base = some "https://example.org/reading/awkward" := rfl
 
 open Panformal.Reading.Ukpga_2099_1 in
 example : document.norms.length = 3 := by decide

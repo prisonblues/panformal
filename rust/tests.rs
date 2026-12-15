@@ -114,13 +114,10 @@ fn verification_reads_output_and_respects_the_exact_ledger_path() {
         "source":{"system_source":"urn:test"}
     }]);
     let lean = super::lean::write(&doc).text;
-    let mut ledger = vec![("base".to_string(), "base".to_string())];
-    assert!(!super::verified(&doc, "lean", &lean, &ledger));
-    ledger.push(("association".into(), "statements[0].source".into()));
-    assert!(!super::verified(&doc, "lean", &lean, &ledger));
-    ledger.push(("association".into(), "statements[0].action.source".into()));
-    assert!(super::verified(&doc, "lean", &lean, &ledger));
+    assert!(super::verified(&doc, "lean", &lean, &[]));
     for (before, after) in [
+        ("urn:document", "urn:other"),
+        ("quotePrefix := some \"the \"", "quotePrefix := some \"a \""),
         ("post ", "remove "),
         (".obligation", ".permission"),
         (".fact ", ".judgement "),
@@ -130,21 +127,13 @@ fn verification_reads_output_and_respects_the_exact_ledger_path() {
         ("some p", "some missing"),
         ("norms := [.single s]", "norms := []"),
         ("source := source", "source := s"),
-        ("output version 4", "output version 9"),
+        ("output version 5", "output version 9"),
     ] {
         let changed = lean.replace(before, after);
         assert_ne!(changed, lean);
-        assert!(
-            !super::verified(&doc, "lean", &changed, &ledger),
-            "{before}"
-        );
+        assert!(!super::verified(&doc, "lean", &changed, &[]), "{before}");
     }
-    assert!(!super::verified(
-        &doc,
-        "lean",
-        &format!("{lean}garbage"),
-        &ledger
-    ));
+    assert!(!super::verified(&doc, "lean", &format!("{lean}garbage"), &[]));
     let raw = doc.to_string();
     assert!(super::verified(&doc, "json", &raw, &[]));
     assert!(!super::verified(

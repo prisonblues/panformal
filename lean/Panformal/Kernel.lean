@@ -124,14 +124,28 @@ def Inputs.judge (i : Inputs) (text : String) (value : Belnap) : Inputs :=
 def Inputs.reference (i : Inputs) (ref : String) (value : Belnap) : Inputs :=
   { i with references := i.references.set ref value }
 
+/-! ## Provenance -/
+
+/-- Where a part of the reading comes from: the source's IRI (`none` means the document's
+own source), a citation, the exact quoted words, and the words just before them when the
+quote occurs more than once in its provision. -/
+structure SourceLink where
+  source : Option String := none
+  ref : Option String := none
+  quote : Option String := none
+  quotePrefix : Option String := none
+  deriving DecidableEq, Repr
+
 /-! ## Condition trees -/
 
 /-- A condition tree. Atoms are facts, judgements (open-textured standards a person
-decides) and references to another provision. -/
+decides) and references to another provision. An atom may carry its provenance with
+`sourced`. -/
 inductive Cond where
   | fact (text : String)
   | judgement (text : String)
   | reference (text : String) (ref : String)
+  | sourced (link : SourceLink) (atom : Cond)
   | and (children : List Cond)
   | or (children : List Cond)
   | not (child : Cond)
@@ -143,6 +157,7 @@ def Cond.eval (i : Inputs) : Cond → Belnap
   | .fact text => i.facts text
   | .judgement text => i.judgements text
   | .reference _ ref => i.references ref
+  | .sourced _ c => c.eval i
   | .and cs => Cond.evalAll i cs
   | .or cs => Cond.evalAny i cs
   | .not c => (c.eval i).not
@@ -158,32 +173,57 @@ end
 
 theorem Cond.judgement_unset (text : String) : (Cond.judgement text).eval {} = .neither := rfl
 
+theorem Cond.eval_sourced (i : Inputs) (link : SourceLink) (c : Cond) :
+    (Cond.sourced link c).eval i = c.eval i := rfl
+
 /-! ## Parties and terms -/
 
-/-- A role the rules bind. A party may be a kind of another party. -/
+/-- A role the rules bind. A party may be a kind of another party, and may carry where
+it is defined with `sourced`. -/
 inductive Party where
   | mk (id : String) (label : String) (parent : Option Party)
+  | sourced (party : Party) (source : SourceLink)
   deriving Repr, Inhabited
 
 def Party.id : Party → String
   | .mk id _ _ => id
+  | .sourced p _ => p.id
 
 def Party.label : Party → String
   | .mk _ label _ => label
+  | .sourced p _ => p.label
 
 def Party.parent : Party → Option Party
   | .mk _ _ parent => parent
+  | .sourced p _ => p.parent
+
+def Party.source : Party → Option SourceLink
+  | .mk _ _ _ => none
+  | .sourced _ s => some s
 
 /-- `p.isA q` when `p` is `q` or one of its descendants in the hierarchy. -/
 def Party.isA : Party → Party → Bool
+  | .sourced p _, q => p.isA q
   | .mk id _ parent, q => id == q.id || match parent with
     | some r => r.isA q
     | none => Bool.false
+
+theorem Party.isA_sourced_left (p q : Party) (s : SourceLink) :
+    (Party.sourced p s).isA q = p.isA q := rfl
+
+theorem Party.isA_sourced_right : ∀ (p q : Party) (s : SourceLink),
+    p.isA (Party.sourced q s) = p.isA q
+  | .mk _ _ none, _, _ => rfl
+  | .mk _ _ (some r), q, s => by
+    simp only [Party.isA, Party.id, Party.isA_sourced_right r q s]
+  | .sourced inner _, q, s => Party.isA_sourced_right inner q s
 
 /-- A defined term. -/
 structure Term where
   id : String
   term : String
+  definedBy : Option SourceLink := none
+  source : Option SourceLink := none
   deriving Repr
 
 /-- What the rules read. -/
@@ -246,6 +286,7 @@ structure TimeItem where
   convention : Option Convention := none
   qualifier : Option String := none
   date : Option Date := none
+  source : Option SourceLink := none
   deriving Repr
 
 /-! ## Statements -/
@@ -269,16 +310,20 @@ structure Relation where
   type : RelationType
   target : String
   basis : Basis
+  source : Option SourceLink := none
   deriving Repr
 
 structure Statement where
   id : String
+  description : Option String := none
   kind : Kind
   asDrafted : Option String := none
   bearer : Option Party
   counterparty : Option Party := none
   action : String
+  actionSource : Option SourceLink := none
   object : Option String := none
+  objectSource : Option SourceLink := none
   /-- The scope the statement speaks to. Always open: outside it the statement says
   nothing, even when its conditions are closed. -/
   scope : Option Cond := none
@@ -289,6 +334,8 @@ structure Statement where
   requirements : Option Cond := none
   timing : List TimeItem := []
   relations : List Relation := []
+  source : Option SourceLink := none
+  jurisdiction : Option String := none
   deriving Repr
 
 /-- The value of an optional tree: none is `true`. -/
@@ -343,6 +390,8 @@ structure Reading where
 structure Ambiguous where
   id : String
   readings : List Reading
+  source : Option SourceLink := none
+  jurisdiction : Option String := none
   deriving Repr
 
 def Ambiguous.primary (a : Ambiguous) : Option Statement :=
@@ -363,6 +412,7 @@ def Norm.applies (n : Norm) (i : Inputs) : Belnap :=
     | none => .neither
 
 structure Document where
+  base : Option String := none
   source : Source
   parties : List Party := []
   terms : List Term := []

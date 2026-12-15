@@ -58,11 +58,11 @@ def refundStandardOnly : Statement :=
     id := "reg34.r2"
     action := "reimburse all payments, with delivery costs up to the least expensive standard delivery" }
 
-def refundReadings : Ambiguous := ⟨"reg34", [
+def refundReadings : Ambiguous := { id := "reg34", readings := [
   ⟨"r1", true, "Do delivery costs include a premium delivery the consumer chose?",
     "yes: every delivery cost is reimbursed", refund⟩,
   ⟨"r2", false, "Do delivery costs include a premium delivery the consumer chose?",
-    "no: only up to the least expensive standard delivery", refundStandardOnly⟩]⟩
+    "no: only up to the least expensive standard delivery", refundStandardOnly⟩] }
 
 theorem refund_waits_for_cancellation :
     refund.applies {} = .neither := by decide

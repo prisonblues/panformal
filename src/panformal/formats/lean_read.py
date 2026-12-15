@@ -1,11 +1,13 @@
-"""Lean 4 reader: a file of data on Panformal.Kernel to the model (DECISIONS D18).
+"""Lean 4 reader: a file of data on Panformal.Kernel to the model (DECISIONS D18, D30).
 
 Each definition is checked against the kernel's types, as Lean would check it, and its
 value is worked out: structure instances, constructors, lists, options, literals and
-names of other definitions. The document's values then become the model. Quotes and
-provision references come back from comments in the writer's regular form. A quote or a
-doc comment on a part with no place for it, and a definition the document does not use,
-are logged as lost (DECISIONS D21), with their place in the model where they have one.
+names of other definitions. The document's values then become the model. Provenance,
+descriptions, jurisdictions and the reading's base IRI are read from the kernel's data
+fields; in hand-written files that omit those fields, quotes and notes in comments are
+still read. A quote or a doc comment on a part with no place for it, or displaced by data,
+and a definition the document does not use, are logged as lost (DECISIONS D21), with their
+place in the model where they have one.
 """
 
 import base64
@@ -34,9 +36,12 @@ def _list(t: Type) -> Type:
 # The kernel's structures: each field's name, type and default (REQUIRED for none).
 # tests/test_lean_reader.py checks these against lean/Panformal/Kernel.lean.
 STRUCTURES: dict[str, tuple[tuple[str, Type, object], ...]] = {
+    "SourceLink": (("source", _opt(S), None), ("ref", _opt(S), None),
+                   ("quote", _opt(S), None), ("quotePrefix", _opt(S), None)),
     "Source": (("id", S, REQUIRED), ("title", _opt(S), None), ("version", _opt(S), None),
                ("language", _opt(S), None)),
-    "Term": (("id", S, REQUIRED), ("term", S, REQUIRED)),
+    "Term": (("id", S, REQUIRED), ("term", S, REQUIRED),
+             ("definedBy", _opt("SourceLink"), None), ("source", _opt("SourceLink"), None)),
     "Decimal": (("digits", N, REQUIRED), ("places", N, 0)),
     "Bound": (("value", "Decimal", REQUIRED), ("unit", "TimeUnit", REQUIRED)),
     "Date": (("year", N, REQUIRED), ("month", N, REQUIRED), ("day", N, REQUIRED)),
@@ -44,21 +49,25 @@ STRUCTURES: dict[str, tuple[tuple[str, Type, object], ...]] = {
                  ("bound", _opt("Bound"), None), ("boundReason", _opt(S), None),
                  ("comparator", _opt("Comparator"), None), ("runsFrom", _opt(S), None),
                  ("convention", _opt("Convention"), None), ("qualifier", _opt(S), None),
-                 ("date", _opt("Date"), None)),
+                 ("date", _opt("Date"), None), ("source", _opt("SourceLink"), None)),
     "Relation": (("type", "RelationType", REQUIRED), ("target", S, REQUIRED),
-                 ("basis", "Basis", REQUIRED)),
-    "Statement": (("id", S, REQUIRED), ("kind", "Kind", REQUIRED),
+                 ("basis", "Basis", REQUIRED), ("source", _opt("SourceLink"), None)),
+    "Statement": (("id", S, REQUIRED), ("description", _opt(S), None), ("kind", "Kind", REQUIRED),
                   ("asDrafted", _opt(S), None), ("bearer", _opt("Party"), REQUIRED),
                   ("counterparty", _opt("Party"), None), ("action", S, REQUIRED),
-                  ("object", _opt(S), None), ("scope", _opt("Cond"), None),
+                  ("actionSource", _opt("SourceLink"), None), ("object", _opt(S), None),
+                  ("objectSource", _opt("SourceLink"), None), ("scope", _opt("Cond"), None),
                   ("conditions", _opt("Cond"), None),
                   ("conditionsClosed", B, False), ("requirements", _opt("Cond"), None),
-                  ("timing", _list("TimeItem"), []), ("relations", _list("Relation"), [])),
+                  ("timing", _list("TimeItem"), []), ("relations", _list("Relation"), []),
+                  ("source", _opt("SourceLink"), None), ("jurisdiction", _opt(S), None)),
     "Reading": (("id", S, REQUIRED), ("primary", B, REQUIRED), ("question", S, REQUIRED),
                 ("answer", S, REQUIRED), ("statement", "Statement", REQUIRED)),
-    "Ambiguous": (("id", S, REQUIRED), ("readings", _list("Reading"), REQUIRED)),
-    "Document": (("source", "Source", REQUIRED), ("parties", _list("Party"), []),
-                 ("terms", _list("Term"), []), ("norms", _list("Norm"), [])),
+    "Ambiguous": (("id", S, REQUIRED), ("readings", _list("Reading"), REQUIRED),
+                  ("source", _opt("SourceLink"), None), ("jurisdiction", _opt(S), None)),
+    "Document": (("base", _opt(S), None), ("source", "Source", REQUIRED),
+                 ("parties", _list("Party"), []), ("terms", _list("Term"), []),
+                 ("norms", _list("Norm"), [])),
 }  # fmt: skip
 
 
@@ -69,8 +78,9 @@ def _enum(words: str) -> dict[str, tuple[Type, ...]]:
 # The kernel's inductive types: each constructor's argument types.
 INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
     "Cond": {"fact": (S,), "judgement": (S,), "reference": (S, S),
+             "sourced": ("SourceLink", "Cond"),
              "and": (_list("Cond"),), "or": (_list("Cond"),), "not": ("Cond",)},
-    "Party": {"mk": (S, S, _opt("Party"))},
+    "Party": {"mk": (S, S, _opt("Party")), "sourced": ("Party", "SourceLink")},
     "Norm": {"single": ("Statement",), "ambiguous": ("Ambiguous",)},
     "Bool": _enum("true false"),
     "TimeKind": _enum("deadline standard period recurring fromDate until"),
@@ -374,12 +384,17 @@ _SNAKE = {"fromDate": "from_date", "workingDay": "working_day"}
 _ATOMS = {"fact": "fact", "judgement": "judgement", "reference": "holds"}
 # A Statement field's construct and place, for comments on it that nothing reads.
 _FIELD_PLACES = {
+    "description": ("description", ".description"),
     "asDrafted": ("paraphrase", ".paraphrase"),
     "counterparty": ("auxiliary_party", ".auxiliary_party"),
+    "actionSource": ("association", ".action.source"),
+    "objectSource": ("association", ".object.source"),
     "scope": ("rule.scope", ".scope"),
     "conditions": ("rule.if", ".if"),
     "conditionsClosed": ("rule.closed", ".closed"),
     "requirements": ("requirements", ".requirements"),
+    "source": ("association", ".source"),
+    "jurisdiction": ("jurisdiction", ".jurisdiction"),
 }
 _UNREAD = {
     "Lean comment": "a quote or source on a part of the model that holds none; not carried",
@@ -405,7 +420,10 @@ class Builder:
         self.keys: dict[str, int] = {}
         self.term_keys: set[str] = set()
         self.targets: list[tuple[str, int]] = []
-        self.unread_at: dict[tuple[int, str], Model] = {}  # (line, construct): model place
+        self.unread_at: dict[tuple[int, str], tuple[str, Model]] = {}
+
+    def _record_unread(self, line: int, construct: str, detail: str, model: Model) -> None:
+        self.unread_at.setdefault((line, construct), (detail, model))
 
     def unread_loose(self, obj: Obj, model: Model) -> None:
         for comments in obj.loose.values():
@@ -425,35 +443,73 @@ class Builder:
                 if not paragraph or (keep and paragraph.startswith(keep)):
                     continue
                 if self.notes.link(paragraph, c.line) is not None:
-                    self.unread_at.setdefault((c.line, "Lean comment"), model)
+                    self._record_unread(c.line, "Lean comment", _UNREAD["Lean comment"], model)
                 elif c.kind == "doc":
-                    self.unread_at.setdefault((c.line, "Lean doc comment"), model)
+                    self._record_unread(
+                        c.line, "Lean doc comment", _UNREAD["Lean doc comment"], model
+                    )
+
+    def source_link(self, obj: Obj, where: Model) -> dict:
+        f = obj.fields
+        self.unread(obj.comments, where, linked=False)
+        self.unread_loose(obj, where)
+        src = f["source"]
+        if src is not None and not src:
+            raise LeanError(obj.line, "a SourceLink source cannot be empty")
+        out: dict = {"system_source": self.notes.source if src is None else src}
+        if f["ref"] is not None:
+            out["ref_id"] = f["ref"]
+        if f["quote"] is not None:
+            if not f["quote"]:
+                raise LeanError(obj.line, "a SourceLink quote cannot be empty")
+            out["quote"] = f["quote"]
+        if f["quotePrefix"] is not None:
+            if not f["quotePrefix"]:
+                raise LeanError(obj.line, "a SourceLink quotePrefix cannot be empty")
+            if "quote" not in out:
+                raise LeanError(obj.line, "a SourceLink quotePrefix needs a quote")
+            out["prefix"] = f["quotePrefix"]
+        return out
+
+    @staticmethod
+    def _unwrap_party(party: Obj) -> tuple[Obj, Obj | None, tuple[Comment, ...]]:
+        if party.ctor == "sourced":
+            inner, src_obj = party.fields[0], party.fields[1]
+            if inner.ctor == "sourced":
+                raise LeanError(party.line, "a Party cannot be wrapped in `.sourced` twice")
+            return inner, src_obj, party.comments + inner.comments
+        return party, None, party.comments
 
     def role(self, party: Obj) -> str:
         if id(party) in self.seen_parties:
             return self.seen_parties[id(party)]
-        chain: list[Obj] = []
+        chain: list[tuple[Obj, Obj, Obj | None, tuple[Comment, ...]]] = []
         current: Obj | None = party
         parent_key: str | None = None
         while current is not None:
             if id(current) in self.seen_parties:
                 parent_key = self.seen_parties[id(current)]
                 break
-            chain.append(current)
-            current = current.fields[2]
+            inner, src_obj, comments = self._unwrap_party(current)
+            chain.append((current, inner, src_obj, comments))
+            current = inner.fields[2]
         # Reserve keys in top-down order so roles keep the order they are listed in.
-        for node in chain:
-            key = _check_id(node.fields[0], node.line, "the party id")
+        for _, inner, _, _ in chain:
+            key = _check_id(inner.fields[0], inner.line, "the party id")
             if key not in self.role_index:
                 self.role_index[key] = len(self.roles)
                 self.roles[key] = {}
-        for node in reversed(chain):
-            key = node.fields[0]
+        for node, inner, src_obj, comments in reversed(chain):
+            key = inner.fields[0]
             where = f"roles[{self.role_index[key]}]"
-            role: dict = {"key": key, "label": node.fields[1], "sub_class_of": parent_key}
-            self.unread(node.comments, ("role", where), ("Defined in ",), linked=False)
-            if link := self.defined_in(node.comments, "Defined in "):
-                role["source"] = link
+            role: dict = {"key": key, "label": inner.fields[1], "sub_class_of": parent_key}
+            if src_obj is not None:
+                role["source"] = self.source_link(src_obj, ("role.source", f"{where}.source"))
+                self.unread(comments, ("role", where), (), linked=False)
+            else:
+                self.unread(comments, ("role", where), ("Defined in ",), linked=False)
+                if link := self.defined_in(comments, "Defined in "):
+                    role["source"] = link
             known = self.roles[key]
             if not known:
                 known.update(role)
@@ -476,46 +532,92 @@ class Builder:
 
     def term(self, term: Obj) -> dict:
         where = f"terms[{len(self.term_keys)}]"
-        self.unread(term.comments, ("term", where), ("Defined in ", "Used in "), linked=False)
-        self.unread_loose(term, ("term", where))
-        out = {"key": _check_id(term.fields["id"], term.line, "the term id")}
+        f = term.fields
+        out = {"key": _check_id(f["id"], term.line, "the term id")}
         if out["key"] in self.term_keys:
             raise LeanError(term.line, f"two terms have the id {out['key']!r}")
         self.term_keys.add(out["key"])
-        out["label"] = term.fields["term"]
-        for field_name, keyword in (("is_defined_by", "Defined in "), ("source", "Used in ")):
-            if link := self.defined_in(term.comments, keyword):
-                out[field_name] = link
+        out["label"] = f["term"]
+        keep: list[str] = []
+        if f["definedBy"] is not None:
+            out["is_defined_by"] = self.source_link(
+                f["definedBy"], ("term.defined_by", f"{where}.is_defined_by")
+            )
+        else:
+            keep.append("Defined in ")
+            if link := self.defined_in(term.comments, "Defined in "):
+                out["is_defined_by"] = link
+        if f["source"] is not None:
+            out["source"] = self.source_link(f["source"], ("association", f"{where}.source"))
+        else:
+            keep.append("Used in ")
+            if link := self.defined_in(term.comments, "Used in "):
+                out["source"] = link
+        self.unread(term.comments, ("term", where), tuple(keep), linked=False)
+        self.unread_loose(term, ("term", where))
         return out
 
-    def statement_notes(self, obj: Obj, where: str, describe: bool = False) -> dict:
+    def statement_notes(
+        self,
+        obj: Obj,
+        where: str,
+        describe: bool = False,
+        *,
+        has_source: bool = False,
+        has_jurisdiction: bool = False,
+        has_description: bool = False,
+    ) -> dict:
         out: dict = {}
         links, described = [], []
         paragraphs = self.notes.paragraphs(obj.comments)
-        if self.notes.generated:  # the writer's description is the doc comment's end
+        if self.notes.generated and not has_description:
             start = next((i for i, p in enumerate(paragraphs) if p[0].startswith(DESCRIBED)), None)
             if start is not None:
-                described = [text for text, _ in paragraphs[start:]]
-                described[0] = described[0].removeprefix(DESCRIBED)
+                described = paragraphs[start:]
+                described[0] = (described[0][0].removeprefix(DESCRIBED), described[0][1])
                 paragraphs = paragraphs[:start]
         for text, line in paragraphs:
             if match := re.fullmatch(r"Jurisdiction: (.+)", text, re.S):
-                if "jurisdiction" in out:
+                if has_jurisdiction:
+                    self._record_unread(
+                        line,
+                        "Lean comment",
+                        "jurisdiction in a comment ignored because `jurisdiction` is set as data",
+                        ("jurisdiction", f"{where}.jurisdiction"),
+                    )
+                elif "jurisdiction" in out:
                     raise LeanError(line, "a statement has more than one jurisdiction paragraph")
-                out["jurisdiction"] = match.group(1)
+                else:
+                    out["jurisdiction"] = match.group(1)
             elif not READING_NOTE.fullmatch(text):
                 link = self.notes.link(text, line)
                 if link is not None:
-                    links.append((link, line))
+                    if has_source:
+                        self._record_unread(
+                            line,
+                            "Lean comment",
+                            "source in a comment ignored because `source` is set as data",
+                            ("association", f"{where}.source"),
+                        )
+                    else:
+                        links.append((link, line))
                 elif self._in_doc(obj, line):  # a person's prose about the statement
-                    described.append(text)
-        if describe and described:
-            out["description"] = "\n\n".join(described)
+                    described.append((text, line))
+        if describe and not has_description and described:
+            out["description"] = "\n\n".join(text for text, _ in described)
         elif described:
-            self.unread_at.setdefault((obj.line, "Lean doc comment"), ("alternatives", where))
+            if describe:
+                detail = "doc comment prose ignored because `description` is set as data"
+                model = ("description", f"{where}.description")
+            else:
+                detail = _UNREAD["Lean doc comment"]
+                model = ("alternatives", where)
+            for _, line in described:
+                self._record_unread(line, "Lean doc comment", detail, model)
         if len(links) > 1:
             raise LeanError(links[1][1], "a statement has more than one source paragraph")
-        out["source"] = links[0][0] if links else {"system_source": self.notes.source}
+        if not has_source:
+            out["source"] = links[0][0] if links else {"system_source": self.notes.source}
         return out
 
     @staticmethod
@@ -531,14 +633,40 @@ class Builder:
         f = obj.fields
         key = _check_id(f["id"], obj.line, "the statement id")
         self.claim(key, obj.line)
-        out = {"key": key, "modality": f["kind"].ctor if f["kind"].ctor in _KINDS else None}
+        out: dict = {"key": key, "modality": f["kind"].ctor if f["kind"].ctor in _KINDS else None}
+        if f["description"] is not None:
+            if not f["description"]:
+                raise LeanError(obj.line, "a Statement description cannot be empty")
+            out["description"] = f["description"]
         out["paraphrase"] = f["asDrafted"]
         out["bearer"] = None if f["bearer"] is None else self.role(f["bearer"])
         if f["counterparty"] is not None:
             out["auxiliary_party"] = self.role(f["counterparty"])
-        for name, place in (("action", f"{where}.action.text"), ("object", f"{where}.object")):
-            if f[name] is not None:
-                out[name] = self.text(f[name], obj.notes.get(name, ()), (name, place))
+        if f["actionSource"] is not None:
+            action_link = self.source_link(
+                f["actionSource"], ("association", f"{where}.action.source")
+            )
+            out["action"] = {"text": f["action"], "source": action_link}
+            self.unread(
+                obj.notes.get("action", ()), ("action", f"{where}.action.text"), linked=False
+            )
+        else:
+            out["action"] = self.text(
+                f["action"], obj.notes.get("action", ()), ("action", f"{where}.action.text")
+            )
+        if f["object"] is None:
+            if f["objectSource"] is not None:
+                raise LeanError(obj.line, "objectSource needs object")
+        elif f["objectSource"] is not None:
+            obj_link = self.source_link(
+                f["objectSource"], ("association", f"{where}.object.source")
+            )
+            out["object"] = {"text": f["object"], "source": obj_link}
+            self.unread(obj.notes.get("object", ()), ("object", f"{where}.object"), linked=False)
+        else:
+            out["object"] = self.text(
+                f["object"], obj.notes.get("object", ()), ("object", f"{where}.object")
+            )
         out["if"] = None
         for name, (construct, place) in _FIELD_PLACES.items():
             if name in ("scope", "conditions", "requirements") and f[name] is not None:
@@ -550,8 +678,22 @@ class Builder:
         out["relations"] = [
             self.relation(r, f"{where}.relations[{j}]") for j, r in enumerate(f["relations"])
         ]
+        if f["source"] is not None:
+            out["source"] = self.source_link(f["source"], ("association", f"{where}.source"))
+        if f["jurisdiction"] is not None:
+            if not f["jurisdiction"]:
+                raise LeanError(obj.line, "a Statement jurisdiction cannot be empty")
+            out["jurisdiction"] = f["jurisdiction"]
         self.loose_fields(obj, out, where)
-        return out | self.statement_notes(obj, where, describe=True)
+        notes = self.statement_notes(
+            obj,
+            where,
+            describe=True,
+            has_source=f["source"] is not None,
+            has_jurisdiction=f["jurisdiction"] is not None,
+            has_description=f["description"] is not None,
+        )
+        return out | notes
 
     def loose_fields(self, obj: Obj, out: dict, where: str) -> None:
         """Comments before a Statement's field that its value does not hold."""
@@ -571,6 +713,21 @@ class Builder:
         return {"text": value} if link is None else {"text": value, "source": link}
 
     def formula(self, node: Obj, where: str, tree: str) -> dict:
+        if node.ctor == "sourced":
+            src_obj, inner = node.fields[0], node.fields[1]
+            if inner.ctor not in _ATOMS:
+                raise LeanError(
+                    node.line,
+                    "`.sourced` wraps a condition atom (`.fact`, `.judgement` or `.reference`)",
+                )
+            args = inner.fields
+            out = {"op": "atom", "kind": _ATOMS[inner.ctor], "rel": args[0]}
+            if inner.ctor == "reference":
+                out["target"] = args[1]
+                self.targets.append((args[1], inner.line))
+            out["source"] = self.source_link(src_obj, ("association", f"{where}.source"))
+            self.unread(node.comments + inner.comments, (out["kind"], where), linked=False)
+            return out
         args = node.fields
         if node.ctor in _ATOMS:
             out = {"op": "atom", "kind": _ATOMS[node.ctor], "rel": args[0]}
@@ -606,9 +763,13 @@ class Builder:
         if f["date"] is not None:
             d = f["date"].fields
             out["date"] = f"{d['year']:04d}-{d['month']:02d}-{d['day']:02d}"
+        self.unread_loose(item, (f"time.{out['kind']}", where))
+        if f["source"] is not None:
+            out["source"] = self.source_link(f["source"], ("association", f"{where}.source"))
+            self.unread(item.comments, (f"time.{out['kind']}", where), linked=False)
+            return out
         link = self.notes.one(item.comments)
         self.unread(item.comments, (f"time.{out['kind']}", where))
-        self.unread_loose(item, (f"time.{out['kind']}", where))
         return out if link is None else out | {"source": link}
 
     def relation(self, item: Obj, where: str) -> dict:
@@ -616,19 +777,24 @@ class Builder:
         out = {"type": "override" if f["type"].ctor == "overrides" else "reparation"}
         out |= {"target": f["target"], "inferred": f["basis"].ctor == "inferred"}
         self.targets.append((f["target"], item.line))
-        if link := self.notes.one(item.comments):
-            out["source"] = link
-        self.unread(item.comments, (out["type"], where))
         self.unread_loose(item, (out["type"], where))
+        if f["source"] is not None:
+            out["source"] = self.source_link(f["source"], ("association", f"{where}.source"))
+            self.unread(item.comments, (out["type"], where), linked=False)
+        else:
+            if link := self.notes.one(item.comments):
+                out["source"] = link
+            self.unread(item.comments, (out["type"], where))
         if not out["inferred"] and "quote" not in out.get("source", {}):
-            message = "basis := .text needs a quote in a comment; or use .inferred"
+            message = "basis := .text needs a quote in `source` (or a comment); or use .inferred"
             raise LeanError(item.line, message)
         return out
 
     def ambiguous(self, obj: Obj, where: str) -> dict:
-        key = _check_id(obj.fields["id"], obj.line, "the statement id")
+        f = obj.fields
+        key = _check_id(f["id"], obj.line, "the statement id")
         self.claim(key, obj.line)
-        readings = obj.fields["readings"]
+        readings = f["readings"]
         if len(readings) < 2:
             raise LeanError(obj.line, "an Ambiguous needs at least two readings")
         questions = {r.fields["question"] for r in readings}
@@ -641,8 +807,20 @@ class Builder:
                 raise LeanError(reading.line, message)
             alternatives.append(self.alternative(reading, f"{where}.alternatives[{k - 1}]"))
         self.unread_loose(obj, ("alternatives", where))
-        out = {"key": key, "question": questions.pop(), "alternatives": alternatives}
-        return out | self.statement_notes(obj, where)
+        out: dict = {"key": key, "question": questions.pop(), "alternatives": alternatives}
+        if f["source"] is not None:
+            out["source"] = self.source_link(f["source"], ("association", f"{where}.source"))
+        if f["jurisdiction"] is not None:
+            if not f["jurisdiction"]:
+                raise LeanError(obj.line, "an Ambiguous jurisdiction cannot be empty")
+            out["jurisdiction"] = f["jurisdiction"]
+        notes = self.statement_notes(
+            obj,
+            where,
+            has_source=f["source"] is not None,
+            has_jurisdiction=f["jurisdiction"] is not None,
+        )
+        return out | notes
 
     def alternative(self, reading: Obj, where: str) -> dict:
         f = reading.fields
@@ -789,13 +967,19 @@ def _statements(builder: Builder, norms: list, *, has_document: bool) -> list[di
     return out
 
 
+def _party_key(value: Obj) -> str:
+    while value.ctor == "sourced":
+        value = value.fields[0]
+    return value.fields[0]
+
+
 def _unlisted(values: dict[str, tuple[Def, object]], builder: Builder) -> None:
     """With a Document, every statement, party and term defined must be in it."""
     for d, value in values.values():
         if not isinstance(value, Obj):
             continue
         listed = {"Party": builder.roles, "Term": builder.term_keys}.get(d.type, builder.keys)
-        key = value.fields[0] if d.type == "Party" else value.fields.get("id")
+        key = _party_key(value) if d.type == "Party" else value.fields.get("id")
         if d.type in ("Statement", "Ambiguous", "Party", "Term") and key not in listed:
             raise LeanError(d.line, f"`{d.name}` is defined but is not in the Document")
 
@@ -828,7 +1012,13 @@ def read(text: str, log: ImportLog | None = None) -> dict:
             builder.unread(part.comments, None, linked=False)
             builder.unread_loose(part, None)
     _log_unread(log, builder, reader.unreached())
-    doc = {"profile_version": VERSION, "primary_source": primary}
+    doc: dict = {"profile_version": VERSION}
+    if contents.document is not None and contents.document.fields["base"] is not None:
+        base = contents.document.fields["base"]
+        if not base:
+            raise LeanError(contents.document.line, "a Document base cannot be empty")
+        doc["base"] = base
+    doc["primary_source"] = primary
     doc |= {"roles": list(builder.roles.values()), "terms": terms, "statements": statements}
     return canonical(doc)
 
@@ -836,7 +1026,7 @@ def read(text: str, log: ImportLog | None = None) -> dict:
 def _log_unread(log: ImportLog, builder: Builder, unreached: list[Def]) -> None:
     """What the reader read past, in line order, once the document is read (so a
     refusal comes first)."""
-    found = [(line, c, _UNREAD[c], model) for (line, c), model in builder.unread_at.items()]
+    found = [(line, c, detail, model) for (line, c), (detail, model) in builder.unread_at.items()]
     found += [
         (d.line, "Lean def", f"`{d.name}` is defined but the document does not use it", None)
         for d in unreached

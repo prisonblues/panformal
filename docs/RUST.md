@@ -34,7 +34,7 @@ RuleML trees. Verification and reporting still cost time in either build.
 
 ## Read-back verification
 
-The wheel verifies generated Lean v3 by parsing the emitted file independently
+The wheel verifies generated Lean v5 by parsing the emitted file independently
 in Rust. It resolves named parties, terms, statements and alternative readings,
 reads conditions and time bounds, and compares the resulting model with the
 input. A difference in metadata must be covered by the ledger at the relevant

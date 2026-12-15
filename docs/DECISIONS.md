@@ -2909,3 +2909,60 @@ makes no assertion about execution. The executable writers refuse documents
 with this extension. Profile claims retain the same conformance checks.
 [PROFILE.md §17](PROFILE.md#17-foreign-structure-in-json) describes the
 migration and supported edits.
+
+## D30. Lossless Lean 4 format (amends D8, D18, D20, D29)
+
+The Lean 4 format (`lean`, output version 5) carries every construct of the model as data
+on `Panformal.Kernel`, making Lean a lossless target alongside `legalruleml`,
+`legalruleml-compact` and `json`. Every entry in `lean.py`'s coverage table is `full`,
+and converting any valid reading to Lean exits 0 with zero lost or approximated entries.
+
+**Why.** In D8 and D20, seven constructs were still `none` or `partial` in Lean because
+they lived in comments or were omitted: `base`, `role.source`, `term`, `term.defined_by`,
+`description`, `association` (including a quote's `prefix`) and `jurisdiction`. Putting
+them in comments also meant a quote or jurisdiction containing `/-` or `-/` was altered
+by `comment_text`. Carrying them as structured Lean data makes `Panformal.Document`
+lossless in Lean, keeps each statement's provenance, description and jurisdiction inside
+its per-statement fragment (a slice of the generated module, which still references the
+module's `Party` and `Source` definitions as in D1), and lets downstream Lean proofs and
+semantics layers inspect provenance, descriptions and jurisdictions directly.
+
+**Kernel additions (`lean/Panformal/Kernel.lean`).**
+
+- `SourceLink` (`source`, `ref`, `quote`, `quotePrefix : Option String := none`; `prefix`
+  is a Lean keyword). `source := none` means the document's primary source, so generated
+  files repeat the act's IRI only on cross-act links.
+- `Document.base : Option String := none`.
+- `Party.sourced (party : Party) (source : SourceLink)`: wraps a party with where it is
+  defined; `Party.id`, `label`, `parent` and `isA` unwrap it (`Party.isA_sourced_left`
+  and `Party.isA_sourced_right` prove transparency), and `Party.source` reads it.
+- `Term.definedBy` and `Term.source : Option SourceLink := none`.
+- `Cond.sourced (link : SourceLink) (atom : Cond)`: wraps a condition atom with its
+  provenance; `Cond.eval` unwraps it (`Cond.eval_sourced`).
+- `Statement.description`, `actionSource`, `objectSource`, `source`, `jurisdiction` and
+  `Ambiguous.source`, `jurisdiction`, plus `TimeItem.source` and `Relation.source`.
+
+**Compatibility.** Every new structure field defaults to `none`, so hand-written files
+using named structure literals (`{ … }` or `where`) and `Party.mk` keep compiling
+unchanged. Positional anonymous constructors (`⟨…⟩`) break for `Party` (now two
+constructors) and for every structure whose arity or field order changed (`Term`,
+`TimeItem`, `Relation`, `Statement`, `Ambiguous`, `Document`), and exhaustive `match`
+expressions over `Party` and `Cond` need a branch for `.sourced`. Use named structure
+literals for hand-written records.
+
+**Writer, reader and supported subset.** Generated modules live under
+`Panformal.Reading.<name>` so generated declarations cannot collide with Lean's own
+namespaces (`Lean`, `Prod`, `Int`, `Array`). Both the Python and Rust writers emit the
+exact same lossless output (output version 5) and both the Python reader (`lean_read.py`)
+and native Rust verifier (`rust/lean_read.rs`) read all new fields back. The writer omits
+optional fields whose value is `none` and drops the now-redundant provenance and
+description comments from generated files (leaving only the module header comment). The
+Python reader enforces the model's invariants (`quotePrefix` needs `quote`, `objectSource`
+needs `object`, `Cond.sourced` wraps only a condition atom, `Party.sourced` does not nest,
+and non-empty strings where the schema requires them), and still falls back to reading
+legacy comment-based quotes, descriptions and jurisdictions on hand-written files whose
+data fields are `none`. When both a data field and a legacy comment are present on the
+same part, the data field wins and the displaced comment is logged in `ImportLog` at its
+line.
+
+(Decided 15 December 2026.)

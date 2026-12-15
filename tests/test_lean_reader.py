@@ -5,7 +5,6 @@ reader refuses compiles against Panformal.Kernel, so each refusal is about the s
 the reader reads, not a mistake in the Lean, and that each hand-written example compiles.
 """
 
-import copy
 import re
 import subprocess
 import sys
@@ -17,7 +16,8 @@ from test_lean import LEAN_DIR, _awkward, _compile, built_kernel  # noqa: F401 (
 
 from panformal import FORMATS, convert, model, read, read_with_imports
 from panformal.cli import main
-from panformal.formats.lean import OUTPUT_VERSION, comment_text
+from panformal.constructs import CONSTRUCTS
+from panformal.formats.lean import OUTPUT_VERSION
 from panformal.formats.lean_read import INDUCTIVES, STRUCTURES, digest, show
 from panformal.formats.lean_syntax import LeanError
 
@@ -34,18 +34,6 @@ def ids(cases: list[tuple[str, dict]]) -> list[str]:
     return [name for name, _ in cases]
 
 
-def _as_carried(value: object, key: str = "") -> object:
-    """What the Lean writer carries of a canonical document: no base, no quote prefix,
-    and every string it writes into a comment passed through comment_text."""
-    if isinstance(value, dict):
-        return {k: _as_carried(v, k) for k, v in value.items() if k not in ("base", "prefix")}
-    if isinstance(value, list):
-        return [_as_carried(v, key) for v in value]
-    if isinstance(value, str) and key in ("quote", "ref_id", "system_source", "jurisdiction"):
-        return comment_text(value)
-    return value
-
-
 # --- panformal to panformal ----------------------------------------------------------
 
 
@@ -56,11 +44,11 @@ def test_the_lean_format_reads_and_writes(capsys):
 
 
 @pytest.mark.parametrize(("name", "doc"), documents(), ids=ids(documents()))
-def test_model_to_lean_to_model_gives_back_what_the_writer_carries(name, doc):
-    """Every construct, comments included, except a quote's prefix (not written), the
-    reading's base (not written), and `/-` or `-/` in a comment (split by the writer)."""
-    back = read(convert(doc, "lean").text, "lean")
-    assert back == _as_carried(model.canonical(doc))
+def test_model_to_lean_to_model_is_lossless(name, doc):
+    """Every construct, including base, quote prefixes and odd strings, round-trips exactly."""
+    result = convert(doc, "lean")
+    assert result.report.lossless
+    assert read(result.text, "lean") == model.canonical(doc)
 
 
 @pytest.mark.parametrize("name", fixture_names())
@@ -75,70 +63,26 @@ def test_awkward_document_reads_back_to_the_same_file():
 
 
 def _strip_comments(text: str) -> str:
-    """The writer's Lean without its comments, except the quotes of stated relations,
-    which the model requires. The writer's comments never nest (comment_text splits
-    `/-`), so a lazy match finds each one."""
+    """The writer's Lean without its module header comment (the only comment it writes)."""
+    from panformal.formats.lean_syntax import parse
 
-    def drop(match: re.Match) -> str:
-        return match.group() if re.match(r"\s*\{ type :=", text[match.end() :]) else ""
-
-    return re.sub(r"[ \t]*/-.*?-/\n?", drop, text, flags=re.S)
-
-
-def _statements(doc: dict) -> list[dict]:
-    out = []
-    for statement in doc["statements"]:
-        out.append(statement)
-        out += [a["statement"] for a in statement.get("alternatives", [])]
-    return out
-
-
-def _drop_atom_sources(node: dict | None) -> None:
-    if node is None:
-        return
-    node.pop("source", None)
-    for child in node.get("formulas", []):
-        _drop_atom_sources(child)
-
-
-def _without_provenance(doc: dict) -> dict:
-    """The document with what only comments carry replaced by the reader's defaults."""
-    doc = copy.deepcopy(model.canonical(doc))
-    for role in doc.get("roles", []):
-        role.pop("source", None)
-    for term in doc.get("terms", []):
-        term.pop("is_defined_by", None)
-        term.pop("source", None)
-    for statement in _statements(doc):
-        statement["source"] = {"system_source": doc["primary_source"]["same_as"]}
-        statement.pop("jurisdiction", None)
-        statement.pop("description", None)
-        for part in [statement.get("action"), statement.get("object")]:
-            if part:
-                part.pop("source", None)
-        _drop_atom_sources(statement.get("scope"))
-        _drop_atom_sources(statement.get("if"))
-        _drop_atom_sources(statement.get("requirements"))
-        for item in statement.get("times", []):
-            item.pop("source", None)
-    return _as_carried(doc)  # type: ignore[return-value]
+    stripped = re.sub(r"^/-!.*?-/\n?", "", text, count=1, flags=re.M | re.S)
+    assert parse(stripped).comments == []
+    return stripped
 
 
 @pytest.mark.parametrize(("name", "doc"), documents(), ids=ids(documents()))
-def test_every_construct_but_provenance_is_read_from_the_code(name, doc):
-    """With the comments deleted, only sources, quotes and jurisdictions change: they
-    are the constructs the writer marks partial because comments carry them."""
+def test_every_construct_is_read_from_the_code(name, doc):
+    """With every comment deleted, the model still comes back identically."""
     text = _strip_comments(convert(doc, "lean").text)
-    assert read(text, "lean") == _without_provenance(doc)
+    assert read(text, "lean") == model.canonical(doc)
 
 
-def test_partial_constructs_are_exactly_those_carried_in_comments():
+def test_every_construct_is_full():
     coverage = FORMATS["lean"].coverage
     assert coverage is not None
-    partial = {name for name, support in coverage.items() if support.level == "partial"}
-    carried = {"role.source", "term", "term.defined_by", "association", "jurisdiction"}
-    assert partial == carried | {"description"}
-    assert {name for name, s in coverage.items() if s.level == "none"} == {"base"}
+    assert set(coverage) == set(CONSTRUCTS)
+    assert {name for name, support in coverage.items() if support.level != "full"} == set()
 
 
 def test_a_file_from_another_writer_version_is_refused_by_name():
@@ -286,8 +230,20 @@ def test_quote_comments_on_non_text_fields_and_records_are_reported_lost():
 
 def test_deep_party_hierarchy_reads_without_recursion_error():
     depth = 1100
-    roles = [{"key": "p0", "label": "party 0", "sub_class_of": None}] + [
-        {"key": f"p{i}", "label": f"party {i}", "sub_class_of": f"p{i - 1}"}
+    roles = [
+        {
+            "key": "p0",
+            "label": "party 0",
+            "sub_class_of": None,
+            "source": {"system_source": "urn:example:deep", "ref_id": "s. 0"},
+        }
+    ] + [
+        {
+            "key": f"p{i}",
+            "label": f"party {i}",
+            "sub_class_of": f"p{i - 1}",
+            "source": {"system_source": "urn:example:deep", "ref_id": f"s. {i}"},
+        }
         for i in range(1, depth)
     ]
     doc = {
@@ -307,6 +263,67 @@ def test_deep_party_hierarchy_reads_without_recursion_error():
     back = read(convert(doc, "lean", verify=False).text, "lean")
     assert len(back["roles"]) == depth
     assert back["roles"][-1]["sub_class_of"] == f"p{depth - 2}"
+    assert back["roles"][-1]["source"] == {
+        "system_source": "urn:example:deep",
+        "ref_id": f"s. {depth - 1}",
+    }
+
+
+def test_conflicting_legacy_comments_are_logged_not_dropped_or_reinterpreted():
+    for comment in ("/-- Jurisdiction: urn:old -/", "/- Jurisdiction: urn:old -/"):
+        text = PREAMBLE + (
+            f"{comment}\n"
+            'def s : Statement := {\n  id := "s", kind := .obligation, bearer := none,\n'
+            '  action := "act", jurisdiction := some "urn:new" }\n'
+        )
+        result = read_with_imports(text, "lean")
+        stmt = result.doc["statements"][0]
+        assert stmt["jurisdiction"] == "urn:new"
+        assert "description" not in stmt
+        lost = [(e.construct, e.where, e.model) for e in result.imports.lost]
+        assert lost == [("Lean comment", "line 4", ("jurisdiction", "statements[0].jurisdiction"))]
+
+    text = PREAMBLE + (
+        "/-- old description -/\n"
+        'def s : Statement := {\n  id := "s", kind := .obligation, bearer := none,\n'
+        '  action := "act", description := some "new" }\n'
+    )
+    result = read_with_imports(text, "lean")
+    assert result.doc["statements"][0]["description"] == "new"
+    assert [(e.construct, e.where, e.model) for e in result.imports.lost] == [
+        ("Lean doc comment", "line 4", ("description", "statements[0].description"))
+    ]
+    assert "`description` is set as data" in result.imports.lost[0].detail
+
+
+def test_quote_comments_on_source_fields_and_inside_source_link_are_logged():
+    text = PREAMBLE + (
+        'def s : Statement := {\n  id := "s", kind := .obligation, bearer := none,\n'
+        '  action := "act",\n'
+        '  /- "lost1" -/\n  actionSource := some { quote := some "data" },\n'
+        '  /- "lost2" -/\n  objectSource := none,\n'
+        '  source := some {\n    /- "lost3" -/\n    ref := some "Art. 1" } }\n'
+    )
+    result = read_with_imports(text, "lean")
+    lost = [(e.construct, e.where, e.model) for e in result.imports.lost]
+    assert lost == [
+        ("Lean comment", "line 7", ("association", "statements[0].action.source")),
+        ("Lean comment", "line 9", ("association", "statements[0].object.source")),
+        ("Lean comment", "line 12", ("association", "statements[0].source")),
+    ]
+
+
+def test_shared_source_link_helper_is_reachable_and_empty_ref_id_round_trips():
+    text = PREAMBLE + (
+        'def shared : SourceLink := { ref := some "", quote := some "quoted" }\n'
+        + _statement(", source := some shared", "a")
+        + _statement(", actionSource := some shared", "b")
+    )
+    result = read_with_imports(text, "lean")
+    assert result.imports.empty
+    assert result.doc["statements"][0]["source"]["ref_id"] == ""
+    assert result.doc["statements"][1]["action"]["source"]["ref_id"] == ""
+    assert read(convert(result.doc, "lean").text, "lean") == result.doc
 
 
 def test_string_escapes_are_read_as_lean_reads_them():
@@ -409,7 +426,7 @@ def _ambiguous(ids_: tuple[str, ...], questions: tuple[str, ...]) -> str:
         READING.format(id=i, primary="true" if k == 0 else "false", question=q, sid=s)
         for k, (i, q, s) in enumerate(zip(ids_, questions, ("a", "b"), strict=False))
     ]
-    return TWO + f'def amb : Ambiguous := ⟨"amb", [{", ".join(readings)}]⟩\n'
+    return TWO + f'def amb : Ambiguous := ⟨"amb", [{", ".join(readings)}], none, none⟩\n'
 
 
 # Each is valid Lean against the kernel (test_what_the_reader_refuses_compiles), and
@@ -453,7 +470,8 @@ REFUSED = {
     ),
     "statement id twice": (_statement() + _statement(sid="t").replace('"t"', '"s"'), "twice"),
     "one reading": (
-        _statement(sid="a") + 'def amb : Ambiguous := ⟨"amb", [⟨"r1", true, "q", "x", a⟩]⟩\n',
+        _statement(sid="a")
+        + 'def amb : Ambiguous := ⟨"amb", [⟨"r1", true, "q", "x", a⟩], none, none⟩\n',
         "at least two readings",
     ),
     "reading ids": (_ambiguous(("first", "second"), ("q", "q")), 'must have the id "r1"'),
@@ -520,6 +538,34 @@ REFUSED = {
     "duplicate jurisdiction": (
         "/-- Jurisdiction: urn:a\n\nJurisdiction: urn:b -/\n" + _statement(),
         "more than one jurisdiction paragraph",
+    ),
+    "prefix without quote": (
+        _statement(', source := some { quotePrefix := some "before" }'),
+        "quotePrefix needs a quote",
+    ),
+    "empty quote": (
+        _statement(', source := some { quote := some "" }'),
+        "quote cannot be empty",
+    ),
+    "objectSource without object": (
+        _statement(", objectSource := some {}"),
+        "objectSource needs object",
+    ),
+    "sourced non-atom": (
+        _statement(', conditions := some (.sourced {} (.and [.fact "a"]))'),
+        "wraps a condition atom",
+    ),
+    "double sourced party": (
+        'def p : Party := .sourced (.sourced (.mk "p" "p" none) {}) {}\n' + _statement(),
+        "wrapped in `\\.sourced` twice",
+    ),
+    "empty description": (
+        _statement(', description := some ""'),
+        "description cannot be empty",
+    ),
+    "empty base": (
+        'def d : Document := { base := some "", source := { id := "urn:x" } }\n',
+        "base cannot be empty",
     ),
     "other import": ("", "only Panformal.Kernel is read"),
 }

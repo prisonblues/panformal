@@ -1,18 +1,8 @@
-//! Independent reader for the exact generated Lean 4 data grammar (v3).
+//! Independent reader for the exact generated Lean 4 data grammar (v5).
 //! Consume the complete file, including declaration order, named references and
-//! provenance comments. Anything outside this subset needs the general reader.
-use regex::Regex;
+//! structured provenance. Anything outside this subset needs the general reader.
 use serde_json::{Value as V, json};
-use std::{
-    collections::{HashMap, HashSet},
-    sync::LazyLock,
-};
-
-static IRI: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^[A-Za-z][A-Za-z0-9+.-]*:\S+$").unwrap());
-static READING: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^Reading r[0-9]+ of \S+, (the primary|an alternative) reading\.$").unwrap()
-});
+use std::collections::{HashMap, HashSet};
 
 #[derive(Default)]
 struct Reader<'a> {
@@ -118,98 +108,47 @@ impl<'a> Reader<'a> {
         }
         Some(body.trim())
     }
-    fn link(&self, s: &str) -> Option<V> {
-        let (head, quote) = if let Some(content) = s.strip_suffix('"') {
-            if let Some(q) = content.strip_prefix('"') {
-                ("", Some(q))
-            } else if let Some((head, q)) = content.split_once(": \"") {
-                (head, Some(q))
-            } else {
-                (s, None)
+    fn source_link(&mut self) -> Option<V> {
+        if self.eat("{}").is_some() {
+            return Some(json!({"system_source": self.source}));
+        }
+        self.eat("{ ")?;
+        let mut src: Option<String> = None;
+        let mut ref_id: Option<String> = None;
+        let mut quote: Option<String> = None;
+        let mut prefix: Option<String> = None;
+        loop {
+            let field = self.ident()?;
+            self.eat(" := some ")?;
+            let val = self.string()?.as_str()?.to_owned();
+            match field {
+                "source" if src.is_none() && !val.is_empty() => src = Some(val),
+                "ref" if ref_id.is_none() => ref_id = Some(val),
+                "quote" if quote.is_none() && !val.is_empty() => quote = Some(val),
+                "quotePrefix" if prefix.is_none() && !val.is_empty() => prefix = Some(val),
+                _ => return None,
             }
-        } else {
-            (s, None)
-        };
-        let (id, last) = head.rsplit_once(", ").unwrap_or(("", head));
-        let (iri, id) = if IRI.is_match(last) {
-            (last, id)
-        } else {
-            (self.source.as_str(), head)
-        };
-        let mut v = json!({"system_source":iri});
-        if !id.is_empty() {
-            v["ref_id"] = id.into();
-        }
-        if let Some(q) = quote {
-            if q.is_empty() {
-                return None;
-            }
-            v["quote"] = q.into();
-        }
-        Some(v)
-    }
-    fn note(&mut self, pad: &str) -> Option<V> {
-        if !self.rest.starts_with("/- ") {
-            return Some(V::Null);
-        }
-        let body = self.comment("/- ")?;
-        self.eat("\n")?;
-        self.eat(pad)?;
-        self.link(body)
-    }
-    fn annotations(&self, v: &mut V, body: &str, kind: &str) -> Option<()> {
-        let mut paragraphs = body.split("\n\n").map(str::trim).filter(|s| !s.is_empty());
-        while let Some(p) = paragraphs.next() {
-            let (field, link) = if matches!(kind, "Party" | "Term") {
-                if let Some(s) = p.strip_prefix("Defined in ") {
-                    (
-                        if kind == "Term" {
-                            "is_defined_by"
-                        } else {
-                            "source"
-                        },
-                        s.trim(),
-                    )
-                } else if kind == "Term" {
-                    ("source", p.strip_prefix("Used in ")?.trim())
-                } else {
-                    return None;
-                }
-            } else if let Some(d) = p.strip_prefix("Description: ") {
-                if kind != "Statement" {
-                    return None;
-                }
-                v["description"] = std::iter::once(d)
-                    .chain(paragraphs)
-                    .collect::<Vec<_>>()
-                    .join("\n\n")
-                    .into();
+            if self.eat(" }").is_some() {
                 break;
-            } else if let Some(j) = p.strip_prefix("Jurisdiction: ") {
-                v["jurisdiction"] = j.into();
-                continue;
-            } else if READING.is_match(p) {
-                continue;
-            } else {
-                ("source", p)
-            };
-            if !v[field].is_null() {
-                return None;
             }
-            v[field] = self.link(link)?;
+            self.eat(", ")?;
         }
-        if matches!(kind, "Statement" | "Ambiguous") && v["source"].is_null() {
-            v["source"] = json!({"system_source":self.source});
-        }
-        Some(())
-    }
-    fn formula(&mut self, pad: &str) -> Option<V> {
-        if pad.len() > 128 {
+        if prefix.is_some() && quote.is_none() {
             return None;
         }
-        self.eat("\n")?;
-        self.eat(pad)?;
-        let note = self.note(pad)?;
+        let mut out = json!({"system_source": src.unwrap_or_else(|| self.source.clone())});
+        if let Some(r) = ref_id {
+            out["ref_id"] = r.into();
+        }
+        if let Some(q) = quote {
+            out["quote"] = q.into();
+        }
+        if let Some(p) = prefix {
+            out["prefix"] = p.into();
+        }
+        Some(out)
+    }
+    fn atom(&mut self) -> Option<V> {
         self.eat(".")?;
         let op = self.ident()?;
         self.eat(" ")?;
@@ -221,10 +160,41 @@ impl<'a> Reader<'a> {
                     atom["kind"] = "holds".into();
                     atom["target"] = self.string()?;
                 }
-                put(&mut atom, "source", note);
                 Some(atom)
             }
-            "not" | "and" | "or" if note.is_null() => {
+            _ => None,
+        }
+    }
+    fn formula(&mut self, pad: &str) -> Option<V> {
+        if pad.len() > 128 {
+            return None;
+        }
+        self.eat("\n")?;
+        self.eat(pad)?;
+        if self.eat(".sourced ").is_some() {
+            let link = self.source_link()?;
+            self.eat("\n")?;
+            self.eat(pad)?;
+            self.eat("  (")?;
+            let mut atom = self.atom()?;
+            self.eat(")")?;
+            atom["source"] = link;
+            return Some(atom);
+        }
+        self.eat(".")?;
+        let op = self.ident()?;
+        self.eat(" ")?;
+        match op {
+            "fact" | "judgement" | "reference" => {
+                let mut atom = json!({"op":"atom","kind":op,"rel":self.string()?});
+                if op == "reference" {
+                    self.eat(" ")?;
+                    atom["kind"] = "holds".into();
+                    atom["target"] = self.string()?;
+                }
+                Some(atom)
+            }
+            "not" | "and" | "or" => {
                 let neg = op == "not";
                 self.eat(if neg { "(" } else { "[" })?;
                 let inner = format!("{pad}  ");
@@ -251,17 +221,8 @@ impl<'a> Reader<'a> {
             return Some(out);
         }
         loop {
-            self.eat("\n    ")?;
-            let note = self.note("    ")?;
-            self.eat("{ ")?;
-            let mut v = item(self)?;
-            if v["inferred"] == false && note["quote"].is_null() {
-                return None;
-            }
-            if !note.is_null() && !v["statement"].is_null() {
-                return None;
-            }
-            put(&mut v, "source", note);
+            self.eat("\n    { ")?;
+            let v = item(self)?;
             out.push(v);
             self.eat(" }")?;
             if self.eat("]").is_some() {
@@ -319,6 +280,7 @@ impl<'a> Reader<'a> {
                 "boundReason" => ("comment", self.string()?),
                 "runsFrom" => ("has_beginning", self.string()?),
                 "qualifier" => ("qualifier", self.string()?),
+                "source" => ("source", self.source_link()?),
                 "comparator" => {
                     self.eat(".")?;
                     (
@@ -379,11 +341,27 @@ impl<'a> Reader<'a> {
             "text" => false,
             _ => return None,
         };
-        Some(json!({"type":kind,"target":target,"inferred":inferred}))
+        let mut r = json!({"type":kind,"target":target,"inferred":inferred});
+        if self.eat(",\n      source := some ").is_some() {
+            r["source"] = self.source_link()?;
+        }
+        if !inferred && r["source"]["quote"].is_null() {
+            return None;
+        }
+        Some(r)
     }
     fn statement(&mut self) -> Option<V> {
         self.eat(" where\n  id := ")?;
         let id = self.string()?;
+        let desc = if self.eat("\n  description := some ").is_some() {
+            let s = self.string()?;
+            if s.as_str()?.is_empty() {
+                return None;
+            }
+            s
+        } else {
+            V::Null
+        };
         self.eat("\n  kind := .")?;
         let kind = match self.ident()? {
             "constitutive" => V::Null,
@@ -391,15 +369,15 @@ impl<'a> Reader<'a> {
             _ => return None,
         };
         let mut s = json!({"key":id,"modality":kind});
+        put(&mut s, "description", desc);
         self.eat("\n  asDrafted := ")?;
         put(&mut s, "paraphrase", self.optional(Self::string)?);
         self.eat("\n  bearer := ")?;
         s["bearer"] = self.optional(Self::party)?;
         self.eat("\n  counterparty := ")?;
         put(&mut s, "auxiliary_party", self.optional(Self::party)?);
-        for field in ["action", "object"] {
+        for (field, source_field) in [("action", "actionSource"), ("object", "objectSource")] {
             self.eat("\n  ")?;
-            let note = self.note("  ")?;
             self.eat(field)?;
             self.eat(" := ")?;
             let text = if field == "action" {
@@ -407,10 +385,15 @@ impl<'a> Reader<'a> {
             } else {
                 self.optional(Self::string)?
             };
+            let link = if self.eat(&format!("\n  {source_field} := some ")).is_some() {
+                self.source_link()?
+            } else {
+                V::Null
+            };
             if !text.is_null() {
                 s[field] = json!({"text":text});
-                put(&mut s[field], "source", note);
-            } else if !note.is_null() {
+                put(&mut s[field], "source", link);
+            } else if !link.is_null() {
                 return None;
             }
         }
@@ -436,6 +419,18 @@ impl<'a> Reader<'a> {
             if !list.is_empty() {
                 s[field] = V::Array(list);
             }
+        }
+        if self.eat("\n  source := some ").is_some() {
+            s["source"] = self.source_link()?;
+        } else {
+            s["source"] = json!({"system_source": self.source});
+        }
+        if self.eat("\n  jurisdiction := some ").is_some() {
+            let j = self.string()?;
+            if j.as_str()?.is_empty() {
+                return None;
+            }
+            s["jurisdiction"] = j;
         }
         Some(s)
     }
@@ -469,16 +464,36 @@ impl<'a> Reader<'a> {
                 return None;
             }
         }
-        Some(json!({"key":id,"question":question,"alternatives":alts}))
+        let mut out = json!({"key":id,"question":question,"alternatives":alts});
+        if self.eat("\n  source := some ").is_some() {
+            out["source"] = self.source_link()?;
+        } else {
+            out["source"] = json!({"system_source": self.source});
+        }
+        if self.eat("\n  jurisdiction := some ").is_some() {
+            let j = self.string()?;
+            if j.as_str()?.is_empty() {
+                return None;
+            }
+            out["jurisdiction"] = j;
+        }
+        Some(out)
+    }
+    fn party_mk(&mut self) -> Option<V> {
+        self.eat(".mk ")?;
+        let id = self.string()?;
+        self.eat(" ")?;
+        let label = self.string()?;
+        let mut role = json!({"key":id,"label":label});
+        if self.eat(" (some ").is_some() {
+            role["sub_class_of"] = self.party()?;
+            self.eat(")")?;
+        } else {
+            self.eat(" none")?;
+        }
+        Some(role)
     }
     fn definition(&mut self) -> Option<()> {
-        let body = if self.rest.starts_with("/-- ") {
-            let body = self.comment("/-- ")?;
-            self.eat("\n")?;
-            body
-        } else {
-            ""
-        };
         self.eat("def ")?;
         let name = self.ident()?;
         if matches!(name, "none" | "some" | "true" | "false" | "_") || !self.names.insert(name) {
@@ -486,32 +501,35 @@ impl<'a> Reader<'a> {
         }
         self.eat(" : ")?;
         let kind = self.ident()?;
-        let mut value = match kind {
+        let value = match kind {
             "Statement" => self.statement()?,
             "Ambiguous" => self.ambiguous()?,
             "Party" => {
-                self.eat(" := .mk ")?;
-                let id = self.string()?;
-                self.eat(" ")?;
-                let label = self.string()?;
-                let mut role = json!({"key":id,"label":label});
-                if self.eat(" (some ").is_some() {
-                    role["sub_class_of"] = self.party()?;
-                    self.eat(")")?;
+                self.eat(" := ")?;
+                if self.eat(".sourced (").is_some() {
+                    let mut role = self.party_mk()?;
+                    self.eat(") ")?;
+                    role["source"] = self.source_link()?;
+                    role
                 } else {
-                    self.eat(" none")?;
+                    self.party_mk()?
                 }
-                role
             }
             "Term" => {
                 self.eat(" where\n  id := ")?;
                 let id = self.string()?;
                 self.eat("\n  term := ")?;
-                json!({"key":id,"label":self.string()?})
+                let mut term = json!({"key":id,"label":self.string()?});
+                if self.eat("\n  definedBy := some ").is_some() {
+                    term["is_defined_by"] = self.source_link()?;
+                }
+                if self.eat("\n  source := some ").is_some() {
+                    term["source"] = self.source_link()?;
+                }
+                term
             }
             _ => return None,
         };
-        self.annotations(&mut value, body, kind)?;
         let table = match kind {
             "Statement" => &mut self.singles,
             "Ambiguous" => &mut self.groups,
@@ -552,7 +570,7 @@ impl<'a> Reader<'a> {
         self.eat("\n\nopen Panformal\n\nnamespace ")?;
         let namespace = self.dotted_ident()?;
         if !header.starts_with(&format!(
-            "{namespace}\n\nGenerated by panformal's Lean 4 writer (output version 4)."
+            "{namespace}\n\nGenerated by panformal's Lean 4 writer (output version 5)."
         )) {
             return None;
         }
@@ -577,8 +595,19 @@ impl<'a> Reader<'a> {
         while !self.rest.starts_with("def document : ") {
             self.definition()?;
         }
-        self.eat("def document : Document where\n  source := source")?;
+        self.eat("def document : Document where")?;
+        let base = if self.eat("\n  base := some ").is_some() {
+            let b = self.string()?;
+            if b.as_str()?.is_empty() {
+                return None;
+            }
+            b
+        } else {
+            V::Null
+        };
+        self.eat("\n  source := source")?;
         let mut doc = json!({"profile_version":"0.1","primary_source":source});
+        put(&mut doc, "base", base);
         for (label, field) in [
             ("parties", "roles"),
             ("terms", "terms"),

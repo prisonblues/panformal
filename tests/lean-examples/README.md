@@ -10,7 +10,7 @@ comments, prose doc comments, and `theorem` and `example` checks.
 | File | Reads | Shows |
 |---|---|---|
 | `tenancy-deposits.lean` | Housing Act 2004, section 213 | quotes in comments read back as sources; a shared `Cond`; a `Document` |
-| `consumer-cancellation.lean` | Consumer Contracts Regulations 2013, regulations 29 and 34 | no `Document`; `Cond.or` and `Kind.right` spelled in full; an `Ambiguous` built with `⟨…⟩`; a `theorem` the reader skips |
+| `consumer-cancellation.lean` | Consumer Contracts Regulations 2013, regulations 29 and 34 | no `Document`; `Cond.or` and `Kind.right` spelled in full; `Reading`s built with `⟨…⟩`; a `theorem` the reader skips |
 | `working-time-leave.lean` | Working Time Regulations 1998, regulations 13, 13A and 14 | a `section` and `namespace`; a decimal bound (1.6 weeks as `⟨16, 1⟩`); `.not`; a closed condition; an override |
 
 `<name>.panformal.json` beside each file pins the model the reader makes of it, and

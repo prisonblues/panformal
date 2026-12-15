@@ -171,17 +171,33 @@ def _lines(text: str) -> tuple[list[dict], dict]:
 def test_batch_writes_each_output_and_a_report_line_each(tmp_path, capsys):
     inputs = [str(FIXTURES / n / "reading.lrml") for n in ("gdpr-art33-1", "gdpr-art34-3")]
     pattern = str(tmp_path / "out" / "{parent}" / "{target}{ext}")
-    args = ["batch", *inputs, "-t", "lean", "-t", "json", "-o", pattern, "--workers", "2"]
+    args = ["batch", *inputs, "-t", "scasp", "-t", "json", "-o", pattern, "--workers", "2"]
     assert main([*args, "--accept", "loss"]) == 0
     lines, summary = _lines(capsys.readouterr().out)
     assert [(line["input"], line["target"]) for line in lines] == [
-        (i, t) for i in inputs for t in ("lean", "json")
+        (i, t) for i in inputs for t in ("scasp", "json")
     ]
     assert summary == {"items": 2, "conversions": 4, "critical": 0, "errors": 0, "exit": 0}
     written = tmp_path / "out" / "gdpr-art34-3" / "json.panformal.json"
     assert written.read_text() == convert(load_reading("gdpr-art34-3"), "json").text
     assert lines[3]["output"] == str(written)
     assert main(args) == 3, "without --accept, the worst exit code of the batch"
+
+
+def test_batch_lean_and_json_is_lossless_without_accept(tmp_path, capsys):
+    inputs = [str(FIXTURES / n / "reading.lrml") for n in ("gdpr-art33-1", "gdpr-art34-3")]
+    pattern = str(tmp_path / "out" / "{parent}" / "{target}{ext}")
+    args = ["batch", *inputs, "-t", "lean", "-t", "json", "-o", pattern, "--workers", "2"]
+    assert main(args) == 0
+    lines, summary = _lines(capsys.readouterr().out)
+    assert summary == {"items": 2, "conversions": 4, "critical": 0, "errors": 0, "exit": 0}
+    for line in lines:
+        assert line["exit"] == 0
+        assert line["report"]["lost"] == []
+        assert line["report"]["approximated"] == []
+        assert line["report"]["critical"] == []
+    written = tmp_path / "out" / "gdpr-art33-1" / "lean.lean"
+    assert written.read_text() == convert(load_reading("gdpr-art33-1"), "lean").text
 
 
 def test_batch_takes_a_directory_and_a_report_file(tmp_path):
