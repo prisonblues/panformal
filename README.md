@@ -29,7 +29,7 @@ python -m pip install panformal
 panformal --list-formats
 ```
 
-This checkout targets **0.3.0**. A compatible Linux x86-64 wheel bundles the
+This checkout targets **0.4.0**. A compatible Linux x86-64 wheel bundles the
 Rust accelerator in the same Python package. The portable wheel uses Python.
 Both expose the same CLI and API. See [Running with Rust](https://github.com/prisonblues/panformal/blob/main/docs/RUST.md)
 for local builds, the standalone renderer and reproducible benchmarks.

@@ -1,7 +1,7 @@
 {
   "from": "model",
   "to": "l4",
-  "panformal": "0.3.0",
+  "panformal": "0.4.0",
   "writer_version": "8",
   "lost": [],
   "approximated": [

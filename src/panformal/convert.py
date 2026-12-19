@@ -19,7 +19,7 @@ from .verify import check_written
 if TYPE_CHECKING:
     from .cache import VerifyCache
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 
 
 @dataclass(frozen=True)

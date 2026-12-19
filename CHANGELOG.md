@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+- **First-class exclusive disjunction (`xor`).** Added 1-of-n exclusive
+  disjunction (`op: "xor"`, `>= 2` children) across the IR schema, validation,
+  verification, all seven output targets, and the Rust native renderer:
+  - **LegalRuleML 1.0:** encoded via `<lrml:Paraphrase>` / `pf:exclusiveOr`
+    and lowered faithfully to `(⋁ c_i) ∧ ⋀_{i<j} ¬(c_i ∧ c_j)` with lossless
+    round-trip read-back.
+  - **Lean 4:** added `Cond.xor` and `Belnap.xorList` in `Panformal.Kernel`.
+  - **Catala, L4, s(CASP):** native exclusive-choice lowering (`one_of` in
+    Catala, explicit pairwise exclusion in L4 and s(CASP)) with full reader
+    round-trip and external checker verification.
+
 ## 0.3.0
 
 - **Lossless Lean 4 format (D30, output version 5).** `Panformal.Kernel` now
