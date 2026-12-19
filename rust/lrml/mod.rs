@@ -425,12 +425,9 @@ impl<'a> Writer<'a> {
                 }
                 return junction("ruleml:And", &k, parts).attr("style", EXCLUSIVE_OR);
             }
-            let children = formulas
-                .iter()
-                .enumerate()
-                .map(|(i, c)| {
-                    self.formula_with_link(p, c, &format!("{path}.{i}"), conclusion, link)
-                });
+            let children = formulas.iter().enumerate().map(|(i, c)| {
+                self.formula_with_link(p, c, &format!("{path}.{i}"), conclusion, link)
+            });
             return match text(&v["op"]) {
                 "neg" => keyed("ruleml:Neg", k)
                     .with(wrap("ruleml:strong", children.into_iter().next().unwrap())),

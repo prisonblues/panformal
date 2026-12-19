@@ -807,8 +807,10 @@ impl<'a> Tree<'a> {
                             lines.push(clause(&signed, &parts));
                         }
                     } else {
-                        let all_false: Lines =
-                            children.iter().map(|c| self.literal(c, false, aux)).collect();
+                        let all_false: Lines = children
+                            .iter()
+                            .map(|c| self.literal(c, false, aux))
+                            .collect();
                         lines.push(clause(&signed, &all_false));
                         for i in 0..children.len() {
                             for j in (i + 1)..children.len() {

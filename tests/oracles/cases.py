@@ -467,6 +467,9 @@ def xor_case() -> Case:
         f f n | f n n
         t n f | n n n
         f n f | n n n
+        n f f | n n n
+        n t f | n n n
+        n n f | n n n
         n n n | n n n
         b f f | b b t
         b t f | b b t
