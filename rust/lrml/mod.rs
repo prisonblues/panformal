@@ -370,13 +370,67 @@ impl<'a> Writer<'a> {
         p
     }
     fn formula(&mut self, p: &mut Parts, v: &V, path: &str, conclusion: bool) -> Node {
+        self.formula_with_link(p, v, path, conclusion, true)
+    }
+    fn formula_with_link(
+        &mut self,
+        p: &mut Parts,
+        v: &V,
+        path: &str,
+        conclusion: bool,
+        link: bool,
+    ) -> Node {
         let id = format!("{path}-{}", p.sid);
         if v["op"] != "atom" {
-            let children = items(&v["formulas"])
+            let formulas = items(&v["formulas"]);
+            let k = format!(":cn-{id}");
+            if text(&v["op"]) == "xor" {
+                let primary: Vec<Node> = formulas
+                    .iter()
+                    .enumerate()
+                    .map(|(i, c)| {
+                        self.formula_with_link(p, c, &format!("{path}.{i}"), conclusion, link)
+                    })
+                    .collect();
+                let mut parts = vec![junction(
+                    "ruleml:Or",
+                    &format!(":cn-{path}.atleast-{}", p.sid),
+                    primary,
+                )];
+                for i in 0..formulas.len() {
+                    for j in (i + 1)..formulas.len() {
+                        let a = self.formula_with_link(
+                            p,
+                            &formulas[i],
+                            &format!("{path}.pair-{i}-{j}.0"),
+                            conclusion,
+                            false,
+                        );
+                        let b = self.formula_with_link(
+                            p,
+                            &formulas[j],
+                            &format!("{path}.pair-{i}-{j}.1"),
+                            conclusion,
+                            false,
+                        );
+                        let pair = junction(
+                            "ruleml:And",
+                            &format!(":cn-{path}.pair-{i}-{j}-{}", p.sid),
+                            vec![a, b],
+                        );
+                        let neg = keyed("ruleml:Neg", format!(":cn-{path}.ex-{i}-{j}-{}", p.sid))
+                            .with(wrap("ruleml:strong", pair));
+                        parts.push(neg);
+                    }
+                }
+                return junction("ruleml:And", &k, parts).attr("style", EXCLUSIVE_OR);
+            }
+            let children = formulas
                 .iter()
                 .enumerate()
-                .map(|(i, c)| self.formula(p, c, &format!("{path}.{i}"), conclusion));
-            let k = format!(":cn-{id}");
+                .map(|(i, c)| {
+                    self.formula_with_link(p, c, &format!("{path}.{i}"), conclusion, link)
+                });
             return match text(&v["op"]) {
                 "neg" => keyed("ruleml:Neg", k)
                     .with(wrap("ruleml:strong", children.into_iter().next().unwrap())),
@@ -386,7 +440,9 @@ impl<'a> Writer<'a> {
         }
         let k = format!("at-{id}");
         let mut atom = keyed("ruleml:Atom", format!(":{k}"));
-        self.link(p, &v["source"], &k);
+        if link {
+            self.link(p, &v["source"], &k);
+        }
         let rel = text(&v["rel"]);
         if v["kind"] == "holds" {
             atom.paraphrase(rel);

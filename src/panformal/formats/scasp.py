@@ -377,7 +377,7 @@ class _Tree:
             head, node, positive, aux = self.queue.popleft()
             signed = head if positive else f"-{head}"
             # A group of one has the same clauses as its member; say which it is.
-            one = node["op"] in ("and", "or") and len(node["formulas"]) == 1
+            one = node["op"] in ("and", "or", "xor") and len(node["formulas"]) == 1
             if one and head not in self.marked:
                 self.marked.add(head)
                 self.lines.append(f"one_member({head}, {node['op']}).")
@@ -390,6 +390,19 @@ class _Tree:
         if node["op"] in ("atom", "literal", "neg"):
             return [[self.literal(node, positive, aux)]]
         children = node["formulas"]
+        if node["op"] == "xor":
+            if positive:
+                return [
+                    [self.literal(c, j == i, aux) for j, c in enumerate(children)]
+                    for i in range(len(children))
+                ]
+            bodies = [[self.literal(c, False, aux) for c in children]]
+            for i in range(len(children)):
+                for j in range(i + 1, len(children)):
+                    bodies.append(
+                        [self.literal(children[i], True, aux), self.literal(children[j], True, aux)]
+                    )
+            return bodies
         if (node["op"] == "and") == positive:
             return [[self.literal(c, positive, aux) for c in children]]
         return [[self.literal(c, positive, aux)] for c in children]

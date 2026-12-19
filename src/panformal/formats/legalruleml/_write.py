@@ -431,7 +431,7 @@ class _Writer:
 
 
 class _Formulas:
-    """Condition trees: facts, judgements and references, with And, Or and Neg."""
+    """Condition trees: facts, judgements and references, with And, Or, Xor and Neg."""
 
     def __init__(self, writer: _Writer, parts: Parts, sid: str, conclusion: bool = False):
         self.writer, self.parts, self.sid = writer, parts, sid
@@ -444,21 +444,53 @@ class _Formulas:
         """A whole tree (the scope `s`, the conditions `c`) as one element."""
         return self._node(node, path)
 
-    def _node(self, node: dict, path: str) -> "_Element":
+    def _node(self, node: dict, path: str, *, link: bool = True) -> "_Element":
         sid = self.sid
         if node["op"] == "atom":
-            return self._atom(node, path)
+            return self._atom(node, path, link=link)
         if node["op"] == "neg":
             negation = new(ruleml("Neg"), {"key": f":cn-{path}-{sid}"})
-            sub(negation, ruleml("strong")).append(self._node(node["formulas"][0], f"{path}.0"))
+            sub(negation, ruleml("strong")).append(
+                self._node(node["formulas"][0], f"{path}.0", link=link)
+            )
             return negation
-        children = [self._node(c, f"{path}.{k}") for k, c in enumerate(node["formulas"])]
+        if node["op"] == "xor":
+            return self._xor(node["formulas"], path, link=link)
+        children = [self._node(c, f"{path}.{k}", link=link) for k, c in enumerate(node["formulas"])]
         return _junction(JUNCTION[node["op"]], children, key=f":cn-{path}-{sid}")
 
-    def _atom(self, node: dict, path: str) -> "_Element":
+    def _xor(self, formulas: list[dict], path: str, *, link: bool = True) -> "_Element":
+        """Lower exclusive OR to LegalRuleML 1.0: (Or c_0..c_n) And pairwise Neg(And c_i c_j).
+
+        Marked with @style=pf:exclusiveOr on the outer ruleml:And so a profile reader
+        recovers the xor node losslessly while any LegalRuleML 1.0 reasoner evaluates
+        exact exclusive-OR semantics directly.
+        """
+        sid = self.sid
+        primary = [self._node(c, f"{path}.{k}", link=link) for k, c in enumerate(formulas)]
+        parts: list[_Element] = [_junction("Or", primary, key=f":cn-{path}.atleast-{sid}")]
+        for i in range(len(formulas)):
+            for j in range(i + 1, len(formulas)):
+                pair = _junction(
+                    "And",
+                    [
+                        self._node(formulas[i], f"{path}.pair-{i}-{j}.0", link=False),
+                        self._node(formulas[j], f"{path}.pair-{i}-{j}.1", link=False),
+                    ],
+                    key=f":cn-{path}.pair-{i}-{j}-{sid}",
+                )
+                neg = new(ruleml("Neg"), {"key": f":cn-{path}.ex-{i}-{j}-{sid}"})
+                sub(neg, ruleml("strong")).append(pair)
+                parts.append(neg)
+        outer = _junction("And", parts, key=f":cn-{path}-{sid}")
+        outer.set("style", vocab.EXCLUSIVE_OR)
+        return outer
+
+    def _atom(self, node: dict, path: str, *, link: bool = True) -> "_Element":
         key = f"at-{path}-{self.sid}"
         atom = new(ruleml("Atom"), {"key": f":{key}"})
-        self.writer.link(self.parts, node.get("source"), key)
+        if link:
+            self.writer.link(self.parts, node.get("source"), key)
         if node["kind"] == "holds":
             _paraphrase(atom, node["rel"])
             sub(sub(atom, ruleml("op")), ruleml("Rel"), {"iri": vocab.HOLDS})

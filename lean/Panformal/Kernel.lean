@@ -56,6 +56,26 @@ def and (a b : Belnap) : Belnap :=
 def or (a b : Belnap) : Belnap :=
   ofTold (a.toldTrue || b.toldTrue) (a.toldFalse && b.toldFalse)
 
+/-- Exclusive disjunction ("exactly one holds") over a list of Belnap values.
+
+There is evidence that it holds when one value is told true and every other value is
+told false; there is evidence that it does not hold when all values are told false or at
+least two values are told true. On the three Kleene values (`true`, `false`, `neither`)
+this is exact Kleene exclusive OR. -/
+def xorList (vs : List Belnap) : Belnap :=
+  let rec go : List Belnap → Bool × Bool × Bool × Bool
+    | [] => (Bool.true, Bool.false, Bool.false, Bool.false)
+    | v :: rest =>
+      let (allF, oneT, anyT, twoT) := go rest
+      let t := v.toldTrue
+      let f := v.toldFalse
+      (f && allF, (t && allF) || (f && oneT), t || anyT, (t && anyT) || twoT)
+  let (allF, oneT, _, twoT) := go vs
+  ofTold oneT (allF || twoT)
+
+/-- Binary exclusive disjunction. -/
+def xor (a b : Belnap) : Belnap := xorList [a, b]
+
 /-- Combining two sources of information: the join in the knowledge order. -/
 def join (a b : Belnap) : Belnap :=
   ofTold (a.toldTrue || b.toldTrue) (a.toldFalse || b.toldFalse)
@@ -79,6 +99,16 @@ theorem neither_join : ∀ a : Belnap, join .neither a = a ∧ join a .neither =
 theorem true_and : ∀ a : Belnap, Belnap.and .true a = a := by decide
 
 theorem false_or : ∀ a : Belnap, Belnap.or .false a = a := by decide
+
+theorem xor_comm : ∀ a b : Belnap, Belnap.xor a b = Belnap.xor b a := by decide
+
+theorem xor_false : ∀ a : Belnap, Belnap.xor .false a = a := by decide
+
+theorem xor_true : ∀ a : Belnap, Belnap.xor .true a = a.not := by decide
+
+theorem xorList_nil : Belnap.xorList [] = .false := rfl
+
+theorem xorList_singleton : ∀ a : Belnap, Belnap.xorList [a] = a := by decide
 
 theorem sufficient_ne_false : ∀ a : Belnap, a.sufficient ≠ .false := by decide
 
@@ -148,6 +178,7 @@ inductive Cond where
   | sourced (link : SourceLink) (atom : Cond)
   | and (children : List Cond)
   | or (children : List Cond)
+  | xor (children : List Cond)
   | not (child : Cond)
   deriving Repr, Inhabited
 
@@ -160,6 +191,7 @@ def Cond.eval (i : Inputs) : Cond → Belnap
   | .sourced _ c => c.eval i
   | .and cs => Cond.evalAll i cs
   | .or cs => Cond.evalAny i cs
+  | .xor cs => Belnap.xorList (Cond.evalList i cs)
   | .not c => (c.eval i).not
 
 def Cond.evalAll (i : Inputs) : List Cond → Belnap
@@ -169,6 +201,10 @@ def Cond.evalAll (i : Inputs) : List Cond → Belnap
 def Cond.evalAny (i : Inputs) : List Cond → Belnap
   | [] => .false
   | c :: cs => (c.eval i).or (Cond.evalAny i cs)
+
+def Cond.evalList (i : Inputs) : List Cond → List Belnap
+  | [] => []
+  | c :: cs => c.eval i :: Cond.evalList i cs
 end
 
 theorem Cond.judgement_unset (text : String) : (Cond.judgement text).eval {} = .neither := rfl

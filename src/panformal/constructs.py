@@ -33,7 +33,7 @@ CONSTRUCTS: dict[str, str] = {
     "rule.scope": (
         "The scope a statement speaks to; outside it the statement says nothing, even when closed"
     ),
-    "rule.if": "When a statement applies (and/or trees)",
+    "rule.if": "When a statement applies (and/or/xor trees)",
     "neg": "A negated condition",
     "fact": "A condition a supplied fact decides",
     "judgement": "An open-textured condition a person decides",

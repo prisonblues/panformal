@@ -23,6 +23,8 @@ JUDGEMENT = f"{PROFILE_NS}Judgement"
 CLOSED = f"{PROFILE_NS}closed"
 # A rule closed only where its scope holds (PROFILE.md 6.1).
 CLOSED_IN_SCOPE = f"{PROFILE_NS}closedInScope"
+# An exclusive disjunction lowered to (Or ...) and pairwise Neg(And ...) (PROFILE.md 5.2).
+EXCLUSIVE_OR = f"{PROFILE_NS}exclusiveOr"
 DERIVED_BASE = f"{PROFILE_NS}derivedBase"
 HOLDS = f"{PROFILE_NS}holds"
 STANDARD = f"{PROFILE_NS}standard"

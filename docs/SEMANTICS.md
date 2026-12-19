@@ -29,7 +29,11 @@ can never decide a statement by itself.
 
 - not (t, f) = (f, t);
 - and: told true when both are told true, told false when either is told false;
-- or: told true when either is told true, told false when both are told false.
+- or: told true when either is told true, told false when both are told false;
+- xor (exclusive disjunction, "exactly one holds"): told true when one limb is told true
+  and every other limb is told false; told false when all limbs are told false or at
+  least two limbs are told true. On the three Kleene values (`true`, `false`, `neither`)
+  this agrees identically with `(⋁ c_i) ∧ ⋀_{i<j} ¬(c_i ∧ c_j)`.
 
 So `both and neither` is `false`, and `both or neither` is `true`. These are the
 truth-order meet and join of Belnap's lattice.
@@ -89,6 +93,7 @@ checks each row against the same rules written as formulas (`FORMULAS` in
 | `reparation` | a remedy that applies on the breach of a duty |
 | `alternatives` | an ambiguous statement with two readings: each chosen, none, and both at once |
 | `unsupplied` | a judgement nobody supplies, alone and beside a fact that decides |
+| `xor` | binary and ternary exclusive disjunction across all four values (and open vs closed) |
 
 Each case is run through every target: Lean (`#eval` of `Norm.applies` through the
 kernel), Catala (the `Reading` scope, interpreted), s(CASP) (queries for `applies` and

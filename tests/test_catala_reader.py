@@ -538,13 +538,6 @@ REFUSALS = {
         ),
         "line 12: `if x then y else false` is not a condition the reader can read",
     ),
-    "xor": (
-        scope_file(
-            "  input x content boolean\n  input y content boolean\n  output b content boolean\n",
-            "  definition b equals x xor y",
-        ),
-        "line 12: `x xor y` is not a condition the reader can read",
-    ),
     "sub-scope": (
         scope_file(
             "  inner scope Inner\n  output b content boolean\n",

@@ -293,7 +293,8 @@ IRI with a label.
 ## 6. Conditions
 
 A statement's conditions are the `ruleml:if` of its `ruleml:Rule`. They are built from
-`ruleml:And`, `ruleml:Or`, `ruleml:Neg` and three kinds of atom:
+`ruleml:And`, `ruleml:Or`, `ruleml:Neg`, exclusive disjunction (`xor`, lowered as below)
+and three kinds of atom:
 
 | Kind | Form | Its words |
 |---|---|---|
@@ -313,6 +314,15 @@ A statement's conditions are the `ruleml:if` of its `ruleml:Rule`. They are buil
 
 Negation is `ruleml:Neg`, strong negation. `ruleml:Naf` (negation as failure) would make
 a judgement nobody has made yet count as "not met".
+
+Exclusive disjunction (`xor` — "exactly one holds", as opposed to inclusive `or`, "either
+or both") has no native element in LegalRuleML 1.0. The profile lowers `xor(c_0, …, c_{n-1})`
+to a `ruleml:And` carrying `@style="pf:exclusiveOr"` whose first formula is
+`ruleml:Or(c_0, …, c_{n-1})` (carrying each limb's provenance associations) followed by
+one `ruleml:Neg(ruleml:And(c_i, c_j))` for every pair `0 <= i < j < n` (with distinct keys
+and no duplicate associations). A plain LegalRuleML 1.0 reasoner therefore evaluates
+`(c_0 ∨ … ∨ c_{n-1}) ∧ ⋀_{i<j} ¬(c_i ∧ c_j)` directly with exact exclusive-OR semantics,
+while a profile reader sees `@style="pf:exclusiveOr"` and recovers the `xor` node losslessly.
 
 `ruleml:Rule/@style="pf:closed"` marks conditions that are necessary as well as
 sufficient ("only if", a "means" definition): when they fail, the statement is false,
@@ -715,6 +725,7 @@ namespace.
 | `pf:Judgement` | class | Operation `@type` | A person decides whether the one inner formula holds |
 | `pf:closed` | individual | Rule `@style` | The conditions are necessary as well as sufficient |
 | `pf:closedInScope` | individual | Rule `@style` | Within the scope (the first formula of `cn-a-<s>`), the rest of the antecedent is necessary as well as sufficient; outside it, nothing is said |
+| `pf:exclusiveOr` | individual | And `@style` | Lowered exclusive disjunction: one `Or` of the limbs followed by pairwise `Neg(And)` exclusions |
 | `pf:holds` | property | `Rel/@iri`, unary | True when the named statement or provision holds |
 | `pf:standard` | property | `Rel/@iri`: the occurrence, the words | A time word with no number; only inside a `pf:Judgement` |
 | `pf:derivedBase` | property | `Rel/@iri`, unary, in the register | The base was derived from the content (RFC 6920); the reading states none |
@@ -808,7 +819,8 @@ Conditions
 - **C14** `ruleml:Rule/@style` is absent, `pf:closed` on a rule with no scope, or
   `pf:closedInScope` on a rule whose antecedent is an And keyed `cn-a-<s>` of two
   formulas. An And keyed `cn-a-<s>` is a rule's whole `ruleml:if`, with one or two
-  formulas.
+  formulas. `ruleml:And/@style` is absent or `pf:exclusiveOr` on an And whose first
+  formula is a non-empty `Or` of `n` formulas followed by `n*(n-1)/2` `Neg(And)` pairs.
 
 Content and time
 
@@ -871,7 +883,7 @@ What the first two can and cannot infer, construct by construct:
 | Construct | A LegalRuleML consumer | Needs the profile for |
 |---|---|---|
 | Statements, deontics, bearers, objects | native elements, read as meant | nothing |
-| Conditions (And, Or, Neg, fact atoms) | a rule whose atoms are propositions named by their words | nothing |
+| Conditions (And, Or, Xor, Neg, fact atoms) | a rule whose atoms are propositions named by their words (`xor` lowered to `(Or …) ∧ ⋀ ¬(c_i ∧ c_j)`) | nothing |
 | A judgement | an Operation with an unknown `@type`; a consumer that ignores the type may read the inner atom as an ordinary fact | knowing that a person decides it and that it has no default |
 | A reference (`pf:holds`) | an atom with an unknown predicate over a statement IRI; a negation-as-failure reasoner never fires the rule | knowing that the named statement decides it |
 | Closed conditions | an ordinary rule: failed conditions give "not derived" | deriving that the statement is false |

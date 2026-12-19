@@ -217,7 +217,7 @@ def _places(doc: dict) -> list[Place]:
 
 
 def _junctions(node: dict, where: str) -> list[str]:
-    found = [where] if node["op"] in ("and", "or") else []
+    found = [where] if node["op"] in ("and", "or", "xor") else []
     for k, child in enumerate(node.get("formulas", [])):
         found += _junctions(child, f"{where}.formulas[{k}]")
     return found

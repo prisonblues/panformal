@@ -79,7 +79,8 @@ def _enum(words: str) -> dict[str, tuple[Type, ...]]:
 INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
     "Cond": {"fact": (S,), "judgement": (S,), "reference": (S, S),
              "sourced": ("SourceLink", "Cond"),
-             "and": (_list("Cond"),), "or": (_list("Cond"),), "not": ("Cond",)},
+             "and": (_list("Cond"),), "or": (_list("Cond"),), "xor": (_list("Cond"),),
+             "not": ("Cond",)},
     "Party": {"mk": (S, S, _opt("Party")), "sourced": ("Party", "SourceLink")},
     "Norm": {"single": ("Statement",), "ambiguous": ("Ambiguous",)},
     "Bool": _enum("true false"),

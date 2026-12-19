@@ -76,6 +76,13 @@ pf:closedInScope
     skos:scopeNote "@style on ruleml:Rule whose antecedent has a scope."@en ;
     rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
 
+pf:exclusiveOr
+    a owl:NamedIndividual ;
+    rdfs:label "exclusive disjunction"@en ;
+    rdfs:comment "A lowered exclusive disjunction (exact one-of-n): an And whose first formula is an Or of the n limbs and whose remaining n*(n-1)/2 formulas are pairwise Neg(And(limb_i, limb_j)). Any LegalRuleML 1.0 reasoner evaluates exact exclusive-OR semantics directly; a profile reader recovers the xor node losslessly."@en ;
+    skos:scopeNote "@style on ruleml:And."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
 # Relations, used as the @iri of ruleml:Rel.
 
 pf:holds

@@ -467,6 +467,19 @@ impl<'a> Context<'a> {
                 input.name.clone()
             }
             "neg" => format!("(NOT {})", self.inline(&children[0], sym)),
+            "xor" => {
+                let rendered: Vec<String> = children.iter().map(|x| self.inline(x, sym)).collect();
+                if rendered.len() == 1 {
+                    return rendered.into_iter().next().unwrap();
+                }
+                let mut parts = vec![format!("({})", rendered.join(" OR "))];
+                for i in 0..rendered.len() {
+                    for j in (i + 1)..rendered.len() {
+                        parts.push(format!("(NOT ({} AND {}))", rendered[i], rendered[j]));
+                    }
+                }
+                format!("({})", parts.join(" AND "))
+            }
             _ if children.len() == 1 => self.inline(&children[0], sym),
             op => {
                 let sep = if op == "and" { " AND " } else { " OR " };

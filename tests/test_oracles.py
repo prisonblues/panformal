@@ -48,6 +48,17 @@ def b_not(x: str) -> str:
     return VALUE[xf, xt]
 
 
+def b_xor(*xs: str) -> str:
+    tolds = [TOLD[x] for x in xs]
+    one_t = any(
+        tolds[i][0] and all(tolds[j][1] for j in range(len(tolds)) if j != i)
+        for i in range(len(tolds))
+    )
+    all_f = all(f for _, f in tolds)
+    two_t = sum(1 for t, _ in tolds if t) >= 2
+    return VALUE[int(one_t), int(all_f or two_t)]
+
+
 def within(scope: str, x: str) -> str:
     st, _ = TOLD[scope]
     xt, xf = TOLD[x]
@@ -99,6 +110,11 @@ FORMULAS = {
         "or": b_or(g["x"], g["j"]),
         "and": b_and(g["x"], g["j"]),
         "open": sufficient(g["j"]),
+    },
+    "xor": lambda g: {
+        "xor2": b_xor(g["a"], g["b"]),
+        "xor3": b_xor(g["a"], g["b"], g["c"]),
+        "open-xor": sufficient(b_xor(g["a"], g["b"])),
     },
 }
 

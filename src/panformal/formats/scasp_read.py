@@ -386,6 +386,9 @@ class _Vocabulary:
             if len(positive) == 1:
                 children = [self._literal(lit) for lit in positive[0]]
                 return children[0] if len(children) == 1 else _junction("and", children)
+            if _is_xor_positive(positive):
+                limbs = [self._literal(positive[i][i]) for i in range(len(positive))]
+                return _junction("xor", limbs)
             return _junction("or", [self._only(body, head) for body in positive])
         negative = self.bodies.get((True, head))
         if not negative:
@@ -393,6 +396,8 @@ class _Vocabulary:
         if len(negative) == 1:
             children = [self._dual(lit) for lit in negative[0]]
             return children[0] if len(children) == 1 else _junction("or", children)
+        if _is_xor_negative(negative):
+            return _junction("xor", [self._dual(lit) for lit in negative[0]])
         return _junction("and", [self._dual(self._only_term(body, head)) for body in negative])
 
     def _dual(self, term: Term) -> dict:
@@ -543,6 +548,36 @@ def _guard(literal: Term, a: str) -> bool:
 
 def _junction(op: str, children: list[dict]) -> dict:
     return {"op": op, "formulas": children}
+
+
+def _is_dual(a: Term, b: Term) -> bool:
+    neg_a, inner_a = unsigned(a)
+    neg_b, inner_b = unsigned(b)
+    return neg_a != neg_b and show(inner_a) == show(inner_b)
+
+
+def _is_xor_positive(bodies: list[list[Term]]) -> bool:
+    n = len(bodies)
+    if n < 2 or any(len(body) != n for body in bodies):
+        return False
+    return all(_is_dual(bodies[i][j], bodies[j][j]) for i in range(n) for j in range(n) if j != i)
+
+
+def _is_xor_negative(bodies: list[list[Term]]) -> bool:
+    if len(bodies) < 2:
+        return False
+    base = bodies[0]
+    n = len(base)
+    if n < 2 or len(bodies) != 1 + n * (n - 1) // 2:
+        return False
+    idx = 1
+    for i in range(n):
+        for j in range(i + 1, n):
+            pair = bodies[idx]
+            if len(pair) != 2 or not (_is_dual(pair[0], base[i]) and _is_dual(pair[1], base[j])):
+                return False
+            idx += 1
+    return True
 
 
 def _breaches(node: dict) -> bool:

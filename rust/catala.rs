@@ -14,6 +14,37 @@ use unicode_normalization::UnicodeNormalization;
 type Lines = Vec<String>;
 const FENCE: &str = "```";
 const START: &str = "```catala";
+const ONE_OF: &str = "\
+## Exclusive disjunction: Yes if one answer is Yes and the rest are No,
+## No if at least two are Yes or all are No, else Unknown.
+declaration one_of content Answer
+  depends on answers content list of Answer
+  equals
+    if (number of (list of a among answers such that a = Yes)) >= 2 then No
+    else if answers contains Unknown then Unknown
+    else if (number of (list of a among answers such that a = Yes)) = 1 then Yes
+    else No";
+
+fn formula_has_xor(v: &V) -> bool {
+    if v.is_null() {
+        return false;
+    }
+    if v["op"] == "xor" {
+        return true;
+    }
+    items(&v["formulas"]).iter().any(formula_has_xor)
+}
+fn stmt_has_xor(s: &V) -> bool {
+    if let Some(alts) = s["alternatives"].as_array() {
+        return alts.iter().any(|a| stmt_has_xor(&a["statement"]));
+    }
+    ["scope", "if", "requirements"]
+        .iter()
+        .any(|f| formula_has_xor(&s[f]))
+}
+fn doc_has_xor(doc: &V) -> bool {
+    items(&doc["statements"]).iter().any(stmt_has_xor)
+}
 
 fn literal(s: &str) -> String {
     let mut out = String::from("\"");
@@ -198,6 +229,7 @@ fn render(v: &V, inputs: &Inputs, pad: &str, flat: bool) -> String {
     let func = match op {
         "and" => "all_of",
         "or" => "any_of",
+        "xor" => "one_of",
         _ => "negation",
     };
     let children = items(&v["formulas"]);
@@ -875,13 +907,17 @@ impl<'a> Context<'a> {
         lines.join("\n") + "\n"
     }
     fn declarations(&self, doc: &V) -> String {
-        let mut lines = vec![
-            "## Declarations".into(),
-            String::new(),
-            include_str!("catala-prelude.txt")
-                .trim_end_matches('\n')
-                .into(),
-        ];
+        let mut prelude = include_str!("catala-prelude.txt")
+            .trim_end_matches('\n')
+            .to_string();
+        if doc_has_xor(doc) {
+            prelude = format!(
+                "{}\n\n{}\n```",
+                prelude.strip_suffix("\n```").unwrap_or(&prelude),
+                ONE_OF
+            );
+        }
+        let mut lines = vec!["## Declarations".into(), String::new(), prelude];
         let roles = items(&doc["roles"]);
         if !roles.is_empty() {
             lines.extend([

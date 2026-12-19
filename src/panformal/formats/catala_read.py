@@ -152,6 +152,12 @@ def _prelude() -> dict[str, tuple[str, ...]]:
     return {f.name: f.tokens for f in parse(writer._PRELUDE).functions.values()}  # noqa: SLF001
 
 
+def _one_of_tokens() -> tuple[str, ...]:
+    """The writer's optional `one_of` function, token by token."""
+    block = f"```catala\n{writer._ONE_OF}\n```\n"  # noqa: SLF001
+    return parse(block).functions["one_of"].tokens
+
+
 def _words(name: str) -> list[str]:
     """The words of a CamelCase name."""
     return [w.lower() for w in re.findall(r"[A-Z][a-z']*|[a-z']+|[0-9]+", name)] or [name]
@@ -307,6 +313,8 @@ class _Reader:
     def _check_functions(self) -> None:
         for function in self.program.functions.values():
             if self.answer and function.name in _prelude():
+                continue
+            if self.answer and function.name == "one_of" and function.tokens == _one_of_tokens():
                 continue
             if self.answer and function.name == "kind_of" and "Party" in self.program.enums:
                 self.roles = self._roles(function.body)
@@ -751,6 +759,14 @@ class _Scope:
         if node.kind == "bin" and node.text in ("and", "or"):
             parts = [self.formula(c, d, seen) for c in _chain(node, node.text)]
             return _junction(node.text, parts)
+        if node.kind == "bin" and node.text == "xor":
+            return {
+                "op": "xor",
+                "formulas": [
+                    self.formula(node.args[0], d, seen),
+                    self.formula(node.args[1], d, seen),
+                ],
+            }
         if node.kind == "not":
             return {"op": "neg", "formulas": [self.formula(node.args[0], d, seen)]}
         if node.kind == "call":
@@ -779,8 +795,13 @@ class _Scope:
         if self.reader.answer and name == "negation" and len(args) == 1:
             return {"op": "neg", "formulas": [self.formula(args[0], d, seen)]}
         items = _unwrap(args[0]) if len(args) == 1 else None
-        if self.reader.answer and name in ("all_of", "any_of") and items and items.kind == "list":
-            op = "and" if name == "all_of" else "or"
+        if (
+            self.reader.answer
+            and name in ("all_of", "any_of", "one_of")
+            and items
+            and items.kind == "list"
+        ):
+            op = {"all_of": "and", "any_of": "or", "one_of": "xor"}[name]
             return {"op": op, "formulas": [self.formula(c, d, seen) for c in items.args]}
         raise CatalaError(node.line, f"a call of `{d.block.words(function)}` is outside the subset")
 

@@ -326,6 +326,7 @@ class _Checker:
             ("Reparation", "type"): {vocab.INFERRED},
             ("Violation", "type"): {vocab.INFERRED},
             ("Operation", "type"): {vocab.JUDGEMENT},
+            ("And", "style"): {vocab.EXCLUSIVE_OR},
             ("Rule", "style"): {vocab.CLOSED, vocab.CLOSED_IN_SCOPE},
             ("Rel", "iri"): {vocab.HOLDS, vocab.STANDARD, vocab.DERIVED_BASE, *TIME_RELS},
             ("Ind", "iri"): {vocab.JUDGEMENT},
@@ -511,6 +512,29 @@ class _Checker:
                 _is(node.getparent(), IF) and len(_nodes(node)) in (1, 2)
             ):
                 self.add(14, node, "an And keyed cn-a- is a rule's whole antecedent, 1 or 2 long")
+            style = node.get("style")
+            if style is not None:
+                if style != vocab.EXCLUSIVE_OR:
+                    self.add(14, node, "ruleml:And/@style is absent or pf:exclusiveOr")
+                else:
+                    parts = _nodes(node)
+                    ok = bool(parts) and _is(parts[0], OR) and bool(_nodes(parts[0]))
+                    if ok:
+                        n = len(_nodes(parts[0]))
+                        expected = 1 + n * (n - 1) // 2
+                        ok = len(parts) == expected and all(
+                            _is(p, ruleml("Neg"))
+                            and len(_nodes(p)) == 1
+                            and _is(_nodes(p)[0], AND)
+                            and len(_nodes(_nodes(p)[0])) == 2
+                            for p in parts[1:]
+                        )
+                    if not ok:
+                        self.add(
+                            14,
+                            node,
+                            "pf:exclusiveOr holds one non-empty Or followed by pairwise Neg(And)",
+                        )
 
     # --- content and time ----------------------------------------------------------------
 

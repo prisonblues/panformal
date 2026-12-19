@@ -50,7 +50,9 @@ KEYWORDS = frozenset(
     sum that then to true type under up we with xor year
     """.split()  # noqa: SIM905 (a word list reads better as text)
 )
-_OWN_NAMES = frozenset({"all_of", "any_of", "negation", "kind_of", "party", "answers", "answer"})
+_OWN_NAMES = frozenset(
+    {"all_of", "any_of", "one_of", "negation", "kind_of", "party", "answers", "answer"}
+)
 _CONSTRUCTORS = frozenset({"Answer", "Party", SCOPE, "Yes", "No", "Unknown", "Present", "Absent"})
 _KINDS = {
     "obligation": "Obligation",
@@ -194,7 +196,7 @@ def render(node: dict, name: Lookup, indent: str | None) -> list[str]:
     return lines + [f"{indent}]"]
 
 
-_FUNCTIONS = {"and": "all_of", "or": "any_of"}
+_FUNCTIONS = {"and": "all_of", "or": "any_of", "xor": "one_of"}
 
 
 def _call(node: dict, operands: list[str]) -> str:
@@ -857,6 +859,42 @@ declaration negation content Answer
 """
 
 
+_ONE_OF = """\
+## Exclusive disjunction: Yes if one answer is Yes and the rest are No,
+## No if at least two are Yes or all are No, else Unknown.
+declaration one_of content Answer
+  depends on answers content list of Answer
+  equals
+    if (number of (list of a among answers such that a = Yes)) >= 2 then No
+    else if answers contains Unknown then Unknown
+    else if (number of (list of a among answers such that a = Yes)) = 1 then Yes
+    else No"""
+
+
+def _formula_has_xor(node: dict | None) -> bool:
+    if not node:
+        return False
+    if node["op"] == "xor":
+        return True
+    return any(_formula_has_xor(c) for c in node.get("formulas", []))
+
+
+def _doc_has_xor(doc: dict) -> bool:
+    def _stmt(s: dict) -> bool:
+        if "alternatives" in s:
+            return any(_stmt(a["statement"]) for a in s["alternatives"])
+        return any(_formula_has_xor(s.get(f)) for f in ("scope", "if", "requirements"))
+
+    return any(_stmt(s) for s in doc.get("statements", []))
+
+
+def _prelude_for(doc: dict) -> str:
+    prelude = _PRELUDE.rstrip("\n")
+    if not _doc_has_xor(doc):
+        return prelude
+    return prelude.removesuffix("\n```") + "\n\n" + _ONE_OF + "\n```"
+
+
 def _header(doc: dict) -> str:
     source = doc["primary_source"]
     title = clean(source.get("title", "")) or clean(source["same_as"])
@@ -876,7 +914,7 @@ def _header(doc: dict) -> str:
 
 
 def _declarations(ctx: _Context) -> str:
-    lines = ["## Declarations", "", _PRELUDE.rstrip("\n")]
+    lines = ["## Declarations", "", _prelude_for(ctx.doc)]
     parties = _parties(ctx)
     if parties:
         lines += ["", "```catala", *parties, "```"]

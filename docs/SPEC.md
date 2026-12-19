@@ -56,7 +56,8 @@ schema and this page differ, the schema wins.
 
 ### 2.2 Conditions and their meaning
 
-A condition is an And, Or or Neg of atoms. An atom is a **fact** (a supplied fact
+A condition is an And, Or, Xor (exclusive disjunction: exactly one limb holds) or Neg of
+atoms. An atom is a **fact** (a supplied fact
 decides it), a **judgement** (an open-textured standard, such as "appropriate", that a
 person decides; never a free boolean) or a **holds** atom (another statement or
 provision decides it).

@@ -194,7 +194,7 @@ impl<'a> Reader<'a> {
                 }
                 Some(atom)
             }
-            "not" | "and" | "or" => {
+            "not" | "and" | "or" | "xor" => {
                 let neg = op == "not";
                 self.eat(if neg { "(" } else { "[" })?;
                 let inner = format!("{pad}  ");

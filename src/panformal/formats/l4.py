@@ -127,6 +127,17 @@ def inline(node: dict, name: Lookup) -> str:
         return node["name"]
     if op == "neg":
         return f"(NOT {inline(node['formulas'][0], name)})"
+    if op == "xor":
+        rendered = [inline(c, name) for c in node["formulas"]]
+        if len(rendered) == 1:
+            return rendered[0]
+        at_least_one = "(" + " OR ".join(rendered) + ")"
+        pairs = [
+            f"(NOT ({rendered[i]} AND {rendered[j]}))"
+            for i in range(len(rendered))
+            for j in range(i + 1, len(rendered))
+        ]
+        return "(" + " AND ".join([at_least_one, *pairs]) + ")"
     if len(node["formulas"]) == 1:
         return inline(node["formulas"][0], name)
     return "(" + f" {op.upper()} ".join(inline(c, name) for c in node["formulas"]) + ")"

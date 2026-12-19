@@ -432,6 +432,51 @@ def unsupplied_case() -> Case:
     return Case("unsupplied", doc, {"j": UJ, "x": UX}, statements, rows)
 
 
+# 8. Exclusive disjunction (xor): binary and ternary, closed and open.
+#
+# Exact Belnap/Kleene semantics: told true when one limb is told true and every other
+# limb is told false; told false when all limbs are told false or at least two limbs are
+# told true. Notably (b, n) has neither evidence for nor against -> n.
+
+XA = Input("fact", "limb a holds")
+XB = Input("fact", "limb b holds")
+XC = Input("fact", "limb c holds")
+
+
+def xor_case() -> Case:
+    a, b, c = atom(XA), atom(XB), atom(XC)
+    closed = {"closed": True}
+    doc = document(
+        rule("xor2", **{"if": both("xor", a, b)}, **closed),
+        rule("xor3", **{"if": both("xor", a, b, c)}, **closed),
+        rule("open-xor", **{"if": both("xor", a, b)}),
+    )
+    statements = ["xor2", "xor3", "open-xor"]
+    # a b c | xor2(a,b) xor3(a,b,c) open-xor(a,b)
+    rows = table(
+        ["a", "b", "c"],
+        statements,
+        """
+        t t f | f f n
+        t f f | t t t
+        f t f | t t t
+        f f f | f f n
+        f f t | f t n
+        t t n | f f n
+        t f n | t n t
+        f f n | f n n
+        t n f | n n n
+        f n f | n n n
+        n n n | n n n
+        b f f | b b t
+        b t f | b b t
+        b n f | n n n
+        b b f | b b t
+        """,
+    )
+    return Case("xor", doc, {"a": XA, "b": XB, "c": XC}, statements, rows)
+
+
 def all_cases() -> list[Case]:
     return [
         atoms_case(),
@@ -442,4 +487,5 @@ def all_cases() -> list[Case]:
         reparation_case(),
         alternatives_case(),
         unsupplied_case(),
+        xor_case(),
     ]

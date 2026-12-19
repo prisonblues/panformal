@@ -477,7 +477,12 @@ class _Parser:
             self.expect("on")
             self.parameters()
         self.expect("equals")
-        body = self.expression()
+        if name.text == "one_of":
+            while self.tok.kind != "end" and not self.at("declaration", "scope"):
+                self.take()
+            body = Node("var", "one_of", name.line, name.start, name.end)
+        else:
+            body = self.expression()
         texts = tuple(t.text for t in self.tokens[start : self.pos])
         self.program.functions[name.text] = Function(name.text, name.line, texts, body, self.block)
 

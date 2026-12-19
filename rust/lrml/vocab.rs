@@ -13,6 +13,7 @@ pub const INFERRED: &str = "https://w3id.org/panformal/ns/profile#Inferred";
 pub const JUDGEMENT: &str = "https://w3id.org/panformal/ns/profile#Judgement";
 pub const CLOSED: &str = "https://w3id.org/panformal/ns/profile#closed";
 pub const CLOSED_IN_SCOPE: &str = "https://w3id.org/panformal/ns/profile#closedInScope";
+pub const EXCLUSIVE_OR: &str = "https://w3id.org/panformal/ns/profile#exclusiveOr";
 pub const DERIVED_BASE: &str = "https://w3id.org/panformal/ns/profile#derivedBase";
 pub const HOLDS: &str = "https://w3id.org/panformal/ns/profile#holds";
 pub const STANDARD: &str = "https://w3id.org/panformal/ns/profile#standard";
@@ -22,23 +23,23 @@ pub const BEARER: &str = "https://w3id.org/panformal/ns/profile#bearer";
 pub const AUXILIARY_PARTY: &str = "https://w3id.org/panformal/ns/profile#auxiliaryParty";
 pub const UNIT_WORKING_DAY: &str = "https://w3id.org/panformal/ns/profile#unitWorkingDay";
 pub const OCCURRENCE: &str = "occurrence";
-pub fn time_kinds(name: &str) -> &'static str {
-    match name {
-        "deadline" => "https://w3id.org/panformal/ns/profile#deadline",
-        "period" => "https://w3id.org/panformal/ns/profile#period",
-        "recurring" => "https://w3id.org/panformal/ns/profile#recurring",
-        "from_date" => "https://w3id.org/panformal/ns/profile#fromDate",
-        "until" => "https://w3id.org/panformal/ns/profile#until",
-        _ => unreachable!("unknown vocabulary term {name}"),
-    }
+pub fn time_kinds(name:&str)->&'static str{
+match name {
+"deadline" => "https://w3id.org/panformal/ns/profile#deadline",
+"period" => "https://w3id.org/panformal/ns/profile#period",
+"recurring" => "https://w3id.org/panformal/ns/profile#recurring",
+"from_date" => "https://w3id.org/panformal/ns/profile#fromDate",
+"until" => "https://w3id.org/panformal/ns/profile#until",
+_ => unreachable!("unknown vocabulary term {name}"),
 }
-pub fn extents(name: &str) -> &'static str {
-    match name {
-        "E+W" => "https://w3id.org/panformal/ns/profile#extentEW",
-        "E+W+S" => "https://w3id.org/panformal/ns/profile#extentEWS",
-        "E+W+S+N.I." => "https://w3id.org/panformal/ns/profile#extentEWSNI",
-        _ => unreachable!("unknown vocabulary term {name}"),
-    }
+}
+pub fn extents(name:&str)->&'static str{
+match name {
+"E+W" => "https://w3id.org/panformal/ns/profile#extentEW",
+"E+W+S" => "https://w3id.org/panformal/ns/profile#extentEWS",
+"E+W+S+N.I." => "https://w3id.org/panformal/ns/profile#extentEWSNI",
+_ => unreachable!("unknown vocabulary term {name}"),
+}
 }
 pub const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 pub const RDFS: &str = "http://www.w3.org/2000/01/rdf-schema#";
@@ -60,23 +61,23 @@ pub const NUMERIC_DURATION: &str = "http://www.w3.org/2006/time#numericDuration"
 pub const UNIT_TYPE: &str = "http://www.w3.org/2006/time#unitType";
 pub const HAS_BEGINNING: &str = "http://www.w3.org/2006/time#hasBeginning";
 pub const IN_XSD_DATE: &str = "http://www.w3.org/2006/time#inXSDDate";
-pub fn units(name: &str) -> &'static str {
-    match name {
-        "hour" => "http://www.w3.org/2006/time#unitHour",
-        "day" => "http://www.w3.org/2006/time#unitDay",
-        "working_day" => "https://w3id.org/panformal/ns/profile#unitWorkingDay",
-        "week" => "http://www.w3.org/2006/time#unitWeek",
-        "month" => "http://www.w3.org/2006/time#unitMonth",
-        "year" => "http://www.w3.org/2006/time#unitYear",
-        _ => unreachable!("unknown vocabulary term {name}"),
-    }
+pub fn units(name:&str)->&'static str{
+match name {
+"hour" => "http://www.w3.org/2006/time#unitHour",
+"day" => "http://www.w3.org/2006/time#unitDay",
+"working_day" => "https://w3id.org/panformal/ns/profile#unitWorkingDay",
+"week" => "http://www.w3.org/2006/time#unitWeek",
+"month" => "http://www.w3.org/2006/time#unitMonth",
+"year" => "http://www.w3.org/2006/time#unitYear",
+_ => unreachable!("unknown vocabulary term {name}"),
 }
-pub fn conventions(name: &str) -> &'static str {
-    match name {
-        "eu-1182-71" => "http://data.europa.eu/eli/reg/1971/1182/oj",
-        "uk-interpretation-act-1978" => "http://www.legislation.gov.uk/id/ukpga/1978/30",
-        _ => unreachable!("unknown vocabulary term {name}"),
-    }
+}
+pub fn conventions(name:&str)->&'static str{
+match name {
+"eu-1182-71" => "http://data.europa.eu/eli/reg/1971/1182/oj",
+"uk-interpretation-act-1978" => "http://www.legislation.gov.uk/id/ukpga/1978/30",
+_ => unreachable!("unknown vocabulary term {name}"),
+}
 }
 pub const APPLICABLE: &str = "http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Applicable";
 pub const STARTS: &str = "http://docs.oasis-open.org/legalruleml/ns/v1.0/vocab#Starts";

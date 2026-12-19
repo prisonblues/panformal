@@ -791,17 +791,43 @@ impl<'a> Tree<'a> {
                 format!("-{head}")
             };
             let op = text(&v["op"]);
-            if matches!(op, "and" | "or") {
+            if matches!(op, "and" | "or" | "xor") {
                 let children = items(&v["formulas"]);
                 if children.len() == 1 && marked.insert(head.clone()) {
                     lines.push(format!("one_member({head}, {op})."));
                 }
-                let parts: Lines = children.iter().map(|c| self.literal(c, pos, aux)).collect();
-                if (op == "and") == pos {
-                    lines.push(clause(&signed, &parts));
+                if op == "xor" {
+                    if pos {
+                        for i in 0..children.len() {
+                            let parts: Lines = children
+                                .iter()
+                                .enumerate()
+                                .map(|(j, c)| self.literal(c, j == i, aux))
+                                .collect();
+                            lines.push(clause(&signed, &parts));
+                        }
+                    } else {
+                        let all_false: Lines =
+                            children.iter().map(|c| self.literal(c, false, aux)).collect();
+                        lines.push(clause(&signed, &all_false));
+                        for i in 0..children.len() {
+                            for j in (i + 1)..children.len() {
+                                let pair = vec![
+                                    self.literal(&children[i], true, aux),
+                                    self.literal(&children[j], true, aux),
+                                ];
+                                lines.push(clause(&signed, &pair));
+                            }
+                        }
+                    }
                 } else {
-                    for part in parts {
-                        lines.push(clause(&signed, &[part]));
+                    let parts: Lines = children.iter().map(|c| self.literal(c, pos, aux)).collect();
+                    if (op == "and") == pos {
+                        lines.push(clause(&signed, &parts));
+                    } else {
+                        for part in parts {
+                            lines.push(clause(&signed, &[part]));
+                        }
                     }
                 }
             } else {

@@ -253,7 +253,8 @@
         "op": {
           "enum": [
             "and",
-            "or"
+            "or",
+            "xor"
           ]
         },
         "formulas": {

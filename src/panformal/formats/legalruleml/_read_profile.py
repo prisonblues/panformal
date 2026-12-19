@@ -352,6 +352,11 @@ class _Reader:
             return self._atom(node)
         if _is(node, RULEML, "Neg"):
             return {"op": "neg", "formulas": [self._condition(_nodes(node)[0])]}
+        if _is(node, RULEML, "And") and node.get("style") == vocab.EXCLUSIVE_OR:
+            children = _nodes(node)
+            if not children or not _is(children[0], RULEML, "Or"):
+                raise ValueError("a pf:exclusiveOr ruleml:And must start with a ruleml:Or")
+            return {"op": "xor", "formulas": [self._condition(c) for c in _nodes(children[0])]}
         if _is(node, RULEML, "And", "Or"):
             formulas = [self._condition(c) for c in _nodes(node)]
             return {"op": local_name(node).lower(), "formulas": formulas}
