@@ -111,6 +111,14 @@ FORMULAS = {
         "and": b_and(g["x"], g["j"]),
         "open": sufficient(g["j"]),
     },
+    "outcome": lambda g: {
+        "step": "t",
+        "due": g["h"],
+        "performed-only": g["p"],
+        "expired-only": g["e"],
+        "breached-only": g["b"],
+        "not-performed": b_not(g["p"]),
+    },
     "xor": lambda g: {
         "xor2": b_xor(g["a"], g["b"]),
         "xor3": b_xor(g["a"], g["b"], g["c"]),
@@ -186,7 +194,9 @@ def lean_inputs(case: Case, given: dict) -> str:
             continue
         setter = LEAN_SETTER.get(item.kind, "reference")
         key = item.target if item.kind == "holds" else item.text
-        inputs = f"({inputs}.{setter} {json.dumps(key)} {LEAN_VALUE[given[name]]})"
+        ended = f" .{item.outcome}" if item.outcome else ""
+        setter = "outcome" if item.outcome else setter
+        inputs = f"({inputs}.{setter} {json.dumps(key)}{ended} {LEAN_VALUE[given[name]]})"
     return inputs
 
 

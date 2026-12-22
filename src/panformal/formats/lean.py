@@ -39,7 +39,7 @@ LEAN_KEYWORDS = frozenset(
 KERNEL_NAMES = frozenset(
     """
     Panformal Belnap Assignment Inputs SourceLink Cond Party Term Source TimeKind TimeUnit
-    Comparator Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation
+    Comparator Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation Outcome
     Statement Reading Ambiguous Norm Document some none true false source document
     """.split()  # noqa: SIM905 (a word list reads better as text)
 )
@@ -262,9 +262,13 @@ def _condition(w: _Writer, node: dict, indent: str) -> list[str]:
     """A formula tree as lines; the first is at `indent`, subformulas deeper."""
     op = node["op"]
     if op == "atom":
-        code = f".{_ATOM_KINDS[node['kind']]} {lean_string(node['rel'])}"
+        outcome = node.get("outcome")
+        kind = "outcome" if outcome else _ATOM_KINDS[node["kind"]]
+        code = f".{kind} {lean_string(node['rel'])}"
         if node["kind"] == "holds":
             code += " " + lean_string(node["target"])
+        if outcome:
+            code += f" .{outcome}"
         if node.get("source"):
             return [f"{indent}.sourced {w.link(node['source'])}", f"{indent}  ({code})"]
         return [indent + code]
@@ -524,6 +528,7 @@ COVERAGE: dict[str, Support] = {
     "holds": Support(
         "full", "kept with its target; evaluated as a supplied input, not by following the target"
     ),
+    "outcome": Support("full", "`Cond.outcome`, an input of its own for each way a step ends"),
     "rule.closed": Support(
         "full",
         "closed conditions decide applies both ways within the scope; open ones are "

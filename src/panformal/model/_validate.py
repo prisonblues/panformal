@@ -113,6 +113,7 @@ class _Consistency:
     def __init__(self, doc: dict):
         self.doc = doc
         self.issues: list[Issue] = []
+        self.modality: dict[str, str | None] = {}  # of each statement with content
         self.statements = self._statement_ids()
         self.roles = {r["key"]: i for i, r in enumerate(doc.get("roles", []))}
 
@@ -171,6 +172,9 @@ class _Consistency:
     def _error(self, where: str, message: str) -> None:
         self.issues.append(Issue("error", where, message))
 
+    def _warning(self, where: str, message: str) -> None:
+        self.issues.append(Issue("warning", where, message))
+
     def _statement_ids(self) -> dict[str, str]:
         seen: dict[str, str] = {}
 
@@ -181,6 +185,8 @@ class _Consistency:
             if key in seen:
                 self._error(f"{where}.key", f"duplicate statement key {key!r}")
             seen.setdefault(key, where)
+            if "alternatives" not in statement:
+                self.modality.setdefault(key, statement["modality"])
             for k, alternative in enumerate(statement.get("alternatives", [])):
                 add(alternative["statement"], f"{where}.alternatives[{k}].statement")
 
@@ -261,9 +267,26 @@ class _Consistency:
         if node["op"] == "atom":
             if node["kind"] == "holds":
                 self._target(node["target"], f"{where}.target")
+            if "outcome" in node:
+                self._outcome(node, where)
             return
         for k, child in enumerate(node["formulas"]):
             self._formula(child, f"{where}.formulas[{k}]")
+
+    def _outcome(self, node: dict, where: str) -> None:
+        """A step ends only if there is something to do, and only a duty is broken. These
+        are warnings: a format without modalities gives every statement back as
+        constitutive (Catala), and that must stay readable."""
+        target, outcome = node["target"], node["outcome"]
+        if target not in self.modality:
+            return  # another document's provision, or an ambiguous statement
+        modality = self.modality[target]
+        if modality is None:
+            self._warning(
+                f"{where}.outcome", f"{target!r} is constitutive: nothing in it is {outcome}"
+            )
+        elif modality == "permission" and outcome == "breached":
+            self._warning(f"{where}.outcome", f"{target!r} is a permission, which nobody breaches")
 
     def _target(self, target: str, where: str) -> None:
         if not is_external(target) and target not in self.statements:
@@ -281,7 +304,7 @@ class _Consistency:
             members = ", ".join(cycle)
             where = self.statements[cycle[0]]
             message = f"overrides form a cycle among {members}: a conflict, left unresolved"
-            self.issues.append(Issue("warning", where, message))
+            self._warning(where, message)
 
     def _all_statements(self):
         def walk(statement: dict):

@@ -14,7 +14,7 @@ The fixtures go through the same check as the first leg of every chain in test_c
 """
 
 import pytest
-from helpers import scope_document
+from helpers import outcome_document, scope_document
 from test_catala import check_text as catala_check
 from test_catala import keyword_document, needs_catala
 from test_catala import kitchen_sink as catala_kitchen_sink
@@ -195,6 +195,7 @@ def documents() -> list[tuple[str, dict]]:
     return [
         ("awkward", awkward()),
         ("scope", scope_document()),
+        ("outcomes", outcome_document()),
         ("lean-awkward", lean_awkward()),
         ("catala-kitchen-sink", catala_kitchen_sink()),
         ("catala-keywords", keyword_document()),

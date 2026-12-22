@@ -46,7 +46,8 @@
         "op": "atom",
         "kind": "holds",
         "rel": "wedding_ceremony is fulfilled",
-        "target": "wedding_ceremony"
+        "target": "wedding_ceremony",
+        "outcome": "performed"
       },
       "times": [
         {

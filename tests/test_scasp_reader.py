@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 from conftest import ROOT, fixture_names
-from helpers import check_expected, load_reading, scope_document
+from helpers import check_expected, load_reading, outcome_document, scope_document
 from test_scasp import SOLVER, kitchen_sink, needs_solver
 
 from panformal import FORMATS, convert, model, read, validate
@@ -41,6 +41,7 @@ def documents() -> list[tuple[str, dict]]:
         ("kitchen-sink", kitchen_sink()),
         ("described", described()),
         ("scope", scope_document()),
+        ("outcomes", outcome_document()),
     ]
 
 

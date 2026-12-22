@@ -44,7 +44,8 @@
         "op": "atom",
         "kind": "holds",
         "rel": "the_sale_contract is fulfilled",
-        "target": "the_sale_contract"
+        "target": "the_sale_contract",
+        "outcome": "performed"
       },
       "times": [
         {

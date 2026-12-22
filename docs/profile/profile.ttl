@@ -91,6 +91,24 @@ pf:holds
     rdfs:comment "Unary. pf:holds(s) is true when the statement or provision s holds: its conditions are met and, for a prescriptive statement, its deontic specification is in force. s is the IRI of a statement in this document (base IRI, '#', key) or of a provision elsewhere. It marks a condition that another provision decides."@en ;
     rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
 
+pf:performed
+    a rdf:Property ;
+    rdfs:label "performed"@en ;
+    rdfs:comment "Unary, over a prescriptive statement or provision s, as pf:holds. True when the action of s was done as s says. It says nothing of the other outcomes or of pf:holds(s)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:expired
+    a rdf:Property ;
+    rdfs:label "expired"@en ;
+    rdfs:comment "Unary, over a prescriptive statement or provision s. True when the time s gives ran out and its action was not done: a permission left unused, or a prohibition respected to its end."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:breached
+    a rdf:Property ;
+    rdfs:label "breached"@en ;
+    rdfs:comment "Unary, over a prescriptive statement or provision s other than a permission. True when s was broken. A remedy states the breach it repairs with lrml:Violation instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
 pf:standard
     a rdf:Property ;
     rdfs:label "time standard"@en ;

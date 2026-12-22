@@ -72,6 +72,11 @@ breached(T) = value(T) and not performed(T) (for a prohibition, and performed(T)
 remedy with no conditions of its own is open, so it is `true` on a breach told true and
 `neither` otherwise.
 
+**Outcomes.** A `holds` atom may ask how the statement it names ended: performed, expired
+or breached. Each is an input of its own, keyed by the target and the outcome, and none
+is derived from another or from whether the target holds. So a step told performed is
+`neither` for breached until someone says.
+
 **Readings.** An ambiguous statement says what the chosen reading says. At most one
 reading can be chosen at a time. A choice of two is not a reading at all, and a
 document read with no reading chosen says nothing about the statement.
@@ -94,6 +99,7 @@ checks each row against the same rules written as formulas (`FORMULAS` in
 | `alternatives` | an ambiguous statement with two readings: each chosen, none, and both at once |
 | `unsupplied` | a judgement nobody supplies, alone and beside a fact that decides |
 | `xor` | binary and ternary exclusive disjunction across all four values (and open vs closed) |
+| `outcome` | the three ways one step ends and whether it holds, each supplied apart from the others |
 
 Each case is run through every target: Lean (`#eval` of `Norm.applies` through the
 kernel), Catala (the `Reading` scope, interpreted), s(CASP) (queries for `applies` and

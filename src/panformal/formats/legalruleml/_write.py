@@ -493,7 +493,8 @@ class _Formulas:
             self.writer.link(self.parts, node.get("source"), key)
         if node["kind"] == "holds":
             _paraphrase(atom, node["rel"])
-            sub(sub(atom, ruleml("op")), ruleml("Rel"), {"iri": vocab.HOLDS})
+            relation = vocab.OUTCOMES[node["outcome"]] if "outcome" in node else vocab.HOLDS
+            sub(sub(atom, ruleml("op")), ruleml("Rel"), {"iri": relation})
             target = node["target"]
             iri = target if is_external(target) else self.writer.target_iri(target)
             sub(atom, ruleml("arg"), {"index": "1"}).append(_ind(iri))

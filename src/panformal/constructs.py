@@ -38,6 +38,7 @@ CONSTRUCTS: dict[str, str] = {
     "fact": "A condition a supplied fact decides",
     "judgement": "An open-textured condition a person decides",
     "holds": "A condition decided by another provision",
+    "outcome": "How the statement a condition names ended: performed, expired or breached",
     "rule.closed": (
         "Conditions that are necessary as well as sufficient ('only if', 'means'), within "
         "the statement's scope"
@@ -164,6 +165,8 @@ def _statement_body(statement: dict, where: str) -> Iterator[Occurrence]:
 def _formula(node: dict, where: str) -> Iterator[Occurrence]:
     if node["op"] == "atom":
         yield node["kind"], where
+        if node.get("outcome"):
+            yield "outcome", f"{where}.outcome"
         if "source" in node:
             yield from _source(node["source"], f"{where}.source")
         return

@@ -12,6 +12,7 @@ from ... import vocab
 from ...model import VERSION, canonical
 from ._profile import (
     CONVENTION_OF,
+    OUTCOME_OF,
     RELATION_KEY,
     TIME_KEY,
     TIME_KIND_OF,
@@ -365,12 +366,13 @@ class _Reader:
     def _atom(self, atom: "_Element") -> dict:
         rel, args, _ = _atom_parts(atom)
         source = self.links.get(_key(atom.get("key")))
-        if rel.get("iri") == vocab.HOLDS:
+        outcome = OUTCOME_OF.get(rel.get("iri"))
+        if outcome or rel.get("iri") == vocab.HOLDS:
             target = args[0].get("iri")
             target = self._part(target, "st-") or self._part(target, "al-") or target
             words = _words(atom, "Paraphrase") or target
             node = {"op": "atom", "kind": "holds", "rel": words, "target": target}
-            return node | {"source": source}
+            return node | {"outcome": outcome, "source": source}
         kind = "judgement" if _key(atom.get("key")) in self.judged else "fact"
         return {"op": "atom", "kind": kind, "rel": rel.text or "", "source": source}
 

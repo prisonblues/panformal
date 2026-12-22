@@ -43,6 +43,8 @@ IRI = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:[^\s<>\"{}|\\^`]*$")
 STATEMENTS = ("PrescriptiveStatement", "ConstitutiveStatement")
 MODALITIES = ("Obligation", "Prohibition", "Permission", "Right")
 TIME_RELS = frozenset(vocab.TIME_KINDS.values())
+# The relations of a condition that another statement or provision decides.
+REFERENCES = frozenset({vocab.HOLDS, *vocab.OUTCOMES.values()})
 COMPARATORS = {"<=", "<", ">=", ">"}
 ATTRIBUTE_NAMESPACES = {"", "http://www.w3.org/XML/1998/namespace", XSI}
 LAST_RULE = 25
@@ -144,6 +146,11 @@ def _issue(rule: int, node: "_Element | None", message: str) -> Issue:
     key = None if node is None else (node.get("key") or node.get("refersTo"))
     where += f" ({_key(key)})" if key else ""
     return Issue("error", where, f"C{rule}: {message}")
+
+
+def _term(rel: "_Element") -> str:
+    """A profile relation as people write it: pf:holds."""
+    return "pf:" + rel.get("iri").removeprefix(vocab.PROFILE_NS)
 
 
 def _key(value: str | None) -> str:
@@ -328,7 +335,13 @@ class _Checker:
             ("Operation", "type"): {vocab.JUDGEMENT},
             ("And", "style"): {vocab.EXCLUSIVE_OR},
             ("Rule", "style"): {vocab.CLOSED, vocab.CLOSED_IN_SCOPE},
-            ("Rel", "iri"): {vocab.HOLDS, vocab.STANDARD, vocab.DERIVED_BASE, *TIME_RELS},
+            ("Rel", "iri"): {
+                vocab.HOLDS,
+                vocab.STANDARD,
+                vocab.DERIVED_BASE,
+                *vocab.OUTCOMES.values(),
+                *TIME_RELS,
+            },
             ("Ind", "iri"): {vocab.JUDGEMENT},
             ("Jurisdiction", "sameAs"): set(vocab.EXTENTS.values()),
         }
@@ -476,13 +489,15 @@ class _Checker:
             judged = _is(parent, OPERATION) and parent.get("type") == vocab.JUDGEMENT
             judged = judged or _key(atom.get("key")) in typed
             fact = rel is not None and rel.get("iri") is None and bool(rel.text)
-            holds = rel is not None and rel.get("iri") == vocab.HOLDS
+            holds = rel is not None and rel.get("iri") in REFERENCES
             if holds and not (
                 len(args) == 1 and args[0].get("iri") and _has(atom, "Paraphrase") and not judged
             ):
-                self.add(12, atom, "pf:holds takes one Ind @iri and a Paraphrase")
+                self.add(12, atom, f"{_term(rel)} takes one Ind @iri and a Paraphrase")
             elif not holds and not fact:
-                self.add(12, atom, "a condition atom is a fact, a judgement or a pf:holds")
+                self.add(
+                    12, atom, "a condition atom is a fact, a judgement, a pf:holds or an outcome"
+                )
 
     def c13(self) -> None:
         for node in self.root.iter(OPERATION):

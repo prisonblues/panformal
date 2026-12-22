@@ -67,6 +67,10 @@ _WRITERS_REASON = re.compile(
     r"|conflict: .+ and a rule that overrides it in a cycle both apply"
     r"|.+: outside its scope it says nothing"
 )
+# An input's `@desc reference: decided by … (performed)`, which the writer makes.
+_ENDED = re.compile(r"(.*\S) \((performed|expired|breached)\)")
+# How a step that starts its HENCE rules has ended. A MAY is not here: see `_hence`.
+_HENCE_OUTCOME = {"obligation": "performed", "prohibition": "expired"}
 _COMPARISON = (
     "a comparison, read as one fact whose words are its code: a person or system supplies "
     "whether it holds, and the model does not compute it (DECISIONS D23)"
@@ -781,10 +785,26 @@ class _Reader:
             statement["times"] = times
         if isinstance(_unparen(d.lest), Breach):
             _breach(statement, _unparen(d.lest), d.party.text)
-        sid = statement["key"]
-        fulfilled = {"op": "atom", "kind": "holds", "rel": f"{sid} is fulfilled", "target": sid}
-        children = self._start(rule, statement, d.hence, fulfilled, "HENCE")
+        children = self._start(rule, statement, d.hence, self._hence(statement, d), "HENCE")
         return [_reorder(statement), *children, *self._lest(rule, statement, d.lest)]
+
+    def _hence(self, statement: dict, d: Deontic) -> dict:
+        """What starts the rules after HENCE: the step ended as L4's HENCE needs. A duty
+        was performed; a prohibition ran to the end of its time with the act not done. For
+        a MAY the releases of L4 differ (DECISIONS D31), so the outcome is left out."""
+        sid = statement["key"]
+        atom = {"op": "atom", "kind": "holds", "rel": f"{sid} is fulfilled", "target": sid}
+        outcome = _HENCE_OUTCOME.get(statement["modality"])
+        if outcome:
+            atom["outcome"] = outcome
+        elif d.hence is not None and not _word(d.hence, "FULFILLED"):
+            detail = (
+                "HENCE on a MAY: L4 1.6.114 takes it when the act is done and also when time "
+                "runs out, later versions only when it is done; the model says the step is "
+                "fulfilled and not how it ended"
+            )
+            self.pend(d.line, "approximate", "L4 HENCE", detail, ("mark", atom))
+        return atom
 
     def _do(self, rule: Rule, head: dict, d: Deontic, conditions) -> list[dict]:
         """DO: an action that is neither required nor forbidden, so no statement. The rules
@@ -833,7 +853,8 @@ class _Reader:
 
     def _lest(self, rule: Rule, parent: dict, node) -> list[dict]:
         """LEST: the rules that start when this one is breached (reparations). LEST
-        FULFILLED on a permission is L4's default, as an unused permission is no breach;
+        on a permission is no breach: its rules start when the permission expires, and
+        LEST FULFILLED is L4's default;
         on a duty it says that failing it has no consequence, which the model cannot say."""
         if node is None or isinstance(_unparen(node), Breach):
             return []
@@ -846,6 +867,15 @@ class _Reader:
                 "the model can state",
             )
         sid, out = parent["key"], []
+        if parent["modality"] == "permission":
+            detail = (
+                "LEST on a MAY: later versions of L4 take it when time runs out and the act is "
+                "not done, and L4 1.6.114 never does; it is read as the step having expired"
+            )
+            expired = {"op": "atom", "kind": "holds", "rel": f"{sid} has expired", "target": sid}
+            expired["outcome"] = "expired"
+            self.pend(rule.line, "approximate", "L4 LEST", detail, ("mark", expired))
+            return self._start(rule, parent, node, expired, "LEST")
         for item in _chain(_unparen(node), "rand"):
             item = _unparen(item)
             if (
@@ -1039,6 +1069,9 @@ class _Reader:
         if word in ("judgement", "judgment"):
             atom["kind"] = "judgement"
         elif word == "reference":
+            ended = _ENDED.fullmatch(note)
+            if ended:
+                note, atom["outcome"] = ended.groups()
             atom["kind"], atom["target"] = "holds", self._referent(note, line)
             self.refs.append((atom["target"], line))
         if source is not None and "ref_id" in source:

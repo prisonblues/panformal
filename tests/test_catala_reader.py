@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 from conftest import ROOT, fixture_names
-from helpers import check_expected, load_reading, scope_document
+from helpers import check_expected, load_reading, outcome_document, scope_document
 from test_catala import (
     cycle_document,
     keyword_document,
@@ -37,6 +37,7 @@ MADE_UP = {
     "keywords": keyword_document,
     "cycle": lambda: cycle_document([("a", "b"), ("b", "c"), ("c", "a"), ("d", "a")]),
     "scope": scope_document,
+    "outcomes": outcome_document,
 }
 
 
@@ -81,11 +82,12 @@ def _bodies(doc: dict) -> list[dict]:
 
 def _shape(node: dict | None) -> object:
     """A condition tree as the writer carries it, with a group of one child replaced
-    by that child. Atoms keep their kind, words and target."""
+    by that child. Atoms keep their kind, words, target
+    and outcome."""
     if node is None:
         return None
     if node["op"] == "atom":
-        return (node["kind"], node["rel"], node.get("target"))
+        return (node["kind"], node["rel"], node.get("target"), node.get("outcome"))
     if node["op"] in ("and", "or") and len(node["formulas"]) == 1:
         return _shape(node["formulas"][0])
     return [node["op"], [_shape(c) for c in node["formulas"]]]
@@ -123,6 +125,7 @@ FULL_CHECKED = {
     "fact",
     "judgement",
     "rule.closed",
+    "outcome",
     "time.date",
     "description",
 }

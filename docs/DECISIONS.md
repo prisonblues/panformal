@@ -2966,3 +2966,40 @@ same part, the data field wins and the displaced comment is logged in `ImportLog
 line.
 
 (Decided 15 December 2026.)
+
+## D31. How a step ended (amends D12, D20)
+
+A `holds` atom may carry `outcome`: `performed`, `expired` or `breached`. Without it the
+atom asks whether the target holds, as before, and nothing that was written changes.
+
+**Why.** The L4 reader read `HENCE` as "`r` is fulfilled". That is one phrase for
+different events. After a MUST it is the act being done; after a SHANT it is the time
+ending with the act not done. A rule that follows "if nobody objects within 30 days" and
+one that follows "if somebody objects" had the same condition.
+
+**What it is.** Three words, on an atom that already names a statement. A constitutive
+statement has no outcome, and a permission is not breached; validation warns about both.
+It does not refuse them, because Catala has no modalities and its reader gives every
+statement back as constitutive. Each outcome is an input of its own in every target. None is derived from
+another: that a step was performed does not show that it was not also late, and what
+counts as performance is the reading's business. s(CASP) has its own `performed/1` and
+`breached/1` for reparations; an outcome is not wired to them, as a `holds` atom is not
+wired to `applies/1` (D11). A remedy stays a reparation.
+
+**L4.** The reader gives `HENCE` after MUST the outcome `performed`, and after SHANT or
+MUST NOT `expired`. For MAY the releases differ. L4 1.6.114, the pinned one, takes
+`HENCE` when the act is done and also when its time runs out, and never takes `LEST`.
+The source on L4's main branch at dff75dc2 (22 December 2026) takes `HENCE` only when the
+act is done, and `LEST` when time runs out. So `HENCE` on a MAY keeps "is fulfilled" with
+no outcome, and `LEST` on a MAY is a condition that the step expired. Both are logged as
+approximated, with the reason. `LEST` on a MAY was read as a reparation before, which said
+that somebody had breached a permission. A test runs each case through the pinned
+checker, so a new pin that changes this shows.
+
+**Coverage.** A new construct, `outcome`. A writer plugin must add it to its table, as for
+any construct: a table that leaves one out is refused.
+
+**Rust.** The library does not write outcomes yet. The binding never sends it a document
+that has one, and the library declines one itself, so the Python writers make the output.
+
+(Decided 22 December 2026.)

@@ -145,3 +145,54 @@ def scope_document() -> dict:
         "roles": [{"key": "provider", "label": "Provider"}],
         "statements": [derogation, high_risk, register, fine, ambiguous, constitutive],
     }
+
+
+def outcome_document() -> dict:
+    """A made-up reading that uses `outcome` in every shape: each way one step can end
+    under the same words, beside whether that step holds at all; a step of another
+    document; and an ambiguous step. Its words are invented, so it quotes nothing."""
+
+    def ended(target: str, outcome: str | None, words: str = "the notice is dealt with") -> dict:
+        node = {"op": "atom", "kind": "holds", "rel": words, "target": target}
+        return node | ({"outcome": outcome} if outcome else {})
+
+    def statement(key: str, modality: str | None, action: str, **extra) -> dict:
+        bearer = "tenant" if modality else None
+        body = {"key": key, "modality": modality, "bearer": bearer, "action": {"text": action}}
+        return body | extra | {"source": {"system_source": "http://example.org/act"}}
+
+    any_end = [ended("notify", o) for o in (None, "performed", "expired", "breached")]
+    return {
+        "profile_version": "0.1",
+        "primary_source": {"same_as": "http://example.org/act", "title": "An invented act"},
+        "roles": [{"key": "tenant", "label": "tenant"}],
+        "statements": [
+            statement("notify", "obligation", "give notice"),
+            statement("object", "permission", "object to the notice"),
+            statement("leave", "obligation", "leave", **{"if": ended("notify", "performed")}),
+            statement(
+                "settled",
+                None,
+                "the notice is settled",
+                closed=True,
+                **{"if": {"op": "or", "formulas": [
+                    ended("object", "expired", "nobody objected in time"),
+                    {"op": "neg", "formulas": [ended("amb", "breached")]},
+                    ended("http://example.org/other#s-1", "performed", "the fee is paid"),
+                ]}},
+            ),
+            statement("record", None, "a record is due", requirements={
+                "op": "and", "formulas": any_end}),
+            {
+                "key": "amb",
+                "question": "Does “leave” include leaving goods?",
+                "alternatives": [
+                    {"primary": True, "answer": "No", "statement": statement(
+                        "amb.r1", "obligation", "leave in person")},
+                    {"primary": False, "answer": "Yes", "statement": statement(
+                        "amb.r2", "obligation", "leave with all goods")},
+                ],
+                "source": {"system_source": "http://example.org/act"},
+            },
+        ],
+    }  # fmt: skip

@@ -28,7 +28,7 @@ import sys
 
 import pytest
 from conftest import ROOT, fixture_names
-from helpers import load_reading, scope_document
+from helpers import load_reading, outcome_document, scope_document
 
 from panformal import convert, model, read_with_imports
 from panformal.constructs import occurrences
@@ -70,14 +70,16 @@ def test_every_format_that_reads_takes_part():
     assert {"json", "legalruleml", "l4"} <= set(readable())
 
 
-MADE_UP = ("scope", "awkward")
+MADE_UP = ("scope", "outcomes", "awkward")
 
 
 def load(name: str) -> dict:
-    """A fixture's reading, or one of the made-up documents: the scope document, and the
-    awkward one test_full_claims builds to break `full` claims."""
+    """A fixture's reading, or one of the made-up documents: the scope and outcome
+    documents, and the awkward one test_full_claims builds to break `full` claims."""
     if name == "scope":
         return scope_document()
+    if name == "outcomes":
+        return outcome_document()
     if name == "awkward":
         from test_full_claims import awkward
 

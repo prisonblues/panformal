@@ -443,6 +443,8 @@ class _Vocabulary:
             if not refers:
                 raise ScaspError(clause.line, f"no refers_to/2 fact for {name}")
             node["target"] = text_of(refers[0][0][1])
+            for ended, _ in self.facts_about("refers_to_outcome", 2, name):
+                node["outcome"] = name_of(ended[1])
         node["source"] = self.link(clause)
         return node
 

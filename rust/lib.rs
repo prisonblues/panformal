@@ -16,9 +16,25 @@ pub use verify::verified;
 use serde_json::Value;
 use std::ffi::{CString, c_char};
 
+/// Fields only the Python reference path carries (`_PYTHON_ONLY` in _native.py). The
+/// schema allows them, so a document with one is turned away before it is rendered
+/// without the field.
+const REFERENCE_ONLY: [&str; 1] = ["outcome"];
+
+fn needs_reference(value: &Value) -> bool {
+    match value {
+        Value::Object(fields) => fields
+            .iter()
+            .any(|(key, child)| REFERENCE_ONLY.contains(&key.as_str()) || needs_reference(child)),
+        Value::Array(items) => items.iter().any(needs_reference),
+        _ => false,
+    }
+}
+
 pub fn is_clean(input: &[u8]) -> bool {
-    serde_json::from_slice::<Value>(input)
-        .is_ok_and(|doc| schema::valid(&doc) && consistency::clean(&doc, false))
+    serde_json::from_slice::<Value>(input).is_ok_and(|doc| {
+        !needs_reference(&doc) && schema::valid(&doc) && consistency::clean(&doc, false)
+    })
 }
 
 #[derive(Debug, PartialEq)]
@@ -45,7 +61,7 @@ fn render(doc: &Value, target: &str) -> Option<Written> {
 pub fn write_many(docs: Vec<Value>, targets: &[&str]) -> Vec<Option<Vec<Written>>> {
     docs.into_iter()
         .map(|doc| {
-            if !schema::valid(&doc) || !consistency::clean(&doc, true) {
+            if needs_reference(&doc) || !schema::valid(&doc) || !consistency::clean(&doc, true) {
                 return None;
             }
             let doc = model::canonical("document", doc);

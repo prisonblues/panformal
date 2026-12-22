@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 from conftest import ROOT, fixture_names
-from helpers import check_expected, load_reading, scope_document
+from helpers import check_expected, load_reading, outcome_document, scope_document
 from test_l4 import kitchen_sink, needs_checker, reading_doc, rule, run_l4, small_doc
 
 from panformal import FORMATS, convert, model, read, validate
@@ -26,7 +26,12 @@ from panformal.report import ImportLog, ImportRefused
 
 EXAMPLES = ROOT / "tests" / "l4-examples"
 COVERAGE = FORMATS["l4"].coverage
-MADE_UP = {"kitchen-sink": kitchen_sink, "readings": reading_doc, "scope": scope_document}
+MADE_UP = {
+    "kitchen-sink": kitchen_sink,
+    "readings": reading_doc,
+    "scope": scope_document,
+    "outcomes": outcome_document,
+}
 
 
 def documents() -> list[tuple[str, dict]]:
@@ -714,7 +719,10 @@ def test_a_later_fulfilled_test_does_not_undo_an_earlier_outcome():
 def test_hence_naming_a_rule_starts_it_when_the_first_is_fulfilled():
     r1, r2 = read_l4(HENCE_NAMED)["statements"]
     assert "if" not in r1
-    assert r2["if"] == {"op": "atom", "kind": "holds", "rel": "r1 is fulfilled", "target": "r1"}
+    assert r2["if"] == {"op": "atom", "kind": "holds", "rel": "r1 is fulfilled"} | {
+        "target": "r1",
+        "outcome": "performed",
+    }
 
 
 @needs_checker

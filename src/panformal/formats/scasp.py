@@ -187,6 +187,7 @@ class _Input:
     name: str
     source: dict | None
     target: str | None
+    outcome: str | None
 
 
 @dataclass
@@ -259,14 +260,15 @@ def _claim_inputs(ctx: _Context, node: dict) -> None:
     if key not in ctx.inputs:
         key_text = "\n".join(part or "" for part in key)
         name = ctx.names.add("input", key_text, slug(node["rel"]), "_v")
-        ctx.inputs[key] = _Input(
-            _input_kind(node), node["rel"], name, node.get("source"), node.get("target")
-        )
+        rest = (node.get(field) for field in ("source", "target", "outcome"))
+        ctx.inputs[key] = _Input(_input_kind(node), node["rel"], name, *rest)
 
 
-def _input_key(node: dict) -> tuple[str, str, str | None]:
-    """What makes an input one input: its kind, its words and, for a `holds` atom, its target."""
-    return node["kind"], node["rel"], node.get("target")
+def _input_key(node: dict) -> tuple[str | None, ...]:
+    """What makes an input one input: its kind, its words and, for a `holds` atom, its target
+    and how that ended."""
+    key = node["kind"], node["rel"], node.get("target")
+    return (*key, node["outcome"]) if node.get("outcome") else key
 
 
 def _input_kind(node: dict) -> str:
@@ -937,6 +939,9 @@ def _inputs(ctx: _Context) -> list[str]:
         if item.kind == "reference":
             lines.append(f"refers_to({item.name}, {quoted(item.target)}).")
             note = f" (as {item.target} decides)"
+            if item.outcome:
+                lines.append(f"refers_to_outcome({item.name}, {item.outcome}).")
+                note = f" ({item.target}: {item.outcome})"
         lines.append(_pred(f"{item.kind}({item.name})", item.text + note))
     return lines
 
@@ -1010,6 +1015,9 @@ COVERAGE: dict[str, Support] = {
     ),
     "holds": Support(
         "full", "an input reference/1 with refers_to/2; not derived from the provision named"
+    ),
+    "outcome": Support(
+        "full", "a refers_to_outcome/2 fact; not derived from performed/1 or breached/1"
     ),
     "rule.closed": Support(
         "full",

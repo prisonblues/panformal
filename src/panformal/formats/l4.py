@@ -158,6 +158,7 @@ class _Input:
     kind: str
     text: str
     ref: str | None
+    outcome: str | None
     quotes: list[str] = field(default_factory=list)
 
 
@@ -251,7 +252,7 @@ def _modal(body: dict) -> str | None:
 
 
 def _input(ctx: _Context, atom: dict) -> str:
-    key = (atom["kind"], clean(atom["rel"]), atom.get("target"))
+    key = (atom["kind"], clean(atom["rel"]), atom.get("target"), atom.get("outcome"))
     if key not in ctx.inputs:
         ctx.inputs[key] = _Input(ctx.names.claim(atom["rel"]), *key)
     entry = ctx.inputs[key]
@@ -688,6 +689,7 @@ def _inputs(ctx: _Context) -> str:
             lines += comment(quote)
         if entry.kind == "holds":
             desc = f"reference: decided by {_referent(ctx, entry.ref or '')}"
+            desc += f" ({entry.outcome})" if entry.outcome else ""
         else:
             desc = _DESC[entry.kind]
         lines += [f"@desc {clean(desc)}", f"ASSUME {entry.name} IS A BOOLEAN"]
@@ -801,6 +803,7 @@ _CODE = {
     "holds": Support(
         "partial", "an ASSUME input whose @desc names the provision; L4 does not link it"
     ),
+    "outcome": Support("partial", "in brackets after the provision, in the input's @desc"),
     "rule.closed": Support(
         "full",
         "ELSE FULFILLED (or a plain DECIDE … IF) when closed; ELSE REFUSE when open; a "

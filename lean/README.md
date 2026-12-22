@@ -61,7 +61,8 @@ quotes and descriptions from comments (D20).
   person. Anything not supplied is `neither`; a judgement is never defaulted.
 - `SourceLink`: provenance as data (`source`, `ref`, `quote`, `quotePrefix`), where
   `source := none` means the document's own source.
-- `Cond`: condition trees with `fact`, `judgement` and `reference` atoms, optionally
+- `Cond`: condition trees with `fact`, `judgement`, `reference` and `outcome` (how a
+  statement ended: `performed`, `expired` or `breached`) atoms, optionally
   wrapped with `sourced` for provenance (`Cond.eval` unwraps it; proved by
   `Cond.eval_sourced`).
 - `Party` (with its parent, and optional `sourced` provenance; `Party.isA` unwraps it,
