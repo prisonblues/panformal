@@ -3171,11 +3171,16 @@ fact: "the data were unlawfully processed" looks like something a system could l
   should it be a `holds` condition on that statement?
 - Two inputs that differ only in kind, or only in case, spacing or punctuation: are they
   one? Answering one leaves the other unknown.
+- A constitutive statement with requirements: are they part of the test for the status, and
+  so conditions, or a duty on somebody who already has it, and so a statement of their own?
+  "Is a recognised body if it has a constitution" is the first, and "a recognised body
+  shall have a constitution" the second. The targets differ on which one requirements mean
+  (D35), and once the reading says, they no longer can.
 
 **Why never an error.** The first two work from lists of English words and cannot know the
 law. "The final report includes the type of threat that is likely to have triggered the
 incident" is a fact about a report. They are asked only of a reading whose source is in
-English, or does not say. The last two compare the reading with itself and work in any
+English, or does not say. The others look at the reading itself and work in any
 language.
 
 **Not in `validate`.** A host treats a validation warning as something wrong with the

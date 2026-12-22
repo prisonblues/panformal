@@ -35,34 +35,39 @@ def lint(doc: dict) -> list[Issue]:
     language = doc["primary_source"].get("language") or "en"
     english = language.split("-")[0].lower() == "en"
     atoms = list(_atoms(doc))
-    issues = _same_words(atoms) + _established(doc, atoms)
+    issues = _same_words(atoms) + _established(doc, atoms) + _required(doc)
     if english:
         issues += _worded(atoms)
-    order = {where: n for n, (where, _) in enumerate(atoms)}
+    order = {where: n for n, (where, _) in enumerate(_nodes(doc))}
     return sorted(issues, key=lambda i: order[i.where])
 
 
-def _atoms(doc: dict) -> Iterator[tuple[str, dict]]:
-    """Each atom of every statement and reading, with its place."""
+def _bodies(doc: dict) -> Iterator[tuple[str, dict]]:
+    """Each statement, then each of its readings, with its place."""
     for n, statement in enumerate(doc["statements"]):
-        bodies = [(f"statements[{n}]", statement)]
-        bodies += [
-            (f"statements[{n}].alternatives[{k}].statement", a["statement"])
-            for k, a in enumerate(statement.get("alternatives", []))
-        ]
-        for place, body in bodies:
-            for part in ("scope", "if", "requirements"):
-                if body.get(part):
-                    yield from _walk(f"{place}.{part}", body[part])
+        yield f"statements[{n}]", statement
+        for k, reading in enumerate(statement.get("alternatives", [])):
+            yield f"statements[{n}].alternatives[{k}].statement", reading["statement"]
+
+
+def _nodes(doc: dict) -> Iterator[tuple[str, dict]]:
+    """Each node of every formula, with its place, a parent before its children."""
+    for place, body in _bodies(doc):
+        for part in ("scope", "if", "requirements"):
+            if body.get(part):
+                yield from _walk(f"{place}.{part}", body[part])
+
+
+def _atoms(doc: dict) -> Iterator[tuple[str, dict]]:
+    return ((where, node) for where, node in _nodes(doc) if node["op"] == "atom")
 
 
 def _walk(place: str, node: dict) -> Iterator[tuple[str, dict]]:
     todo = [(place, node)]
     while todo:
         where, current = todo.pop()
-        if current["op"] == "atom":
-            yield where, current
-        else:
+        yield where, current
+        if current["op"] != "atom":
             children = enumerate(current["formulas"])
             todo += reversed([(f"{where}.formulas[{i}]", c) for i, c in children])
 
@@ -137,3 +142,18 @@ def _established(doc: dict, atoms: list[tuple[str, dict]]) -> list[Issue]:
             )
             issues.append(_warn(where, message))
     return issues
+
+
+def _required(doc: dict) -> list[Issue]:
+    """Requirements on a statement that nobody has to perform. They are part of the test
+    for what it establishes, or a duty of their own, and the targets differ on which."""
+    message = (
+        "a constitutive statement has requirements, and targets differ on whether it holds "
+        "when they are not met. If it does not, they are conditions: move them to `if`. If it "
+        "does, they are a duty: give it a statement of its own"
+    )
+    return [
+        _warn(f"{place}.requirements", message)
+        for place, body in _bodies(doc)
+        if body.get("requirements") and "alternatives" not in body and body["modality"] is None
+    ]

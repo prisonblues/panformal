@@ -28,7 +28,8 @@
   listed with the reason.
 - **`panformal lint` (D36).** Questions to ask of a valid reading, as warnings: a fact
   whose words are a standard or a legal conclusion, an input that asks what another
-  statement establishes, and inputs that differ only in kind or spelling. It never fails.
+  statement establishes, inputs that differ only in kind or spelling, and requirements on a
+  constitutive statement. It never fails.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
   construct: `outcome`, `time.beginnings`, `presumption` and `presumption.burden`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.

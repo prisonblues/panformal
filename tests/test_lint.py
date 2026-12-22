@@ -108,6 +108,47 @@ def test_what_a_duty_requires_is_not_something_it_establishes():
     assert found(duty, rule("r", **{"if": fact("send the form")})) == []
 
 
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_requirements_on_a_constitutive_statement_are_questioned_once(language):
+    needs = both("and", fact("it has a constitution"), fact("it has a seat"))
+    ((where, message),) = found(rule("status", requirements=needs), language=language)
+    assert where == "statements[0].requirements"
+    assert "move them to `if`" in message and "a statement of its own" in message
+
+
+@pytest.mark.parametrize("modality", ["obligation", "prohibition", "permission", "right"])
+def test_requirements_on_a_deontic_statement_are_not_questioned(modality):
+    assert found(rule("r", modality, requirements=fact("it has a constitution"))) == []
+
+
+def test_a_constitutive_statement_with_conditions_alone_is_not_questioned():
+    needs = fact("it has a constitution")
+    assert found(rule("status", **{"if": needs, "scope": needs})) == []
+
+
+def test_requirements_are_questioned_in_each_reading_and_in_document_order():
+    needs = both("and", fact("ok"), fact("the price was fair"))
+    readings = [
+        {
+            "primary": n == 1,
+            "answer": str(n),
+            "statement": rule(f"p.r{n}", kind, requirements=needs),
+        }
+        for n, kind in ((1, None), (2, "obligation"))
+    ]
+    source = {"system_source": SOURCE}
+    ambiguous = {"key": "p", "question": "Which?", "alternatives": readings, "source": source}
+    first = rule("status", requirements=needs, **{"if": fact("the notice was adequate")})
+    assert [where for where, _ in found(first, ambiguous)] == [
+        "statements[0].if",
+        "statements[0].requirements",
+        "statements[0].requirements.formulas[1]",
+        "statements[1].alternatives[0].statement.requirements",
+        "statements[1].alternatives[0].statement.requirements.formulas[1]",
+        "statements[1].alternatives[1].statement.requirements.formulas[1]",
+    ]
+
+
 def test_inputs_that_differ_only_in_kind_or_spelling_are_questioned_once():
     nodes = [fact("a form was sent"), judgement("a form was sent"), fact("A form was sent.")]
     kind, spelling = found(rule("r", **{"if": both("or", *nodes, *nodes)}))
