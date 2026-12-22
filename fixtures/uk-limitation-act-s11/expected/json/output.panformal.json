@@ -287,6 +287,13 @@
           },
           "comparator": ">",
           "has_beginning": "the later of the date on which the cause of action accrued and the date of knowledge of the person injured",
+          "beginnings": {
+            "op": "latest",
+            "events": [
+              "the date on which the cause of action accrued",
+              "the date of knowledge of the person injured"
+            ]
+          },
           "source": {
             "system_source": "http://www.legislation.gov.uk/id/ukpga/1980/58",
             "ref_id": "section 11(4)",

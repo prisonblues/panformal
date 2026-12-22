@@ -212,6 +212,8 @@ action('s11-3', 'bring an action for damages that include damages for personal i
 time('s11-3', 1, period, 'three years from the date on which the cause of action accrued or the date of knowledge (if later) of the person injured').
 time_bound('s11-3', 1, 3, year, '>').
 time_runs_from('s11-3', 1, 'the later of the date on which the cause of action accrued and the date of knowledge of the person injured').
+time_beginning('s11-3', 1, latest, 1, 'the date on which the cause of action accrued').
+time_beginning('s11-3', 1, latest, 2, 'the date of knowledge of the person injured').
 #pred applies('s11-3') :: 's11-3 (section 11(3)) applies'.
 #pred must_not(unstated, 's11-3') :: 'no stated party is forbidden to bring an action for damages that include damages for personal injuries'.
 must_not(unstated, 's11-3') :- applies('s11-3').

@@ -1,7 +1,7 @@
 //! Catala 1.3.2 writer, output version 5.
 use super::{
     Written,
-    l4::{amount, clean},
+    l4::{amount, beginnings, clean},
     model::*,
 };
 use indexmap::IndexMap;
@@ -500,11 +500,14 @@ impl<'a> Context<'a> {
         }
         for (key, label) in [
             ("has_beginning", "runs from"),
+            ("beginnings", "that is"),
             ("conforms_to", "counted under"),
             ("qualifier", "qualified by"),
             ("date", "date"),
         ] {
-            if let Some(w) = t[key].as_str() {
+            if key == "beginnings" && !t[key].is_null() {
+                notes.push(format!("{label} {}", beginnings(&t[key])));
+            } else if let Some(w) = t[key].as_str() {
                 notes.push(if matches!(key, "has_beginning" | "qualifier") {
                     format!("{label} “{}”", clean(w))
                 } else {

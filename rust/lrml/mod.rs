@@ -543,6 +543,15 @@ impl<'a> Writer<'a> {
         if let Some(s) = t["has_beginning"].as_str() {
             atom.push(slot(HAS_BEGINNING, el("ruleml:Ind").words(s)));
         }
+        let begins = &t["beginnings"];
+        if !begins.is_null() {
+            let fun = el("ruleml:Fun").attr("iri", beginning_ops(text(&begins["op"])));
+            let mut expr = wrap("ruleml:Expr", wrap("ruleml:op", fun));
+            for (n, event) in items(&begins["events"]).iter().enumerate() {
+                expr.push(arg(n + 1, el("ruleml:Ind").words(text(event))));
+            }
+            atom.push(slot(BEGINNINGS, expr));
+        }
         if let Some(s) = t["conforms_to"].as_str() {
             atom.push(slot(CONFORMS_TO, ind(conventions(s))));
         }

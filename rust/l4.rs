@@ -44,6 +44,15 @@ fn wrapped(s: &str, indent: &str) -> Lines {
     lines
 }
 
+/// The events a period runs from the latest or earliest of, for a comment.
+pub fn beginnings(v: &V) -> String {
+    let events: Vec<_> = items(&v["events"])
+        .iter()
+        .map(|e| format!("“{}”", clean(text(e))))
+        .collect();
+    format!("the {} of {}", text(&v["op"]), events.join(", "))
+}
+
 fn model_comment(v: &V) -> String {
     // Python's ensure_ascii=True, with a space after each separator.
     let mut out = String::from("-- panformal-model: ");
@@ -353,11 +362,14 @@ impl<'a> Context<'a> {
         }
         for (k, label) in [
             ("has_beginning", "runs from"),
+            ("beginnings", "that is"),
             ("conforms_to", "counted under"),
             ("qualifier", "qualified by"),
             ("date", "date"),
         ] {
-            if let Some(v) = t[k].as_str() {
+            if k == "beginnings" && !t[k].is_null() {
+                parts.push(format!("{label} {}", beginnings(&t[k])));
+            } else if let Some(v) = t[k].as_str() {
                 parts.push(if k == "qualifier" {
                     format!("{label} “{v}”")
                 } else {

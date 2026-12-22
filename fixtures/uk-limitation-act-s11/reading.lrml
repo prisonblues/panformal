@@ -983,6 +983,20 @@
                                 <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
                                 <ruleml:Ind>the later of the date on which the cause of action accrued and the date of knowledge of the person injured</ruleml:Ind>
                               </ruleml:slot>
+                              <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#beginnings"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="https://w3id.org/panformal/ns/profile#latest"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Ind>the date on which the cause of action accrued</ruleml:Ind>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Ind>the date of knowledge of the person injured</ruleml:Ind>
+                                  </ruleml:arg>
+                                </ruleml:Expr>
+                              </ruleml:slot>
                             </ruleml:Atom>
                           </ruleml:formula>
                         </ruleml:And>

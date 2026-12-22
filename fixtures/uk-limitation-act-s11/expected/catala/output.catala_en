@@ -243,7 +243,8 @@ An action to which this section applies shall not be brought after the expiratio
 # Timing (period): “three years from the date on which the cause of action accrued or
 # the date of knowledge (if later) of the person injured”; bound > 3 years; runs from
 # “the later of the date on which the cause of action accrued and the date of knowledge
-# of the person injured”; carried as `s11_3_period`.
+# of the person injured”; that is the latest of “the date on which the cause of action
+# accrued”, “the date of knowledge of the person injured”; carried as `s11_3_period`.
 # Timing from section 11(4): "the period applicable is three years from—"
 # Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
 scope Reading:

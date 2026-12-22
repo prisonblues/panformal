@@ -87,7 +87,8 @@ is `neither`. Without a scope, nothing changes. (PROFILE.md 6.1, DECISIONS D22.)
 A time item is a **deadline**, **standard**, **period**, **recurring** item,
 **from_date** or **until**, with the words as written. It may give a duration (a
 number and a unit: hour, day, working day, week, month or year), a comparator, the
-event it runs from, the act that says how it is counted (Regulation 1182/71, or the
+event it runs from (and, where it runs from the **latest** or the **earliest** of
+several events, each of them), the act that says how it is counted (Regulation 1182/71, or the
 Interpretation Act 1978), a qualifier ("where feasible") and a date. A `standard` is a
 time word without a number ("without undue delay"): it has no duration, and it is a
 judgement. A bound the text does not state outright has no duration and a comment that

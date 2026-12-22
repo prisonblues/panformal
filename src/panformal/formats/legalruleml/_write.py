@@ -583,6 +583,8 @@ def _time_slots(item: dict) -> list[tuple[str, "_Element"]]:
         begins = new(ruleml("Ind"))
         begins.text = item["has_beginning"]
         slots.append((vocab.HAS_BEGINNING, begins))
+    if item.get("beginnings"):
+        slots.append((vocab.BEGINNINGS, _beginnings(item["beginnings"])))
     if item.get("conforms_to"):
         slots.append((vocab.CONFORMS_TO, _ind(vocab.CONVENTIONS[item["conforms_to"]])))
     if item.get("qualifier"):
@@ -590,6 +592,15 @@ def _time_slots(item: dict) -> list[tuple[str, "_Element"]]:
     if item.get("date"):
         slots.append((vocab.IN_XSD_DATE, _data("xs:date", item["date"])))
     return slots
+
+
+def _beginnings(value: dict) -> "_Element":
+    """`latest(event, event, ...)`, a term whose arguments are the events' words."""
+    expr = new(ruleml("Expr"))
+    sub(sub(expr, ruleml("op")), ruleml("Fun"), {"iri": vocab.BEGINNING_OPS[value["op"]]})
+    for i, words in enumerate(value["events"], 1):
+        sub(sub(expr, ruleml("arg"), {"index": str(i)}), ruleml("Ind")).text = words
+    return expr
 
 
 class _Relations:

@@ -48,8 +48,10 @@ STRUCTURES: dict[str, tuple[tuple[str, Type, object], ...]] = {
     "TimeItem": (("kind", "TimeKind", REQUIRED), ("text", S, REQUIRED),
                  ("bound", _opt("Bound"), None), ("boundReason", _opt(S), None),
                  ("comparator", _opt("Comparator"), None), ("runsFrom", _opt(S), None),
+                 ("beginnings", _opt("Beginnings"), None),
                  ("convention", _opt("Convention"), None), ("qualifier", _opt(S), None),
                  ("date", _opt("Date"), None), ("source", _opt("SourceLink"), None)),
+    "Beginnings": (("pick", "Pick", REQUIRED), ("events", _list(S), REQUIRED)),
     "Relation": (("type", "RelationType", REQUIRED), ("target", S, REQUIRED),
                  ("basis", "Basis", REQUIRED), ("source", _opt("SourceLink"), None)),
     "Statement": (("id", S, REQUIRED), ("description", _opt(S), None), ("kind", "Kind", REQUIRED),
@@ -91,6 +93,7 @@ INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
     "Kind": _enum("obligation prohibition permission right constitutive"),
     "RelationType": _enum("overrides reparation"),
     "Basis": _enum("text inferred"),
+    "Pick": _enum("latest earliest"),
     "Outcome": _enum("performed expired breached"),
 }  # fmt: skip
 
@@ -764,6 +767,9 @@ class Builder:
         out["comment"] = f["boundReason"]
         out["comparator"] = f["comparator"] and _COMPARATORS[f["comparator"].ctor]
         out["has_beginning"] = f["runsFrom"]
+        if f["beginnings"] is not None:
+            events = f["beginnings"].fields
+            out["beginnings"] = {"op": events["pick"].ctor, "events": events["events"]}
         out["conforms_to"] = f["convention"] and _CONVENTIONS[f["convention"].ctor]
         out["qualifier"] = f["qualifier"]
         if f["date"] is not None:

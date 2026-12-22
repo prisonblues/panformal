@@ -435,6 +435,32 @@
             }
           ]
         },
+        "beginnings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "events"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "latest",
+                "earliest"
+              ]
+            },
+            "events": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "The events a period runs from the latest or the earliest of, one by one. has_beginning still gives the whole start in words."
+        },
         "conforms_to": {
           "oneOf": [
             {
@@ -466,6 +492,18 @@
         },
         "source": {
           "$ref": "#/$defs/source_link"
+        }
+      },
+      "dependentSchemas": {
+        "beginnings": {
+          "required": [
+            "has_beginning"
+          ],
+          "properties": {
+            "has_beginning": {
+              "type": "string"
+            }
+          }
         }
       },
       "if": {

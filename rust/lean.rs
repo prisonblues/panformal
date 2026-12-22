@@ -375,9 +375,21 @@ fn time_fields(t: &V) -> Vec<String> {
         ("comparator", "comparator"),
         ("has_beginning", "runsFrom"),
         ("qualifier", "qualifier"),
+        ("beginnings", "beginnings"),
         ("conforms_to", "convention"),
         ("date", "date"),
     ] {
+        if k == "beginnings" && !t[k].is_null() {
+            let events: Vec<_> = items(&t[k]["events"])
+                .iter()
+                .map(|e| quote(text(e)))
+                .collect();
+            fields.push(format!(
+                "beginnings := some {{ pick := .{}, events := [{}] }}",
+                text(&t[k]["op"]),
+                events.join(", ")
+            ));
+        }
         let Some(s) = t[k].as_str() else { continue };
         let value = match k {
             "comparator" => match s {

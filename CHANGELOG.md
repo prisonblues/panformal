@@ -6,8 +6,12 @@
   `breached`. Every format reads and writes it. The L4 reader now tells `HENCE` after a
   MUST (performed) from `HENCE` after a SHANT (expired), reports that `HENCE` and `LEST`
   on a MAY depend on the L4 release, and no longer reads `LEST` on a MAY as a reparation.
-- **Compatibility.** A writer plugin's coverage table needs an entry for the new
-  construct `outcome`. In the Lean kernel, exhaustive matches over `Cond` need a case for
+- **Periods that run from several events (`beginnings`, D32).** A time item may name the
+  events it runs from the `latest` or the `earliest` of, beside `has_beginning`.
+  LegalRuleML, JSON, Lean and s(CASP) carry them as data, L4 and Catala in a comment.
+  The Limitation Act fixture uses it.
+- **Compatibility.** A writer plugin's coverage table needs an entry for each new
+  construct: `outcome` and `time.beginnings`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.
 
 ## 0.4.0

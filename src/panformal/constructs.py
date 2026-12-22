@@ -52,6 +52,7 @@ CONSTRUCTS: dict[str, str] = {
     "time.until": "A date until which something applies",
     "time.duration": "The value, unit and comparator of a time limit",
     "time.has_beginning": "The event a period runs from",
+    "time.beginnings": "The events a period runs from the latest or the earliest of",
     "time.conforms_to": "How a period is counted",
     "time.qualifier": "A qualification of a time limit, such as 'where feasible'",
     "time.date": "A calendar date stated in the text",
@@ -72,6 +73,7 @@ Occurrence = tuple[str, str]  # (construct, where)
 TIME_FIELDS = {
     "duration": "time.duration",
     "has_beginning": "time.has_beginning",
+    "beginnings": "time.beginnings",
     "conforms_to": "time.conforms_to",
     "qualifier": "time.qualifier",
     "date": "time.date",

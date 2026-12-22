@@ -475,6 +475,13 @@ class _Vocabulary:
         for name, field in _TIME_TEXT.items():
             for args, clause in self.facts_about(name, 3, a):
                 self._time_item(items, args, clause)[field] = text_of(args[2])
+        for args, clause in self.facts_about("time_beginning", 5, a):
+            item = self._time_item(items, args, clause)
+            op = name_of(args[2])
+            found = item.setdefault("beginnings", {"op": op, "events": []})
+            if found["op"] != op or number_of(args[3]) != len(found["events"]) + 1:
+                raise ScaspError(clause.line, "one item's beginnings share a word and count from 1")
+            found["events"].append(text_of(args[4]))
         for args, clause in self.facts_about("time_date", 3, a):
             self._time_item(items, args, clause)["date"] = _date(args[2])
         return [items[i] for i in sorted(items)]

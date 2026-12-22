@@ -22,9 +22,10 @@ TEXT = ("text", "source")
 ATOM = ("op", "kind", "rel", "target", "outcome", "source")
 JUNCTION = ("op", "formulas")
 TIME = (
-    "kind", "paraphrase", "duration", "comment", "comparator", "has_beginning", "conforms_to",
-    "qualifier", "date", "source",
+    "kind", "paraphrase", "duration", "comment", "comparator", "has_beginning", "beginnings",
+    "conforms_to", "qualifier", "date", "source",
 )  # fmt: skip
+BEGINNINGS = ("op", "events")
 DURATION = ("numeric_duration", "unit_type")
 RELATION = ("type", "target", "inferred", "source")
 ALTERNATIVE = ("primary", "answer", "statement")
@@ -134,6 +135,8 @@ def _time(item: dict) -> dict:
             if exact == exact.to_integral_value():
                 duration["numeric_duration"] = int(exact)
         out["duration"] = duration
+    if "beginnings" in out:
+        out["beginnings"] = _pick(out["beginnings"], BEGINNINGS)
     return out
 
 

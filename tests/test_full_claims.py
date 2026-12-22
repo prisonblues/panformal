@@ -58,7 +58,11 @@ def times() -> list[dict]:
         | {"comparator": "<=", "has_beginning": "becoming aware", "conforms_to": "eu-1182-71"}
         | {"qualifier": "where feasible"},
         {"kind": "period", "paraphrase": "for 2.5 working days", "duration": None}
-        | {"comment": "a fraction", "conforms_to": "uk-interpretation-act-1978"},
+        | {"comment": "a fraction", "conforms_to": "uk-interpretation-act-1978"}
+        | {
+            "has_beginning": "the earlier of the two",
+            "beginnings": {"op": "earliest", "events": ['the "first" day', ODD]},
+        },
         {"kind": "recurring", "paraphrase": "every month"}
         | {"duration": {"numeric_duration": 1, "unit_type": "month"}, "comparator": ">="},
         {"kind": "from_date", "paraphrase": "from 1 April 2099", "duration": None}

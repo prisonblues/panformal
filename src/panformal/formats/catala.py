@@ -520,12 +520,17 @@ def _timing_note(ctx: _Context, var: _Var, j: int, item: dict) -> list[str]:
         parts.append(f"no bound: {clean(item['comment']).rstrip('.')}")
     for key, label in (
         ("has_beginning", "runs from"),
+        ("beginnings", "that is"),
         ("conforms_to", "counted under"),
         ("qualifier", "qualified by"),
         ("date", "date"),
     ):
         if item.get(key):
-            value = f"“{clean(item[key])}”" if key in ("has_beginning", "qualifier") else item[key]
+            value = item[key]
+            if key == "beginnings":
+                value = _beginnings(value)
+            elif key in ("has_beginning", "qualifier"):
+                value = f"“{clean(value)}”"
             parts.append(f"{label} {value}")
     why = item.get("duration") and _no_duration(item)
     if why:
@@ -535,6 +540,12 @@ def _timing_note(ctx: _Context, var: _Var, j: int, item: dict) -> list[str]:
     if "source" in item:
         lines += _quote_lines("Timing from " + _source_note(ctx, item["source"]), "")
     return lines
+
+
+def _beginnings(value: dict) -> str:
+    """The events a period runs from the latest or earliest of, for a comment."""
+    events = ", ".join(f"“{clean(event)}”" for event in value["events"])
+    return f"the {value['op']} of {events}"
 
 
 def _timing_carried(ctx: _Context, var: _Var, j: int, item: dict) -> str:
@@ -1138,6 +1149,7 @@ COVERAGE = {
         "the comparator are comments that say why",
     ),
     "time.has_beginning": Support("partial", "a comment"),
+    "time.beginnings": Support("partial", "a comment"),
     "time.conforms_to": Support("partial", "a comment"),
     "time.qualifier": Support("partial", "a comment"),
     "time.date": Support("full", "a `date` output, `|YYYY-MM-DD|`"),

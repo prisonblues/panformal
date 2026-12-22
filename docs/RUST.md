@@ -30,7 +30,8 @@ decodes the returned text and fragment pairs. Verification can make additional
 calls. Text inputs first use the Python readers. Process pools run per-item
 conversions in the workers. Single conversions also use the native library.
 The Python path handles diagnostics, unsupported numbers, plugins, foreign
-RuleML trees and documents that use `outcome`, which the Rust writers do not carry yet. Verification and reporting still cost time in either build.
+RuleML trees and documents that use `outcome`, which the Rust writers do not carry
+yet. Verification and reporting still cost time in either build.
 
 ## Read-back verification
 

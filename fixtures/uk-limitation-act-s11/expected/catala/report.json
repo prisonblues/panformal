@@ -287,6 +287,11 @@
       "detail": "a comment"
     },
     {
+      "construct": "time.beginnings",
+      "where": "statements[3].times[0].beginnings",
+      "detail": "a comment"
+    },
+    {
       "construct": "association",
       "where": "statements[3].times[0].source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
@@ -397,7 +402,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 95
+      "occurrences": 96
     },
     "write": {
       "format": "catala",
@@ -410,9 +415,9 @@
     }
   },
   "ledger": {
-    "occurrences": 95,
+    "occurrences": 96,
     "carried": 18,
-    "approximated": 76,
+    "approximated": 77,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -514,6 +519,11 @@
       "time.has_beginning": {
         "carried": 0,
         "approximated": 3,
+        "lost": 0
+      },
+      "time.beginnings": {
+        "carried": 0,
+        "approximated": 1,
         "lost": 0
       },
       "override": {

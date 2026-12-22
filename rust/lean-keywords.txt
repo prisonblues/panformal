@@ -1,6 +1,7 @@
 Ambiguous
 Assignment
 Basis
+Beginnings
 Belnap
 Bool
 Bound
@@ -19,6 +20,7 @@ Option
 Outcome
 Panformal
 Party
+Pick
 Prop
 Reading
 Relation

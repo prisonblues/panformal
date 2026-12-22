@@ -70,6 +70,7 @@ COVERAGE: dict[str, Support] = {
     ),
     "time.duration": Support("full", "an OWL-Time Duration"),
     "time.has_beginning": Support("full", "an OWL-Time hasBeginning slot"),
+    "time.beginnings": Support("full", "a pf:latest or pf:earliest term over the events"),
     "time.conforms_to": Support("full", "a dcterms:conformsTo slot naming the counting act"),
     "time.qualifier": Support("full", "a pf:qualifier slot"),
     "time.date": Support("full", "an xs:date"),

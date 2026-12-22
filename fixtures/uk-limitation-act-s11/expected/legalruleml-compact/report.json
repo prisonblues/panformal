@@ -10,7 +10,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 95
+      "occurrences": 96
     },
     "write": {
       "format": "legalruleml-compact",
@@ -23,8 +23,8 @@
     }
   },
   "ledger": {
-    "occurrences": 95,
-    "carried": 95,
+    "occurrences": 96,
+    "carried": 96,
     "approximated": 0,
     "lost": 0,
     "read": null,
@@ -126,6 +126,11 @@
       },
       "time.has_beginning": {
         "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "time.beginnings": {
+        "carried": 1,
         "approximated": 0,
         "lost": 0
       },
