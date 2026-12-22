@@ -222,7 +222,7 @@
         <ruleml:then>
           <ruleml:Atom key=":ac-s31-2-a">
             <lrml:Paraphrase>shall be conclusive evidence of that fact</lrml:Paraphrase>
-            <ruleml:Rel>the evidence came to the prosecutor's knowledge on the date that the certificate states</ruleml:Rel>
+            <ruleml:Rel>for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor's knowledge on the date that the certificate states</ruleml:Rel>
             <ruleml:slot>
               <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
               <ruleml:Ind key=":pr-s31-2-a" iri="https://w3id.org/panformal/ns/profile#conclusive"/>
@@ -246,7 +246,7 @@
             </ruleml:Atom>
             <ruleml:Neg key=":cn-c.1-s31-2-b">
               <ruleml:Atom key=":at-c.1.0-s31-2-b">
-                <ruleml:Rel>the contrary is proved</ruleml:Rel>
+                <ruleml:Rel>it is proved that the certificate was not signed by or on behalf of the prosecutor</ruleml:Rel>
               </ruleml:Atom>
             </ruleml:Neg>
           </ruleml:And>
@@ -254,7 +254,7 @@
         <ruleml:then>
           <ruleml:Atom key=":ac-s31-2-b">
             <lrml:Paraphrase>shall be treated as so signed</lrml:Paraphrase>
-            <ruleml:Rel>the certificate was signed by or on behalf of the prosecutor</ruleml:Rel>
+            <ruleml:Rel>for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor</ruleml:Rel>
             <ruleml:slot>
               <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
               <ruleml:Ind key=":pr-s31-2-b" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>

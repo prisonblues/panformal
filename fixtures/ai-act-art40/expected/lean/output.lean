@@ -115,7 +115,7 @@ def art42_2_r2 : Statement where
         .sourced { ref := some "Article 42(2)", quote := some "for which a\u00a0statement of conformity has been issued under a\u00a0cybersecurity scheme pursuant to Regulation (EU) 2019/881" }
           (.fact "a statement of conformity has been issued for the system under such a scheme")],
       .sourced { ref := some "Article 42(2)", quote := some "the references of which have been published in the Official Journal of the European Union" }
-        (.fact "the references of the certificate or the statement of conformity have been published in the Official Journal")])
+        (.fact "the references of the system have been published in the Official Journal")])
   conditionsClosed := false
   requirements := none
   timing := []
@@ -133,7 +133,7 @@ def art42_2 : Ambiguous where
     { id := "r2",
       primary := false,
       question := "To what does 'the references of which' refer?",
-      answer := "to the certificate or the statement of conformity",
+      answer := "to the high-risk AI systems themselves",
       statement := art42_2_r2 }]
   source := some { ref := some "Article 42(2)", quote := some "shall be presumed to comply with the cybersecurity requirements set out in Article\u00a015 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements" }
 

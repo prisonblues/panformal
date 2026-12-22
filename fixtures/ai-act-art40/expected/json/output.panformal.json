@@ -183,7 +183,7 @@
         },
         {
           "primary": false,
-          "answer": "to the certificate or the statement of conformity",
+          "answer": "to the high-risk AI systems themselves",
           "statement": {
             "key": "art42-2.r2",
             "modality": null,
@@ -239,7 +239,7 @@
                 {
                   "op": "atom",
                   "kind": "fact",
-                  "rel": "the references of the certificate or the statement of conformity have been published in the Official Journal",
+                  "rel": "the references of the system have been published in the Official Journal",
                   "source": {
                     "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
                     "ref_id": "Article 42(2)",

@@ -301,7 +301,7 @@
   </lrml:Context>
   <lrml:Statements key="ss-art42-2.r2">
     <lrml:ConstitutiveStatement key="st-art42-2.r2">
-      <lrml:Comment>to the certificate or the statement of conformity</lrml:Comment>
+      <lrml:Comment>to the high-risk AI systems themselves</lrml:Comment>
       <ruleml:Rule key=":ru-art42-2.r2">
         <ruleml:if>
           <ruleml:And key=":cn-c-art42-2.r2">
@@ -314,7 +314,7 @@
               </ruleml:Atom>
             </ruleml:Or>
             <ruleml:Atom key=":at-c.1-art42-2.r2">
-              <ruleml:Rel>the references of the certificate or the statement of conformity have been published in the Official Journal</ruleml:Rel>
+              <ruleml:Rel>the references of the system have been published in the Official Journal</ruleml:Rel>
             </ruleml:Atom>
           </ruleml:And>
         </ruleml:if>
