@@ -58,27 +58,62 @@
     },
     {
       "construct": "association",
-      "where": "statements[2].action.source",
+      "where": "statements[2].alternatives[0].statement.action.source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
       "construct": "association",
-      "where": "statements[2].object.source",
+      "where": "statements[2].alternatives[0].statement.object.source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[0].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[0].source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[1].source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[1].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[0].statement.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.action.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.object.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[0].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[1].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[1].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
@@ -92,7 +127,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 44
+      "occurrences": 62
     },
     "write": {
       "format": "scasp",
@@ -105,9 +140,9 @@
     }
   },
   "ledger": {
-    "occurrences": 44,
-    "carried": 28,
-    "approximated": 15,
+    "occurrences": 62,
+    "carried": 39,
+    "approximated": 22,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -122,53 +157,58 @@
         "lost": 0
       },
       "constitutive_statement": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "paraphrase": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "presumption": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "no_bearer": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "action": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "object": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "fact": {
-        "carried": 5,
+        "carried": 7,
         "approximated": 0,
         "lost": 0
       },
       "judgement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
         "carried": 1,
         "approximated": 0,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 15,
+        "approximated": 22,
         "lost": 0
       }
     }

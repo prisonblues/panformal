@@ -197,9 +197,9 @@
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
-      "construct": "right",
+      "construct": "obligation",
       "where": "statements[4].modality",
-      "detail": "Catala has no rights: an Answer output that says whether it holds, and a comment"
+      "detail": "an Answer output that says whether the duty holds; `must` in a comment"
     },
     {
       "construct": "bearer",
@@ -218,7 +218,42 @@
     },
     {
       "construct": "association",
+      "where": "statements[4].if.formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
       "where": "statements[4].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "right",
+      "where": "statements[5].modality",
+      "detail": "Catala has no rights: an Answer output that says whether it holds, and a comment"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[5].bearer",
+      "detail": "a `<statement>_bearer` output of type Party; the party's id is a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[5].action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     }
   ],
@@ -227,7 +262,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 55
+      "occurrences": 65
     },
     "write": {
       "format": "catala",
@@ -240,9 +275,9 @@
     }
   },
   "ledger": {
-    "occurrences": 55,
-    "carried": 12,
-    "approximated": 42,
+    "occurrences": 65,
+    "carried": 15,
+    "approximated": 49,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -263,7 +298,7 @@
       },
       "obligation": {
         "carried": 0,
-        "approximated": 2,
+        "approximated": 3,
         "lost": 0
       },
       "right": {
@@ -293,7 +328,7 @@
       },
       "bearer": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "no_bearer": {
@@ -303,11 +338,11 @@
       },
       "action": {
         "carried": 0,
-        "approximated": 5,
+        "approximated": 6,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
@@ -317,13 +352,13 @@
         "lost": 0
       },
       "judgement": {
-        "carried": 4,
+        "carried": 6,
         "approximated": 0,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 19,
+        "approximated": 23,
         "lost": 0
       }
     }

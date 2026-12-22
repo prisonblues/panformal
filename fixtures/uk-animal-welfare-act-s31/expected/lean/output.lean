@@ -64,7 +64,7 @@ def s31_2_a : Statement where
   presumption := some { kind := .conclusive, source := some { ref := some "section 31(2)", quote := some "shall be conclusive evidence of that fact" } }
   bearer := none
   counterparty := none
-  action := "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge"
+  action := "the evidence came to the prosecutor's knowledge on the date that the certificate states"
   actionSource := some { ref := some "section 31(2)", quote := some "shall be conclusive evidence of that fact" }
   object := none
   conditions := some (
@@ -84,7 +84,7 @@ def s31_2_b : Statement where
   presumption := some { kind := .rebuttable, source := some { ref := some "section 31(2)", quote := some "unless the contrary is proved" } }
   bearer := none
   counterparty := none
-  action := "the certificate is treated as so signed"
+  action := "the certificate was signed by or on behalf of the prosecutor"
   actionSource := some { ref := some "section 31(2)", quote := some "shall be treated as so signed" }
   object := none
   conditions := some (

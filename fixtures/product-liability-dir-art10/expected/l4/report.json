@@ -226,11 +226,6 @@
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
-      "construct": "right",
-      "where": "statements[4].modality",
-      "detail": "L4 has no rights; written as MAY, with a comment; panformal's own comment gives it back exactly"
-    },
-    {
       "construct": "bearer",
       "where": "statements[4].bearer",
       "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
@@ -246,8 +241,58 @@
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
+      "construct": "rule.if",
+      "where": "statements[4].if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[4].if.formulas[0]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].if.formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "judgement",
+      "where": "statements[4].if.formulas[1]",
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
       "construct": "association",
       "where": "statements[4].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "right",
+      "where": "statements[5].modality",
+      "detail": "L4 has no rights; written as MAY, with a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "bearer",
+      "where": "statements[5].bearer",
+      "detail": "PARTY on a regulative rule, naming the party's constructor (its label); on a constitutive statement only a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[5].action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     }
   ],
@@ -256,7 +301,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 55
+      "occurrences": 65
     },
     "write": {
       "format": "l4",
@@ -269,9 +314,9 @@
     }
   },
   "ledger": {
-    "occurrences": 55,
-    "carried": 6,
-    "approximated": 49,
+    "occurrences": 65,
+    "carried": 7,
+    "approximated": 58,
     "lost": 0,
     "read": null,
     "constructs": {
@@ -291,7 +336,7 @@
         "lost": 0
       },
       "obligation": {
-        "carried": 2,
+        "carried": 3,
         "approximated": 0,
         "lost": 0
       },
@@ -322,7 +367,7 @@
       },
       "bearer": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "no_bearer": {
@@ -332,12 +377,12 @@
       },
       "action": {
         "carried": 0,
-        "approximated": 5,
+        "approximated": 6,
         "lost": 0
       },
       "rule.if": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "fact": {
@@ -347,12 +392,12 @@
       },
       "judgement": {
         "carried": 0,
-        "approximated": 4,
+        "approximated": 6,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 19,
+        "approximated": 23,
         "lost": 0
       }
     }

@@ -3,7 +3,7 @@
   "cases": [
     {
       "key": "protected-data-lost",
-      "description": "A controller loses data that a breach puts at high risk, and appropriate protection had been applied to it. Point (a) of paragraph 3 is met, so the duty in paragraph 1 gives way.",
+      "description": "A breach is likely to put people at high risk. The controller had encrypted the affected data so that nobody without the key can read it, so point (a) is met on either reading of its words, and the duty in paragraph 1 gives way.",
       "author": "Claude (an AI). Not reviewed by a person.",
       "given": [
         {

@@ -95,21 +95,42 @@ def art10_3 : Statement where
   relations := []
   source := some { ref := some "Article 10(3)", quote := some "The causal link between the defectiveness of the product and the damage shall be presumed where it has been established that the product is defective and that the damage caused is of a\u00a0kind typically consistent with the defect in question" }
 
-def art10_4 : Statement where
-  id := "art10-4"
+def art10_4_defect : Statement where
+  id := "art10-4-defect"
   kind := .obligation
   asDrafted := none
   bearer := some national_court
   counterparty := none
-  action := "presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+  action := "presume the defectiveness of the product"
   actionSource := some { ref := some "Article 10(4)", quote := some "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both" }
   object := none
   conditions := some (
     .and [
       .sourced { ref := some "Article 10(4)(a)", quote := some "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both" }
-        (.judgement "despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both"),
+        (.judgement "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product"),
       .sourced { ref := some "Article 10(4)(b)", quote := some "the claimant demonstrates that it is likely that the product is defective or that there is a\u00a0causal link between the defectiveness of the product and the damage, or both" }
-        (.judgement "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both")])
+        (.judgement "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective")])
+  conditionsClosed := false
+  requirements := none
+  timing := []
+  relations := []
+  source := some { ref := some "Article 10(4)", quote := some "A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article\u00a09 and taking into account all the relevant circumstances of the case:" }
+
+def art10_4_link : Statement where
+  id := "art10-4-link"
+  kind := .obligation
+  asDrafted := none
+  bearer := some national_court
+  counterparty := none
+  action := "presume the causal link between the defectiveness of the product and the damage"
+  actionSource := some { ref := some "Article 10(4)", quote := some "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both" }
+  object := none
+  conditions := some (
+    .and [
+      .sourced { ref := some "Article 10(4)(a)", quote := some "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both" }
+        (.judgement "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage"),
+      .sourced { ref := some "Article 10(4)(b)", quote := some "the claimant demonstrates that it is likely that the product is defective or that there is a\u00a0causal link between the defectiveness of the product and the damage, or both" }
+        (.judgement "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage")])
   conditionsClosed := false
   requirements := none
   timing := []
@@ -137,6 +158,6 @@ def document : Document where
   source := source
   parties := [member_state, national_court, defendant]
   terms := []
-  norms := [.single art10_1, .single art10_2, .single art10_3, .single art10_4, .single art10_5]
+  norms := [.single art10_1, .single art10_2, .single art10_3, .single art10_4_defect, .single art10_4_link, .single art10_5]
 
 end Panformal.Reading.Eli_dir_2024_2853_oj

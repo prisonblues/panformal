@@ -222,7 +222,7 @@
         <ruleml:then>
           <ruleml:Atom key=":ac-s31-2-a">
             <lrml:Paraphrase>shall be conclusive evidence of that fact</lrml:Paraphrase>
-            <ruleml:Rel>the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge</ruleml:Rel>
+            <ruleml:Rel>the evidence came to the prosecutor's knowledge on the date that the certificate states</ruleml:Rel>
             <ruleml:slot>
               <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
               <ruleml:Ind key=":pr-s31-2-a" iri="https://w3id.org/panformal/ns/profile#conclusive"/>
@@ -254,7 +254,7 @@
         <ruleml:then>
           <ruleml:Atom key=":ac-s31-2-b">
             <lrml:Paraphrase>shall be treated as so signed</lrml:Paraphrase>
-            <ruleml:Rel>the certificate is treated as so signed</ruleml:Rel>
+            <ruleml:Rel>the certificate was signed by or on behalf of the prosecutor</ruleml:Rel>
             <ruleml:slot>
               <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
               <ruleml:Ind key=":pr-s31-2-b" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>

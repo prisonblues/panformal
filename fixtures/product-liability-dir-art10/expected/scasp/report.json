@@ -103,7 +103,27 @@
     },
     {
       "construct": "association",
+      "where": "statements[4].if.formulas[0].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[4].if.formulas[1].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
       "where": "statements[4].source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].action.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
+      "where": "statements[5].source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     }
   ],
@@ -112,7 +132,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 55
+      "occurrences": 65
     },
     "write": {
       "format": "scasp",
@@ -125,9 +145,9 @@
     }
   },
   "ledger": {
-    "occurrences": 55,
-    "carried": 35,
-    "approximated": 19,
+    "occurrences": 65,
+    "carried": 41,
+    "approximated": 23,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -147,7 +167,7 @@
         "lost": 0
       },
       "obligation": {
-        "carried": 2,
+        "carried": 3,
         "approximated": 0,
         "lost": 0
       },
@@ -177,7 +197,7 @@
         "lost": 0
       },
       "bearer": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
@@ -187,12 +207,12 @@
         "lost": 0
       },
       "action": {
-        "carried": 5,
+        "carried": 6,
         "approximated": 0,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
@@ -202,13 +222,13 @@
         "lost": 0
       },
       "judgement": {
-        "carried": 4,
+        "carried": 6,
         "approximated": 0,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 19,
+        "approximated": 23,
         "lost": 0
       }
     }

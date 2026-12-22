@@ -112,53 +112,118 @@
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
+      "construct": "alternatives",
+      "where": "statements[2]",
+      "detail": "every reading is its own output, and the statement takes the primary reading's answer; question and answer are prose beside the code"
+    },
+    {
       "construct": "paraphrase",
-      "where": "statements[2].paraphrase",
+      "where": "statements[2].alternatives[0].statement.paraphrase",
       "detail": "a comment"
     },
     {
       "construct": "presumption",
-      "where": "statements[2].presumption",
+      "where": "statements[2].alternatives[0].statement.presumption",
       "detail": "a comment"
     },
     {
       "construct": "no_bearer",
-      "where": "statements[2].bearer",
+      "where": "statements[2].alternatives[0].statement.bearer",
       "detail": "no bearer output, and a comment"
     },
     {
       "construct": "action",
-      "where": "statements[2].action.text",
+      "where": "statements[2].alternatives[0].statement.action.text",
       "detail": "the output is named after the statement's key; the action's words are a comment"
     },
     {
       "construct": "association",
-      "where": "statements[2].action.source",
+      "where": "statements[2].alternatives[0].statement.action.source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
       "construct": "object",
-      "where": "statements[2].object",
+      "where": "statements[2].alternatives[0].statement.object",
       "detail": "a comment"
     },
     {
       "construct": "association",
-      "where": "statements[2].object.source",
+      "where": "statements[2].alternatives[0].statement.object.source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[0].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[0].source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[1].source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[0].statement.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[2].alternatives[1].statement.paraphrase",
+      "detail": "a comment"
+    },
+    {
+      "construct": "presumption",
+      "where": "statements[2].alternatives[1].statement.presumption",
+      "detail": "a comment"
+    },
+    {
+      "construct": "no_bearer",
+      "where": "statements[2].alternatives[1].statement.bearer",
+      "detail": "no bearer output, and a comment"
+    },
+    {
+      "construct": "action",
+      "where": "statements[2].alternatives[1].statement.action.text",
+      "detail": "the output is named after the statement's key; the action's words are a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.action.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "object",
+      "where": "statements[2].alternatives[1].statement.object",
+      "detail": "a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.object.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[0].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[1].source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.source",
       "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
@@ -172,7 +237,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 44
+      "occurrences": 62
     },
     "write": {
       "format": "catala",
@@ -185,9 +250,9 @@
     }
   },
   "ledger": {
-    "occurrences": 44,
-    "carried": 12,
-    "approximated": 31,
+    "occurrences": 62,
+    "carried": 17,
+    "approximated": 44,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -202,53 +267,58 @@
         "lost": 0
       },
       "constitutive_statement": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "paraphrase": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "presumption": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "no_bearer": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "action": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "object": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "fact": {
-        "carried": 5,
+        "carried": 7,
         "approximated": 0,
         "lost": 0
       },
       "judgement": {
-        "carried": 1,
+        "carried": 2,
         "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
+        "carried": 0,
+        "approximated": 1,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 15,
+        "approximated": 22,
         "lost": 0
       }
     }

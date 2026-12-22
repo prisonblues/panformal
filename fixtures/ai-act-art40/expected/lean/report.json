@@ -10,7 +10,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 44
+      "occurrences": 62
     },
     "write": {
       "format": "lean",
@@ -23,8 +23,8 @@
     }
   },
   "ledger": {
-    "occurrences": 44,
-    "carried": 44,
+    "occurrences": 62,
+    "carried": 62,
     "approximated": 0,
     "lost": 0,
     "read": null,
@@ -40,52 +40,57 @@
         "lost": 0
       },
       "constitutive_statement": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "paraphrase": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "presumption": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "no_bearer": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "action": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "object": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "fact": {
-        "carried": 5,
+        "carried": 7,
         "approximated": 0,
         "lost": 0
       },
       "judgement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "alternatives": {
         "carried": 1,
         "approximated": 0,
         "lost": 0
       },
       "association": {
-        "carried": 15,
+        "carried": 22,
         "approximated": 0,
         "lost": 0
       }

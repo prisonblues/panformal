@@ -68,12 +68,12 @@ def s19_3_a : Statement where
   requirements := none
   timing := [
     { kind := .deadline,
-      text := "the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation has been notified",
+      text := "the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation or other required action has been notified",
       bound := some { value := 30, unit := .day },
       comparator := some .le,
-      runsFrom := some "the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified",
+      runsFrom := some "the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation or other action by the trader that the contract requires has been notified",
       qualifier := some "unless the trader and the consumer agree that it may be exercised later",
-      beginnings := some { pick := .latest, events := ["ownership or possession of the goods has been transferred to the consumer", "the goods have been delivered", "any installation the contract requires has been notified"] },
+      beginnings := some { pick := .latest, events := ["ownership or possession of the goods has been transferred to the consumer", "the goods have been delivered", "any installation or other action by the trader that the contract requires has been notified"] },
       source := some { ref := some "section 22(3)", quote := some "is the end of 30 days beginning with the first day after these have all happened" } }]
   relations := [
     { type := .reparation,

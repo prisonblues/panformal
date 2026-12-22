@@ -37,7 +37,7 @@
         "formulas": [
           {
             "op": "atom",
-            "kind": "fact",
+            "kind": "judgement",
             "rel": "the system or model is in conformity with harmonised standards or parts of them",
             "source": {
               "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
@@ -105,68 +105,157 @@
     },
     {
       "key": "art42-2",
-      "modality": null,
-      "paraphrase": "shall be presumed",
-      "presumption": {
-        "kind": "unstated"
-      },
-      "bearer": null,
-      "action": {
-        "text": "the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them",
-        "source": {
-          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
-          "ref_id": "Article 42(2)",
-          "quote": "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
-        }
-      },
-      "object": {
-        "text": "a high-risk AI system",
-        "source": {
-          "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
-          "ref_id": "Article 42(2)",
-          "quote": "High-risk AI systems"
-        }
-      },
-      "if": {
-        "op": "and",
-        "formulas": [
-          {
-            "op": "or",
-            "formulas": [
-              {
-                "op": "atom",
-                "kind": "fact",
-                "rel": "the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881",
-                "source": {
-                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
-                  "ref_id": "Article 42(2)",
-                  "quote": "have been certified"
-                }
-              },
-              {
-                "op": "atom",
-                "kind": "fact",
-                "rel": "a statement of conformity has been issued for the system under such a scheme",
-                "source": {
-                  "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
-                  "ref_id": "Article 42(2)",
-                  "quote": "for which a statement of conformity has been issued under a cybersecurity scheme pursuant to Regulation (EU) 2019/881"
-                }
+      "question": "To what does 'the references of which' refer?",
+      "alternatives": [
+        {
+          "primary": true,
+          "answer": "to the cybersecurity scheme",
+          "statement": {
+            "key": "art42-2.r1",
+            "modality": null,
+            "paraphrase": "shall be presumed",
+            "presumption": {
+              "kind": "unstated"
+            },
+            "bearer": null,
+            "action": {
+              "text": "the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 42(2)",
+                "quote": "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
               }
-            ]
-          },
-          {
-            "op": "atom",
-            "kind": "fact",
-            "rel": "the references of that scheme have been published in the Official Journal",
+            },
+            "object": {
+              "text": "a high-risk AI system",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 42(2)",
+                "quote": "High-risk AI systems"
+              }
+            },
+            "if": {
+              "op": "and",
+              "formulas": [
+                {
+                  "op": "or",
+                  "formulas": [
+                    {
+                      "op": "atom",
+                      "kind": "fact",
+                      "rel": "the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 42(2)",
+                        "quote": "have been certified"
+                      }
+                    },
+                    {
+                      "op": "atom",
+                      "kind": "fact",
+                      "rel": "a statement of conformity has been issued for the system under such a scheme",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 42(2)",
+                        "quote": "for which a statement of conformity has been issued under a cybersecurity scheme pursuant to Regulation (EU) 2019/881"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "the references of that scheme have been published in the Official Journal",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 42(2)",
+                    "quote": "the references of which have been published in the Official Journal of the European Union"
+                  }
+                }
+              ]
+            },
             "source": {
               "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
               "ref_id": "Article 42(2)",
-              "quote": "the references of which have been published in the Official Journal of the European Union"
+              "quote": "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
             }
           }
-        ]
-      },
+        },
+        {
+          "primary": false,
+          "answer": "to the certificate or the statement of conformity",
+          "statement": {
+            "key": "art42-2.r2",
+            "modality": null,
+            "paraphrase": "shall be presumed",
+            "presumption": {
+              "kind": "unstated"
+            },
+            "bearer": null,
+            "action": {
+              "text": "the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 42(2)",
+                "quote": "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
+              }
+            },
+            "object": {
+              "text": "a high-risk AI system",
+              "source": {
+                "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                "ref_id": "Article 42(2)",
+                "quote": "High-risk AI systems"
+              }
+            },
+            "if": {
+              "op": "and",
+              "formulas": [
+                {
+                  "op": "or",
+                  "formulas": [
+                    {
+                      "op": "atom",
+                      "kind": "fact",
+                      "rel": "the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 42(2)",
+                        "quote": "have been certified"
+                      }
+                    },
+                    {
+                      "op": "atom",
+                      "kind": "fact",
+                      "rel": "a statement of conformity has been issued for the system under such a scheme",
+                      "source": {
+                        "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                        "ref_id": "Article 42(2)",
+                        "quote": "for which a statement of conformity has been issued under a cybersecurity scheme pursuant to Regulation (EU) 2019/881"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "op": "atom",
+                  "kind": "fact",
+                  "rel": "the references of the certificate or the statement of conformity have been published in the Official Journal",
+                  "source": {
+                    "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+                    "ref_id": "Article 42(2)",
+                    "quote": "the references of which have been published in the Official Journal of the European Union"
+                  }
+                }
+              ]
+            },
+            "source": {
+              "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
+              "ref_id": "Article 42(2)",
+              "quote": "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
+            }
+          }
+        }
+      ],
       "source": {
         "system_source": "http://data.europa.eu/eli/reg/2024/1689/oj",
         "ref_id": "Article 42(2)",

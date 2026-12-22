@@ -106,11 +106,17 @@ input(fact, it_has_been_established_that_the_product_is, 'it has been establishe
 input(judgement, it_has_been_established_that_the_damage_caused, 'it has been established that the damage caused is of a kind typically consistent with the defect in question').
 #pred judgement(it_has_been_established_that_the_damage_caused) :: 'it has been established that the damage caused is of a kind typically consistent with the defect in question (a judgement a person makes)'.
 % Article 10(4)(a): "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
-input(judgement, despite_the_disclosure_of_evidence_in_accordance, 'despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both').
-#pred judgement(despite_the_disclosure_of_evidence_in_accordance) :: 'despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both (a judgement a person makes)'.
+input(judgement, despite_the_disclosure_of_evidence_in_accordance, 'despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product').
+#pred judgement(despite_the_disclosure_of_evidence_in_accordance) :: 'despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product (a judgement a person makes)'.
 % Article 10(4)(b): "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between the defectiveness of the product and the damage, or both"
-input(judgement, the_claimant_demonstrates_that_it_is_likely_that, 'the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both').
-#pred judgement(the_claimant_demonstrates_that_it_is_likely_that) :: 'the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both (a judgement a person makes)'.
+input(judgement, taking_into_account_all_the_relevant, 'taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective').
+#pred judgement(taking_into_account_all_the_relevant) :: 'taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective (a judgement a person makes)'.
+% Article 10(4)(a): "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+input(judgement, despite_the_disclosure_of_evidence_in_accordance_v2, 'despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage').
+#pred judgement(despite_the_disclosure_of_evidence_in_accordance_v2) :: 'despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage (a judgement a person makes)'.
+% Article 10(4)(b): "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between the defectiveness of the product and the damage, or both"
+input(judgement, taking_into_account_all_the_relevant_v2, 'taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage').
+#pred judgement(taking_into_account_all_the_relevant_v2) :: 'taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage (a judgement a person makes)'.
 
 % art10-1: obligation
 % Article 10(1): "Member States shall ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between that defectiveness and that damage"
@@ -156,21 +162,37 @@ action('art10-3', 'there is a causal link between the defectiveness of the produ
 applies('art10-3') :- met('art10-3').
 met('art10-3') :- fact(it_has_been_established_that_the_product_is), judgement(it_has_been_established_that_the_damage_caused).
 
-% art10-4: obligation
+% art10-4-defect: obligation
 % Article 10(4): "A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:"
-statement('art10-4', obligation).
+statement('art10-4-defect', obligation).
 % Article 10(4): "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
-action('art10-4', 'presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both').
-#pred applies('art10-4') :: 'art10-4 (Article 10(4)) applies'.
-#pred must('national-court', 'art10-4') :: 'national court is obliged to presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both'.
-must('national-court', 'art10-4') :- applies('art10-4').
-#pred met('art10-4') :: 'the conditions of art10-4 (Article 10(4)) are met'.
-#pred breached('art10-4') :: 'art10-4 (Article 10(4)) is breached'.
-#pred performed('art10-4') :: 'national court has done this, as and when art10-4 (Article 10(4)) says: presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both'.
-applies('art10-4') :- met('art10-4').
-breached('art10-4') :- applies('art10-4'), -performed('art10-4').
--breached('art10-4') :- performed('art10-4').
-met('art10-4') :- judgement(despite_the_disclosure_of_evidence_in_accordance), judgement(the_claimant_demonstrates_that_it_is_likely_that).
+action('art10-4-defect', 'presume the defectiveness of the product').
+#pred applies('art10-4-defect') :: 'art10-4-defect (Article 10(4)) applies'.
+#pred must('national-court', 'art10-4-defect') :: 'national court is obliged to presume the defectiveness of the product'.
+must('national-court', 'art10-4-defect') :- applies('art10-4-defect').
+#pred met('art10-4-defect') :: 'the conditions of art10-4-defect (Article 10(4)) are met'.
+#pred breached('art10-4-defect') :: 'art10-4-defect (Article 10(4)) is breached'.
+#pred performed('art10-4-defect') :: 'national court has done this, as and when art10-4-defect (Article 10(4)) says: presume the defectiveness of the product'.
+applies('art10-4-defect') :- met('art10-4-defect').
+breached('art10-4-defect') :- applies('art10-4-defect'), -performed('art10-4-defect').
+-breached('art10-4-defect') :- performed('art10-4-defect').
+met('art10-4-defect') :- judgement(despite_the_disclosure_of_evidence_in_accordance), judgement(taking_into_account_all_the_relevant).
+
+% art10-4-link: obligation
+% Article 10(4): "A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:"
+statement('art10-4-link', obligation).
+% Article 10(4): "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+action('art10-4-link', 'presume the causal link between the defectiveness of the product and the damage').
+#pred applies('art10-4-link') :: 'art10-4-link (Article 10(4)) applies'.
+#pred must('national-court', 'art10-4-link') :: 'national court is obliged to presume the causal link between the defectiveness of the product and the damage'.
+must('national-court', 'art10-4-link') :- applies('art10-4-link').
+#pred met('art10-4-link') :: 'the conditions of art10-4-link (Article 10(4)) are met'.
+#pred breached('art10-4-link') :: 'art10-4-link (Article 10(4)) is breached'.
+#pred performed('art10-4-link') :: 'national court has done this, as and when art10-4-link (Article 10(4)) says: presume the causal link between the defectiveness of the product and the damage'.
+applies('art10-4-link') :- met('art10-4-link').
+breached('art10-4-link') :- applies('art10-4-link'), -performed('art10-4-link').
+-breached('art10-4-link') :- performed('art10-4-link').
+met('art10-4-link') :- judgement(despite_the_disclosure_of_evidence_in_accordance_v2), judgement(taking_into_account_all_the_relevant_v2).
 
 % art10-5: right
 % Article 10(5): "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs 2, 3 and 4"
