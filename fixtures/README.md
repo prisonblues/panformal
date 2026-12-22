@@ -101,7 +101,7 @@ least two fixtures for every construct (⚠ marks those with fewer). The table i
 | `reparation` | crd-art9-10, uk-companies-act-s442, uk-consumer-rights-act-s19 | 3 |
 | `inferred` | crd-art9-10, dora-art19-1, eu261-art5-3, late-payment-dir-art3, nis2-art23-4, uk-consumer-rights-act-s19, uk-theft-act-s1-s4 | 7 |
 | `external_rule` | dora-art1-2, uk-animal-welfare-act-s31 | 2 |
-| `alternatives` | ai-act-art6, dora-art19-1, dsa-art16, gdpr-art34-3 | 4 |
+| `alternatives` | ai-act-art40, ai-act-art6, dora-art19-1, dsa-art16, gdpr-art34-3 | 5 |
 | `association` | ai-act-art40, ai-act-art6, crd-art9-10, dora-art1-2, dora-art19-1, dsa-art16, eu261-art5-3, gdpr-art12-3, gdpr-art17, gdpr-art33-1, gdpr-art34-3, gdpr-art8-child-consent, late-payment-dir-art3, nis2-art23-4, nis2-art3, package-travel-dir-art12, product-liability-dir-art10, prospectus-art20-2, uk-animal-welfare-act-s31, uk-companies-act-s442, uk-consumer-rights-act-s19, uk-employment-rights-act-s86, uk-equality-act-s39, uk-foia-s10, uk-late-payment-act-s5a, uk-limitation-act-s11, uk-mlr2017-reg18, uk-theft-act-s1-s4, uk-wtr-reg10, uk-wtr-reg13 | 30 |
 | `jurisdiction` | uk-animal-welfare-act-s31, uk-companies-act-s442, uk-consumer-rights-act-s19, uk-employment-rights-act-s86, uk-equality-act-s39, uk-foia-s10, uk-late-payment-act-s5a, uk-limitation-act-s11, uk-mlr2017-reg18, uk-theft-act-s1-s4, uk-wtr-reg10, uk-wtr-reg13 | 12 |
 <!-- coverage:end -->

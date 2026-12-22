@@ -44,8 +44,10 @@
 ## Notes
 
 - Paragraphs 2 and 3 each establish something by presumption. Paragraph 5 gives the defendant the right to rebut them, so the kind is `rebuttable`, the burden is the defendant's, and the presumption's own source is paragraph 5.
-- Paragraph 4 is written as a duty of the court ("A national court shall presume"), not as a conclusion. It is an obligation, and only a constitutive statement carries `presumption`; paragraph 5 is still read as covering it, in the words of `art10-5`.
+- Paragraph 4 is read as two duties, one for the defect and one for the causal link, so that what is presumed is what was hard to prove and was shown to be likely. The text lists the two with "or both" in each place and does not say in terms that they must match. When both sets of conditions are met, the court presumes both.
+- Paragraph 4 is written as a duty of the court ("A national court shall presume"), not as a conclusion. Each half is an obligation, and only a constitutive statement carries `presumption`; paragraph 5 is still read as covering it, in the words of `art10-5`.
 - Paragraph 5 is also a statement of its own (`art10-5`), because the text gives the defendant a right.
+- Paragraph 3 needs it to be "established that the product is defective". The text does not say whether a presumption under paragraph 2 is enough. The reading takes the words as a fact and does not refer to `art10-2`.
 - Paragraph 1 states the ordinary burden, which the presumptions lighten. The text does not say that they prevail over it, so there is no override.
 - Neither presumption is closed: when no condition is met, the claimant may still prove the defect or the causal link under paragraph 1.
 - What a claimant "demonstrates" and what "has been established" is a court's finding. It is a fact atom, except where the words also call for an assessment ("obvious malfunction", "typically consistent", "excessive difficulties", "likely"), which are judgements.

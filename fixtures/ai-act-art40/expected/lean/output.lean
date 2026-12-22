@@ -41,7 +41,7 @@ def art40_1 : Statement where
   conditions := some (
     .and [
       .sourced { ref := some "Article 40(1)", quote := some "are in conformity with harmonised standards or parts thereof" }
-        (.fact "the system or model is in conformity with harmonised standards or parts of them"),
+        (.judgement "the system or model is in conformity with harmonised standards or parts of them"),
       .sourced { ref := some "Article 40(1)", quote := some "the references of which have been published in the Official Journal of the European Union in accordance with Regulation (EU) No\u00a01025/2012" }
         (.fact "the references of those standards or parts have been published in the Official Journal in accordance with Regulation (EU) No 1025/2012")])
   conditionsClosed := false
@@ -70,8 +70,8 @@ def art42_1 : Statement where
   relations := []
   source := some { ref := some "Article 42(1)", quote := some "shall be presumed to comply with the relevant requirements laid down in\u00a0Article\u00a010(4)" }
 
-def art42_2 : Statement where
-  id := "art42-2"
+def art42_2_r1 : Statement where
+  id := "art42-2.r1"
   kind := .constitutive
   asDrafted := some "shall be presumed"
   presumption := some { kind := .unstated }
@@ -96,11 +96,52 @@ def art42_2 : Statement where
   relations := []
   source := some { ref := some "Article 42(2)", quote := some "shall be presumed to comply with the cybersecurity requirements set out in Article\u00a015 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements" }
 
+def art42_2_r2 : Statement where
+  id := "art42-2.r2"
+  kind := .constitutive
+  asDrafted := some "shall be presumed"
+  presumption := some { kind := .unstated }
+  bearer := none
+  counterparty := none
+  action := "the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them"
+  actionSource := some { ref := some "Article 42(2)", quote := some "shall be presumed to comply with the cybersecurity requirements set out in Article\u00a015 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements" }
+  object := some "a high-risk AI system"
+  objectSource := some { ref := some "Article 42(2)", quote := some "High-risk AI systems" }
+  conditions := some (
+    .and [
+      .or [
+        .sourced { ref := some "Article 42(2)", quote := some "have been certified" }
+          (.fact "the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881"),
+        .sourced { ref := some "Article 42(2)", quote := some "for which a\u00a0statement of conformity has been issued under a\u00a0cybersecurity scheme pursuant to Regulation (EU) 2019/881" }
+          (.fact "a statement of conformity has been issued for the system under such a scheme")],
+      .sourced { ref := some "Article 42(2)", quote := some "the references of which have been published in the Official Journal of the European Union" }
+        (.fact "the references of the certificate or the statement of conformity have been published in the Official Journal")])
+  conditionsClosed := false
+  requirements := none
+  timing := []
+  relations := []
+  source := some { ref := some "Article 42(2)", quote := some "shall be presumed to comply with the cybersecurity requirements set out in Article\u00a015 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements" }
+
+def art42_2 : Ambiguous where
+  id := "art42-2"
+  readings := [
+    { id := "r1",
+      primary := true,
+      question := "To what does 'the references of which' refer?",
+      answer := "to the cybersecurity scheme",
+      statement := art42_2_r1 },
+    { id := "r2",
+      primary := false,
+      question := "To what does 'the references of which' refer?",
+      answer := "to the certificate or the statement of conformity",
+      statement := art42_2_r2 }]
+  source := some { ref := some "Article 42(2)", quote := some "shall be presumed to comply with the cybersecurity requirements set out in Article\u00a015 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements" }
+
 def document : Document where
   base := some "https://w3id.org/panformal/readings/ai-act-art40/"
   source := source
   parties := []
   terms := []
-  norms := [.single art40_1, .single art42_1, .single art42_2]
+  norms := [.single art40_1, .single art42_1, .ambiguous art42_2]
 
 end Panformal.Reading.Eli_reg_2024_1689_oj

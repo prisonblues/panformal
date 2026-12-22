@@ -10,7 +10,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 55
+      "occurrences": 65
     },
     "write": {
       "format": "json",
@@ -23,8 +23,8 @@
     }
   },
   "ledger": {
-    "occurrences": 55,
-    "carried": 55,
+    "occurrences": 65,
+    "carried": 65,
     "approximated": 0,
     "lost": 0,
     "read": null,
@@ -45,7 +45,7 @@
         "lost": 0
       },
       "obligation": {
-        "carried": 2,
+        "carried": 3,
         "approximated": 0,
         "lost": 0
       },
@@ -75,7 +75,7 @@
         "lost": 0
       },
       "bearer": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
@@ -85,12 +85,12 @@
         "lost": 0
       },
       "action": {
-        "carried": 5,
+        "carried": 6,
         "approximated": 0,
         "lost": 0
       },
       "rule.if": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
@@ -100,12 +100,12 @@
         "lost": 0
       },
       "judgement": {
-        "carried": 4,
+        "carried": 6,
         "approximated": 0,
         "lost": 0
       },
       "association": {
-        "carried": 19,
+        "carried": 23,
         "approximated": 0,
         "lost": 0
       }

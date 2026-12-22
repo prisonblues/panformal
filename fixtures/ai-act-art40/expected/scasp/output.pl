@@ -87,8 +87,8 @@ performed(X) :- choose(abduction), hypothetical, not finding(performed(X)), not 
 conflicting_input(performed(X)) :- finding(performed(X)), finding(-performed(X)).
 
 % Article 40(1): "are in conformity with harmonised standards or parts thereof"
-input(fact, the_system_or_model_is_in_conformity_with, 'the system or model is in conformity with harmonised standards or parts of them').
-#pred fact(the_system_or_model_is_in_conformity_with) :: 'the system or model is in conformity with harmonised standards or parts of them'.
+input(judgement, the_system_or_model_is_in_conformity_with, 'the system or model is in conformity with harmonised standards or parts of them').
+#pred judgement(the_system_or_model_is_in_conformity_with) :: 'the system or model is in conformity with harmonised standards or parts of them (a judgement a person makes)'.
 % Article 40(1): "the references of which have been published in the Official Journal of the European Union in accordance with Regulation (EU) No 1025/2012"
 input(fact, the_references_of_those_standards_or_parts_have, 'the references of those standards or parts have been published in the Official Journal in accordance with Regulation (EU) No 1025/2012').
 #pred fact(the_references_of_those_standards_or_parts_have) :: 'the references of those standards or parts have been published in the Official Journal in accordance with Regulation (EU) No 1025/2012'.
@@ -104,6 +104,9 @@ input(fact, a_statement_of_conformity_has_been_issued_for, 'a statement of confo
 % Article 42(2): "the references of which have been published in the Official Journal of the European Union"
 input(fact, the_references_of_that_scheme_have_been, 'the references of that scheme have been published in the Official Journal').
 #pred fact(the_references_of_that_scheme_have_been) :: 'the references of that scheme have been published in the Official Journal'.
+% Article 42(2): "the references of which have been published in the Official Journal of the European Union"
+input(fact, the_references_of_the_certificate_or_the, 'the references of the certificate or the statement of conformity have been published in the Official Journal').
+#pred fact(the_references_of_the_certificate_or_the) :: 'the references of the certificate or the statement of conformity have been published in the Official Journal'.
 
 % art40-1: constitutive
 % Article 40(1): "shall be presumed to be in conformity with the requirements set out in Section 2 of this Chapter or, as applicable, with the obligations set out in of Chapter V, Sections 2 and 3, of this Regulation, to the extent that those standards cover those requirements or obligations"
@@ -117,7 +120,7 @@ object('art40-1', 'a high-risk AI system or a general-purpose AI model').
 #pred applies('art40-1') :: 'art40-1 (Article 40(1)) holds: the system or model is in conformity with the requirements in Chapter III, Section 2, or, as applicable, with the obligations in Chapter V, Sections 2 and 3, to the extent that the standards cover them: a high-risk AI system or a general-purpose AI model'.
 #pred met('art40-1') :: 'the conditions of art40-1 (Article 40(1)) are met'.
 applies('art40-1') :- met('art40-1').
-met('art40-1') :- fact(the_system_or_model_is_in_conformity_with), fact(the_references_of_those_standards_or_parts_have).
+met('art40-1') :- judgement(the_system_or_model_is_in_conformity_with), fact(the_references_of_those_standards_or_parts_have).
 
 % art42-1: constitutive
 % Article 42(1): "shall be presumed to comply with the relevant requirements laid down in Article 10(4)"
@@ -133,19 +136,52 @@ object('art42-1', 'a high-risk AI system').
 applies('art42-1') :- met('art42-1').
 met('art42-1') :- judgement(the_system_has_been_trained_and_tested_on_data).
 
-% art42-2: constitutive
+% art42-2: ambiguous, with alternative readings
 % Article 42(2): "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
-statement('art42-2', constitutive).
-as_drafted('art42-2', 'shall be presumed').
-presumption('art42-2', unstated).
+% Choose a reading with the fact choose(reading('art42-2', R)).
+reading('art42-2', 'art42-2.r1') :- choose(reading('art42-2', 'art42-2.r1')).
+reading('art42-2', 'art42-2.r2') :- choose(reading('art42-2', 'art42-2.r2')).
+reading('art42-2', 'art42-2.r1') :- choose(primary_readings), not reading_chosen('art42-2').
+reading_chosen('art42-2') :- choose(reading('art42-2', 'art42-2.r2')).
+:- reading('art42-2', 'art42-2.r1'), reading('art42-2', 'art42-2.r2').
+reading_of('art42-2', 'art42-2.r1', primary, 'r1', 'To what does \'the references of which\' refer?', 'to the cybersecurity scheme').
+#pred reading('art42-2', 'art42-2.r1') :: 'the reading r1 of art42-2 (Article 42(2)) is used. To what does \'the references of which\' refer? to the cybersecurity scheme'.
+reading_of('art42-2', 'art42-2.r2', alternative, 'r2', 'To what does \'the references of which\' refer?', 'to the certificate or the statement of conformity').
+#pred reading('art42-2', 'art42-2.r2') :: 'the reading r2 of art42-2 (Article 42(2)) is used. To what does \'the references of which\' refer? to the certificate or the statement of conformity'.
+#pred applies('art42-2') :: 'art42-2 (Article 42(2)) applies'.
+applies('art42-2') :- applies('art42-2.r1').
+applies('art42-2') :- applies('art42-2.r2').
+
+% art42-2.r1: constitutive (the primary reading)
 % Article 42(2): "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
-action('art42-2', 'the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them').
+statement('art42-2.r1', constitutive).
+as_drafted('art42-2.r1', 'shall be presumed').
+presumption('art42-2.r1', unstated).
+% Article 42(2): "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
+action('art42-2.r1', 'the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them').
 % Article 42(2): "High-risk AI systems"
-object('art42-2', 'a high-risk AI system').
-#pred applies('art42-2') :: 'art42-2 (Article 42(2)) holds: the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them: a high-risk AI system'.
-#pred met('art42-2') :: 'the conditions of art42-2 (Article 42(2)) are met'.
-#pred cond('art42-2', N) :: 'part @(N) of the conditions of art42-2 (Article 42(2)) is met'.
-applies('art42-2') :- met('art42-2').
-met('art42-2') :- cond('art42-2', 1), fact(the_references_of_that_scheme_have_been).
-cond('art42-2', 1) :- fact(the_system_has_been_certified_under_a).
-cond('art42-2', 1) :- fact(a_statement_of_conformity_has_been_issued_for).
+object('art42-2.r1', 'a high-risk AI system').
+#pred applies('art42-2.r1') :: 'art42-2.r1 (Article 42(2)) holds: the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them: a high-risk AI system'.
+#pred met('art42-2.r1') :: 'the conditions of art42-2.r1 (Article 42(2)) are met'.
+#pred cond('art42-2.r1', N) :: 'part @(N) of the conditions of art42-2.r1 (Article 42(2)) is met'.
+applies('art42-2.r1') :- reading('art42-2', 'art42-2.r1'), met('art42-2.r1').
+met('art42-2.r1') :- cond('art42-2.r1', 1), fact(the_references_of_that_scheme_have_been).
+cond('art42-2.r1', 1) :- fact(the_system_has_been_certified_under_a).
+cond('art42-2.r1', 1) :- fact(a_statement_of_conformity_has_been_issued_for).
+
+% art42-2.r2: constitutive (an alternative reading)
+% Article 42(2): "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
+statement('art42-2.r2', constitutive).
+as_drafted('art42-2.r2', 'shall be presumed').
+presumption('art42-2.r2', unstated).
+% Article 42(2): "shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements"
+action('art42-2.r2', 'the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them').
+% Article 42(2): "High-risk AI systems"
+object('art42-2.r2', 'a high-risk AI system').
+#pred applies('art42-2.r2') :: 'art42-2.r2 (Article 42(2)) holds: the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them: a high-risk AI system'.
+#pred met('art42-2.r2') :: 'the conditions of art42-2.r2 (Article 42(2)) are met'.
+#pred cond('art42-2.r2', N) :: 'part @(N) of the conditions of art42-2.r2 (Article 42(2)) is met'.
+applies('art42-2.r2') :- reading('art42-2', 'art42-2.r2'), met('art42-2.r2').
+met('art42-2.r2') :- cond('art42-2.r2', 1), fact(the_references_of_the_certificate_or_the).
+cond('art42-2.r2', 1) :- fact(the_system_has_been_certified_under_a).
+cond('art42-2.r2', 1) :- fact(a_statement_of_conformity_has_been_issued_for).

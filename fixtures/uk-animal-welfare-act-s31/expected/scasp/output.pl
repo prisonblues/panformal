@@ -129,8 +129,8 @@ as_drafted('s31-2-a', 'shall be conclusive evidence of that fact').
 % section 31(2): "shall be conclusive evidence of that fact"
 presumption('s31-2-a', conclusive).
 % section 31(2): "shall be conclusive evidence of that fact"
-action('s31-2-a', 'the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge').
-#pred applies('s31-2-a') :: 's31-2-a (section 31(2)) holds: the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge'.
+action('s31-2-a', 'the evidence came to the prosecutor\'s knowledge on the date that the certificate states').
+#pred applies('s31-2-a') :: 's31-2-a (section 31(2)) holds: the evidence came to the prosecutor\'s knowledge on the date that the certificate states'.
 #pred met('s31-2-a') :: 'the conditions of s31-2-a (section 31(2)) are met'.
 applies('s31-2-a') :- met('s31-2-a').
 met('s31-2-a') :- fact(a_certificate_signed_by_or_on_behalf_of_the).
@@ -143,8 +143,8 @@ as_drafted('s31-2-b', 'shall be treated as so signed').
 % section 31(2): "unless the contrary is proved"
 presumption('s31-2-b', rebuttable).
 % section 31(2): "shall be treated as so signed"
-action('s31-2-b', 'the certificate is treated as so signed').
-#pred applies('s31-2-b') :: 's31-2-b (section 31(2)) holds: the certificate is treated as so signed'.
+action('s31-2-b', 'the certificate was signed by or on behalf of the prosecutor').
+#pred applies('s31-2-b') :: 's31-2-b (section 31(2)) holds: the certificate was signed by or on behalf of the prosecutor'.
 #pred met('s31-2-b') :: 'the conditions of s31-2-b (section 31(2)) are met'.
 applies('s31-2-b') :- met('s31-2-b').
 met('s31-2-b') :- fact(a_certificate_states_that_date_and_purports_to), -fact(the_contrary_is_proved).
