@@ -82,6 +82,11 @@ conditions are. The mark says that `true` means presumed, not proved, so a consu
 keep the two apart. No target gives the rebuttal an effect of its own. Where the text
 makes it a condition ("unless the contrary is proved"), it is one.
 
+**Requirements.** What a duty requires says how it is met, and changes no value here. For
+a constitutive statement with requirements the targets differ: L4 and s(CASP) say it holds
+only when they are met, Lean and Catala give them apart. This page does not yet say which
+is right. No fixture has such a statement, and cases do not test one (section 4).
+
 **Readings.** An ambiguous statement says what the chosen reading says. At most one
 reading can be chosen at a time. A choice of two is not a reading at all, and a
 document read with no reading chosen says nothing about the statement.
@@ -197,3 +202,59 @@ gives `true` or `false`. In the cases, it does so for:
 Where every input is supplied, L4 matches section 1 in every case. Reparation is a
 `LEST` on the duty, which L4 applies when a contract is run with events; `#EVAL` of the
 remedy rule gives its own value. The ambiguous statement is its primary reading.
+
+## 4. Cases of your own
+
+A case is a worked example of one reading: what is known, and what each statement should
+then say. Cases are JSON in a file beside the reading, following
+`src/panformal/model/cases.schema.json` (DECISIONS D35):
+
+```json
+{
+  "cases_version": "0.1",
+  "cases": [
+    {
+      "key": "no-notice",
+      "description": "The breach is serious and nobody has said whether it was contained.",
+      "author": "A. Lawyer",
+      "given": [
+        {"kind": "fact", "rel": "there is a personal data breach", "value": "true"},
+        {"kind": "holds", "target": "art33-1", "outcome": "performed", "value": "false"}
+      ],
+      "expect": {"art34-1": "neither"}
+    }
+  ]
+}
+```
+
+- `given` lists the inputs that are known: a fact or a judgement by its exact words, a
+  `holds` input by the statement it names and, if the reading asks, how that ended. An
+  input that is not listed is `neither`. A `holds` input is not worked out from the
+  statement it names, so give it when it matters.
+- `expect` gives a statement the value section 1 gives it: `true`, `false` or `neither`.
+  An ambiguous statement's value is its primary reading's.
+- `author` says who worked the values out. It is required, so that an answer a program made
+  is not taken for a lawyer's.
+
+`panformal tests READING CASES` checks that the cases fit the reading: every input and
+statement they name is there. With `-t FORMAT -o DIR` it writes them as that format's own
+tests, and the format's own tool runs them:
+
+| Format | Files | How to run them | How a wrong answer shows |
+|---|---|---|---|
+| `l4` | one for each case, with `#ASSERT` | `l4 run CASE.l4` | the assertion fails |
+| `catala` | `cases.catala_en`, a `#[test]` scope for each case | `catala interpret cases.catala_en --no-stdlib` | the assertion fails |
+| `scasp` | one for each case, with one query | `scasp CASE.pl` | `No models` |
+| `lean` | `Cases.lean`, with `#guard` | `lake env lean Cases.lean`, in a project with the kernel | the build fails |
+
+What a target would answer differently, by section 3, is left out of its files and listed
+with the reason, and the command exits 3:
+
+- L4: a statement that turns on an input the case does not give, since L4 stops there;
+- Lean: an overridden statement, since the kernel gives its own value;
+- Catala and s(CASP): a statement in an override cycle, or overridden by one;
+- L4 and Catala: a statement that a remedy overrides;
+- every target: a constitutive statement with requirements (section 1).
+
+A remedy's own value turns on whether a duty was performed, which a case cannot say yet, so
+no case may expect one.

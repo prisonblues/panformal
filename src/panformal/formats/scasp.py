@@ -965,6 +965,11 @@ def write(doc: dict) -> Written:
     return _write_python(doc)
 
 
+def names(doc: dict) -> _Context:
+    """The names the writer gives a document's statements and inputs."""
+    return _context(doc)
+
+
 def _write_python(doc: dict) -> Written:
     ctx = _context(doc)
     sections = [_header(doc), "\n".join(_roles(ctx)), "\n".join(_terms(ctx)), _prelude()]

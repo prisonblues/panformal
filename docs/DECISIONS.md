@@ -3108,3 +3108,46 @@ arguments, dates among them. Those are the next things to read, and splitting wa
 main obstacle that D23 took it for.
 
 (Decided 22 December 2026.)
+
+## D35. Cases
+
+A case is a worked example of a reading: the inputs that are known, and the value each
+statement should then have. `validate_cases` checks that cases fit a reading, and
+`write_tests` writes them as L4, Catala, s(CASP) or Lean tests. docs/SEMANTICS.md section 4
+is the guide.
+
+**Why.** A lawyer can check "in this story the controller must notify" more easily than a
+condition tree. Every target has its own way to write a test, and none could be written
+once. A case stated once and run by four independent tools also checks the writers.
+
+**A file beside the reading, not a part of it.** A case says nothing about the law, and two
+people may hold different cases against one reading. Inside the document, cases would need
+a form in the LegalRuleML profile and in every target, and adding one would change the
+reading's bytes, its cache entries and everything that cites them.
+
+**panformal evaluates nothing.** It would be a fifth implementation of the semantics, and
+the one everybody trusted. The targets' own tools run the tests.
+
+**Values are named, and `neither` is one of them.** "The text does not settle it" is an
+answer worth testing. `both` is not offered: three of the four targets cannot take or give
+it.
+
+**Not tested is reported.** Where section 3 says a target answers differently, the
+expectation is left out of that target's files and returned with a reason. It is never
+rewritten into something the target would pass.
+
+**`author` is required.** An expected value is a judgement about the law, so a file must
+say who made it.
+
+**What it found.** L4 and s(CASP) treat a constitutive statement's requirements as part of
+whether it holds, and Lean and Catala do not. SEMANTICS never said. It now records the
+difference, and a case cannot test such a statement until it is settled.
+
+**L4's `#ASSERT` is still not read as a case.** Its assertions apply rules to arguments,
+which the reader does not read, so they stay in the import log as lost (D21).
+
+**Checked.** Every row of the oracle tables (D24) that a case can say is written as a case
+and run by each tool. For made-up rules of each kind, every wrong value is also shown to
+fail.
+
+(Decided 22 December 2026.)

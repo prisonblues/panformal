@@ -21,6 +21,11 @@
   `modules=load_modules(text, "l4", folder)` to `read` or `read_with_imports`, or a third
   member of a `convert_many` item. Import rings, a name two files declare and a name that
   is not imported are refused.
+- **Cases (D35).** Worked examples of a reading, in a JSON file beside it: what is known,
+  and what each statement should then say. `panformal tests READING CASES` checks that
+  they fit; with `-t l4`, `catala`, `scasp` or `lean` it writes them as that format's own
+  tests (`validate_cases` and `write_tests` in the library). What a target cannot test is
+  listed with the reason.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
   construct: `outcome`, `time.beginnings`, `presumption` and `presumption.burden`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.
