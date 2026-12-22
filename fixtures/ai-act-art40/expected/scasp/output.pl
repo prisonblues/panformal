@@ -105,8 +105,8 @@ input(fact, a_statement_of_conformity_has_been_issued_for, 'a statement of confo
 input(fact, the_references_of_that_scheme_have_been, 'the references of that scheme have been published in the Official Journal').
 #pred fact(the_references_of_that_scheme_have_been) :: 'the references of that scheme have been published in the Official Journal'.
 % Article 42(2): "the references of which have been published in the Official Journal of the European Union"
-input(fact, the_references_of_the_certificate_or_the, 'the references of the certificate or the statement of conformity have been published in the Official Journal').
-#pred fact(the_references_of_the_certificate_or_the) :: 'the references of the certificate or the statement of conformity have been published in the Official Journal'.
+input(fact, the_references_of_the_system_have_been_published, 'the references of the system have been published in the Official Journal').
+#pred fact(the_references_of_the_system_have_been_published) :: 'the references of the system have been published in the Official Journal'.
 
 % art40-1: constitutive
 % Article 40(1): "shall be presumed to be in conformity with the requirements set out in Section 2 of this Chapter or, as applicable, with the obligations set out in of Chapter V, Sections 2 and 3, of this Regulation, to the extent that those standards cover those requirements or obligations"
@@ -146,8 +146,8 @@ reading_chosen('art42-2') :- choose(reading('art42-2', 'art42-2.r2')).
 :- reading('art42-2', 'art42-2.r1'), reading('art42-2', 'art42-2.r2').
 reading_of('art42-2', 'art42-2.r1', primary, 'r1', 'To what does \'the references of which\' refer?', 'to the cybersecurity scheme').
 #pred reading('art42-2', 'art42-2.r1') :: 'the reading r1 of art42-2 (Article 42(2)) is used. To what does \'the references of which\' refer? to the cybersecurity scheme'.
-reading_of('art42-2', 'art42-2.r2', alternative, 'r2', 'To what does \'the references of which\' refer?', 'to the certificate or the statement of conformity').
-#pred reading('art42-2', 'art42-2.r2') :: 'the reading r2 of art42-2 (Article 42(2)) is used. To what does \'the references of which\' refer? to the certificate or the statement of conformity'.
+reading_of('art42-2', 'art42-2.r2', alternative, 'r2', 'To what does \'the references of which\' refer?', 'to the high-risk AI systems themselves').
+#pred reading('art42-2', 'art42-2.r2') :: 'the reading r2 of art42-2 (Article 42(2)) is used. To what does \'the references of which\' refer? to the high-risk AI systems themselves'.
 #pred applies('art42-2') :: 'art42-2 (Article 42(2)) applies'.
 applies('art42-2') :- applies('art42-2.r1').
 applies('art42-2') :- applies('art42-2.r2').
@@ -182,6 +182,6 @@ object('art42-2.r2', 'a high-risk AI system').
 #pred met('art42-2.r2') :: 'the conditions of art42-2.r2 (Article 42(2)) are met'.
 #pred cond('art42-2.r2', N) :: 'part @(N) of the conditions of art42-2.r2 (Article 42(2)) is met'.
 applies('art42-2.r2') :- reading('art42-2', 'art42-2.r2'), met('art42-2.r2').
-met('art42-2.r2') :- cond('art42-2.r2', 1), fact(the_references_of_the_certificate_or_the).
+met('art42-2.r2') :- cond('art42-2.r2', 1), fact(the_references_of_the_system_have_been_published).
 cond('art42-2.r2', 1) :- fact(the_system_has_been_certified_under_a).
 cond('art42-2.r2', 1) :- fact(a_statement_of_conformity_has_been_issued_for).

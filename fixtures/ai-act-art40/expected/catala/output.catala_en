@@ -69,9 +69,9 @@ declaration scope Reading:
   ## From Article 42(2): "the references of which have been published in the Official Journal of the European Union"
   input the_references_of_that_scheme_have_been content Answer
   ## A fact: a supplied fact decides it.
-  ## "the references of the certificate or the statement of conformity have been published in the Official Journal"
+  ## "the references of the system have been published in the Official Journal"
   ## From Article 42(2): "the references of which have been published in the Official Journal of the European Union"
-  input the_references_of_the_certificate_or_the content Answer
+  input the_references_of_the_system_have_been content Answer
   ## Whether "art40-1" holds.
   output art40_1 content Answer
   internal art40_1_conditions content Answer
@@ -185,7 +185,7 @@ scope Reading:
 
 ### Article 42(2) (art42-2.r2)
 
-Reading r2 (an alternative). Question: To what does 'the references of which' refer? Answer: to the certificate or the statement of conformity
+Reading r2 (an alternative). Question: To what does 'the references of which' refer? Answer: to the high-risk AI systems themselves
 
 shall be presumed to comply with the cybersecurity requirements set out in Article 15 of this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those requirements
 
@@ -206,7 +206,7 @@ scope Reading:
         the_system_has_been_certified_under_a;
         a_statement_of_conformity_has_been
       ]);
-      the_references_of_the_certificate_or_the
+      the_references_of_the_system_have_been
     ]
 
   label art42_2_r2_open definition art42_2_r2 equals Unknown
