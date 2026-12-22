@@ -173,6 +173,9 @@ time('s19-3-a', 1, deadline, 'the end of 30 days beginning with the first day af
 time_bound('s19-3-a', 1, 30, day, '<=').
 time_runs_from('s19-3-a', 1, 'the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified').
 time_qualifier('s19-3-a', 1, 'unless the trader and the consumer agree that it may be exercised later').
+time_beginning('s19-3-a', 1, latest, 1, 'ownership or possession of the goods has been transferred to the consumer').
+time_beginning('s19-3-a', 1, latest, 2, 'the goods have been delivered').
+time_beginning('s19-3-a', 1, latest, 3, 'any installation the contract requires has been notified').
 #pred applies('s19-3-a') :: 's19-3-a (section 19(3)) applies'.
 #pred entitled(consumer, 's19-3-a') :: 'consumer is entitled to reject the goods and treat the contract as at an end (owed to trader)'.
 entitled(consumer, 's19-3-a') :- applies('s19-3-a').

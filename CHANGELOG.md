@@ -9,7 +9,7 @@
 - **Periods that run from several events (`beginnings`, D32).** A time item may name the
   events it runs from the `latest` or the `earliest` of, beside `has_beginning`.
   LegalRuleML, JSON, Lean and s(CASP) carry them as data, L4 and Catala in a comment.
-  The Limitation Act fixture uses it.
+  The Limitation Act and Consumer Rights Act fixtures use it.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
   construct: `outcome` and `time.beginnings`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.

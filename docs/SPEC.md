@@ -272,7 +272,8 @@ use the same model and run against the same fixtures.
   one puts the words in `text` and notes the gap in its `source.md`:
   - a time limit inside a condition ("at least two weeks before departure");
   - alternative time limits ("whichever 30-day period applies");
-  - rules that compute a value ("the later of two dates");
+  - rules that compute a value. *Answered in part by D32:* a period that runs from the
+    later or earlier of several events names each of them;
   - an override of part of a statement, not the whole of it;
   - a cross-act term whose meaning depends on the legal order (the UK's retained
     CRR against the EU's CRR), or on the version of the other act;

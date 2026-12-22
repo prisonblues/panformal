@@ -156,6 +156,11 @@
       "detail": "a comment; WITHIN counts from when the rule starts; panformal's own comment gives it back exactly"
     },
     {
+      "construct": "time.beginnings",
+      "where": "statements[1].times[0].beginnings",
+      "detail": "a comment; panformal's own comment gives it back exactly"
+    },
+    {
       "construct": "time.qualifier",
       "where": "statements[1].times[0].qualifier",
       "detail": "a comment; panformal's own comment gives it back exactly"
@@ -551,7 +556,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 112
+      "occurrences": 113
     },
     "write": {
       "format": "l4",
@@ -564,9 +569,9 @@
     }
   },
   "ledger": {
-    "occurrences": 112,
+    "occurrences": 113,
     "carried": 4,
-    "approximated": 108,
+    "approximated": 109,
     "lost": 0,
     "read": null,
     "constructs": {
@@ -671,6 +676,11 @@
         "lost": 0
       },
       "time.has_beginning": {
+        "carried": 0,
+        "approximated": 1,
+        "lost": 0
+      },
+      "time.beginnings": {
         "carried": 0,
         "approximated": 1,
         "lost": 0

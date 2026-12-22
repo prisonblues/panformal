@@ -3011,7 +3011,8 @@ words. `has_beginning` is then required and still gives the whole start in words
 
 **Why.** The Limitation Act 1980, section 11(4), gives three years from the accrual of the
 cause of action or the date of knowledge, if later. The reading held that as one phrase,
-so a consumer had to parse English to learn that two dates matter and which one wins.
+so a consumer had to parse English to learn that two dates matter and which one wins. The
+Consumer Rights Act 2015, section 22(3), runs from the day after the last of three events.
 
 **Why beside `has_beginning`, not instead of it.** A reader that knows only the words loses
 nothing, and every document valid before is still valid and means the same.

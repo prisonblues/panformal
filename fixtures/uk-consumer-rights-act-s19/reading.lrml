@@ -757,6 +757,23 @@
                                 <ruleml:Ind>the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified</ruleml:Ind>
                               </ruleml:slot>
                               <ruleml:slot>
+                                <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#beginnings"/>
+                                <ruleml:Expr>
+                                  <ruleml:op>
+                                    <ruleml:Fun iri="https://w3id.org/panformal/ns/profile#latest"/>
+                                  </ruleml:op>
+                                  <ruleml:arg index="1">
+                                    <ruleml:Ind>ownership or possession of the goods has been transferred to the consumer</ruleml:Ind>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="2">
+                                    <ruleml:Ind>the goods have been delivered</ruleml:Ind>
+                                  </ruleml:arg>
+                                  <ruleml:arg index="3">
+                                    <ruleml:Ind>any installation the contract requires has been notified</ruleml:Ind>
+                                  </ruleml:arg>
+                                </ruleml:Expr>
+                              </ruleml:slot>
+                              <ruleml:slot>
                                 <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>
                                 <ruleml:Data xsi:type="xs:string">unless the trader and the consumer agree that it may be exercised later</ruleml:Data>
                               </ruleml:slot>

@@ -100,6 +100,14 @@
           },
           "comparator": "<=",
           "has_beginning": "the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified",
+          "beginnings": {
+            "op": "latest",
+            "events": [
+              "ownership or possession of the goods has been transferred to the consumer",
+              "the goods have been delivered",
+              "any installation the contract requires has been notified"
+            ]
+          },
           "qualifier": "unless the trader and the consumer agree that it may be exercised later",
           "source": {
             "system_source": "http://www.legislation.gov.uk/id/ukpga/2015/15",
