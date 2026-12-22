@@ -2358,7 +2358,7 @@ per use.
 **L4: what the subset now reads.**
 
 - `IMPORT prelude` and `IMPORT daydate`, L4's built-in modules, are accepted. Any other
-  import is refused naming the module: the reader reads one file.
+  import is refused naming the module: the reader reads one file. (D34 replaces this.)
 - Inputs (GIVEN, ASSUME) of any named type, and record types (`DECLARE … HAS`). A BOOLEAN
   field used as a condition (`p's ok`) is an input atom whose words are the code, with
   the field's `@desc` giving its kind. A comparison (`EQUALS`, `=`, `AT LEAST`, `>=`,
@@ -2451,7 +2451,8 @@ on the Commons, on l4-ide's `not-ok/` examples or on the pinned examples.
 - A comparison is read as words, so `p's age AT LEAST 18` in two files over the same
   record is the same atom only if spelt the same.
 - Reading several L4 files (resolving `IMPORT` of a module of the encoding's own) is
-  the change that would most widen what the reader reads in practice.
+  the change that would most widen what the reader reads in practice. (D34 does it, and
+  records that function application is what still stops most files.)
 
 (Decided 11 December 2026.)
 
@@ -3060,5 +3061,50 @@ presumption (Article 10(1)) and the standard of proof stay in words.
 **Targets.** Data in LegalRuleML (rule C26), JSON, Lean (`Statement.presumption`) and
 s(CASP) (`presumption/2`, `burden/2`). A comment in L4 and Catala. The Rust writers and the
 Lean reader carry it.
+
+(Decided 22 December 2026.)
+
+## D34. L4 split over several files
+
+The L4 reader reads a file together with the modules it imports, directly or not, as one
+document. D23 refused any `IMPORT` but the built-in ones, and that refusal hid what else
+stopped 9,061 of the 10,888 L4 Commons files.
+
+**A reader never opens a file.** The host gathers the modules with `load_modules(text,
+format, where)`, where `where` is a folder or a function from a name to a text, and passes
+them on. What a reading was made from is then known: the modules' names and bytes are in
+its cache key (D27), and a host that keeps encodings in a database needs no folder. The
+command line looks in the input's own folder and nowhere else. A name with a path in it
+finds nothing, and standard input has no folder. `Format.modules` is how another format,
+or a plugin, says it can be split; the two-argument reader is unchanged.
+
+**One document.** The statements are the file's own, then each module's in the order they
+are first imported, so a file's keys do not change when it gains an import. The primary
+source is the file's. Every statement's own `source` is that of the file it is written in:
+its first `@ref url`, or the digest of its text. Log entries and refusals name the line in
+its own file (`` line 3 of module `m` ``).
+
+**What L4 refuses, the reader refuses.** Checked against L4 1.6.114:
+
+- files that import each other in a ring;
+- a name that the file using it does not import, directly or through another module. The
+  merged document would otherwise make sense of files that L4 rejects;
+- a rule, input or type that two files declare. L4 refuses this only where the name is
+  used, so the reader is stricter: a merged document has one set of names. No Commons file
+  is refused for it;
+- a module that is not there. The refusal says where to put it.
+
+A file named `prelude.l4` or `daydate.l4` beside the input takes the built-in module's
+place, as in L4. L4 also looks in the folder it is run from and in `JL4_LIBRARY_PATH`;
+panformal does not, so that a reading does not depend on where the command was run.
+
+**A module that panformal wrote** carries its model in comments, which count only when the
+file is read on its own (D12). Imported, it is refused rather than read without them.
+
+**What it gains, measured.** With their modules, 178 Commons files read instead of 164, and
+they give 234 statements instead of 91. The refusals now say what really stops the rest:
+mostly record construction with `WITH`, `BRANCH`, and rules or functions applied to
+arguments, dates among them. Those are the next things to read, and splitting was not the
+main obstacle that D23 took it for.
 
 (Decided 22 December 2026.)

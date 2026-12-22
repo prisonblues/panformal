@@ -11,6 +11,7 @@ from .formats import FORMATS
 from .formats.legalruleml._check import check as check_profile
 from .formats.legalruleml._structure import read_structure
 from .model import InvalidDocument, Issue, validate
+from .modules import load_modules
 from .report import Critical, ImportEntry, ImportLog, ImportRefused, LossReport, SteelThreadBroken
 
 __all__ = [
@@ -35,6 +36,7 @@ __all__ = [
     "check_profile",
     "convert",
     "convert_many",
+    "load_modules",
     "read",
     "read_with_imports",
     "read_structure",

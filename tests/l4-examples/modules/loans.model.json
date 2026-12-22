@@ -1,0 +1,119 @@
+{
+  "profile_version": "0.1",
+  "primary_source": {
+    "same_as": "https://example.org/library/loans"
+  },
+  "roles": [
+    {
+      "key": "borrower",
+      "label": "borrower"
+    },
+    {
+      "key": "librarian",
+      "label": "librarian"
+    }
+  ],
+  "statements": [
+    {
+      "key": "rule_1",
+      "modality": "obligation",
+      "bearer": "borrower",
+      "action": {
+        "text": "return the book"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "holds",
+            "rel": "the book is overdue",
+            "target": "the_book_is_overdue"
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "loan's `days held` GREATER THAN 21"
+          }
+        ]
+      },
+      "closed": true,
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 7",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "source": {
+        "system_source": "https://example.org/library/loans",
+        "ref_id": "rule 1"
+      }
+    },
+    {
+      "key": "rule_2",
+      "modality": "obligation",
+      "bearer": "borrower",
+      "action": {
+        "text": "pay the charge"
+      },
+      "times": [
+        {
+          "kind": "deadline",
+          "paraphrase": "WITHIN 14",
+          "duration": null,
+          "comment": "L4's WITHIN is a bare number on one timeline; the file states no unit"
+        }
+      ],
+      "relations": [
+        {
+          "type": "reparation",
+          "target": "rule_1",
+          "inferred": true
+        }
+      ],
+      "source": {
+        "system_source": "https://example.org/library/loans",
+        "ref_id": "rule 2"
+      }
+    },
+    {
+      "key": "the_book_is_overdue",
+      "modality": null,
+      "bearer": null,
+      "action": {
+        "text": "the book is overdue"
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the return date has passed"
+          },
+          {
+            "op": "neg",
+            "formulas": [
+              {
+                "op": "atom",
+                "kind": "judgement",
+                "rel": "the librarian agreed to a longer loan",
+                "source": {
+                  "system_source": "https://example.org/library/definitions",
+                  "ref_id": "section 4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "closed": true,
+      "source": {
+        "system_source": "https://example.org/library/definitions",
+        "ref_id": "section 5"
+      }
+    }
+  ]
+}

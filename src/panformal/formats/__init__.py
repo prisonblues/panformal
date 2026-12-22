@@ -1,6 +1,6 @@
 """The format registry. Each format module defines one `Format`."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Literal
 
@@ -25,6 +25,15 @@ class Written:
 
 
 @dataclass(frozen=True)
+class Modules:
+    """How a format reads a file together with the files it imports (DECISIONS D34)."""
+
+    imports: Callable[[str], list[str]]  # the names of the modules a text imports
+    # The text and every module it reaches, by name, read as one document.
+    reader: Callable[[str, ImportLog, Mapping[str, str]], dict]
+
+
+@dataclass(frozen=True)
 class Format:
     name: str
     description: str
@@ -41,6 +50,8 @@ class Format:
 
     # Foreign structure is carried independently of the projected constructs.
     structural: bool = False
+    # Set when one document of the format may be split over several files.
+    modules: Modules | None = None
 
     def __post_init__(self) -> None:
         if self.writer is None:

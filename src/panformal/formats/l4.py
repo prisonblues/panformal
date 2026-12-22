@@ -20,14 +20,14 @@ would clash gets a numbered suffix.
 import json
 import re
 import textwrap
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 from .. import _native
 from ..constructs import PRESUMPTION_WORDS
 from ..model import cycles
 from ..report import ImportLog
-from . import Format, Support, Written
+from . import Format, Modules, Support, Written
 
 OUTPUT_VERSION = "8"
 L4_VERSION = "1.6"
@@ -732,6 +732,18 @@ def read(text: str, log: ImportLog) -> dict:
     return read_l4(text, log)
 
 
+def _imports(text: str) -> list[str]:
+    from .l4_program import imports
+
+    return imports(text)
+
+
+def _read_modules(text: str, log: ImportLog, modules: Mapping[str, str]) -> dict:
+    from .l4_read import read as read_l4
+
+    return read_l4(text, log, modules)
+
+
 def write(doc: dict) -> Written:
     if "ruleml" in doc:
         from .legalruleml._structure import unsupported
@@ -907,4 +919,5 @@ FORMAT = Format(
     output_version=OUTPUT_VERSION,
     coverage=COVERAGE,
     coverage_text=code_only,
+    modules=Modules(_imports, _read_modules),
 )

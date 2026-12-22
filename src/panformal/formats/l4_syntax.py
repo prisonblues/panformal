@@ -9,6 +9,7 @@ the subset raises `L4Error` naming the line, so nothing is read by guesswork.
 import bisect
 import re
 import unicodedata
+from collections.abc import Container
 from dataclasses import dataclass, field
 
 KEYWORDS = frozenset(
@@ -54,9 +55,11 @@ REFUSED_OPERATORS = frozenset({"IMPLIES", "=>", "FOLLOWED", "=="})
 class L4Error(ValueError):
     """L4 that panformal does not read, or that is not L4 at all."""
 
-    def __init__(self, line: int, message: str) -> None:
-        super().__init__(f"L4 line {line}: {message}")
+    def __init__(self, line: int, message: str, module: str | None = None) -> None:
+        place = f"line {line}" if module is None else f"line {line} of module `{module}`"
+        super().__init__(f"L4 {place}: {message}")
         self.line = line
+        self.message = message
 
 
 @dataclass(frozen=True)
@@ -391,7 +394,8 @@ Decl = Declare | Record | Import | Assume | Rule
 # The parser.
 
 _DIRECTIVES = frozenset({"#EVAL", "#ASSERT", "#CHECK", "#TRACE", "#EVALTRACE"})
-# L4's built-in modules: importing one brings in library functions, not rules.
+# L4's built-in modules: importing one brings in library functions, not rules. A file of
+# the same name takes its place, as it does in L4.
 BUILT_IN_MODULES = frozenset({"prelude", "daydate"})
 
 
@@ -413,8 +417,9 @@ class Parser:
     comes first (DECISIONS D23).
     """
 
-    def __init__(self, tokens: list[Token]) -> None:
+    def __init__(self, tokens: list[Token], modules: Container[str] = ()) -> None:
         self.tokens = tokens
+        self.modules = modules  # the names of the modules an IMPORT can find
         self.i = 0
         self.skipped: list[tuple[str, int]] = []  # (directive, line)
         self.langs: list[tuple[str, int]] = []  # (@lang's text, line)
@@ -518,11 +523,11 @@ class Parser:
     def import_(self) -> Import:
         start = self.next()
         module = self.name()
-        if module.text not in BUILT_IN_MODULES:
+        if module.text not in self.modules and module.text not in BUILT_IN_MODULES:
             raise L4Error(
                 start.line,
-                f"the file imports the module `{module.text}`, which this reader cannot "
-                "resolve: it reads one file, and accepts only L4's built-in prelude and daydate",
+                f"the file imports the module `{module.text}`, which is not here: put "
+                f"{module.text}.l4 beside the file, or give its text as one of the modules",
             )
         return Import(module.text, start.line)
 

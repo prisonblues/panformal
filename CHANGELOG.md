@@ -15,6 +15,12 @@
   must prove the contrary and the words that say so. The profile checker has a new rule,
   C26. Two new fixtures (AI Act Articles 40 and 42, Product Liability Directive Article
   10), and the Animal Welfare Act's two presumptions are marked.
+- **L4 split over several files (D34).** The L4 reader reads a file together with the
+  modules it imports, as one document; each statement keeps the source of its own file.
+  The command line finds modules beside the input; a library caller passes
+  `modules=load_modules(text, "l4", folder)` to `read` or `read_with_imports`, or a third
+  member of a `convert_many` item. Import rings, a name two files declare and a name that
+  is not imported are refused.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
   construct: `outcome`, `time.beginnings`, `presumption` and `presumption.burden`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.

@@ -19,7 +19,7 @@ import pytest
 from conftest import ROOT
 from test_l4_reader import pin_reading
 
-from panformal import validate
+from panformal import load_modules, validate
 from panformal.formats.l4_read import read as read_l4
 from panformal.formats.l4_syntax import L4Error
 from panformal.report import ImportLog
@@ -38,14 +38,14 @@ def test_stress_file_reads_to_pinned_model_or_is_refused(name, update):
 
 
 def outcome(path: Path) -> str:
-    """read, refused or undecodable; anything else the reader raises is a crash, and
-    fails the test."""
+    """What the reader does with a file and the modules beside it (DECISIONS D34): read,
+    refused or undecodable; anything else it raises is a crash, and fails the test."""
     try:
         text = path.read_text("utf-8")
     except UnicodeDecodeError:
         return "undecodable"
     try:
-        doc = read_l4(text, ImportLog("l4"))
+        doc = read_l4(text, ImportLog("l4"), load_modules(text, "l4", path.parent))
     except L4Error:
         return "refused"
     assert validate(doc) == [], path

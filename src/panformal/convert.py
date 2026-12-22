@@ -4,7 +4,7 @@ Every conversion keeps a ledger of where each construct occurrence went, and by 
 reads its own output back to check the ledger's `carried` claims (DECISIONS D25).
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -53,6 +53,7 @@ def read_with_imports(
     verify: bool = True,
     raise_critical: bool = True,
     cache: "VerifyCache | None" = None,
+    modules: Mapping[str, str] | None = None,
 ) -> ReadResult:
     """Parse `text` in format `from_`, and say what the reader could not carry.
 
@@ -67,21 +68,27 @@ def read_with_imports(
     input with the same options gives back the same model, import entries and check
     without reading. A refusal, an invalid model, a critical check or a document that
     breaks the profile it claims is never stored, so it fails every time.
+
+    `modules` is the text of each file the input imports, by name (`load_modules` finds
+    them): the input and its modules are read as one document (D34).
     """
     fmt = formats.get(from_)
     if fmt.reader is None:
         raise ValueError(f"format {from_!r} cannot be read")
+    if modules and fmt.modules is None:
+        raise ValueError(f"format {from_!r} has no modules, so none can be read with it")
+    modules = dict(modules or {})
     options = {"strict": strict, "validate": validate, "verify": verify}
     if cache is None:
-        return ReadResult(*_read(text, fmt, options, raise_critical))
-    cache_key = entries.read_key(text, fmt, VERSION, options)
+        return ReadResult(*_read(text, modules, fmt, options, raise_critical))
+    cache_key = entries.read_key(text, fmt, VERSION, options, modules)
     stored = cache.get(cache_key)
     if stored is not None:
         log = ImportLog(from_, strict)
         doc = entries.decode_read(cache_key, stored, log)
         if doc is not None:
             return ReadResult(doc, log, cached=True)
-    doc, log = _read(text, fmt, options, raise_critical)
+    doc, log = _read(text, modules, fmt, options, raise_critical)
     if not log.critical and not log.nonconforming:
         value = entries.encode_read(cache_key, doc, log)
         if value is not None:
@@ -90,13 +97,16 @@ def read_with_imports(
 
 
 def _read(
-    text: str, fmt: formats.Format, options: dict, raise_critical: bool
+    text: str, modules: dict, fmt: formats.Format, options: dict, raise_critical: bool
 ) -> tuple[dict, ImportLog]:
     """Read, validate and check a reading, as read_with_imports describes. `options`
     holds read_with_imports's `strict`, `validate` and `verify`."""
     log = ImportLog(fmt.name, options["strict"])
     assert fmt.reader is not None
-    doc = fmt.reader(text, log)
+    if modules and fmt.modules is not None:
+        doc = fmt.modules.reader(text, log, modules)
+    else:
+        doc = fmt.reader(text, log)
     if options["validate"]:
         check(doc)
     if options["verify"] and fmt.writer is not None:
@@ -126,13 +136,15 @@ def _check_read(text: str, doc: dict, fmt: formats.Format, log: ImportLog) -> No
     log.check = {"done": True, "result": "failed" if log.critical else "not exact"}
 
 
-def read(text: str, from_: str, *, validate: bool = True) -> dict:
+def read(
+    text: str, from_: str, *, validate: bool = True, modules: Mapping[str, str] | None = None
+) -> dict:
     """Parse `text` in format `from_` into a model document, strictly.
 
     Anything the reader cannot carry refuses the input (ImportRefused). Use
     `read_with_imports` to read it anyway and have each loss reported.
     """
-    return read_with_imports(text, from_, validate=validate, strict=True).doc
+    return read_with_imports(text, from_, validate=validate, strict=True, modules=modules).doc
 
 
 def convert(
