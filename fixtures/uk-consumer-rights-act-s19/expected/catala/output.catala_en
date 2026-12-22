@@ -204,13 +204,14 @@ the short-term right to reject (sections 20 and 22)
 # Its conditions are an open list: when they fail it is Unknown, not No.
 # Timing (deadline): “the end of 30 days beginning with the first day after ownership
 # (or possession) has been transferred, the goods have been delivered and any
-# installation has been notified”; bound <= 30 days; runs from “the first day after
-# ownership or possession of the goods has been transferred to the consumer, the goods
-# have been delivered, and any installation the contract requires has been notified”;
-# that is the latest of “ownership or possession of the goods has been transferred to
-# the consumer”, “the goods have been delivered”, “any installation the contract
-# requires has been notified”; qualified by “unless the trader and the consumer agree
-# that it may be exercised later”; carried as `s19_3_a_deadline`.
+# installation or other required action has been notified”; bound <= 30 days; runs from
+# “the first day after ownership or possession of the goods has been transferred to the
+# consumer, the goods have been delivered, and any installation or other action by the
+# trader that the contract requires has been notified”; that is the latest of “ownership
+# or possession of the goods has been transferred to the consumer”, “the goods have been
+# delivered”, “any installation or other action by the trader that the contract requires
+# has been notified”; qualified by “unless the trader and the consumer agree that it may
+# be exercised later”; carried as `s19_3_a_deadline`.
 # Timing from section 22(3): "is the end of 30 days beginning with the first day after these have all happened"
 # Reparation for `s9_1` (stated in the text): Catala has no breach of a duty to hang it
 # on, so only this comment carries it.
