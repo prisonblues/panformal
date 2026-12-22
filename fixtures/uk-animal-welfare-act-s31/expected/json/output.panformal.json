@@ -88,7 +88,7 @@
       },
       "bearer": null,
       "action": {
-        "text": "the evidence came to the prosecutor's knowledge on the date that the certificate states",
+        "text": "for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor's knowledge on the date that the certificate states",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",
@@ -126,7 +126,7 @@
       },
       "bearer": null,
       "action": {
-        "text": "the certificate was signed by or on behalf of the prosecutor",
+        "text": "for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",
@@ -152,7 +152,7 @@
               {
                 "op": "atom",
                 "kind": "fact",
-                "rel": "the contrary is proved",
+                "rel": "it is proved that the certificate was not signed by or on behalf of the prosecutor",
                 "source": {
                   "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
                   "ref_id": "section 31(2)",
