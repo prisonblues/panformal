@@ -61,6 +61,7 @@ def s31_2_a : Statement where
   id := "s31-2-a"
   kind := .constitutive
   asDrafted := some "shall be conclusive evidence of that fact"
+  presumption := some { kind := .conclusive, source := some { ref := some "section 31(2)", quote := some "shall be conclusive evidence of that fact" } }
   bearer := none
   counterparty := none
   action := "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge"
@@ -80,6 +81,7 @@ def s31_2_b : Statement where
   id := "s31-2-b"
   kind := .constitutive
   asDrafted := some "shall be treated as so signed"
+  presumption := some { kind := .rebuttable, source := some { ref := some "section 31(2)", quote := some "unless the contrary is proved" } }
   bearer := none
   counterparty := none
   action := "the certificate is treated as so signed"

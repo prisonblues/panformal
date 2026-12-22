@@ -40,7 +40,7 @@ KERNEL_NAMES = frozenset(
     """
     Panformal Belnap Assignment Inputs SourceLink Cond Party Term Source TimeKind TimeUnit
     Comparator Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation Outcome
-    Pick Beginnings
+    Pick Beginnings PresumptionKind Presumption
     Statement Reading Ambiguous Norm Document some none true false source document
     """.split()  # noqa: SIM905 (a word list reads better as text)
 )
@@ -376,6 +376,13 @@ def _statement_def(w: _Writer, statement: dict) -> str:
         lines.append(f"  description := some {lean_string(statement['description'])}")
     lines.append(f"  kind := .{statement['modality'] or 'constitutive'}")
     lines.append(f"  asDrafted := {_opt_string(statement.get('paraphrase'))}")
+    if presumption := statement.get("presumption"):
+        fields = f"kind := .{presumption['kind']}"
+        if presumption.get("burden"):
+            fields += f", burden := {_party_ref(w, presumption['burden'])}"
+        if presumption.get("source"):
+            fields += f", source := some {w.link(presumption['source'])}"
+        lines.append(f"  presumption := some {{ {fields} }}")
     lines.append(f"  bearer := {_party_ref(w, statement['bearer'])}")
     lines.append(f"  counterparty := {_party_ref(w, statement.get('auxiliary_party'))}")
     lines += _text_field(w, "action", "actionSource", statement["action"])
@@ -517,6 +524,8 @@ COVERAGE: dict[str, Support] = {
     "description": Support("full"),
     "paraphrase": Support("full"),
     "bearer": Support("full"),
+    "presumption": Support("full"),
+    "presumption.burden": Support("full"),
     "no_bearer": Support("full"),
     "action": Support("full"),
     "object": Support("full"),

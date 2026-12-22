@@ -332,11 +332,14 @@ class _Vocabulary:
     def _constitutive_bearer(self, a: str) -> str | None:
         """A constitutive statement has no deontic rule; a bearer/2 fact names its bearer."""
         for args, clause in self.facts_about("bearer", 2, a):
-            party = name_of(args[1])
-            if party not in self.roles:
-                raise ScaspError(clause.line, f"bearer/2 names no party: {party}")
-            return self.roles[party]
+            return self._party("bearer", args, clause)
         return None
+
+    def _party(self, predicate: str, args: tuple, clause: Clause) -> str:
+        party = name_of(args[1])
+        if party not in self.roles:
+            raise ScaspError(clause.line, f"{predicate}/2 names no party: {party}")
+        return self.roles[party]
 
     def _words(self, a: str) -> dict:
         out: dict = {}
@@ -345,10 +348,13 @@ class _Vocabulary:
         for args, _ in self.facts_about("as_drafted", 2, a):
             out["paraphrase"] = text_of(args[1])
         for args, clause in self.facts_about("owed_to", 2, a):
-            party = name_of(args[1])
-            if party not in self.roles:
-                raise ScaspError(clause.line, f"owed_to/2 names no party: {party}")
-            out["auxiliary_party"] = self.roles[party]
+            out["auxiliary_party"] = self._party("owed_to", args, clause)
+        for args, clause in self.facts_about("presumption", 2, a):
+            out["presumption"] = {"kind": name_of(args[1]), "source": self.link(clause)}
+        for args, clause in self.facts_about("burden", 2, a):
+            if "presumption" not in out:
+                raise ScaspError(clause.line, f"burden/2 needs a presumption/2 fact for {a}")
+            out["presumption"]["burden"] = self._party("burden", args, clause)
         for field in ("action", "object"):
             for args, clause in self.facts_about(field, 2, a):
                 out[field] = {"text": text_of(args[1]), "source": self.link(clause)}

@@ -3029,3 +3029,36 @@ starts, and in Catala, whose durations have no start. The Rust
 writers and the Lean reader carry it too, so the fixture keeps its byte-for-byte check.
 
 (Decided 22 December 2026.)
+
+## D33. Presumptions
+
+A constitutive statement may carry `presumption`: a `kind` (`rebuttable`, `conclusive` or
+`unstated`), and optionally a `burden` (the role that must prove the contrary) and a
+`source`.
+
+**Why.** AI Act Article 40(1) says that a system built to a harmonised standard "shall be
+presumed to be in conformity". Read as a plain constitutive rule, it told a consumer that
+the system conforms. Three fixtures' notes already named a burden of proof as a gap.
+
+**`unstated` is a value, not a default.** Article 40 does not say whether its presumption
+can be rebutted. Leaving the field out would hide the presumption, and `rebuttable` would
+be the reading's guess about the law. The words "the text does not say" are what the reader
+of the output needs.
+
+**It changes no value.** The statement holds when its conditions do. A target that made a
+presumed statement less than `true` would invent a rule of evidence. "Unless the contrary
+is proved" is a condition, as it was.
+
+**Its own source.** Product Liability Directive Article 10 presumes in paragraphs 2 and 3
+and gives the right to rebut in paragraph 5. The statement's source is the paragraph that
+presumes, so the rebuttal has a source of its own.
+
+**Limits.** Only a constitutive statement can be presumed: "a national court shall presume"
+is a duty of the court. A burden goes only with `rebuttable`. A burden of proof with no
+presumption (Article 10(1)) and the standard of proof stay in words.
+
+**Targets.** Data in LegalRuleML (rule C26), JSON, Lean (`Statement.presumption`) and
+s(CASP) (`presumption/2`, `burden/2`). A comment in L4 and Catala. The Rust writers and the
+Lean reader carry it.
+
+(Decided 22 December 2026.)

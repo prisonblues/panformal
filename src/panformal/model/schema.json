@@ -585,6 +585,32 @@
         }
       }
     },
+    "presumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "description": "The law treats what a constitutive statement establishes as so, without its being proved. It says nothing of what the statement's value is.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "rebuttable",
+            "conclusive",
+            "unstated"
+          ],
+          "description": "rebuttable: the text says the contrary may be proved. conclusive: the text rules that out. unstated: the text presumes and does not say."
+        },
+        "burden": {
+          "$ref": "#/$defs/id",
+          "description": "The role that must prove the contrary, where the text names one."
+        },
+        "source": {
+          "$ref": "#/$defs/source_link",
+          "description": "Where the text says who may prove the contrary, which is often not where it presumes."
+        }
+      }
+    },
     "statement": {
       "type": "object",
       "additionalProperties": false,
@@ -628,6 +654,9 @@
               "type": "null"
             }
           ]
+        },
+        "presumption": {
+          "$ref": "#/$defs/presumption"
         },
         "bearer": {
           "oneOf": [

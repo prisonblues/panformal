@@ -154,6 +154,7 @@ examples, and a keyref names them without it.
 | `ct-<s>` | the `ruleml:And` of the deontic content |
 | `ex-<s>` | the `ruleml:Exists` that binds the occurrence of the action (section 7.2) |
 | `ac-<s>`, `ob-<s>` | the action atom and its object |
+| `pr-<s>` | the kind of presumption, on a constitutive head (section 7.1) |
 | `at-<path>-<s>` | an atom in the conditions (`c…`) or requirements (`q…`) |
 | `cn-<path>-<s>` | an And, Or or Neg in the conditions or requirements |
 | `cn-r-<s>`, `cn-b-<s>` | a remedy's antecedent: the And of its own conditions and the breach, and the Or of several Violations (section 8.2) |
@@ -448,6 +449,23 @@ is the content itself, with no deontic. The head atom (the action atom) carries 
 Paraphrase, and the parties as slots keyed `pf:bearer` and `pf:auxiliaryParty`.
 `lrml:Bearer` cannot be used there, because the metamodel gives it the domain
 DeonticSpecification.
+
+**A presumption.** "Shall be presumed to be in conformity" does not say that a thing
+conforms. It says the law treats it as if it did, sometimes until somebody proves the
+contrary. The head atom of such a statement has a slot keyed `pf:presumption` whose
+filler is an `Ind` keyed `pr-<s>` that names the kind:
+
+| Kind | `Ind/@iri` | The text |
+|---|---|---|
+| rebuttable | `pf:rebuttable` | says the contrary may be proved |
+| conclusive | `pf:conclusive` | says the contrary may not be proved ("conclusive evidence") |
+| unstated | `pf:unstated` | presumes, and does not say |
+
+Beside `pf:rebuttable`, a slot keyed `pf:burden` may name the party who must prove the
+contrary, where the text names one. The words that say who may rebut are often in another
+paragraph, so an Association may apply its own source to `pr-<s>`. A presumption changes
+nothing in how the statement is evaluated: it says what kind of answer "it holds" is. A
+condition in the text ("unless the contrary is proved") is still a condition.
 
 ### 7.2 The content
 
@@ -768,6 +786,9 @@ namespace.
 | `pf:qualifier` | property | slot key | Words that limit a time item, as a string |
 | `pf:bearer` | property | slot key | The party a constitutive statement is addressed to |
 | `pf:auxiliaryParty` | property | slot key | The party a constitutive statement relates to |
+| `pf:presumption` | property | slot key | What the constitutive statement establishes is presumed |
+| `pf:rebuttable`, `pf:conclusive`, `pf:unstated` | individual | `Ind/@iri` in `pf:presumption` | Whether the text lets the contrary be proved, or does not say |
+| `pf:burden` | property | slot key | The party who must prove the contrary |
 | `pf:unitWorkingDay` | individual (`time:TemporalUnit`) | `time:unitType` value | A working day under the item's counting convention |
 | `pf:extentEW` | individual (Jurisdiction) | Jurisdiction `@sameAs` | England and Wales |
 | `pf:extentEWS` | individual (Jurisdiction) | Jurisdiction `@sameAs` | England, Wales and Scotland |
@@ -787,7 +808,7 @@ Reused, not minted:
 
 ## 13. Conformance
 
-A document is **panformal-profile conformant** when rules C1 to C25 hold.
+A document is **panformal-profile conformant** when rules C1 to C26 hold.
 `panformal check FILE` runs them, and `panformal.check_profile(text)` does the same in
 the library. Reading a document that claims the profile (its root is typed
 `pf:Document`) runs them too: a broken rule refuses the document in strict mode, and
@@ -829,7 +850,7 @@ Provenance
 
 Parties and register
 
-- **C9** Every Bearer, AuxiliaryParty, `pf:bearer` or `pf:auxiliaryParty` slot is filled
+- **C9** Every Bearer, AuxiliaryParty, `pf:bearer`, `pf:auxiliaryParty` or `pf:burden` slot is filled
   by an `Ind` whose `@iri` is `<base>#pa-<r>` for a Role `pa-<r>`, and whose text is
   that Role's `rdfs:label`.
 - **C10** Every Role has exactly one `rdfs:label` fact and at most one `rdfs:subClassOf`
@@ -895,6 +916,9 @@ Relations and readings
 - **C25** An `lrml:Violation` occurs only as the breach in a rule's antecedent: the
   whole `ruleml:if` (or the second formula of the And `cn-a-<s>` that is), a formula of
   the Or `cn-b-<s>` that is, or the second formula of the And `cn-r-<s>` that is.
+- **C26** `pf:presumption` and `pf:burden` slots occur only on the head atom of a
+  constitutive statement. `pf:presumption` names one of its three kinds, and `pf:burden`
+  is only beside `pf:rebuttable`.
 
 ## 14. Reading a profile document without knowing the profile
 
@@ -919,6 +943,7 @@ What the first two can and cannot infer, construct by construct:
 | A judgement | an Operation with an unknown `@type`; a consumer that ignores the type may read the inner atom as an ordinary fact | knowing that a person decides it and that it has no default |
 | A reference (`pf:holds`) | an atom with an unknown predicate over a statement IRI; a negation-as-failure reasoner never fires the rule | knowing that the named statement decides it |
 | An outcome (`pf:performed`, `pf:expired`, `pf:breached`) | as for `pf:holds` | knowing how the named statement ended |
+| A presumption | the head atom, derived as any other, with an unknown slot | knowing that it was presumed, not shown, and who may rebut it |
 | Closed conditions | an ordinary rule: failed conditions give "not derived" | deriving that the statement is false |
 | A scope | the first conjunct of the antecedent: the rule fires only when it holds, which is right | that closure holds only within it (`pf:closedInScope`); a consumer that never derives falsity draws no wrong conclusion |
 | A time item | the deontic is about one occurrence of the action, `∃occurrence (action(occurrence) ∧ P(occurrence, …))`, with P an unknown predicate | what P says: the bound, the comparator, the event it runs from, the counting convention; so it cannot confirm compliance |
@@ -1025,6 +1050,8 @@ means the same thing in each.
 | `description` | statement | the `lrml:Comment` on the statement's `ruleml:Rule` |
 | `modality` | statement | the deontic element in `ruleml:then`: `lrml:Obligation`, `Prohibition`, `Permission` or `Right`; null for a `lrml:ConstitutiveStatement` |
 | `paraphrase` | statement | `lrml:Paraphrase` on the deontic, or on a constitutive head atom |
+| `presumption` | statement | the `pf:presumption` slot on a constitutive head |
+| `burden` | presumption | the `pf:burden` slot |
 | `bearer` | statement | the `lrml:Bearer` slot, or `pf:bearer` on a constitutive head |
 | `auxiliary_party` | statement | the `lrml:AuxiliaryParty` slot, or `pf:auxiliaryParty` on a constitutive head |
 | `action` | statement | the action atom `ac-<key>`, the first formula of the content (inside `Exists occurrence` when it has time items) |

@@ -127,6 +127,8 @@ relation('s31-1', override, 'http://www.legislation.gov.uk/id/ukpga/1980/43/sect
 statement('s31-2-a', constitutive).
 as_drafted('s31-2-a', 'shall be conclusive evidence of that fact').
 % section 31(2): "shall be conclusive evidence of that fact"
+presumption('s31-2-a', conclusive).
+% section 31(2): "shall be conclusive evidence of that fact"
 action('s31-2-a', 'the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge').
 #pred applies('s31-2-a') :: 's31-2-a (section 31(2)) holds: the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge'.
 #pred met('s31-2-a') :: 'the conditions of s31-2-a (section 31(2)) are met'.
@@ -138,6 +140,8 @@ met('s31-2-a') :- fact(a_certificate_signed_by_or_on_behalf_of_the).
 % Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW
 statement('s31-2-b', constitutive).
 as_drafted('s31-2-b', 'shall be treated as so signed').
+% section 31(2): "unless the contrary is proved"
+presumption('s31-2-b', rebuttable).
 % section 31(2): "shall be treated as so signed"
 action('s31-2-b', 'the certificate is treated as so signed').
 #pred applies('s31-2-b') :: 's31-2-b (section 31(2)) holds: the certificate is treated as so signed'.

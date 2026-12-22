@@ -48,6 +48,11 @@
     },
     {
       "construct": "association",
+      "where": "statements[1].presumption.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
+    },
+    {
+      "construct": "association",
       "where": "statements[1].action.source",
       "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
@@ -65,6 +70,11 @@
       "construct": "jurisdiction",
       "where": "statements[1].jurisdiction",
       "detail": "a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].presumption.source",
+      "detail": "a comment. A condition used in several places is one input, so every use comes back with the first use's source"
     },
     {
       "construct": "association",
@@ -97,7 +107,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 41
+      "occurrences": 45
     },
     "write": {
       "format": "scasp",
@@ -110,9 +120,9 @@
     }
   },
   "ledger": {
-    "occurrences": 41,
-    "carried": 24,
-    "approximated": 16,
+    "occurrences": 45,
+    "carried": 26,
+    "approximated": 18,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -142,6 +152,11 @@
         "lost": 0
       },
       "paraphrase": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "presumption": {
         "carried": 2,
         "approximated": 0,
         "lost": 0
@@ -188,7 +203,7 @@
       },
       "association": {
         "carried": 0,
-        "approximated": 12,
+        "approximated": 14,
         "lost": 0
       },
       "jurisdiction": {

@@ -126,6 +126,14 @@ pub fn clean(doc: &V, allow_warnings: bool) -> bool {
                 return false;
             }
         }
+        let presumption = &s["presumption"];
+        let burden = presumption["burden"].as_str();
+        if !presumption.is_null() && !s["modality"].is_null()
+            || burden
+                .is_some_and(|id| !roles.contains_key(id) || presumption["kind"] != "rebuttable")
+        {
+            return false;
+        }
         if s["closed"] == true && s["if"].is_null() {
             return false;
         }

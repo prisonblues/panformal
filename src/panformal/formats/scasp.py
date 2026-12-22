@@ -651,6 +651,11 @@ def _data(ctx: _Context, sid: str) -> list[str]:
         lines.append(f"bearer({a}, {ctx.party(statement['bearer'])}).")
     if statement.get("paraphrase"):
         lines.append(f"as_drafted({a}, {quoted(statement['paraphrase'])}).")
+    if presumption := statement.get("presumption"):
+        lines += _source(presumption.get("source"), source)
+        lines.append(f"presumption({a}, {presumption['kind']}).")
+        if presumption.get("burden"):
+            lines.append(f"burden({a}, {ctx.party(presumption['burden'])}).")
     if statement.get("auxiliary_party"):
         lines.append(f"owed_to({a}, {ctx.party(statement['auxiliary_party'])}).")
     for key in ("action", "object"):
@@ -996,6 +1001,8 @@ COVERAGE: dict[str, Support] = {
         "full",
         "the first argument of must/may/entitled; a constitutive statement's is a bearer/2 fact",
     ),
+    "presumption": Support("full", "presumption/2"),
+    "presumption.burden": Support("full", "burden/2"),
     "no_bearer": Support("full", f"the atom `{_NO_BEARER}`, reserved for it"),
     "action": Support("full", _FACT),
     "object": Support("full", _FACT),

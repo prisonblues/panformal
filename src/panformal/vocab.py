@@ -38,6 +38,14 @@ COMPARATOR = f"{PROFILE_NS}comparator"
 QUALIFIER = f"{PROFILE_NS}qualifier"
 BEARER = f"{PROFILE_NS}bearer"
 AUXILIARY_PARTY = f"{PROFILE_NS}auxiliaryParty"
+# What a constitutive head atom says of a presumption (PROFILE.md 7.1), by model name.
+PRESUMPTION = f"{PROFILE_NS}presumption"
+PRESUMPTIONS = {
+    "rebuttable": f"{PROFILE_NS}rebuttable",
+    "conclusive": f"{PROFILE_NS}conclusive",
+    "unstated": f"{PROFILE_NS}unstated",
+}
+BURDEN = f"{PROFILE_NS}burden"
 UNIT_WORKING_DAY = f"{PROFILE_NS}unitWorkingDay"
 # The name of the variable that stands for one occurrence of a statement's action, so
 # that its time items speak of that occurrence (PROFILE.md 7.2). Not an IRI.

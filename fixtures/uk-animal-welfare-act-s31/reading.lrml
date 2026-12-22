@@ -163,6 +163,13 @@
           <lrml:toTarget keyref="#ac-s31-2-a"/>
         </lrml:Association>
       </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-3-s31-2-a"/>
+          <lrml:toTarget keyref="#pr-s31-2-a"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
     </lrml:Associations>
   </lrml:hasAssociations>
   <lrml:hasAssociations>
@@ -199,6 +206,13 @@
           <lrml:appliesSource keyref="#lr-2"/>
           <lrml:appliesSource keyref="#lq-4-s31-2-b"/>
           <lrml:toTarget keyref="#ac-s31-2-b"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-2"/>
+          <lrml:appliesSource keyref="#lq-3-s31-2-b"/>
+          <lrml:toTarget keyref="#pr-s31-2-b"/>
         </lrml:Association>
       </lrml:hasAssociation>
     </lrml:Associations>
@@ -390,6 +404,10 @@
                   <ruleml:op>
                     <ruleml:Rel>the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge</ruleml:Rel>
                   </ruleml:op>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+                    <ruleml:Ind key=":pr-s31-2-a" iri="https://w3id.org/panformal/ns/profile#conclusive"/>
+                  </ruleml:slot>
                 </ruleml:Atom>
               </ruleml:then>
             </ruleml:Rule>
@@ -440,6 +458,10 @@
                   <ruleml:op>
                     <ruleml:Rel>the certificate is treated as so signed</ruleml:Rel>
                   </ruleml:op>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+                    <ruleml:Ind key=":pr-s31-2-b" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>
+                  </ruleml:slot>
                 </ruleml:Atom>
               </ruleml:then>
             </ruleml:Rule>

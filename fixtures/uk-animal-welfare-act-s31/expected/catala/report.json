@@ -87,6 +87,16 @@
       "detail": "a comment"
     },
     {
+      "construct": "presumption",
+      "where": "statements[1].presumption",
+      "detail": "a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[1].presumption.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
+    },
+    {
       "construct": "no_bearer",
       "where": "statements[1].bearer",
       "detail": "no bearer output, and a comment"
@@ -120,6 +130,16 @@
       "construct": "paraphrase",
       "where": "statements[2].paraphrase",
       "detail": "a comment"
+    },
+    {
+      "construct": "presumption",
+      "where": "statements[2].presumption",
+      "detail": "a comment"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].presumption.source",
+      "detail": "a statement's quote is the law text in the Markdown, exactly as quoted; other quotes are exact JSON strings in comments and docstrings, which a reader can give back only for a part the code carries"
     },
     {
       "construct": "no_bearer",
@@ -162,7 +182,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 41
+      "occurrences": 45
     },
     "write": {
       "format": "catala",
@@ -175,9 +195,9 @@
     }
   },
   "ledger": {
-    "occurrences": 41,
+    "occurrences": 45,
     "carried": 11,
-    "approximated": 29,
+    "approximated": 33,
     "lost": 1,
     "read": null,
     "constructs": {
@@ -207,6 +227,11 @@
         "lost": 0
       },
       "paraphrase": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "presumption": {
         "carried": 0,
         "approximated": 2,
         "lost": 0
@@ -253,7 +278,7 @@
       },
       "association": {
         "carried": 0,
-        "approximated": 12,
+        "approximated": 14,
         "lost": 0
       },
       "jurisdiction": {

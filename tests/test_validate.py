@@ -228,7 +228,7 @@ def test_a_date_must_be_a_real_calendar_day():
 def test_a_conforming_profile_document_can_still_read_to_an_invalid_model():
     """Why reading validates the model even after the profile check (D27): the profile's
     rules do not imply the schema. Here an action's words are emptied; the document still
-    conforms to C1 to C25, but the model it reads to breaks the schema's minLength."""
+    conforms to C1 to C26, but the model it reads to breaks the schema's minLength."""
     words = "<ruleml:Rel>be considered to be an essential entity</ruleml:Rel>"
     text = (FIXTURES / "nis2-art3" / "reading.lrml").read_text("utf-8")
     assert text.count(words) == 1

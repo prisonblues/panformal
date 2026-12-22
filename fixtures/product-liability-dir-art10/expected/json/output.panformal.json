@@ -1,0 +1,221 @@
+{
+  "profile_version": "0.1",
+  "base": "https://w3id.org/panformal/readings/product-liability-dir-art10/",
+  "primary_source": {
+    "same_as": "http://data.europa.eu/eli/dir/2024/2853/oj",
+    "title": "Directive (EU) 2024/2853 (Product Liability Directive)",
+    "version_date": "2024-11-18",
+    "language": "en"
+  },
+  "roles": [
+    {
+      "key": "member_state",
+      "label": "Member State"
+    },
+    {
+      "key": "national_court",
+      "label": "national court"
+    },
+    {
+      "key": "defendant",
+      "label": "defendant"
+    }
+  ],
+  "statements": [
+    {
+      "key": "art10-1",
+      "modality": "obligation",
+      "bearer": "member_state",
+      "action": {
+        "text": "ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between them",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(1)",
+          "quote": "ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between that defectiveness and that damage"
+        }
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(1)",
+        "quote": "Member States shall ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between that defectiveness and that damage"
+      }
+    },
+    {
+      "key": "art10-2",
+      "modality": null,
+      "paraphrase": "shall be presumed",
+      "presumption": {
+        "kind": "rebuttable",
+        "burden": "defendant",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(5)",
+          "quote": "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs 2, 3 and 4"
+        }
+      },
+      "bearer": null,
+      "action": {
+        "text": "the product is defective",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(2)",
+          "quote": "The defectiveness of the product shall be presumed"
+        }
+      },
+      "if": {
+        "op": "or",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the defendant fails to disclose relevant evidence pursuant to Article 9(1)",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(2)(a)",
+              "quote": "the defendant fails to disclose relevant evidence pursuant to Article 9(1)"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "the claimant demonstrates that the product does not comply with mandatory product safety requirements, in Union or national law, that are intended to protect against the risk of the damage suffered",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(2)(b)",
+              "quote": "the claimant demonstrates that the product does not comply with mandatory product safety requirements laid down in Union or national law that are intended to protect against the risk of the damage suffered by the injured person"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the claimant demonstrates that the damage was caused by an obvious malfunction of the product during reasonably foreseeable use or under ordinary circumstances",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(2)(c)",
+              "quote": "the claimant demonstrates that the damage was caused by an obvious malfunction of the product during reasonably foreseeable use or under ordinary circumstances"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(2)",
+        "quote": "The defectiveness of the product shall be presumed where any of the following conditions are met:"
+      }
+    },
+    {
+      "key": "art10-3",
+      "modality": null,
+      "paraphrase": "shall be presumed",
+      "presumption": {
+        "kind": "rebuttable",
+        "burden": "defendant",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(5)",
+          "quote": "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs 2, 3 and 4"
+        }
+      },
+      "bearer": null,
+      "action": {
+        "text": "there is a causal link between the defectiveness of the product and the damage",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(3)",
+          "quote": "The causal link between the defectiveness of the product and the damage shall be presumed"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "fact",
+            "rel": "it has been established that the product is defective",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(3)",
+              "quote": "it has been established that the product is defective"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "it has been established that the damage caused is of a kind typically consistent with the defect in question",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(3)",
+              "quote": "the damage caused is of a kind typically consistent with the defect in question"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(3)",
+        "quote": "The causal link between the defectiveness of the product and the damage shall be presumed where it has been established that the product is defective and that the damage caused is of a kind typically consistent with the defect in question"
+      }
+    },
+    {
+      "key": "art10-4",
+      "modality": "obligation",
+      "bearer": "national_court",
+      "action": {
+        "text": "presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(4)",
+          "quote": "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(4)(a)",
+              "quote": "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(4)(b)",
+              "quote": "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between the defectiveness of the product and the damage, or both"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(4)",
+        "quote": "A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:"
+      }
+    },
+    {
+      "key": "art10-5",
+      "modality": "right",
+      "bearer": "defendant",
+      "action": {
+        "text": "rebut any of the presumptions referred to in paragraphs 2, 3 and 4",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(5)",
+          "quote": "rebut any of the presumptions referred to in paragraphs 2, 3 and 4"
+        }
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(5)",
+        "quote": "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs 2, 3 and 4"
+      }
+    }
+  ]
+}

@@ -78,6 +78,14 @@
       "key": "s31-2-a",
       "modality": null,
       "paraphrase": "shall be conclusive evidence of that fact",
+      "presumption": {
+        "kind": "conclusive",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "shall be conclusive evidence of that fact"
+        }
+      },
       "bearer": null,
       "action": {
         "text": "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge",
@@ -108,6 +116,14 @@
       "key": "s31-2-b",
       "modality": null,
       "paraphrase": "shall be treated as so signed",
+      "presumption": {
+        "kind": "rebuttable",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "unless the contrary is proved"
+        }
+      },
       "bearer": null,
       "action": {
         "text": "the certificate is treated as so signed",

@@ -396,6 +396,17 @@ impl<'a> Context<'a> {
         if let Some(p) = b["paraphrase"].as_str() {
             add(&format!("Kind: {kind}, as drafted “{p}”."));
         }
+        let presumption = &b["presumption"];
+        if !presumption.is_null() {
+            let mut words = presumption_words(presumption).to_owned();
+            if let Some(id) = presumption["burden"].as_str() {
+                words += &format!(" {} must prove it.", self.parties[id]);
+            }
+            if !presumption["source"].is_null() {
+                words += &format!(" From {}", self.note(&presumption["source"]));
+            }
+            add(&words);
+        }
         if kind == "right" {
             add("A right: L4 has no rights, so it is written as a permission (MAY).");
         }

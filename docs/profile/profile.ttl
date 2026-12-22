@@ -197,6 +197,36 @@ pf:auxiliaryParty
     rdfs:comment "The party a constitutive statement is related to, as lrmlmm:AuxiliaryParty is for a deontic specification."@en ;
     rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
 
+pf:presumption
+    a rdf:Property ;
+    rdfs:label "presumption"@en ;
+    rdfs:comment "What a constitutive statement establishes is presumed, not proved. The value says whether the text lets the contrary be proved."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:rebuttable
+    a owl:NamedIndividual ;
+    rdfs:label "rebuttable"@en ;
+    rdfs:comment "The text says that the contrary may be proved."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:conclusive
+    a owl:NamedIndividual ;
+    rdfs:label "conclusive"@en ;
+    rdfs:comment "The text says that the contrary may not be proved."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:unstated
+    a owl:NamedIndividual ;
+    rdfs:label "unstated"@en ;
+    rdfs:comment "The text presumes and does not say whether the contrary may be proved."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:burden
+    a rdf:Property ;
+    rdfs:label "burden"@en ;
+    rdfs:comment "The party who must prove the contrary of a rebuttable presumption, where the text names one."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
 # A temporal unit that OWL-Time does not have.
 
 pf:unitWorkingDay

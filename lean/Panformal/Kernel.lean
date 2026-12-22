@@ -381,11 +381,26 @@ structure Relation where
   source : Option SourceLink := none
   deriving Repr
 
+/-- Whether the contrary of what the law presumes can be proved: the text says so, the
+text rules it out, or the text does not say. -/
+inductive PresumptionKind where
+  | rebuttable | conclusive | unstated
+  deriving Repr, DecidableEq
+
+/-- What a statement establishes is presumed, not proved. `burden` is who must prove the
+contrary, where the text names one. It does not change whether the statement applies. -/
+structure Presumption where
+  kind : PresumptionKind
+  burden : Option Party := none
+  source : Option SourceLink := none
+  deriving Repr
+
 structure Statement where
   id : String
   description : Option String := none
   kind : Kind
   asDrafted : Option String := none
+  presumption : Option Presumption := none
   bearer : Option Party
   counterparty : Option Party := none
   action : String

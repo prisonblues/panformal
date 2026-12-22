@@ -1,4 +1,4 @@
-"""The profile's conformance rules, C1 to C25: each one catches what it is for.
+"""The profile's conformance rules, C1 to C26: each one catches what it is for.
 
 Every test starts from one conformant document, breaks it in one way, and checks that
 the rule for that fault reports it. The fixtures themselves are checked in

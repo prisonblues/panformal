@@ -86,6 +86,11 @@
       <lrml:appliesSource keyref="#lq-3-s31-2-a"/>
       <lrml:toTarget keyref="#ac-s31-2-a"/>
     </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s31-2-a"/>
+      <lrml:toTarget keyref="#pr-s31-2-a"/>
+    </lrml:Association>
   </lrml:Associations>
   <lrml:Associations key="as-s31-2-b">
     <lrml:Association>
@@ -111,6 +116,11 @@
       <lrml:appliesSource keyref="#lr-2"/>
       <lrml:appliesSource keyref="#lq-4-s31-2-b"/>
       <lrml:toTarget keyref="#ac-s31-2-b"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-s31-2-b"/>
+      <lrml:toTarget keyref="#pr-s31-2-b"/>
     </lrml:Association>
   </lrml:Associations>
   <lrml:Statements key="register">
@@ -213,6 +223,10 @@
           <ruleml:Atom key=":ac-s31-2-a">
             <lrml:Paraphrase>shall be conclusive evidence of that fact</lrml:Paraphrase>
             <ruleml:Rel>the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge</ruleml:Rel>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-s31-2-a" iri="https://w3id.org/panformal/ns/profile#conclusive"/>
+            </ruleml:slot>
           </ruleml:Atom>
         </ruleml:then>
       </ruleml:Rule>
@@ -241,6 +255,10 @@
           <ruleml:Atom key=":ac-s31-2-b">
             <lrml:Paraphrase>shall be treated as so signed</lrml:Paraphrase>
             <ruleml:Rel>the certificate is treated as so signed</ruleml:Rel>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-s31-2-b" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>
+            </ruleml:slot>
           </ruleml:Atom>
         </ruleml:then>
       </ruleml:Rule>

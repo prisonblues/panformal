@@ -128,6 +128,8 @@ a certificate signed by or on behalf of the prosecutor and stating the date on w
 # Constitutive rule: the certificate is conclusive evidence of the date on which the
 # evidence came to the prosecutor's knowledge. `s31_2_a` says whether it holds.
 # As drafted: “shall be conclusive evidence of that fact”.
+# Presumed, not proved: the text does not let the contrary be proved.
+# Presumption from section 31(2): "shall be conclusive evidence of that fact"
 # Action from section 31(2): "shall be conclusive evidence of that fact"
 # Its conditions are an open list: when they fail it is Unknown, not No.
 # Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.
@@ -149,6 +151,8 @@ a certificate stating that matter and purporting to be so signed shall be treate
 # Constitutive rule: the certificate is treated as so signed. `s31_2_b` says whether it
 # holds.
 # As drafted: “shall be treated as so signed”.
+# Presumed, not proved: the text lets the contrary be proved.
+# Presumption from section 31(2): "unless the contrary is proved"
 # Action from section 31(2): "shall be treated as so signed"
 # Its conditions are an open list: when they fail it is Unknown, not No.
 # Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW.

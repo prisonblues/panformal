@@ -14,6 +14,7 @@ from ._profile import (
     BEGINNING_OP_OF,
     CONVENTION_OF,
     OUTCOME_OF,
+    PRESUMPTION_OF,
     RELATION_KEY,
     TIME_KEY,
     TIME_KIND_OF,
@@ -310,6 +311,13 @@ class _Reader:
         for field, iri in (("bearer", vocab.BEARER), ("auxiliary_party", vocab.AUXILIARY_PARTY)):
             if iri in slots:
                 fields[field] = self._part(slots[iri].get("iri"), "pa-")
+        if vocab.PRESUMPTION in slots:
+            kind = slots[vocab.PRESUMPTION]
+            fields["presumption"] = {"kind": PRESUMPTION_OF[kind.get("iri")]}
+            fields["presumption"]["source"] = self.links.get(_key(kind.get("key")))
+            if vocab.BURDEN in slots:
+                burden = self._part(slots[vocab.BURDEN].get("iri"), "pa-")
+                fields["presumption"]["burden"] = burden
         return fields
 
     def _content(self, content: "_Element") -> dict:

@@ -142,7 +142,7 @@ def test_legalruleml_xor_encoding_and_conformance():
     for fmt in ("legalruleml", "legalruleml-compact"):
         text = convert(doc, fmt).text
         assert f'style="{vocab.EXCLUSIVE_OR}"' in text
-        # Must pass OASIS XSD (C1) and all profile rules (C2-C25).
+        # Must pass OASIS XSD (C1) and all profile rules (C2-C26).
         assert check_profile(text) == []
 
     # Check exact binary lowering shape: Or(a, b) + 1 Neg(And(a, b)), no duplicate associations.

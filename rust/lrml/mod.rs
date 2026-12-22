@@ -609,6 +609,16 @@ impl<'a> Writer<'a> {
                 }
             }
         }
+        if let Some(kind) = s["presumption"]["kind"].as_str() {
+            let key = format!("pr-{sid}");
+            self.link(p, &s["presumption"]["source"], &key);
+            let kind = keyed("ruleml:Ind", format!(":{key}")).attr("iri", presumptions(kind));
+            atom.push(slot(PRESUMPTION, kind));
+            if let Some(id) = s["presumption"]["burden"].as_str() {
+                let party = ind(&format!("{}#pa-{id}", self.base)).words(self.labels[id]);
+                atom.push(slot(BURDEN, party));
+            }
+        }
         let mut parts = vec![atom];
         if !s["requirements"].is_null() {
             parts.push(self.formula(p, &s["requirements"], "q", cons));

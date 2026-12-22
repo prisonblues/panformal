@@ -422,6 +422,14 @@ class _Writer:
             ):
                 if statement.get(field):
                     _slot(atom, key, self._party(statement[field]))
+            presumption = statement.get("presumption")
+            if presumption:
+                iri = vocab.PRESUMPTIONS[presumption["kind"]]
+                kind = new(ruleml("Ind"), {"key": f":pr-{sid}", "iri": iri})
+                self.link(parts, presumption.get("source"), f"pr-{sid}")
+                _slot(atom, vocab.PRESUMPTION, kind)
+                if presumption.get("burden"):
+                    _slot(atom, vocab.BURDEN, self._party(presumption["burden"]))
         return atom
 
     def target_iri(self, key: str) -> str:

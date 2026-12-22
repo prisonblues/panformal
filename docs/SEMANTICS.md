@@ -77,6 +77,11 @@ or breached. Each is an input of its own, keyed by the target and the outcome, a
 is derived from another or from whether the target holds. So a step told performed is
 `neither` for breached until someone says.
 
+**Presumptions.** A presumption is evaluated as any other statement: it is `true` when its
+conditions are. The mark says that `true` means presumed, not proved, so a consumer can
+keep the two apart. No target gives the rebuttal an effect of its own. Where the text
+makes it a condition ("unless the contrary is proved"), it is one.
+
 **Readings.** An ambiguous statement says what the chosen reading says. At most one
 reading can be chosen at a time. A choice of two is not a reading at all, and a
 document read with no reading chosen says nothing about the statement.

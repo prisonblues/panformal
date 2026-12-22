@@ -24,6 +24,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from .. import _native
+from ..constructs import PRESUMPTION_WORDS
 from ..model import cycles
 from ..report import ImportLog
 from . import Format, Support, Written
@@ -295,6 +296,7 @@ def _about(ctx: _Context, statement: dict, body: dict) -> list[str]:
     kind = body["modality"] or "constitutive"
     if body.get("paraphrase"):
         lines += comment(f"Kind: {kind}, as drafted “{body['paraphrase']}”.")
+    lines += _about_presumption(ctx, body)
     if kind == "right":
         lines += comment("A right: L4 has no rights, so it is written as a permission (MAY).")
     lines += _about_parties(ctx, body)
@@ -307,6 +309,18 @@ def _about(ctx: _Context, statement: dict, body: dict) -> list[str]:
     if statement.get("jurisdiction"):
         lines += comment(f"Jurisdiction: {statement['jurisdiction']}.")
     return lines
+
+
+def _about_presumption(ctx: _Context, body: dict) -> list[str]:
+    presumption = body.get("presumption")
+    if not presumption:
+        return []
+    words = PRESUMPTION_WORDS[presumption["kind"]]
+    if presumption.get("burden"):
+        words += f" {ctx.party[presumption['burden']]} must prove it."
+    if "source" in presumption:
+        words += " From " + _source_note(ctx, presumption["source"])
+    return comment(words)
 
 
 def _about_parties(ctx: _Context, body: dict) -> list[str]:
@@ -772,6 +786,8 @@ _CODE = {
         "PARTY on a regulative rule, naming the party's constructor (its label); "
         "on a constitutive statement only a comment",
     ),
+    "presumption": Support("partial", "a comment"),
+    "presumption.burden": Support("partial", "a comment"),
     "no_bearer": Support(
         "full", "a placeholder party, `no stated bearer`, which the reader reads as no bearer"
     ),

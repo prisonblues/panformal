@@ -355,6 +355,13 @@ impl<'a> Context<'a> {
         if let Some(t) = s["paraphrase"].as_str() {
             out.push(format!("as_drafted({a}, {}).", quoted(t)));
         }
+        if let Some(kind) = s["presumption"]["kind"].as_str() {
+            self.source(&s["presumption"]["source"], out);
+            out.push(format!("presumption({a}, {kind})."));
+        }
+        if let Some(t) = s["presumption"]["burden"].as_str() {
+            out.push(format!("burden({a}, {}).", self.party[t]));
+        }
         if let Some(t) = s["auxiliary_party"].as_str() {
             out.push(format!("owed_to({a}, {}).", self.party[t]));
         }
