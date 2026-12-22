@@ -106,18 +106,34 @@
     </lrml:LegalSources>
   </lrml:hasLegalSources>
   <lrml:hasLegalSources>
-    <lrml:LegalSources key="lq-art10-4">
+    <lrml:LegalSources key="lq-art10-4-defect">
       <lrml:hasLegalSource>
-        <lrml:LegalSource key="lq-1-art10-4" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=A%20national%20court%20shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both%2C%20where%2C%20despite%20the%20disclosure%20of%20evidence%20in%20accordance%20with%20Article%C2%A09%20and%20taking%20into%20account%20all%20the%20relevant%20circumstances%20of%20the%20case%3A)"/>
+        <lrml:LegalSource key="lq-1-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=A%20national%20court%20shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both%2C%20where%2C%20despite%20the%20disclosure%20of%20evidence%20in%20accordance%20with%20Article%C2%A09%20and%20taking%20into%20account%20all%20the%20relevant%20circumstances%20of%20the%20case%3A)"/>
       </lrml:hasLegalSource>
       <lrml:hasLegalSource>
-        <lrml:LegalSource key="lq-2-art10-4" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20faces%20excessive%20difficulties%2C%20in%20particular%20due%20to%20technical%20or%20scientific%20complexity%2C%20in%20proving%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+        <lrml:LegalSource key="lq-2-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20faces%20excessive%20difficulties%2C%20in%20particular%20due%20to%20technical%20or%20scientific%20complexity%2C%20in%20proving%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
       </lrml:hasLegalSource>
       <lrml:hasLegalSource>
-        <lrml:LegalSource key="lq-3-art10-4" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20it%20is%20likely%20that%20the%20product%20is%20defective%20or%20that%20there%20is%20a%C2%A0causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%2C%20or%20both)"/>
+        <lrml:LegalSource key="lq-3-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20it%20is%20likely%20that%20the%20product%20is%20defective%20or%20that%20there%20is%20a%C2%A0causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%2C%20or%20both)"/>
       </lrml:hasLegalSource>
       <lrml:hasLegalSource>
-        <lrml:LegalSource key="lq-4-art10-4" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+        <lrml:LegalSource key="lq-4-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+      </lrml:hasLegalSource>
+    </lrml:LegalSources>
+  </lrml:hasLegalSources>
+  <lrml:hasLegalSources>
+    <lrml:LegalSources key="lq-art10-4-link">
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-1-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=A%20national%20court%20shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both%2C%20where%2C%20despite%20the%20disclosure%20of%20evidence%20in%20accordance%20with%20Article%C2%A09%20and%20taking%20into%20account%20all%20the%20relevant%20circumstances%20of%20the%20case%3A)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-2-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20faces%20excessive%20difficulties%2C%20in%20particular%20due%20to%20technical%20or%20scientific%20complexity%2C%20in%20proving%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-3-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20it%20is%20likely%20that%20the%20product%20is%20defective%20or%20that%20there%20is%20a%C2%A0causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%2C%20or%20both)"/>
+      </lrml:hasLegalSource>
+      <lrml:hasLegalSource>
+        <lrml:LegalSource key="lq-4-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
       </lrml:hasLegalSource>
     </lrml:LegalSources>
   </lrml:hasLegalSources>
@@ -235,33 +251,65 @@
     </lrml:Associations>
   </lrml:hasAssociations>
   <lrml:hasAssociations>
-    <lrml:Associations key="as-art10-4">
+    <lrml:Associations key="as-art10-4-defect">
       <lrml:hasAssociation>
         <lrml:Association>
           <lrml:appliesSource keyref="#lr-8"/>
-          <lrml:appliesSource keyref="#lq-1-art10-4"/>
-          <lrml:toTarget keyref="#st-art10-4"/>
+          <lrml:appliesSource keyref="#lq-1-art10-4-defect"/>
+          <lrml:toTarget keyref="#st-art10-4-defect"/>
         </lrml:Association>
       </lrml:hasAssociation>
       <lrml:hasAssociation>
         <lrml:Association>
           <lrml:appliesSource keyref="#lr-9"/>
-          <lrml:appliesSource keyref="#lq-2-art10-4"/>
-          <lrml:toTarget keyref="#at-c.0-art10-4"/>
+          <lrml:appliesSource keyref="#lq-2-art10-4-defect"/>
+          <lrml:toTarget keyref="#at-c.0-art10-4-defect"/>
         </lrml:Association>
       </lrml:hasAssociation>
       <lrml:hasAssociation>
         <lrml:Association>
           <lrml:appliesSource keyref="#lr-10"/>
-          <lrml:appliesSource keyref="#lq-3-art10-4"/>
-          <lrml:toTarget keyref="#at-c.1-art10-4"/>
+          <lrml:appliesSource keyref="#lq-3-art10-4-defect"/>
+          <lrml:toTarget keyref="#at-c.1-art10-4-defect"/>
         </lrml:Association>
       </lrml:hasAssociation>
       <lrml:hasAssociation>
         <lrml:Association>
           <lrml:appliesSource keyref="#lr-8"/>
-          <lrml:appliesSource keyref="#lq-4-art10-4"/>
-          <lrml:toTarget keyref="#ac-art10-4"/>
+          <lrml:appliesSource keyref="#lq-4-art10-4-defect"/>
+          <lrml:toTarget keyref="#ac-art10-4-defect"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+    </lrml:Associations>
+  </lrml:hasAssociations>
+  <lrml:hasAssociations>
+    <lrml:Associations key="as-art10-4-link">
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-1-art10-4-link"/>
+          <lrml:toTarget keyref="#st-art10-4-link"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-9"/>
+          <lrml:appliesSource keyref="#lq-2-art10-4-link"/>
+          <lrml:toTarget keyref="#at-c.0-art10-4-link"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-10"/>
+          <lrml:appliesSource keyref="#lq-3-art10-4-link"/>
+          <lrml:toTarget keyref="#at-c.1-art10-4-link"/>
+        </lrml:Association>
+      </lrml:hasAssociation>
+      <lrml:hasAssociation>
+        <lrml:Association>
+          <lrml:appliesSource keyref="#lr-8"/>
+          <lrml:appliesSource keyref="#lq-4-art10-4-link"/>
+          <lrml:toTarget keyref="#ac-art10-4-link"/>
         </lrml:Association>
       </lrml:hasAssociation>
     </lrml:Associations>
@@ -560,25 +608,25 @@
     </lrml:Statements>
   </lrml:hasStatements>
   <lrml:hasContext>
-    <lrml:Context key="cx-art10-4">
-      <lrml:appliesAssociations keyref="#as-art10-4"/>
-      <lrml:inScope keyref="#st-art10-4"/>
+    <lrml:Context key="cx-art10-4-defect">
+      <lrml:appliesAssociations keyref="#as-art10-4-defect"/>
+      <lrml:inScope keyref="#st-art10-4-defect"/>
     </lrml:Context>
   </lrml:hasContext>
   <lrml:hasStatements>
-    <lrml:Statements key="ss-art10-4">
+    <lrml:Statements key="ss-art10-4-defect">
       <lrml:hasStatement>
-        <lrml:PrescriptiveStatement key="st-art10-4">
+        <lrml:PrescriptiveStatement key="st-art10-4-defect">
           <lrml:hasTemplate>
-            <ruleml:Rule key=":ru-art10-4">
+            <ruleml:Rule key=":ru-art10-4-defect">
               <ruleml:if>
-                <ruleml:And key=":cn-c-art10-4">
+                <ruleml:And key=":cn-c-art10-4-defect">
                   <ruleml:formula index="1">
                     <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
                       <ruleml:formula index="1">
-                        <ruleml:Atom key=":at-c.0-art10-4">
+                        <ruleml:Atom key=":at-c.0-art10-4-defect">
                           <ruleml:op>
-                            <ruleml:Rel>despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both</ruleml:Rel>
+                            <ruleml:Rel>despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product</ruleml:Rel>
                           </ruleml:op>
                         </ruleml:Atom>
                       </ruleml:formula>
@@ -587,9 +635,9 @@
                   <ruleml:formula index="2">
                     <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
                       <ruleml:formula index="1">
-                        <ruleml:Atom key=":at-c.1-art10-4">
+                        <ruleml:Atom key=":at-c.1-art10-4-defect">
                           <ruleml:op>
-                            <ruleml:Rel>the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both</ruleml:Rel>
+                            <ruleml:Rel>taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective</ruleml:Rel>
                           </ruleml:op>
                         </ruleml:Atom>
                       </ruleml:formula>
@@ -598,15 +646,74 @@
                 </ruleml:And>
               </ruleml:if>
               <ruleml:then>
-                <lrml:Obligation key="dn-art10-4">
+                <lrml:Obligation key="dn-art10-4-defect">
                   <ruleml:slot>
                     <lrml:Bearer/>
                     <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-national_court">national court</ruleml:Ind>
                   </ruleml:slot>
                   <ruleml:formula>
-                    <ruleml:Atom key=":ac-art10-4">
+                    <ruleml:Atom key=":ac-art10-4-defect">
                       <ruleml:op>
-                        <ruleml:Rel>presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both</ruleml:Rel>
+                        <ruleml:Rel>presume the defectiveness of the product</ruleml:Rel>
+                      </ruleml:op>
+                    </ruleml:Atom>
+                  </ruleml:formula>
+                </lrml:Obligation>
+              </ruleml:then>
+            </ruleml:Rule>
+          </lrml:hasTemplate>
+        </lrml:PrescriptiveStatement>
+      </lrml:hasStatement>
+    </lrml:Statements>
+  </lrml:hasStatements>
+  <lrml:hasContext>
+    <lrml:Context key="cx-art10-4-link">
+      <lrml:appliesAssociations keyref="#as-art10-4-link"/>
+      <lrml:inScope keyref="#st-art10-4-link"/>
+    </lrml:Context>
+  </lrml:hasContext>
+  <lrml:hasStatements>
+    <lrml:Statements key="ss-art10-4-link">
+      <lrml:hasStatement>
+        <lrml:PrescriptiveStatement key="st-art10-4-link">
+          <lrml:hasTemplate>
+            <ruleml:Rule key=":ru-art10-4-link">
+              <ruleml:if>
+                <ruleml:And key=":cn-c-art10-4-link">
+                  <ruleml:formula index="1">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.0-art10-4-link">
+                          <ruleml:op>
+                            <ruleml:Rel>despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                  <ruleml:formula index="2">
+                    <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+                      <ruleml:formula index="1">
+                        <ruleml:Atom key=":at-c.1-art10-4-link">
+                          <ruleml:op>
+                            <ruleml:Rel>taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage</ruleml:Rel>
+                          </ruleml:op>
+                        </ruleml:Atom>
+                      </ruleml:formula>
+                    </ruleml:Operation>
+                  </ruleml:formula>
+                </ruleml:And>
+              </ruleml:if>
+              <ruleml:then>
+                <lrml:Obligation key="dn-art10-4-link">
+                  <ruleml:slot>
+                    <lrml:Bearer/>
+                    <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-national_court">national court</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:formula>
+                    <ruleml:Atom key=":ac-art10-4-link">
+                      <ruleml:op>
+                        <ruleml:Rel>presume the causal link between the defectiveness of the product and the damage</ruleml:Rel>
                       </ruleml:op>
                     </ruleml:Atom>
                   </ruleml:formula>

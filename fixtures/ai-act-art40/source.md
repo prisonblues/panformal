@@ -29,6 +29,6 @@
 - None of the three paragraphs says whether the presumption can be rebutted, or who would have to. The kind is therefore `unstated`, with no burden. The reading does not infer an answer from other Union product legislation.
 - The words "to the extent that those standards cover those requirements" (Article 40(1)) and "in so far as" (Article 42(2)) limit the conclusion, not the trigger. The model cannot hold part of a conclusion, so they stay in the action's words.
 - Article 40(1) prints "set out in of Chapter V". The quote keeps it.
-- Whether data reflect the setting a system is meant for (Article 42(1)) is a judgement. Conformity with a standard and the publication of a reference are facts.
-- Article 42(2): "the references of which" could point at the scheme or at the certificate and the statement of conformity. The reading takes the scheme, as references of standards and schemes are what is published.
+- Whether data reflect the setting a system is meant for (Article 42(1)) is a judgement. So is whether a system conforms to a standard, since many standards call for an assessment. The publication of a reference is a fact.
+- Article 42(2): "the references of which" could point at the scheme or at the certificate and the statement of conformity. Both readings are given. The scheme is the primary one, as references of standards and schemes are what is published.
 - The rest of Article 40 and the date of application in Article 113 are not modelled.

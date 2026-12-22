@@ -88,7 +88,7 @@
       },
       "bearer": null,
       "action": {
-        "text": "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge",
+        "text": "the evidence came to the prosecutor's knowledge on the date that the certificate states",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",
@@ -126,7 +126,7 @@
       },
       "bearer": null,
       "action": {
-        "text": "the certificate is treated as so signed",
+        "text": "the certificate was signed by or on behalf of the prosecutor",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",

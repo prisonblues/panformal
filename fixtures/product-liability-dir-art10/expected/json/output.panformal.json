@@ -157,11 +157,11 @@
       }
     },
     {
-      "key": "art10-4",
+      "key": "art10-4-defect",
       "modality": "obligation",
       "bearer": "national_court",
       "action": {
-        "text": "presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both",
+        "text": "presume the defectiveness of the product",
         "source": {
           "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
           "ref_id": "Article 10(4)",
@@ -174,7 +174,7 @@
           {
             "op": "atom",
             "kind": "judgement",
-            "rel": "despite the disclosure of evidence in accordance with Article 9, the claimant faces excessive difficulties in proving the defectiveness or the causal link, or both",
+            "rel": "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product",
             "source": {
               "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
               "ref_id": "Article 10(4)(a)",
@@ -184,7 +184,50 @@
           {
             "op": "atom",
             "kind": "judgement",
-            "rel": "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between its defectiveness and the damage, or both",
+            "rel": "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(4)(b)",
+              "quote": "the claimant demonstrates that it is likely that the product is defective or that there is a causal link between the defectiveness of the product and the damage, or both"
+            }
+          }
+        ]
+      },
+      "source": {
+        "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+        "ref_id": "Article 10(4)",
+        "quote": "A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:"
+      }
+    },
+    {
+      "key": "art10-4-link",
+      "modality": "obligation",
+      "bearer": "national_court",
+      "action": {
+        "text": "presume the causal link between the defectiveness of the product and the damage",
+        "source": {
+          "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+          "ref_id": "Article 10(4)",
+          "quote": "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+        }
+      },
+      "if": {
+        "op": "and",
+        "formulas": [
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage",
+            "source": {
+              "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
+              "ref_id": "Article 10(4)(a)",
+              "quote": "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+            }
+          },
+          {
+            "op": "atom",
+            "kind": "judgement",
+            "rel": "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage",
             "source": {
               "system_source": "http://data.europa.eu/eli/dir/2024/2853/oj",
               "ref_id": "Article 10(4)(b)",
