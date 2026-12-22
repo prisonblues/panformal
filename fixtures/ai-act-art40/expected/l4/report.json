@@ -51,9 +51,9 @@
       "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
     },
     {
-      "construct": "fact",
+      "construct": "judgement",
       "where": "statements[0].if.formulas[0]",
-      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+      "detail": "an ASSUME input marked @desc judgement, never a default; named by its text, changed as for a fact; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
@@ -126,68 +126,148 @@
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
+      "construct": "alternatives",
+      "where": "statements[2]",
+      "detail": "the primary reading is the L4 rule; every reading is in the panformal-model comment; panformal's own comment gives it back exactly"
+    },
+    {
       "construct": "paraphrase",
-      "where": "statements[2].paraphrase",
+      "where": "statements[2].alternatives[0].statement.paraphrase",
       "detail": "a comment; panformal's own comment gives it back exactly"
     },
     {
       "construct": "presumption",
-      "where": "statements[2].presumption",
+      "where": "statements[2].alternatives[0].statement.presumption",
       "detail": "a comment; panformal's own comment gives it back exactly"
     },
     {
       "construct": "action",
-      "where": "statements[2].action.text",
+      "where": "statements[2].alternatives[0].statement.action.text",
       "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
-      "where": "statements[2].action.source",
+      "where": "statements[2].alternatives[0].statement.action.source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
       "construct": "object",
-      "where": "statements[2].object",
+      "where": "statements[2].alternatives[0].statement.object",
       "detail": "joined to the action's constructor name after a colon, and quoted in a comment; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
-      "where": "statements[2].object.source",
+      "where": "statements[2].alternatives[0].statement.object.source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
       "construct": "rule.if",
-      "where": "statements[2].if",
+      "where": "statements[2].alternatives[0].statement.if",
       "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
     },
     {
       "construct": "fact",
-      "where": "statements[2].if.formulas[0].formulas[0]",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[0]",
       "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[0].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[0].source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
       "construct": "fact",
-      "where": "statements[2].if.formulas[0].formulas[1]",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[1]",
       "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[0].formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[0].formulas[1].source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
       "construct": "fact",
-      "where": "statements[2].if.formulas[1]",
+      "where": "statements[2].alternatives[0].statement.if.formulas[1]",
       "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
     },
     {
       "construct": "association",
-      "where": "statements[2].if.formulas[1].source",
+      "where": "statements[2].alternatives[0].statement.if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[0].statement.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "paraphrase",
+      "where": "statements[2].alternatives[1].statement.paraphrase",
+      "detail": "a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "presumption",
+      "where": "statements[2].alternatives[1].statement.presumption",
+      "detail": "a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "action",
+      "where": "statements[2].alternatives[1].statement.action.text",
+      "detail": "the action's constructor, named by its words, with any object joined to it; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.action.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "object",
+      "where": "statements[2].alternatives[1].statement.object",
+      "detail": "joined to the action's constructor name after a colon, and quoted in a comment; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.object.source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "rule.if",
+      "where": "statements[2].alternatives[1].statement.if",
+      "detail": "an `applies` rule over ASSUME inputs. L4 is two-valued and evaluates AND and OR from the left: an input nobody supplied stops evaluation when it is reached (Belnap neither), even where a later operand would decide the answer, so `<unsupplied> OR TRUE` gives no answer where Belnap gives true. L4 has no value for both; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[0]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[0].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[1]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[0].formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "fact",
+      "where": "statements[2].alternatives[1].statement.if.formulas[1]",
+      "detail": "an ASSUME input marked @desc fact, named by its text. The name is the text on one line, with whitespace runs made one space and backquotes made '; a text that clashes with another name gets a numbered suffix, such as `x (2)`; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.if.formulas[1].source",
+      "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
+    },
+    {
+      "construct": "association",
+      "where": "statements[2].alternatives[1].statement.source",
       "detail": "a comment; a rule's provision is its @ref, and no other part has one; panformal's own comment gives it back exactly"
     },
     {
@@ -201,7 +281,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 44
+      "occurrences": 62
     },
     "write": {
       "format": "l4",
@@ -214,9 +294,9 @@
     }
   },
   "ledger": {
-    "occurrences": 44,
-    "carried": 6,
-    "approximated": 38,
+    "occurrences": 62,
+    "carried": 8,
+    "approximated": 54,
     "lost": 0,
     "read": null,
     "constructs": {
@@ -231,53 +311,58 @@
         "lost": 0
       },
       "constitutive_statement": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "paraphrase": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "presumption": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "no_bearer": {
-        "carried": 3,
+        "carried": 4,
         "approximated": 0,
         "lost": 0
       },
       "action": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "object": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "rule.if": {
         "carried": 0,
-        "approximated": 3,
+        "approximated": 4,
         "lost": 0
       },
       "fact": {
         "carried": 0,
-        "approximated": 5,
+        "approximated": 7,
         "lost": 0
       },
       "judgement": {
+        "carried": 0,
+        "approximated": 2,
+        "lost": 0
+      },
+      "alternatives": {
         "carried": 0,
         "approximated": 1,
         "lost": 0
       },
       "association": {
         "carried": 0,
-        "approximated": 15,
+        "approximated": 22,
         "lost": 0
       }
     }

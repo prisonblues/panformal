@@ -32,13 +32,18 @@ def errors(doc: dict) -> list[str]:
 
 def test_each_fixture_says_only_what_its_text_says():
     ai_act = load_reading("ai-act-art40")
-    assert [s["presumption"] for s in ai_act["statements"]] == [{"kind": "unstated"}] * 3
+    readings = [
+        body
+        for s in ai_act["statements"]
+        for body in ([a["statement"] for a in s.get("alternatives", [])] or [s])
+    ]
+    assert [r["presumption"] for r in readings] == [{"kind": "unstated"}] * 4
     directive = load_reading(FIXTURE)
     for key in ("art10-2", "art10-3"):
         presumption = statement(directive, key)["presumption"]
         assert (presumption["kind"], presumption["burden"]) == ("rebuttable", "defendant")
         assert presumption["source"]["ref_id"] == "Article 10(5)"
-    assert "presumption" not in statement(directive, "art10-4")  # a court's duty
+    assert "presumption" not in statement(directive, "art10-4-defect")  # a court's duty
     animals = load_reading("uk-animal-welfare-act-s31")
     kinds = [s["presumption"]["kind"] for s in animals["statements"] if "presumption" in s]
     assert kinds == ["conclusive", "rebuttable"]
@@ -87,7 +92,7 @@ def test_a_malformed_presumption_is_refused(bad, message):
 
 def test_only_a_constitutive_statement_can_be_one():
     doc = document()
-    statement(doc, "art10-4")["presumption"] = {"kind": "unstated"}
+    statement(doc, "art10-4-defect")["presumption"] = {"kind": "unstated"}
     assert errors(doc) == ["only a constitutive statement can be a presumption"]
     assert not _native.is_clean(doc)
 
@@ -109,7 +114,7 @@ def test_the_profile_checker_holds_it_to_its_place():
     )
     unplaced = text.replace(slot[0], "", 1)
     assert "C26: pf:presumption names one pf: kind of presumption" in rules(unplaced)
-    head = text.index('key=":ac-art10-4"')
+    head = text.index('key=":ac-art10-4-defect"')
     end = text.index("</ruleml:Atom>", head)
     moved = unplaced[: end - len(slot[0])] + slot[0] + unplaced[end - len(slot[0]) :]
     message = "C26: a presumption is on a constitutive statement's head atom"
