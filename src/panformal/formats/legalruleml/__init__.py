@@ -49,6 +49,9 @@ COVERAGE: dict[str, Support] = {
     "fact": Support("full"),
     "judgement": Support("full", "a ruleml:Operation typed pf:Judgement around the atom"),
     "holds": Support("full", "a pf:holds atom over the IRI of the deciding statement"),
+    "outcome": Support(
+        "full", "a pf:performed, pf:expired or pf:breached atom in place of the pf:holds one"
+    ),
     "rule.closed": Support(
         "full", "ruleml:Rule with @style pf:closed, or pf:closedInScope for a rule with a scope"
     ),

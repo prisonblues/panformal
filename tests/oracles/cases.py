@@ -18,11 +18,12 @@ SOURCE = "http://example.org/oracle"
 @dataclass(frozen=True)
 class Input:
     """A condition atom: its kind (fact, judgement or holds), its words and, for a
-    `holds` atom, the statement it names."""
+    `holds` atom, the statement it names and, if it asks, how that ended."""
 
     kind: str
     text: str
     target: str | None = None
+    outcome: str | None = None
 
 
 @dataclass
@@ -64,6 +65,8 @@ def atom(item: Input) -> dict:
     node = {"op": "atom", "kind": item.kind, "rel": item.text}
     if item.target:
         node["target"] = item.target
+    if item.outcome:
+        node["outcome"] = item.outcome
     return node
 
 
@@ -480,6 +483,46 @@ def xor_case() -> Case:
     return Case("xor", doc, {"a": XA, "b": XB, "c": XC}, statements, rows)
 
 
+# 9. How a step ended: each outcome of one step is an input of its own.
+#
+# h asks whether the step holds; p, e and b ask whether it was performed, expired or
+# breached. The rows supply each alone, so an answer given to one that reached another
+# (all four name the same statement) shows. An outcome nobody supplied is `n`: that a
+# step was performed does not say that it was not breached.
+
+STEP = [Input("holds", f"the step is {o or 'due'}", "step", o)
+        for o in (None, "performed", "expired", "breached")]  # fmt: skip
+
+
+def outcome_case() -> Case:
+    closed = {"closed": True}
+    names = ["h", "p", "e", "b"]
+    statements = ["due", "performed-only", "expired-only", "breached-only", "not-performed"]
+    conditions = [atom(i) for i in STEP] + [neg(atom(STEP[1]))]
+    doc = document(
+        rule("step", "obligation"),
+        *(rule(s, **{"if": c}, **closed) for s, c in zip(statements, conditions, strict=True)),
+    )
+    # h p e b | step due performed-only expired-only breached-only not-performed
+    rows = table(
+        names,
+        ["step", *statements],
+        """
+        t n n n | t t n n n n
+        n t n n | t n t n n f
+        n n t n | t n n t n n
+        n n n t | t n n n t n
+        t f f t | t t f f t t
+        t t f f | t t t f f f
+        f n t f | t f n t f n
+        n n n n | t n n n n n
+        n b n n | t n b n n b
+        n n b t | t n n b t n
+        """,
+    )
+    return Case("outcome", doc, dict(zip(names, STEP, strict=True)), ["step", *statements], rows)
+
+
 def all_cases() -> list[Case]:
     return [
         atoms_case(),
@@ -491,4 +534,5 @@ def all_cases() -> list[Case]:
         alternatives_case(),
         unsupplied_case(),
         xor_case(),
+        outcome_case(),
     ]

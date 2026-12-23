@@ -6,6 +6,10 @@ import os
 from functools import cache
 from pathlib import Path
 
+# Fields only the Python reference path reads and writes. A document with one of them
+# is never sent to the library, so it cannot be written without the field.
+_PYTHON_ONLY = frozenset({"ruleml", "outcome"})
+
 
 @cache
 def _library():
@@ -42,7 +46,7 @@ def _compatible(value) -> bool:
     # json.dumps accepts tuples as arrays and coerces non-string keys. Neither
     # conversion is allowed to turn an invalid Python model into a valid one.
     if isinstance(value, dict):
-        if "ruleml" in value:
+        if not _PYTHON_ONLY.isdisjoint(value):
             return False
         return all(isinstance(k, str) and _compatible(v) for k, v in value.items())
     if isinstance(value, list):

@@ -19,7 +19,7 @@ STATEMENT = (
     "alternatives", "source", "jurisdiction",
 )  # fmt: skip
 TEXT = ("text", "source")
-ATOM = ("op", "kind", "rel", "target", "source")
+ATOM = ("op", "kind", "rel", "target", "outcome", "source")
 JUNCTION = ("op", "formulas")
 TIME = (
     "kind", "paraphrase", "duration", "comment", "comparator", "has_beginning", "conforms_to",

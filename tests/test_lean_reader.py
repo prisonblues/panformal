@@ -11,7 +11,7 @@ import sys
 
 import pytest
 from conftest import FIXTURES, ROOT, fixture_names
-from helpers import check_expected, load_reading, scope_document
+from helpers import check_expected, load_reading, outcome_document, scope_document
 from test_lean import LEAN_DIR, _awkward, _compile, built_kernel  # noqa: F401 (a fixture)
 
 from panformal import FORMATS, convert, model, read, read_with_imports
@@ -27,6 +27,7 @@ PREAMBLE = "import Panformal.Kernel\nopen Panformal\n\n"
 
 def documents() -> list[tuple[str, dict]]:
     made_up = [("awkward", _awkward()), ("scope", scope_document())]
+    made_up.append(("outcomes", outcome_document()))
     return [(name, load_reading(name)) for name in fixture_names()] + made_up
 
 

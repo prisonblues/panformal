@@ -138,12 +138,20 @@ def Assignment.unset : Assignment := fun _ => .neither
 def Assignment.set (v : Assignment) (key : String) (value : Belnap) : Assignment :=
   fun k => if k = key then value else v k
 
+/-- How a statement ended. `performed`: its action was done. `expired`: its time ran out
+and the action was not done. `breached`: the duty was broken. -/
+inductive Outcome where
+  | performed | expired | breached
+  deriving DecidableEq, Repr
+
 /-- What a person supplies. Facts and judgements are keyed by the condition's words,
-references by the provision they name. -/
+references by the provision they name, and outcomes by the way the provision they name
+ended. One outcome says nothing about another, or about whether the provision holds. -/
 structure Inputs where
   facts : Assignment := Assignment.unset
   judgements : Assignment := Assignment.unset
   references : Assignment := Assignment.unset
+  outcomes : Outcome → Assignment := fun _ => Assignment.unset
 
 def Inputs.fact (i : Inputs) (text : String) (value : Belnap) : Inputs :=
   { i with facts := i.facts.set text value }
@@ -153,6 +161,9 @@ def Inputs.judge (i : Inputs) (text : String) (value : Belnap) : Inputs :=
 
 def Inputs.reference (i : Inputs) (ref : String) (value : Belnap) : Inputs :=
   { i with references := i.references.set ref value }
+
+def Inputs.outcome (i : Inputs) (ref : String) (how : Outcome) (value : Belnap) : Inputs :=
+  { i with outcomes := fun o => if o = how then (i.outcomes o).set ref value else i.outcomes o }
 
 /-! ## Provenance -/
 
@@ -169,12 +180,13 @@ structure SourceLink where
 /-! ## Condition trees -/
 
 /-- A condition tree. Atoms are facts, judgements (open-textured standards a person
-decides) and references to another provision. An atom may carry its provenance with
+decides), references to another provision and the way another provision ended. An atom may carry its provenance with
 `sourced`. -/
 inductive Cond where
   | fact (text : String)
   | judgement (text : String)
   | reference (text : String) (ref : String)
+  | outcome (text : String) (ref : String) (how : Outcome)
   | sourced (link : SourceLink) (atom : Cond)
   | and (children : List Cond)
   | or (children : List Cond)
@@ -188,6 +200,7 @@ def Cond.eval (i : Inputs) : Cond → Belnap
   | .fact text => i.facts text
   | .judgement text => i.judgements text
   | .reference _ ref => i.references ref
+  | .outcome _ ref how => i.outcomes how ref
   | .sourced _ c => c.eval i
   | .and cs => Cond.evalAll i cs
   | .or cs => Cond.evalAny i cs
@@ -208,6 +221,12 @@ def Cond.evalList (i : Inputs) : List Cond → List Belnap
 end
 
 theorem Cond.judgement_unset (text : String) : (Cond.judgement text).eval {} = .neither := rfl
+
+/-- Supplying one outcome leaves every other outcome as it was. -/
+theorem Cond.outcome_independent (i : Inputs) (text ref : String) (a b : Outcome) (v : Belnap)
+    (h : b ≠ a) : (Cond.outcome text ref b).eval (i.outcome ref a v) =
+      (Cond.outcome text ref b).eval i := by
+  simp [Cond.eval, Inputs.outcome, h]
 
 theorem Cond.eval_sourced (i : Inputs) (link : SourceLink) (c : Cond) :
     (Cond.sourced link c).eval i = c.eval i := rfl

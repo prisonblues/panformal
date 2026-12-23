@@ -314,9 +314,22 @@
         "target": {
           "$ref": "#/$defs/ref"
         },
+        "outcome": {
+          "enum": [
+            "performed",
+            "expired",
+            "breached"
+          ],
+          "description": "How the statement named by target ended. performed: its action was done. expired: its time ran out and the action was not done. breached: the duty was broken. Absent: the atom asks whether the target holds."
+        },
         "source": {
           "$ref": "#/$defs/source_link"
         }
+      },
+      "dependentRequired": {
+        "outcome": [
+          "target"
+        ]
       },
       "if": {
         "properties": {

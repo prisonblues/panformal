@@ -53,7 +53,10 @@ _SOURCE = re.compile(
     r"Source: ([A-Za-z][A-Za-z0-9+.-]*:\S+?)(?:, (\d{4}-\d{2}-\d{2}))?(?:, (\S+))?\."
 )
 _JUDGEMENT = re.compile(r"(?:an? )?judgement\b", re.I)
-_REFERENCE = re.compile(r"A reference: decided by (`[^`]+`|\S+), supplied here\.")
+_REFERENCE = re.compile(
+    r"A reference: decided by (`[^`]+`|\S+)"
+    r"(?: \((performed|expired|breached)\))?, supplied here\."
+)
 _APPLIES = re.compile(r"(.+)_(?:applies|unopposed)(?:_\d+)?")
 _WRITERS = re.compile(r"(.+)_(?:scope|conditions)(?:_\d+)?")
 _NO_QUOTE = re.compile(r"\(No quote: the reading cites .*\.\)")
@@ -966,6 +969,8 @@ class _InputDocs:
             reference = _REFERENCE.fullmatch(line)
             if reference:
                 atom["kind"], atom["target"] = "holds", self._target(reference.group(1))
+                if reference.group(2):
+                    atom["outcome"] = reference.group(2)
             elif line.startswith('"'):
                 atom["rel"] = self._words(line)
             elif line.startswith("From "):

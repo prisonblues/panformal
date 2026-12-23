@@ -100,7 +100,8 @@
         "op": "atom",
         "kind": "holds",
         "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2 is fulfilled",
-        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2"
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2",
+        "outcome": "performed"
       },
       "times": [
         {
@@ -127,7 +128,8 @@
         "op": "atom",
         "kind": "holds",
         "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence is fulfilled",
-        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence"
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence",
+        "outcome": "performed"
       },
       "times": [
         {
@@ -154,7 +156,8 @@
         "op": "atom",
         "kind": "holds",
         "rel": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence is fulfilled",
-        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence"
+        "target": "s_2025_c_8_D_to_G_a_State_agency_appeals_a_payment_claim.2.hence.hence",
+        "outcome": "performed"
       },
       "times": [
         {

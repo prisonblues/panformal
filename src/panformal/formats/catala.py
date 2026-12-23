@@ -226,6 +226,7 @@ class _Input:
     kind: str
     rel: str
     target: str | None
+    outcome: str | None
     quotes: list[str] = field(default_factory=list)
 
 
@@ -383,7 +384,7 @@ def _no_duration(item: dict) -> str | None:
 
 
 def _input(ctx: _Context, atom: dict) -> str:
-    key = (atom["kind"], atom["rel"], atom.get("target"))
+    key = (atom["kind"], atom["rel"], atom.get("target"), atom.get("outcome"))
     if key not in ctx.inputs:
         ctx.inputs[key] = _Input(ctx.names.claim(snake(atom["rel"])), *key)
     entry = ctx.inputs[key]
@@ -977,7 +978,8 @@ def _scope(ctx: _Context) -> list[str]:
         if entry.kind == "holds":
             target = ctx.var.get(entry.target or "")
             ref = f"`{target.name}`" if target else entry.target
-            desc = f"A reference: decided by {ref}, supplied here."
+            ended = f" ({entry.outcome})" if entry.outcome else ""
+            desc = f"A reference: decided by {ref}{ended}, supplied here."
         else:
             desc = _DESC[entry.kind]
         lines += [f"  ## {desc}", f"  ## {literal(entry.rel)}"]
@@ -1102,6 +1104,7 @@ COVERAGE = {
     "holds": Support(
         "partial", "an `input` of type Answer whose doc comment names the provision; not linked"
     ),
+    "outcome": Support("full", "in brackets after the provision, in the input's docstring"),
     "rule.closed": Support(
         "full",
         "closed: the statement is its conditions' answer, so it can be No; with a scope, "

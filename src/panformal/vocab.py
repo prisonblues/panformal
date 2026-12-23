@@ -27,6 +27,12 @@ CLOSED_IN_SCOPE = f"{PROFILE_NS}closedInScope"
 EXCLUSIVE_OR = f"{PROFILE_NS}exclusiveOr"
 DERIVED_BASE = f"{PROFILE_NS}derivedBase"
 HOLDS = f"{PROFILE_NS}holds"
+# How a statement ended (PROFILE.md 5.3), by model name.
+OUTCOMES = {
+    "performed": f"{PROFILE_NS}performed",
+    "expired": f"{PROFILE_NS}expired",
+    "breached": f"{PROFILE_NS}breached",
+}
 STANDARD = f"{PROFILE_NS}standard"
 COMPARATOR = f"{PROFILE_NS}comparator"
 QUALIFIER = f"{PROFILE_NS}qualifier"

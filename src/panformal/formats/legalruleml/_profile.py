@@ -31,6 +31,7 @@ TIME_SLOTS = (
     vocab.IN_XSD_DATE,
 )
 TIME_KIND_OF = {iri: kind for kind, iri in vocab.TIME_KINDS.items()}
+OUTCOME_OF = {iri: name for name, iri in vocab.OUTCOMES.items()}
 UNIT_OF = {iri: unit for unit, iri in vocab.UNITS.items()}
 CONVENTION_OF = {iri: name for name, iri in vocab.CONVENTIONS.items()}
 REGISTER_PREDICATES = frozenset(

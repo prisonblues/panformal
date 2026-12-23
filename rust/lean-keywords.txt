@@ -16,6 +16,7 @@ List
 Nat
 Norm
 Option
+Outcome
 Panformal
 Party
 Prop

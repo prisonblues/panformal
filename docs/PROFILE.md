@@ -312,6 +312,23 @@ and three kinds of atom:
   one) or the IRI of a provision elsewhere. Its identity is the target, so its words are
   only for people.
 
+**How a step ended.** A reference may ask how the statement it names ended, instead of
+whether it holds. The atom then has the same form with one of three relations in place
+of `pf:holds`:
+
+| Outcome | `Rel/@iri` | True when |
+|---|---|---|
+| performed | `pf:performed` | the statement's action was done, as it says |
+| expired | `pf:expired` | its time ran out and the action was not done |
+| breached | `pf:breached` | the duty was broken |
+
+"Fulfilled" does not say which. A prohibition is respected when its time ends with the
+act not done (expired), and a permission may be used (performed) or left unused
+(expired), and different rules follow. The three are separate propositions, and separate
+from `pf:holds`: a value for one says nothing about another. A constitutive statement has
+no outcome, and a permission is never breached. A remedy for a breach is still a
+reparation (section 8.2): `pf:breached` is for a condition that is not one.
+
 Negation is `ruleml:Neg`, strong negation. `ruleml:Naf` (negation as failure) would make
 a judgement nobody has made yet count as "not met".
 
@@ -700,7 +717,7 @@ never lets them decide a kind, a target, a number or an order.
 | a time item's words | Paraphrase on its atom; for a standard, its `xs:string` argument |
 | why a time item has no bound | Comment on its atom, or on the `ruleml:Time` of a date of application |
 | a date of application's words | Comment on the TemporalCharacteristic |
-| a reference's words | Paraphrase on the `pf:holds` atom |
+| a reference's words | Paraphrase on the `pf:holds` or outcome atom |
 | the question of an ambiguous statement | Comment on the Alternatives |
 | a reading's answer | Comment on the member statement |
 
@@ -727,6 +744,9 @@ namespace.
 | `pf:closedInScope` | individual | Rule `@style` | Within the scope (the first formula of `cn-a-<s>`), the rest of the antecedent is necessary as well as sufficient; outside it, nothing is said |
 | `pf:exclusiveOr` | individual | And `@style` | Lowered exclusive disjunction: one `Or` of the limbs followed by pairwise `Neg(And)` exclusions |
 | `pf:holds` | property | `Rel/@iri`, unary | True when the named statement or provision holds |
+| `pf:performed` | property | `Rel/@iri`, unary | True when the named statement's action was done |
+| `pf:expired` | property | `Rel/@iri`, unary | True when the named statement's time ran out and its action was not done |
+| `pf:breached` | property | `Rel/@iri`, unary | True when the named duty was broken |
 | `pf:standard` | property | `Rel/@iri`: the occurrence, the words | A time word with no number; only inside a `pf:Judgement` |
 | `pf:derivedBase` | property | `Rel/@iri`, unary, in the register | The base was derived from the content (RFC 6920); the reading states none |
 | `pf:deadline` | property | `Rel/@iri`, over the occurrence | The occurrence of the action falls within this time limit |
@@ -812,8 +832,8 @@ Conditions
 - **C12** Every atom in the conditions or the requirements has exactly one kind: a fact
   (`Rel` with text and no `@iri`), a judgement (the only formula of a `pf:Judgement`
   Operation, or in a constitutive `then` an atom the register types `pf:Judgement`, and
-  no other atom is so typed) or a reference (`Rel/@iri="pf:holds"`, exactly one `Ind/@iri` argument, and
-  a Paraphrase).
+  no other atom is so typed) or a reference (`Rel/@iri` one of `pf:holds`, `pf:performed`,
+  `pf:expired` and `pf:breached`, exactly one `Ind/@iri` argument, and a Paraphrase).
 - **C13** Every `ruleml:Operation` has `@type="pf:Judgement"` and exactly one formula,
   which is an Atom. `ruleml:Negation`, `ruleml:Naf` and `ruleml:Equivalent` do not occur.
 - **C14** `ruleml:Rule/@style` is absent, `pf:closed` on a rule with no scope, or
@@ -886,6 +906,7 @@ What the first two can and cannot infer, construct by construct:
 | Conditions (And, Or, Xor, Neg, fact atoms) | a rule whose atoms are propositions named by their words (`xor` lowered to `(Or …) ∧ ⋀ ¬(c_i ∧ c_j)`) | nothing |
 | A judgement | an Operation with an unknown `@type`; a consumer that ignores the type may read the inner atom as an ordinary fact | knowing that a person decides it and that it has no default |
 | A reference (`pf:holds`) | an atom with an unknown predicate over a statement IRI; a negation-as-failure reasoner never fires the rule | knowing that the named statement decides it |
+| An outcome (`pf:performed`, `pf:expired`, `pf:breached`) | as for `pf:holds` | knowing how the named statement ended |
 | Closed conditions | an ordinary rule: failed conditions give "not derived" | deriving that the statement is false |
 | A scope | the first conjunct of the antecedent: the rule fires only when it holds, which is right | that closure holds only within it (`pf:closedInScope`); a consumer that never derives falsity draws no wrong conclusion |
 | A time item | the deontic is about one occurrence of the action, `∃occurrence (action(occurrence) ∧ P(occurrence, …))`, with P an unknown predicate | what P says: the bound, the comparator, the event it runs from, the counting convention; so it cannot confirm compliance |
@@ -1011,7 +1032,8 @@ means the same thing in each.
 | `kind` | atom | `fact` (a bare atom), `judgement` (`ruleml:Operation` typed `pf:Judgement`) or `holds` (`pf:holds`) |
 | `kind` | time item | `pf:deadline`, `pf:standard`, `pf:period`, `pf:recurring`, `pf:fromDate` or `pf:until` |
 | `rel` | atom | `ruleml:Rel` text; for `holds`, the atom's `lrml:Paraphrase` |
-| `target` | atom, relation | the `pf:holds` argument; `Override/@under` or `Violation/@keyref` |
+| `outcome` | atom | the relation in place of `pf:holds`: `pf:performed`, `pf:expired` or `pf:breached` |
+| `target` | atom, relation | the argument of `pf:holds` or of an outcome; `Override/@under` or `Violation/@keyref` |
 | `duration` | time item | the `time:hasDuration` slot, a `time:Duration` |
 | `numeric_duration` | duration | `time:numericDuration` |
 | `unit_type` | duration | `time:unitType` |

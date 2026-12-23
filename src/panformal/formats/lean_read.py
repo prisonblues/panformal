@@ -77,7 +77,7 @@ def _enum(words: str) -> dict[str, tuple[Type, ...]]:
 
 # The kernel's inductive types: each constructor's argument types.
 INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
-    "Cond": {"fact": (S,), "judgement": (S,), "reference": (S, S),
+    "Cond": {"fact": (S,), "judgement": (S,), "reference": (S, S), "outcome": (S, S, "Outcome"),
              "sourced": ("SourceLink", "Cond"),
              "and": (_list("Cond"),), "or": (_list("Cond"),), "xor": (_list("Cond"),),
              "not": ("Cond",)},
@@ -91,6 +91,7 @@ INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
     "Kind": _enum("obligation prohibition permission right constitutive"),
     "RelationType": _enum("overrides reparation"),
     "Basis": _enum("text inferred"),
+    "Outcome": _enum("performed expired breached"),
 }  # fmt: skip
 
 KNOWN_TYPES = frozenset(STRUCTURES) | frozenset(INDUCTIVES) | {S, N}
@@ -382,7 +383,7 @@ _KINDS = {"obligation", "prohibition", "permission", "right"}
 _COMPARATORS = {"le": "<=", "lt": "<", "ge": ">=", "gt": ">"}
 _CONVENTIONS = {"eu1182_71": "eu-1182-71", "ukInterpretationAct1978": "uk-interpretation-act-1978"}
 _SNAKE = {"fromDate": "from_date", "workingDay": "working_day"}
-_ATOMS = {"fact": "fact", "judgement": "judgement", "reference": "holds"}
+_ATOMS = {"fact": "fact", "judgement": "judgement", "reference": "holds", "outcome": "holds"}
 # A Statement field's construct and place, for comments on it that nothing reads.
 _FIELD_PLACES = {
     "description": ("description", ".description"),
@@ -713,28 +714,32 @@ class Builder:
         self.unread(comments, model)
         return {"text": value} if link is None else {"text": value, "source": link}
 
+    def atom(self, node: Obj) -> dict:
+        """A condition atom without its source."""
+        out = {"op": "atom", "kind": _ATOMS[node.ctor], "rel": node.fields[0]}
+        if node.ctor in ("reference", "outcome"):
+            out["target"] = node.fields[1]
+            self.targets.append((node.fields[1], node.line))
+        if node.ctor == "outcome":
+            out["outcome"] = node.fields[2].ctor
+        return out
+
     def formula(self, node: Obj, where: str, tree: str) -> dict:
         if node.ctor == "sourced":
             src_obj, inner = node.fields[0], node.fields[1]
             if inner.ctor not in _ATOMS:
                 raise LeanError(
                     node.line,
-                    "`.sourced` wraps a condition atom (`.fact`, `.judgement` or `.reference`)",
+                    "`.sourced` wraps a condition atom (`.fact`, `.judgement`, `.reference` or "
+                    "`.outcome`)",
                 )
-            args = inner.fields
-            out = {"op": "atom", "kind": _ATOMS[inner.ctor], "rel": args[0]}
-            if inner.ctor == "reference":
-                out["target"] = args[1]
-                self.targets.append((args[1], inner.line))
+            out = self.atom(inner)
             out["source"] = self.source_link(src_obj, ("association", f"{where}.source"))
             self.unread(node.comments + inner.comments, (out["kind"], where), linked=False)
             return out
         args = node.fields
         if node.ctor in _ATOMS:
-            out = {"op": "atom", "kind": _ATOMS[node.ctor], "rel": args[0]}
-            if node.ctor == "reference":
-                out["target"] = args[1]
-                self.targets.append((args[1], node.line))
+            out = self.atom(node)
             link = self.notes.one(node.comments)
             self.unread(node.comments, (out["kind"], where))
             return out if link is None else out | {"source": link}

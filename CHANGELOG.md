@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **How a step ended (`outcome`, D31).** A `holds` atom may say `performed`, `expired` or
+  `breached`. Every format reads and writes it. The L4 reader now tells `HENCE` after a
+  MUST (performed) from `HENCE` after a SHANT (expired), reports that `HENCE` and `LEST`
+  on a MAY depend on the L4 release, and no longer reads `LEST` on a MAY as a reparation.
+- **Compatibility.** A writer plugin's coverage table needs an entry for the new
+  construct `outcome`. In the Lean kernel, exhaustive matches over `Cond` need a case for
+  `.outcome`.
+
 ## 0.4.0
 
 - **First-class exclusive disjunction (`xor`).** Added 1-of-n exclusive

@@ -59,7 +59,7 @@ fn matches(x: &V, y: &V, path: &str, reported: &Reported) -> bool {
 /// means that the caller must run the general verifier, including for syntax
 /// outside the generated subset or a reordered but equivalent keyed list.
 pub fn verified(doc: &V, target: &str, output: &str, reported: &[(String, String)]) -> bool {
-    if doc.get("ruleml").is_some() {
+    if doc.get("ruleml").is_some() || crate::needs_reference(doc) {
         return false;
     }
     match target {

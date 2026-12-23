@@ -60,7 +60,8 @@ A condition is an And, Or, Xor (exclusive disjunction: exactly one limb holds) o
 atoms. An atom is a **fact** (a supplied fact
 decides it), a **judgement** (an open-textured standard, such as "appropriate", that a
 person decides; never a free boolean) or a **holds** atom (another statement or
-provision decides it).
+provision decides it). A holds atom may name an **outcome**: how that statement ended
+(performed, expired or breached), rather than whether it holds.
 
 Evaluation semantics, where a writer emits executable code, are four-valued (Belnap:
 `true`, `false`, `neither`, `both`). `neither` covers missing facts and judgements not
