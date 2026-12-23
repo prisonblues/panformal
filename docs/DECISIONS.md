@@ -3151,3 +3151,44 @@ and run by each tool. For made-up rules of each kind, every wrong value is also 
 fail.
 
 (Decided 22 December 2026.)
+
+## D36. Lint
+
+`panformal lint` asks questions of a reading that is already valid. Each is a warning, and
+the command exits 0 whatever it finds.
+
+**Why.** The commonest way a formal reading misleads is a legal question entered as a plain
+fact: "the data were unlawfully processed" looks like something a system could look up.
+`validate` cannot object, since the document is well formed.
+
+**What it asks.**
+
+- A `fact` that turns on a standard ("reasonable", "appropriate", "likely"): is it a
+  `judgement`?
+- A fact or a judgement that states a legal conclusion ("is liable", "is entitled",
+  "unlawfully"): does a rule decide it, so that it should be a `holds` condition?
+- An input whose words are what a constitutive statement of the same reading establishes:
+  should it be a `holds` condition on that statement?
+- Two inputs that differ only in kind, or only in case, spacing or punctuation: are they
+  one? Answering one leaves the other unknown.
+- A constitutive statement with requirements: are they part of the test for the status, and
+  so conditions, or a duty on somebody who already has it, and so a statement of their own?
+  "Is a recognised body if it has a constitution" is the first, and "a recognised body
+  shall have a constitution" the second. The targets differ on which one requirements mean
+  (D35), and once the reading says, they no longer can.
+
+**Why never an error.** The first two work from lists of English words and cannot know the
+law. "The final report includes the type of threat that is likely to have triggered the
+incident" is a fact about a report. They are asked only of a reading whose source is in
+English, or does not say. The others look at the reading itself and work in any
+language.
+
+**Not in `validate`.** A host treats a validation warning as something wrong with the
+document. These are for the person writing the reading, who may have already answered them.
+
+**On the fixtures.** It asks 15 questions, in 7 of the 30 readings. One is whether "evidence
+which the prosecutor thinks is sufficient" is a fact; another is whether "unlawfully
+processed" is left to a person or decided by another provision. The fixtures are not
+changed here: each question is to be decided on its own.
+
+(Decided 22 December 2026.)

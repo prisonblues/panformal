@@ -26,6 +26,10 @@
   they fit; with `-t l4`, `catala`, `scasp` or `lean` it writes them as that format's own
   tests (`validate_cases` and `write_tests` in the library). What a target cannot test is
   listed with the reason.
+- **`panformal lint` (D36).** Questions to ask of a valid reading, as warnings: a fact
+  whose words are a standard or a legal conclusion, an input that asks what another
+  statement establishes, inputs that differ only in kind or spelling, and requirements on a
+  constitutive statement. It never fails.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
   construct: `outcome`, `time.beginnings`, `presumption` and `presumption.burden`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.

@@ -224,6 +224,7 @@ From the command line:
 panformal --list-formats
 panformal validate rules.lrml
 panformal check rules.lrml                    # the profile's conformance rules
+panformal lint rules.lrml                     # questions to ask of a valid reading
 panformal rules.lrml -t json -o rules.panformal.json
 panformal coverage -t l4
 panformal rules.lrml -t l4 -o out.l4 --report loss.json

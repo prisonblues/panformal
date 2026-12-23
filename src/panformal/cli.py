@@ -11,6 +11,7 @@ from .cache import DirectoryCache
 from .cases import validate_cases, write_tests
 from .convert import VERSION, ConversionResult, convert, read_with_imports
 from .formats.legalruleml._check import check as check_profile
+from .lint import lint
 from .model import InvalidDocument, validate
 from .modules import load_modules
 from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_LOST, EXIT_OK
@@ -23,6 +24,7 @@ panformal -f FORMAT -t FORMAT INPUT [-o OUTPUT] [--report FILE] [--accept approx
        panformal --list-formats
        panformal validate [-f FORMAT] INPUT
        panformal check INPUT
+       panformal lint [-f FORMAT] INPUT
        panformal tests INPUT CASES [-f FORMAT] [-t FORMAT -o DIR] [--accept loss]
        panformal coverage -t FORMAT"""
 
@@ -30,7 +32,7 @@ panformal -f FORMAT -t FORMAT INPUT [-o OUTPUT] [--report FILE] [--accept approx
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     commands = {"validate": _validate, "check": _check, "coverage": _coverage, "batch": _batch}
-    commands["tests"] = _tests
+    commands |= {"tests": _tests, "lint": _lint}
     if argv and argv[0] in commands:
         return commands[argv[0]](argv[1:])
     return _convert(argv)
@@ -199,6 +201,22 @@ def _coverage(argv: list[str]) -> int:
         print(f"{construct:<{width}}  {support.level:<7}{note}".rstrip())
     level = "structural" if fmt.structural else "refused"
     print(f"{'ruleml':<{width}}  {level}  foreign RuleML is unevaluated")
+    return EXIT_OK
+
+
+def _lint(argv: list[str]) -> int:
+    """Print the questions `lint` asks of a valid reading. They are never errors."""
+    parser = argparse.ArgumentParser(prog="panformal lint")
+    parser.add_argument("input")
+    parser.add_argument("-f", "--from", dest="source")
+    args = parser.parse_args(argv)
+    try:
+        text, source, modules = _read_program(args.input, _source_format(args.source, args.input))
+        doc = read_with_imports(text, source, modules=modules).doc
+    except (ValueError, OSError) as exc:
+        return _fail(exc)
+    for issue in lint(doc):
+        print(issue)
     return EXIT_OK
 
 

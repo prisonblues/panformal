@@ -84,8 +84,10 @@ makes it a condition ("unless the contrary is proved"), it is one.
 
 **Requirements.** What a duty requires says how it is met, and changes no value here. For
 a constitutive statement with requirements the targets differ: L4 and s(CASP) say it holds
-only when they are met, Lean and Catala give them apart. This page does not yet say which
-is right. No fixture has such a statement, and cases do not test one (section 4).
+only when they are met, Lean and Catala give them apart. Which is right depends on the
+text, so a reading should say: what the status turns on is a condition, and what is asked
+of somebody who has it is a duty of its own. `panformal lint` asks. No fixture has such a
+statement, and cases do not test one (section 4).
 
 **Readings.** An ambiguous statement says what the chosen reading says. At most one
 reading can be chosen at a time. A choice of two is not a reading at all, and a
