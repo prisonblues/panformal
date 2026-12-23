@@ -5,7 +5,7 @@ is critical, is that item's result and never stops the others. Results come back
 input order, the same whether one process does the work or many.
 """
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -16,8 +16,8 @@ from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_OK, Accept
 if TYPE_CHECKING:
     from .cache import VerifyCache
 
-# A model, or a text and the format to read it from.
-Item = dict | tuple[str, str]
+# A model, or a text, the format to read it from and, if any, the modules it imports.
+Item = dict | tuple[str, str] | tuple[str, str, Mapping[str, str]]
 # Worst first: an exit code's rank when a batch reports one code for all its items.
 SEVERITY = (EXIT_INTERNAL, EXIT_ERROR, 3, 4, EXIT_OK)
 
@@ -96,7 +96,8 @@ def convert_many(
     """Convert each item to each target, in a pool of `workers` processes.
 
     An item is a model, or a (text, source format) pair, which is read with
-    `read_with_imports` (with `strict` and `verify` as given). `workers=None` uses every
+    `read_with_imports` (with `strict` and `verify` as given); a third member holds the
+    modules the text imports, by name (D34). `workers=None` uses every
     CPU; `workers=1` works in this process, with no pool. A pool's processes are
     spawned, not forked, so this is safe on any platform and in a threaded host; a
     host's main module must then be importable (guard it with `if __name__ ==
@@ -287,7 +288,7 @@ def _model(item: Item, options: Options, store: "VerifyCache | None") -> tuple[d
 
             check(item)
         return item, {"source_format": "model", "imports": None}
-    text, source = item
+    text, source, *rest = item
     got = read_with_imports(
         text,
         source,
@@ -296,6 +297,7 @@ def _model(item: Item, options: Options, store: "VerifyCache | None") -> tuple[d
         verify=options.verify,
         raise_critical=False,
         cache=store,
+        modules=rest[0] if rest else None,
     )
     return got.doc, {"source_format": source, "imports": got.imports}
 

@@ -8,7 +8,8 @@ HENCE … LEST), IF chains with one or more outcomes, boolean DECIDE rules, ASSU
 and enumerated party types. Inputs may be of any type, and records may be declared: a
 BOOLEAN field (`p's ok`) is a condition, and a comparison of inputs, fields and constants
 (with arithmetic and percentages inside it) is one fact whose words are its code
-(DECISIONS D23). `IMPORT prelude` and `IMPORT daydate` are accepted. Whatever falls
+(DECISIONS D23). `IMPORT prelude` and `IMPORT daydate` are accepted, and the modules of an
+encoding split over several files are read with it when they are given (D34). Whatever falls
 outside that subset is refused with the first line it is on, never read by guesswork;
 test blocks (#EVAL, #ASSERT, …) are skipped and logged, whatever their syntax.
 
@@ -18,14 +19,14 @@ state of a duty that is not met, not a reparation (D19). An input's `@desc` is r
 for its kind.
 """
 
-import base64
-import hashlib
 import json
 import re
+from collections.abc import Mapping
 
 from ..model import VERSION, canonical, is_external
 from ..report import ImportLog
 from . import l4 as writer
+from .l4_program import File, Program
 from .l4_syntax import (
     ARITHMETIC,
     COMPARISONS,
@@ -45,7 +46,6 @@ from .l4_syntax import (
     Name,
     Not,
     Paren,
-    Parser,
     Percent,
     Record,
     Refuse,
@@ -77,32 +77,46 @@ _COMPARISON = (
 )
 
 
-def read(text: str, log: ImportLog | None = None) -> dict:
-    """Read L4 text into a model document.
+def read(text: str, log: ImportLog | None = None, modules: Mapping[str, str] | None = None) -> dict:
+    """Read L4 text into a model document, with the modules it imports, by name (D34).
 
     The source is the file's `@ref url`, or else a digest of the text: a file name is not
     an IRI, and a profile document names every source by one.
     """
     log = log if log is not None else ImportLog("l4", strict=True)
-    tokens, comments = lex(text)
-    parser = Parser(tokens)
-    decls = parser.declarations()
-    if any(c.text.startswith(TAG) for c in comments):
-        return _stored(text, comments)
-    urls = [(t.extra[4:].strip(), t.line) for t in tokens if _url_ref(t)]
-    reader = _Reader(decls, urls[0][0] if urls else _digest(text), _Code(text, tokens))
-    doc = reader.document()
-    _pend_file(reader, parser, urls)
+    program = Program(text, modules or {})
+    main, *imported = program.files
+    if any(c.text.startswith(TAG) for c in main.comments):
+        return _stored(text, main.comments)
+    try:
+        _check_imported(imported)
+        reader = _Reader(program)
+        doc = reader.document()
+    except L4Error as exc:
+        raise program.placed(exc) from exc
+    for file in program.files:
+        _pend_file(reader, file)
     reader.log_into(log, doc)
     return canonical(doc)
 
 
-def _url_ref(token: Token) -> bool:
-    return token.kind == "annotation" and token.text == "@ref" and token.extra.startswith("url ")
+def _check_imported(files: list[File]) -> None:
+    """A module that carries its model in comments: reading its code alone, silently,
+    would drop what only the comments hold."""
+    for file in files:
+        stored = next((c for c in file.comments if c.text.startswith(TAG)), None)
+        if stored is not None:
+            raise L4Error(
+                stored.line,
+                "panformal wrote this module and its model is in the comments, which are read "
+                "only when the module is read on its own. Delete every `-- panformal-model:` "
+                "comment to read its code as part of another file",
+            )
 
 
-def _pend_file(reader: "_Reader", parser: Parser, urls: list[tuple[str, int]]) -> None:
+def _pend_file(reader: "_Reader", file: File) -> None:
     """What the parser skipped, and the file's own annotations, for the log."""
+    parser, urls = file.parser, file.urls
     for directive, line in parser.skipped:
         detail = "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
         reader.pend(line, "lose", f"L4 {directive}", detail)
@@ -117,12 +131,6 @@ def _pend_file(reader: "_Reader", parser: Parser, urls: list[tuple[str, int]]) -
         if url != urls[0][0]:
             detail = f"the file's source is its first @ref url; {url} is not carried"
             reader.pend(line, "lose", "L4 @ref url", detail)
-
-
-def _digest(text: str) -> str:
-    """A named-information URI (RFC 6920) for the text, when nothing names its source."""
-    raw = hashlib.sha256(text.encode("utf-8")).digest()
-    return "ni:///sha-256;" + base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
 
 
 # The panformal route: the model in comments, used only while the code still matches it.
@@ -239,7 +247,8 @@ Pending = tuple[int, str, str, str, tuple | None]  # (line, lose|approximate, co
 
 
 class _Reader:
-    """Reads the declarations of one file. Statements come in the order of their rules.
+    """Reads the declarations of a program: a file, then the modules it imports.
+    Statements come in the order of their rules.
 
     What it cannot carry is kept as pending entries and logged once the document is
     built (`log_into`), so a refusal comes first and each entry can name its place in
@@ -247,21 +256,23 @@ class _Reader:
     number under `_marks`, which canonical form drops.
     """
 
-    def __init__(self, decls: list, source: str, code: _Code) -> None:
-        self.source = source
-        self.code = code
+    def __init__(self, program: Program) -> None:
+        self.program = program
+        self.code = _Code(program.text, program.tokens)
         self.pending: list[Pending] = []
         self.used: set[str] = set()  # the ASSUMEs a rule reads
         self.made: dict[str, list[str]] = {}  # a rule's name: the keys of its statements
-        self.decls = decls
+        self.decls = decls = program.decls
+        self._check_types()
         self.records = {d.name: d for d in decls if isinstance(d, Record)}
         self.enums = {d.name: d for d in decls if isinstance(d, Declare)}
         self.assumes: dict[str, Assume] = {}
         self.rules: dict[str, Rule] = {}
         for decl in decls:
             if isinstance(decl, (Assume, Rule)):
-                if decl.name in self.rules or decl.name in self.assumes:
-                    raise L4Error(decl.line, f"{decl.name} is defined twice")
+                first = self.rules.get(decl.name) or self.assumes.get(decl.name)
+                if first is not None:
+                    raise L4Error(decl.line, self._twice(decl, first))
                 where = self.assumes if isinstance(decl, Assume) else self.rules
                 where[decl.name] = decl
         self.helpers = self._helpers()
@@ -275,6 +286,30 @@ class _Reader:
         self.refs: list[tuple[str, int]] = []  # references to check once every rule is read
         self.starts: dict[str, list[tuple[str, dict, int]]] = {}  # rule named after HENCE
         self.parties = self._parties()
+
+    def _twice(self, decl, first) -> str:
+        """Two declarations of one name. L4 accepts them until something uses the name;
+        the model would have to pick one, so the reader refuses both."""
+        said = f"{decl.name} is defined twice"
+        file = self.program.file_at
+        if file(decl.line) is file(first.line):
+            return said
+        return f"{said}: also at {self.program.where(first.line)}"
+
+    def _check_types(self) -> None:
+        """A type two files declare: which one a rule means is not for the reader to guess."""
+        seen: dict[str, Record | Declare] = {}
+        for decl in self.decls:
+            if isinstance(decl, (Record, Declare)):
+                first = seen.setdefault(decl.name, decl)
+                if self.program.file_at(first.line) is not self.program.file_at(decl.line):
+                    raise L4Error(decl.line, self._twice(decl, first))
+
+    def _check_seen(self, text: str, line: int, decl) -> None:
+        """L4 gives a file the names of what it imports, directly or not, and no others."""
+        if not self.program.sees(line, decl.line):
+            place = self.program.where(decl.line)
+            raise L4Error(line, f"{text} is declared at {place}, which is not imported here")
 
     def _helpers(self) -> dict[str, Rule]:
         """The writer's `r applies` rules, by r: only in the writer's exact shape, and only
@@ -325,7 +360,7 @@ class _Reader:
                 places = [(kind, f"statements[{index[key]}]{path}") if key in index else None]
             entries += [(line, level, construct, detail, place) for place in places]
         for line, level, construct, detail, place in sorted(entries, key=lambda e: e[0]):
-            getattr(log, level)(construct, f"line {line}", detail, place)
+            getattr(log, level)(construct, self.program.where(line), detail, place)
 
     def document(self) -> dict:
         statements = []
@@ -341,7 +376,10 @@ class _Reader:
                 raise L4Error(line, f"the reference to {ref} names no statement of this file")
         parents = self._hierarchy()
         self._pend_declarations()
-        doc: dict = {"profile_version": VERSION, "primary_source": {"same_as": self.source}}
+        doc: dict = {
+            "profile_version": VERSION,
+            "primary_source": {"same_as": self.program.files[0].source},
+        }
         if self.parties:
             doc["roles"] = self._role_list(parents)
         doc["statements"] = statements
@@ -546,7 +584,7 @@ class _Reader:
                 detail += "statement says nothing there"
                 self.pend(refuse.line, "lose", "L4 REFUSE", detail)
         branches, scope = self._branches(rule, tests)
-        head = {"key": sid, "source": self._source(rule.annotations.ref)}
+        head = {"key": sid, "source": self._source(rule.annotations.ref, rule.line)}
         if rule.annotations.desc:
             head["description"] = "\n".join(rule.annotations.desc)
         if scope is not None:
@@ -664,8 +702,8 @@ class _Reader:
                 "rules, not computed values (DECISIONS D16)",
             )
 
-    def _source(self, refs: list[str]) -> dict:
-        link = {"system_source": self.source}
+    def _source(self, refs: list[str], line: int) -> dict:
+        link = {"system_source": self.program.file_at(line).source}
         cited = [r for r in refs if not r.startswith("url ")]
         if cited:
             link["ref_id"] = cited[-1]
@@ -684,6 +722,7 @@ class _Reader:
             owner = self.helper_of.get(item.text) if isinstance(item, Name) else None
             if owner is None or owner not in self.ids:
                 return None
+            self._check_seen(item.text, item.line, self.rules[item.text])
             owners.append(owner)
         return owners
 
@@ -771,6 +810,7 @@ class _Reader:
         """One PARTY … rule, then the rules its HENCE and LEST start."""
         if d.party.text not in self.parties:
             raise L4Error(d.line, f"PARTY {d.party.text} is not a constructor of a party type")
+        self._constructor_type(d.party)
         if d.modal == "DO":
             return self._do(rule, head, d, conditions)
         statement = {"key": head["key"], "modality": _MODAL_KINDS.get(d.modal, "permission")}
@@ -842,6 +882,7 @@ class _Reader:
             if isinstance(item, Name) and item.text in self.ids:
                 if not _regulative_rule(self.rules[item.text]):
                     raise L4Error(item.line, f"{word} names {item.text}, which is no PARTY rule")
+                self._check_seen(item.text, item.line, self.rules[item.text])
                 self.starts.setdefault(item.text, []).append((rule.name, condition, item.line))
             elif isinstance(item, Deontic):
                 key = _unique(f"{parent['key']}.{word.lower()}", self.taken)
@@ -883,6 +924,7 @@ class _Reader:
                 and item.text in self.ids
                 and _regulative_rule(self.rules[item.text])
             ):
+                self._check_seen(item.text, item.line, self.rules[item.text])
                 self._relate(self.ids[item.text], _relation("reparation", sid), item.line)
             elif isinstance(item, Deontic):
                 head = {
@@ -1006,6 +1048,7 @@ class _Reader:
                 f"{self.code.words(node)} reads a field of a {kind}, which is no record type "
                 "this file declares",
             )
+        self._check_seen(f"the record type {kind}", node.line, record)
         if node.name.text not in record.fields:
             raise L4Error(node.line, f"the record type {kind} has no field {node.name.text}")
         return record.fields[node.name.text]
@@ -1016,11 +1059,12 @@ class _Reader:
         if param is not None:
             return param.type
         if text in self.assumes:
+            self._check_seen(text, name.line, self.assumes[text])
             self.used.add(text)
             return self.assumes[text].type
         if not name.quoted and text in ("TRUE", "FALSE"):
             return ("BOOLEAN",)
-        enum = next((e for e in self.enums.values() if text in e.constructors), None)
+        enum = self._constructor_type(name)
         if enum is not None:
             return (enum.name,)
         if text in rule.where or text in self.rules:
@@ -1030,6 +1074,14 @@ class _Reader:
                 "so a comparison may read only inputs, their fields and constants",
             )
         raise L4Error(name.line, f"{text} is not an input, a field or a constant of this file")
+
+    def _constructor_type(self, name: Name) -> Declare | None:
+        """The enumerated type of a constructor, out of those its file can see."""
+        types = [e for e in self.enums.values() if name.text in e.constructors]
+        seen = [e for e in types if self.program.sees(name.line, e.line)]
+        if types and not seen:
+            self._check_seen(name.text, name.line, types[0])
+        return seen[0] if seen else None
 
     def _atom(self, rule: Rule, name: Name) -> dict:
         """A name in a condition: an input (ASSUME or GIVEN), or another boolean rule."""
@@ -1041,10 +1093,12 @@ class _Reader:
             _boolean(name, param.type)
             return self._input(text, [param.desc] if param.desc else [], None, name.line)
         if text in self.assumes:
+            self._check_seen(text, name.line, self.assumes[text])
             self.used.add(text)
             _boolean(name, self.assumes[text].type)
             notes = self.assumes[text].annotations
-            return self._input(text, notes.desc, self._source(notes.ref), name.line)
+            source = self._source(notes.ref, self.assumes[text].line)
+            return self._input(text, notes.desc, source, name.line)
         if text in self.scope_of:
             raise L4Error(
                 name.line,
@@ -1058,6 +1112,7 @@ class _Reader:
                 "only where panformal's writer tests it",
             )
         if text in self.ids and not _regulative_rule(self.rules[text]):
+            self._check_seen(text, name.line, self.rules[text])
             return {"op": "atom", "kind": "holds", "rel": text, "target": self.ids[text]}
         raise L4Error(name.line, f"{text} is not a BOOLEAN input or a boolean rule of this file")
 

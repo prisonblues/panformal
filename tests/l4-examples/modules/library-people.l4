@@ -1,0 +1,9 @@
+@ref url https://example.org/library/people
+
+DECLARE Person IS ONE OF
+  borrower
+  librarian
+
+DECLARE Act IS ONE OF
+  `return the book`
+  `pay the charge`

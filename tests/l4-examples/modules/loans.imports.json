@@ -1,0 +1,25 @@
+[
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 #ASSERT",
+    "where": "line 25",
+    "detail": "a test of the rules, not a rule: the model holds rules only (DECISIONS D21)"
+  },
+  {
+    "level": "lost",
+    "stage": "read",
+    "construct": "L4 DECLARE … HAS",
+    "where": "line 4 of module `library-definitions`",
+    "detail": "the record type Loan: the model has no types. A field that a condition reads is in that condition's words"
+  },
+  {
+    "level": "approximated",
+    "stage": "read",
+    "construct": "L4 comparison",
+    "where": "line 11",
+    "detail": "a comparison, read as one fact whose words are its code: a person or system supplies whether it holds, and the model does not compute it (DECISIONS D23)",
+    "model_construct": "fact",
+    "model_where": "statements[0].if.formulas[1]"
+  }
+]

@@ -231,6 +231,17 @@ panformal rules.lrml -t lean -o Rules.lean     # read LegalRuleML, write Lean (l
 panformal rules.l4 -t legalruleml --lrml-form compact
 ```
 
+An L4 file is read with the modules it imports, which the command line finds beside it. A
+library caller gathers them first, from a folder or from anywhere else:
+
+```python
+from panformal import load_modules, read_with_imports
+
+modules = load_modules(text, "l4", "encodings/my-act")  # or a function, name -> text
+got = read_with_imports(text, "l4", modules=modules)
+got.doc, got.imports  # one reading, and what the reader could not carry into it
+```
+
 A conversion that loses something exits 3, and one that only approximates
 something (carries it in a weaker form) exits 4. `--accept approx` or
 `--accept loss` says what the caller tolerates. Output and report are written

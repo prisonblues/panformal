@@ -507,7 +507,7 @@ def test_a_clause_left_of_its_party_is_refused():
 L4_REJECTS = {
     "an import of a module of the encoding's own": (
         "IMPORT `coa-core`\n",
-        "imports the module `coa-core`, which this reader cannot resolve",
+        "imports the module `coa-core`, which is not here",
     ),
     "a number input as a condition": (
         "ASSUME age IS A NUMBER\nGIVETH A BOOLEAN\nDECIDE `adult` IF age\n",

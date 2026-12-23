@@ -1,0 +1,25 @@
+-- A made-up library's rules, split over files as real encodings are. Not any law.
+@ref url https://example.org/library/loans
+IMPORT prelude
+IMPORT `library-people`
+IMPORT `library-definitions`
+
+@ref rule 1
+GIVEN loan IS A Loan
+GIVETH A DEONTIC Person Act
+`rule 1` MEANS
+  IF `the book is overdue` AND loan's `days held` GREATER THAN 21
+  THEN PARTY borrower
+       MUST `return the book`
+       WITHIN 7
+       LEST `rule 2`
+  ELSE FULFILLED
+
+@ref rule 2
+GIVETH A DEONTIC Person Act
+`rule 2` MEANS
+  PARTY borrower
+  MUST `pay the charge`
+  WITHIN 14
+
+#ASSERT TRUE

@@ -1,0 +1,16 @@
+@ref url https://example.org/library/definitions
+IMPORT `library-people`
+
+DECLARE Loan HAS
+  `days held` IS A NUMBER
+
+@ref section 4
+@desc judgement
+ASSUME `the librarian agreed to a longer loan` IS A BOOLEAN
+ASSUME `the return date has passed` IS A BOOLEAN
+
+@ref section 5
+GIVETH A BOOLEAN
+DECIDE `the book is overdue` IF
+      `the return date has passed`
+  AND NOT `the librarian agreed to a longer loan`

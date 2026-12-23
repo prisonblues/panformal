@@ -23,6 +23,9 @@ Source: [legalese/l4-ide](https://github.com/legalese/l4-ide) at commit
 The last three were vendored on 11 December 2026 and pinned on the same day
 (DECISIONS D23). `work/research/encoded-laws.md` records how they were chosen.
 
+The `modules/` folder holds an example of our own, a made-up library's rules split over
+three files, for `tests/test_l4_modules.py` (DECISIONS D34).
+
 The `stress/` folder holds third-party, AI-written encodings of real law, which are not
 trusted readings; its own README and `tests/test_l4_commons.py` say how they are used.
 

@@ -11,6 +11,7 @@ from .cache import DirectoryCache
 from .convert import VERSION, ConversionResult, convert, read_with_imports
 from .formats.legalruleml._check import check as check_profile
 from .model import InvalidDocument, validate
+from .modules import load_modules
 from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_OK
 
 USAGE = """\
@@ -76,7 +77,7 @@ def _convert(argv: list[str]) -> int:
         parser.error("INPUT and -t FORMAT are required")
     try:
         source = _source_format(args.source, args.input)
-        result = _run(args, source, _read_input(args.input))
+        result = _run(args, *_read_program(args.input, source))
     except (InvalidDocument, ValueError, OSError) as exc:
         return _fail(exc)
     _write_output(args.output, result.text)
@@ -87,7 +88,7 @@ def _convert(argv: list[str]) -> int:
     return result.exit_code(args.accept)
 
 
-def _run(args: argparse.Namespace, source: str, text: str) -> ConversionResult:
+def _run(args: argparse.Namespace, text: str, source: str, modules: dict) -> ConversionResult:
     """Read and convert; a broken steel thread is kept in the report, to exit 5 (D25)."""
     verify, store = not args.no_verify, _store(args.cache)
     got = read_with_imports(
@@ -98,6 +99,7 @@ def _run(args: argparse.Namespace, source: str, text: str) -> ConversionResult:
         verify=verify,
         raise_critical=False,
         cache=store,
+        modules=modules,
     )
     target = _lrml_target(args.target, args.lrml_form)
     return convert(
@@ -145,9 +147,8 @@ def _validate(argv: list[str]) -> int:
     args = parser.parse_args(argv)
     try:
         source = _source_format(args.source, args.input)
-        got = read_with_imports(
-            _read_input(args.input), source, validate=False, raise_critical=False
-        )
+        text, _, modules = _read_program(args.input, source)
+        got = read_with_imports(text, source, validate=False, raise_critical=False, modules=modules)
     except (ValueError, OSError) as exc:
         return _fail(exc)
     for critical in got.imports.critical:
@@ -209,7 +210,7 @@ def _batch(argv: list[str]) -> int:
     try:
         paths = _batch_inputs(args.inputs, args.source)
         outputs = _batch_outputs(paths, args.target, args.output)
-        items = [(_read_input(str(p)), source) for p, source in paths]
+        items = [_read_program(str(p), source) for p, source in paths]
         batch = convert_many(
             items,
             args.target,
@@ -343,6 +344,15 @@ def _source_format(name: str | None, path: str) -> str:
 
 def _read_input(path: str) -> str:
     return sys.stdin.read() if path == "-" else Path(path).read_text("utf-8")
+
+
+def _read_program(path: str, source: str) -> tuple[str, str, dict[str, str]]:
+    """The input, its format and the modules it imports from its own folder (D34).
+    Standard input has no folder, so it can import none."""
+    text = _read_input(path)
+    if path == "-":
+        return text, source, {}
+    return text, source, load_modules(text, source, Path(path).parent)
 
 
 def _write_output(path: str | None, text: str) -> None:

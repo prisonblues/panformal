@@ -31,6 +31,8 @@ from . import _native
 from .report import Critical, ImportEntry, ImportLog
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from .formats import Format
     from .ledger import Ledger
 
@@ -244,11 +246,18 @@ def check(body: dict, ledger: "Ledger", text: str) -> list[Critical]:
 # Readings (D27)
 
 
-def read_key(text: str, fmt: "Format", panformal_version: str, options: dict) -> str:
+def read_key(
+    text: str,
+    fmt: "Format",
+    panformal_version: str,
+    options: dict,
+    modules: "Mapping[str, str] | None" = None,
+) -> str:
     """The cache key of reading `text` as `fmt`: a SHA-256 over the input's bytes, the
     format, its output version (which stands for its reader's), panformal's version, the
     code's fingerprint and the options that change what a read checks or gives back
-    (strict, validate, verify), behind `READ_PREFIX`."""
+    (strict, validate, verify), and over the name and bytes of each module read with it
+    (D34), behind `READ_PREFIX`."""
     head = [
         "panformal-read",
         ENTRY_VERSION,
@@ -257,6 +266,10 @@ def read_key(text: str, fmt: "Format", panformal_version: str, options: dict) ->
         panformal_version,
         code_fingerprint(),
         sorted(options.items()),
+        [
+            [name, hashlib.sha256(module.encode("utf-8", "surrogatepass")).hexdigest()]
+            for name, module in sorted((modules or {}).items())
+        ],
     ]
     digest = hashlib.sha256(json.dumps(head).encode() + b"\n")
     # A str may hold lone surrogates; surrogatepass still gives each text its own bytes.
