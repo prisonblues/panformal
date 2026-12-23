@@ -29,6 +29,16 @@ pub const COMPARATOR: &str = "https://w3id.org/panformal/ns/profile#comparator";
 pub const QUALIFIER: &str = "https://w3id.org/panformal/ns/profile#qualifier";
 pub const BEARER: &str = "https://w3id.org/panformal/ns/profile#bearer";
 pub const AUXILIARY_PARTY: &str = "https://w3id.org/panformal/ns/profile#auxiliaryParty";
+pub const PRESUMPTION: &str = "https://w3id.org/panformal/ns/profile#presumption";
+pub fn presumptions(name: &str) -> &'static str {
+    match name {
+        "rebuttable" => "https://w3id.org/panformal/ns/profile#rebuttable",
+        "conclusive" => "https://w3id.org/panformal/ns/profile#conclusive",
+        "unstated" => "https://w3id.org/panformal/ns/profile#unstated",
+        _ => unreachable!("unknown vocabulary term {name}"),
+    }
+}
+pub const BURDEN: &str = "https://w3id.org/panformal/ns/profile#burden";
 pub const UNIT_WORKING_DAY: &str = "https://w3id.org/panformal/ns/profile#unitWorkingDay";
 pub const OCCURRENCE: &str = "occurrence";
 pub fn time_kinds(name: &str) -> &'static str {

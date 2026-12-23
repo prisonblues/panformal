@@ -102,8 +102,8 @@ input(fact, a_certificate_signed_by_or_on_behalf_of_the, 'a certificate signed b
 input(fact, a_certificate_states_that_date_and_purports_to, 'a certificate states that date and purports to be so signed').
 #pred fact(a_certificate_states_that_date_and_purports_to) :: 'a certificate states that date and purports to be so signed'.
 % section 31(2): "unless the contrary is proved"
-input(fact, the_contrary_is_proved, 'the contrary is proved').
-#pred fact(the_contrary_is_proved) :: 'the contrary is proved'.
+input(fact, it_is_proved_that_the_certificate_was_not_signed, 'it is proved that the certificate was not signed by or on behalf of the prosecutor').
+#pred fact(it_is_proved_that_the_certificate_was_not_signed) :: 'it is proved that the certificate was not signed by or on behalf of the prosecutor'.
 
 % s31-1: permission
 % section 31(1): "Notwithstanding anything in section 127(1) of the Magistrates' Courts Act 1980 (c. 43), a magistrates' court may try an information relating to an offence under this Act if the information is laid—"
@@ -127,8 +127,10 @@ relation('s31-1', override, 'http://www.legislation.gov.uk/id/ukpga/1980/43/sect
 statement('s31-2-a', constitutive).
 as_drafted('s31-2-a', 'shall be conclusive evidence of that fact').
 % section 31(2): "shall be conclusive evidence of that fact"
-action('s31-2-a', 'the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge').
-#pred applies('s31-2-a') :: 's31-2-a (section 31(2)) holds: the certificate is conclusive evidence of the date on which the evidence came to the prosecutor\'s knowledge'.
+presumption('s31-2-a', conclusive).
+% section 31(2): "shall be conclusive evidence of that fact"
+action('s31-2-a', 'for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor\'s knowledge on the date that the certificate states').
+#pred applies('s31-2-a') :: 's31-2-a (section 31(2)) holds: for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor\'s knowledge on the date that the certificate states'.
 #pred met('s31-2-a') :: 'the conditions of s31-2-a (section 31(2)) are met'.
 applies('s31-2-a') :- met('s31-2-a').
 met('s31-2-a') :- fact(a_certificate_signed_by_or_on_behalf_of_the).
@@ -138,9 +140,11 @@ met('s31-2-a') :- fact(a_certificate_signed_by_or_on_behalf_of_the).
 % Jurisdiction: https://w3id.org/panformal/ns/profile#extentEW
 statement('s31-2-b', constitutive).
 as_drafted('s31-2-b', 'shall be treated as so signed').
+% section 31(2): "unless the contrary is proved"
+presumption('s31-2-b', rebuttable).
 % section 31(2): "shall be treated as so signed"
-action('s31-2-b', 'the certificate is treated as so signed').
-#pred applies('s31-2-b') :: 's31-2-b (section 31(2)) holds: the certificate is treated as so signed'.
+action('s31-2-b', 'for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor').
+#pred applies('s31-2-b') :: 's31-2-b (section 31(2)) holds: for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor'.
 #pred met('s31-2-b') :: 'the conditions of s31-2-b (section 31(2)) are met'.
 applies('s31-2-b') :- met('s31-2-b').
-met('s31-2-b') :- fact(a_certificate_states_that_date_and_purports_to), -fact(the_contrary_is_proved).
+met('s31-2-b') :- fact(a_certificate_states_that_date_and_purports_to), -fact(it_is_proved_that_the_certificate_was_not_signed).

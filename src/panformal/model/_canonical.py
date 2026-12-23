@@ -14,10 +14,11 @@ LINK = ("system_source", "ref_id", "quote", "prefix")
 ROLE = ("key", "label", "sub_class_of", "source")
 TERM = ("key", "label", "is_defined_by", "source")
 STATEMENT = (
-    "key", "description", "modality", "paraphrase", "bearer", "auxiliary_party", "action",
-    "object", "scope", "if", "closed", "requirements", "times", "relations", "question",
+    "key", "description", "modality", "paraphrase", "presumption", "bearer", "auxiliary_party",
+    "action", "object", "scope", "if", "closed", "requirements", "times", "relations", "question",
     "alternatives", "source", "jurisdiction",
 )  # fmt: skip
+PRESUMPTION = ("kind", "burden", "source")
 TEXT = ("text", "source")
 ATOM = ("op", "kind", "rel", "target", "outcome", "source")
 JUNCTION = ("op", "formulas")
@@ -90,6 +91,8 @@ def _term(term: dict) -> dict:
 
 def _statement(statement: dict) -> dict:
     out = _pick(statement, STATEMENT)
+    if "presumption" in out:
+        out["presumption"] = _with_source(out["presumption"], PRESUMPTION)
     for field in ("action", "object"):
         if field in out:
             out[field] = _text(out[field])

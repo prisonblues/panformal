@@ -1,0 +1,115 @@
+{
+  "from": "model",
+  "to": "legalruleml-compact",
+  "panformal": "0.4.0",
+  "writer_version": "7",
+  "lost": [],
+  "approximated": [],
+  "stages": {
+    "read": {
+      "format": "model"
+    },
+    "model": {
+      "occurrences": 65
+    },
+    "write": {
+      "format": "legalruleml-compact",
+      "output_version": "7"
+    },
+    "verify": {
+      "done": true,
+      "result": "ok",
+      "read_back_entries": 0
+    }
+  },
+  "ledger": {
+    "occurrences": 65,
+    "carried": 65,
+    "approximated": 0,
+    "lost": 0,
+    "read": null,
+    "constructs": {
+      "base": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "legal_source": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "role": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "obligation": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "right": {
+        "carried": 1,
+        "approximated": 0,
+        "lost": 0
+      },
+      "constitutive_statement": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "paraphrase": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "presumption": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "presumption.burden": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "bearer": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "no_bearer": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "action": {
+        "carried": 6,
+        "approximated": 0,
+        "lost": 0
+      },
+      "rule.if": {
+        "carried": 4,
+        "approximated": 0,
+        "lost": 0
+      },
+      "fact": {
+        "carried": 3,
+        "approximated": 0,
+        "lost": 0
+      },
+      "judgement": {
+        "carried": 6,
+        "approximated": 0,
+        "lost": 0
+      },
+      "association": {
+        "carried": 23,
+        "approximated": 0,
+        "lost": 0
+      }
+    }
+  },
+  "critical": []
+}

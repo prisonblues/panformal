@@ -78,9 +78,17 @@
       "key": "s31-2-a",
       "modality": null,
       "paraphrase": "shall be conclusive evidence of that fact",
+      "presumption": {
+        "kind": "conclusive",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "shall be conclusive evidence of that fact"
+        }
+      },
       "bearer": null,
       "action": {
-        "text": "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge",
+        "text": "for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor's knowledge on the date that the certificate states",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",
@@ -108,9 +116,17 @@
       "key": "s31-2-b",
       "modality": null,
       "paraphrase": "shall be treated as so signed",
+      "presumption": {
+        "kind": "rebuttable",
+        "source": {
+          "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
+          "ref_id": "section 31(2)",
+          "quote": "unless the contrary is proved"
+        }
+      },
       "bearer": null,
       "action": {
-        "text": "the certificate is treated as so signed",
+        "text": "for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor",
         "source": {
           "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
           "ref_id": "section 31(2)",
@@ -136,7 +152,7 @@
               {
                 "op": "atom",
                 "kind": "fact",
-                "rel": "the contrary is proved",
+                "rel": "it is proved that the certificate was not signed by or on behalf of the prosecutor",
                 "source": {
                   "system_source": "http://www.legislation.gov.uk/id/ukpga/2006/45",
                   "ref_id": "section 31(2)",

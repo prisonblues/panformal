@@ -24,6 +24,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from .. import _native
+from ..constructs import PRESUMPTION_WORDS
 from ..model import cycles
 from ..report import ImportLog
 from . import Format, Support, Written
@@ -471,6 +472,14 @@ def _about(ctx: _Context, var: _Var) -> list[str]:
         lines += comment("Catala has no rights: this is the answer to whether the right holds.")
     if body.get("paraphrase"):
         lines += comment(f"As drafted: “{clean(body['paraphrase'])}”.")
+    if presumption := body.get("presumption"):
+        words = PRESUMPTION_WORDS[presumption["kind"]]
+        if presumption.get("burden"):
+            words += f" It is for {_party_name(ctx, presumption['burden'])} to prove it."
+        lines += comment(words)
+        if "source" in presumption:
+            note = _source_note(ctx, presumption["source"])
+            lines += _quote_lines(f"Presumption from {note}", "")
     if body.get("auxiliary_party"):
         lines += comment(f"Owed to {_party_name(ctx, body['auxiliary_party'])}.")
     if body.get("object"):
@@ -1081,6 +1090,8 @@ COVERAGE = {
     "bearer": Support(
         "partial", "a `<statement>_bearer` output of type Party; the party's id is a comment"
     ),
+    "presumption": Support("partial", "a comment"),
+    "presumption.burden": Support("partial", "a comment"),
     "no_bearer": Support("partial", "no bearer output, and a comment"),
     "action": Support(
         "partial", "the output is named after the statement's key; the action's words are a comment"

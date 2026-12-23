@@ -1,4 +1,4 @@
-"""The conformance rules of the panformal profile, C1 to C25 (docs/PROFILE.md, section 13).
+"""The conformance rules of the panformal profile, C1 to C26 (docs/PROFILE.md, section 13).
 
 `check(text)` returns every rule a document breaks, as model Issues whose message starts
 with the rule's number. C1 validates the input against the OASIS XSD of its own
@@ -47,13 +47,16 @@ TIME_RELS = frozenset(vocab.TIME_KINDS.values())
 REFERENCES = frozenset({vocab.HOLDS, *vocab.OUTCOMES.values()})
 COMPARATORS = {"<=", "<", ">=", ">"}
 ATTRIBUTE_NAMESPACES = {"", "http://www.w3.org/XML/1998/namespace", XSI}
-LAST_RULE = 25
+LAST_RULE = 26
+PARTY_SLOTS = (vocab.BEARER, vocab.AUXILIARY_PARTY, vocab.BURDEN)
 SLOT_TERMS = {
     vocab.COMPARATOR,
     vocab.QUALIFIER,
     vocab.BEGINNINGS,
     vocab.BEARER,
     vocab.AUXILIARY_PARTY,
+    vocab.PRESUMPTION,
+    vocab.BURDEN,
 }
 
 # Qualified tags ({namespace}local), so a test of a node's kind compares element.tag.
@@ -361,11 +364,11 @@ class _Checker:
         first, filler = _nodes(slot)[:2]
         if node is first:
             return value in SLOT_TERMS
-        return (
-            node is filler
-            and first.get("iri") == vocab.UNIT_TYPE
-            and (value == vocab.UNIT_WORKING_DAY)
-        )
+        if node is not filler:
+            return False
+        if first.get("iri") == vocab.PRESUMPTION:
+            return value in vocab.PRESUMPTIONS.values()
+        return first.get("iri") == vocab.UNIT_TYPE and value == vocab.UNIT_WORKING_DAY
 
     # --- provenance -------------------------------------------------------------------
 
@@ -416,9 +419,7 @@ class _Checker:
     def c9(self) -> None:
         for slot in self.root.iter(SLOT):
             first, filler = (_nodes(slot) + [None, None])[:2]
-            party = _is(first, *PARTIES) or (
-                _is(first, IND) and first.get("iri") in (vocab.BEARER, vocab.AUXILIARY_PARTY)
-            )
+            party = _is(first, *PARTIES) or (_is(first, IND) and first.get("iri") in PARTY_SLOTS)
             if not party:
                 continue
             iri = filler.get("iri") if filler is not None else None
@@ -876,6 +877,23 @@ class _Checker:
                 parent = parent.getparent() if ok else parent
             if not _is(parent, IF):
                 self.add(25, node, "a Violation occurs only as the breach in a rule's antecedent")
+
+    def c26(self) -> None:
+        """A presumption is on a constitutive head atom (PROFILE.md 7.1)."""
+        for atom in self.root.iter(ATOM):
+            slots = dict(_atom_parts(atom)[2])
+            if vocab.PRESUMPTION not in slots and vocab.BURDEN not in slots:
+                continue
+            kind = slots.get(vocab.PRESUMPTION)
+            iri = kind.get("iri") if kind is not None else None
+            if not _key(atom.get("key")).startswith("ac-") or any(
+                _is(parent, *MODALITY_TAGS) for parent in atom.iterancestors()
+            ):
+                self.add(26, atom, "a presumption is on a constitutive statement's head atom")
+            elif iri not in vocab.PRESUMPTIONS.values():
+                self.add(26, atom, "pf:presumption names one pf: kind of presumption")
+            elif iri != vocab.PRESUMPTIONS["rebuttable"] and vocab.BURDEN in slots:
+                self.add(26, atom, "pf:burden is only beside pf:rebuttable")
 
     def c24(self) -> None:
         for association in self.associations:

@@ -387,6 +387,20 @@ impl<'a> Reader<'a> {
         put(&mut s, "description", desc);
         self.eat("\n  asDrafted := ")?;
         put(&mut s, "paraphrase", self.optional(Self::string)?);
+        if self.eat("\n  presumption := some { kind := .").is_some() {
+            let kind = match self.ident()? {
+                s @ ("rebuttable" | "conclusive" | "unstated") => s,
+                _ => return None,
+            };
+            s["presumption"] = json!({"kind":kind});
+            if self.eat(", burden := some ").is_some() {
+                s["presumption"]["burden"] = self.party()?;
+            }
+            if self.eat(", source := some ").is_some() {
+                s["presumption"]["source"] = self.source_link()?;
+            }
+            self.eat(" }")?;
+        }
         self.eat("\n  bearer := ")?;
         s["bearer"] = self.optional(Self::party)?;
         self.eat("\n  counterparty := ")?;

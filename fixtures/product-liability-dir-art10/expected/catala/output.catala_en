@@ -1,0 +1,254 @@
+# Directive (EU) 2024/2853 (Product Liability Directive)
+
+Source: http://data.europa.eu/eli/dir/2024/2853/oj, 2024-11-18, en.
+
+Written by panformal's Catala writer (output version 5) for Catala 1.3.2. It is a model of one reading of the text, and proves nothing about the law. Each condition is an input that a person or a fact supplies as Yes, No or Unknown; nothing is assumed. Each statement is an output that says whether it holds.
+
+## Declarations
+
+```catala
+## An answer to a question of fact or judgement, or whether a statement holds.
+## Unknown is Belnap's neither: nobody has answered yet. Belnap's both is not a
+## value: it is the conflict error Catala raises when two definitions of equal
+## priority apply at once.
+declaration enumeration Answer:
+  -- Yes
+  -- No
+  -- Unknown
+
+## Belnap's and: No if any answer is No, else Unknown if any is Unknown, else Yes.
+declaration all_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains No then No
+    else if answers contains Unknown then Unknown
+    else Yes
+
+## Belnap's or: Yes if any answer is Yes, else Unknown if any is Unknown, else No.
+declaration any_of content Answer
+  depends on answers content list of Answer
+  equals
+    if answers contains Yes then Yes
+    else if answers contains Unknown then Unknown
+    else No
+
+## Belnap's not: swaps Yes and No and leaves Unknown alone.
+declaration negation content Answer
+  depends on answer content Answer
+  equals
+    match answer with pattern
+    -- Yes: No
+    -- No: Yes
+    -- Unknown: Unknown
+```
+
+```catala
+## The parties the rules name.
+declaration enumeration Party:
+  -- MemberState  # id: "member_state"
+  -- NationalCourt  # id: "national_court"
+  -- Defendant  # id: "defendant"
+
+## The party a party is a kind of, if any.
+declaration kind_of content optional of Party
+  depends on party content Party
+  equals
+    match party with pattern
+    -- MemberState: Absent
+    -- NationalCourt: Absent
+    -- Defendant: Absent
+```
+
+```catala
+declaration scope Reading:
+  ## A fact: a supplied fact decides it.
+  ## "the defendant fails to disclose relevant evidence pursuant to Article 9(1)"
+  ## From Article 10(2)(a): "the defendant fails to disclose relevant evidence pursuant to Article\u00a09(1)"
+  input the_defendant_fails_to_disclose_relevant content Answer
+  ## A fact: a supplied fact decides it.
+  ## "the claimant demonstrates that the product does not comply with mandatory product safety requirements, in Union or national law, that are intended to protect against the risk of the damage suffered"
+  ## From Article 10(2)(b): "the claimant demonstrates that the product does not comply with mandatory product safety requirements laid down in Union or national law that are intended to protect against the risk of the damage suffered by the injured person"
+  input the_claimant_demonstrates_that_the content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "the claimant demonstrates that the damage was caused by an obvious malfunction of the product during reasonably foreseeable use or under ordinary circumstances"
+  ## From Article 10(2)(c): "the claimant demonstrates that the damage was caused by an obvious malfunction of the product during reasonably foreseeable use or under ordinary circumstances"
+  input the_claimant_demonstrates_that_the_2 content Answer
+  ## A fact: a supplied fact decides it.
+  ## "it has been established that the product is defective"
+  ## From Article 10(3): "it has been established that the product is defective"
+  input it_has_been_established_that_the_product content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "it has been established that the damage caused is of a kind typically consistent with the defect in question"
+  ## From Article 10(3): "the damage caused is of a\u00a0kind typically consistent with the defect in question"
+  input it_has_been_established_that_the_damage content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product"
+  ## From Article 10(4)(a): "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+  input despite_the_disclosure_of_evidence_in content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective"
+  ## From Article 10(4)(b): "the claimant demonstrates that it is likely that the product is defective or that there is a\u00a0causal link between the defectiveness of the product and the damage, or both"
+  input taking_into_account_all_the_relevant content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage"
+  ## From Article 10(4)(a): "the claimant faces excessive difficulties, in particular due to technical or scientific complexity, in proving the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+  input despite_the_disclosure_of_evidence_in_2 content Answer
+  ## A judgement: an open-textured standard a person decides.
+  ## "taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage"
+  ## From Article 10(4)(b): "the claimant demonstrates that it is likely that the product is defective or that there is a\u00a0causal link between the defectiveness of the product and the damage, or both"
+  input taking_into_account_all_the_relevant_2 content Answer
+  ## Whether "art10-1" holds.
+  output art10_1 content Answer
+  output art10_1_bearer content Party
+  ## Whether "art10-2" holds.
+  output art10_2 content Answer
+  internal art10_2_conditions content Answer
+  ## Whether "art10-3" holds.
+  output art10_3 content Answer
+  internal art10_3_conditions content Answer
+  ## Whether "art10-4-defect" holds.
+  output art10_4_defect content Answer
+  internal art10_4_defect_conditions content Answer
+  output art10_4_defect_bearer content Party
+  ## Whether "art10-4-link" holds.
+  output art10_4_link content Answer
+  internal art10_4_link_conditions content Answer
+  output art10_4_link_bearer content Party
+  ## Whether "art10-5" holds.
+  output art10_5 content Answer
+  output art10_5_bearer content Party
+```
+
+## Article 10(1) (art10-1)
+
+Member States shall ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between that defectiveness and that damage
+
+```catala
+# Obligation: the Member State (MemberState) must ensure that a claimant is required to
+# prove the defectiveness of the product, the damage suffered and the causal link
+# between them. `art10_1` says whether it holds.
+# Action from Article 10(1): "ensure that a\u00a0claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between that defectiveness and that damage"
+scope Reading:
+  label art10_1_holds definition art10_1 equals Yes
+
+  definition art10_1_bearer equals MemberState
+```
+
+## Article 10(2) (art10-2)
+
+The defectiveness of the product shall be presumed where any of the following conditions are met:
+
+```catala
+# Constitutive rule: the product is defective. `art10_2` says whether it holds.
+# As drafted: “shall be presumed”.
+# Presumed, not proved: the text lets the contrary be proved. It is for the defendant
+# (Defendant) to prove it.
+# Presumption from Article 10(5): "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs\u00a02, 3 and 4"
+# Action from Article 10(2): "The defectiveness of the product shall be presumed"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art10_2_conditions equals
+    any_of of [
+      the_defendant_fails_to_disclose_relevant;
+      the_claimant_demonstrates_that_the;
+      the_claimant_demonstrates_that_the_2
+    ]
+
+  label art10_2_open definition art10_2 equals Unknown
+
+  label art10_2_holds exception art10_2_open definition art10_2
+    under condition art10_2_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 10(3) (art10-3)
+
+The causal link between the defectiveness of the product and the damage shall be presumed where it has been established that the product is defective and that the damage caused is of a kind typically consistent with the defect in question
+
+```catala
+# Constitutive rule: there is a causal link between the defectiveness of the product and
+# the damage. `art10_3` says whether it holds.
+# As drafted: “shall be presumed”.
+# Presumed, not proved: the text lets the contrary be proved. It is for the defendant
+# (Defendant) to prove it.
+# Presumption from Article 10(5): "The defendant shall have the right to rebut any of the presumptions referred to in paragraphs\u00a02, 3 and 4"
+# Action from Article 10(3): "The causal link between the defectiveness of the product and the damage shall be presumed"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art10_3_conditions equals
+    all_of of [
+      it_has_been_established_that_the_product;
+      it_has_been_established_that_the_damage
+    ]
+
+  label art10_3_open definition art10_3 equals Unknown
+
+  label art10_3_holds exception art10_3_open definition art10_3
+    under condition art10_3_conditions = Yes
+    consequence equals Yes
+```
+
+## Article 10(4) (art10-4-defect)
+
+A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:
+
+```catala
+# Obligation: the national court (NationalCourt) must presume the defectiveness of the
+# product. `art10_4_defect` says whether it holds.
+# Action from Article 10(4): "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art10_4_defect_conditions equals
+    all_of of [
+      despite_the_disclosure_of_evidence_in;
+      taking_into_account_all_the_relevant
+    ]
+
+  label art10_4_defect_open definition art10_4_defect equals Unknown
+
+  label art10_4_defect_holds exception art10_4_defect_open definition art10_4_defect
+    under condition art10_4_defect_conditions = Yes
+    consequence equals Yes
+
+  definition art10_4_defect_bearer equals NationalCourt
+```
+
+## Article 10(4) (art10-4-link)
+
+A national court shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both, where, despite the disclosure of evidence in accordance with Article 9 and taking into account all the relevant circumstances of the case:
+
+```catala
+# Obligation: the national court (NationalCourt) must presume the causal link between
+# the defectiveness of the product and the damage. `art10_4_link` says whether it holds.
+# Action from Article 10(4): "shall presume the defectiveness of the product or the causal link between its defectiveness and the damage, or both"
+# Its conditions are an open list: when they fail it is Unknown, not No.
+scope Reading:
+  definition art10_4_link_conditions equals
+    all_of of [
+      despite_the_disclosure_of_evidence_in_2;
+      taking_into_account_all_the_relevant_2
+    ]
+
+  label art10_4_link_open definition art10_4_link equals Unknown
+
+  label art10_4_link_holds exception art10_4_link_open definition art10_4_link
+    under condition art10_4_link_conditions = Yes
+    consequence equals Yes
+
+  definition art10_4_link_bearer equals NationalCourt
+```
+
+## Article 10(5) (art10-5)
+
+The defendant shall have the right to rebut any of the presumptions referred to in paragraphs 2, 3 and 4
+
+```catala
+# Right: the defendant (Defendant) may rebut any of the presumptions referred to in
+# paragraphs 2, 3 and 4. `art10_5` says whether it holds.
+# Catala has no rights: this is the answer to whether the right holds.
+# Action from Article 10(5): "rebut any of the presumptions referred to in paragraphs\u00a02, 3 and 4"
+scope Reading:
+  label art10_5_holds definition art10_5 equals Yes
+
+  definition art10_5_bearer equals Defendant
+```

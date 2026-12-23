@@ -82,6 +82,10 @@ holds when its scope and its if-part both hold. When it is closed, it is `false`
 where the scope is `true` and the if-part `false`; where the scope fails or is unknown it
 is `neither`. Without a scope, nothing changes. (PROFILE.md 6.1, DECISIONS D22.)
 
+A constitutive statement may be a **presumption**: what it establishes is treated as so,
+not shown to be so. It is rebuttable, conclusive, or unstated where the text does not say,
+and a rebuttable one may name the party who must prove the contrary.
+
 ### 2.3 Time items
 
 A time item is a **deadline**, **standard**, **period**, **recurring** item,
@@ -285,6 +289,8 @@ use the same model and run against the same fixtures.
     inapplicable, while the trigger stays open. *Answered by D22:* the trigger is
     the statement's scope, which is always open, and the exception is in its closed
     conditions;
-  - conditions on a party hierarchy link, a burden of proof, a reparation for a
-    duty outside any legal text, and a list of minimum content ("at least the
+  - a burden of proof. *Answered in part by D33:* a presumption says whether it can be
+    rebutted and by whom. A burden that no presumption shifts is still only words;
+  - conditions on a party hierarchy link, a reparation for a duty outside any legal text,
+    and a list of minimum content ("at least the
     following").

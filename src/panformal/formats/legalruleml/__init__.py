@@ -37,6 +37,8 @@ COVERAGE: dict[str, Support] = {
     "description": Support("full", "the lrml:Comment on the statement's ruleml:Rule"),
     "paraphrase": Support("full", "lrml:Paraphrase on the deontic or the constitutive head"),
     "bearer": Support("full"),
+    "presumption": Support("full", "a pf:presumption slot on the head atom"),
+    "presumption.burden": Support("full", "a pf:burden slot beside it"),
     "no_bearer": Support("full"),
     "action": Support("full"),
     "object": Support("full"),

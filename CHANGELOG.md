@@ -10,8 +10,13 @@
   events it runs from the `latest` or the `earliest` of, beside `has_beginning`.
   LegalRuleML, JSON, Lean and s(CASP) carry them as data, L4 and Catala in a comment.
   The Limitation Act and Consumer Rights Act fixtures use it.
+- **Presumptions (`presumption`, D33).** A constitutive statement may say that what it
+  establishes is presumed: `rebuttable`, `conclusive` or `unstated`, with the party who
+  must prove the contrary and the words that say so. The profile checker has a new rule,
+  C26. Two new fixtures (AI Act Articles 40 and 42, Product Liability Directive Article
+  10), and the Animal Welfare Act's two presumptions are marked.
 - **Compatibility.** A writer plugin's coverage table needs an entry for each new
-  construct: `outcome` and `time.beginnings`. In the Lean kernel, exhaustive matches over `Cond` need a case for
+  construct: `outcome`, `time.beginnings`, `presumption` and `presumption.burden`. In the Lean kernel, exhaustive matches over `Cond` need a case for
   `.outcome`.
 
 ## 0.4.0

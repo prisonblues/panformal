@@ -121,7 +121,9 @@ def others() -> list[dict]:
         | {"auxiliary_party": "child_1", "action": {"text": "rule"}},
         plain | {"key": "c.1", "modality": None, "bearer": "child_1"}
         | {"action": {"text": "a status"}, "if": atom("x"), "closed": True}
-        | {"requirements": atom("y", "judgement"), "times": times()[:1]},
+        | {"requirements": atom("y", "judgement"), "times": times()[:1]}
+        | {"presumption": {"kind": "rebuttable", "burden": "legal-parent",
+                           "source": link(ODD, prefix="and ")}},
     ]  # fmt: skip
 
 

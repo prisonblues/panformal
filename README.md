@@ -191,9 +191,9 @@ logic, so a judgement nobody has made yet evaluates to `neither`, not `false`:
 
 ## Fixtures
 
-The [fixtures](https://github.com/prisonblues/panformal/tree/main/fixtures/) are the examples and the test suite at once: 28
+The [fixtures](https://github.com/prisonblues/panformal/tree/main/fixtures/) are the examples and the test suite at once: 30
 readings of EU and UK law, among them the GDPR, the AI Act, DORA, NIS2, the
-Digital Services Act, the Consumer Rights Directive, the Consumer Rights Act 2015,
+Digital Services Act, the Product Liability Directive, the Consumer Rights Directive, the Consumer Rights Act 2015,
 the Equality Act 2010, the Limitation Act 1980, the Companies Act 2006 and the
 Theft Act 1968. Each reading is a profile document, `reading.lrml`. Each quotes its
 provisions exactly from the official publisher, and holds the expected output and loss

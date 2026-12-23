@@ -25,6 +25,8 @@ CONSTRUCTS: dict[str, str] = {
     "constitutive_statement": "A statement that creates a status or entity",
     "description": "Words for people describing a statement (the Comment on its Rule)",
     "paraphrase": "The modal as written, where it differs from the modality",
+    "presumption": "A statement whose conclusion the law presumes, and whether it can be rebutted",
+    "presumption.burden": "Who must prove the contrary of a presumption",
     "bearer": "Who the norm binds",
     "no_bearer": "A norm with no stated bearer",
     "action": "The words of what a statement's bearer does, or of what it establishes",
@@ -66,6 +68,13 @@ CONSTRUCTS: dict[str, str] = {
         "citation) and the exact words quoted, with the words before them if they recur"
     ),
     "jurisdiction": "The territory a statement extends to",
+}
+
+# What a comment says of each kind of presumption, in the targets that have no other place.
+PRESUMPTION_WORDS = {
+    "rebuttable": "Presumed, not proved: the text lets the contrary be proved.",
+    "conclusive": "Presumed, not proved: the text does not let the contrary be proved.",
+    "unstated": "Presumed, not proved: the text does not say whether the contrary can be proved.",
 }
 
 Occurrence = tuple[str, str]  # (construct, where)
@@ -129,6 +138,12 @@ def _statement_body(statement: dict, where: str) -> Iterator[Occurrence]:
         yield "description", f"{where}.description"
     if statement.get("paraphrase"):
         yield "paraphrase", f"{where}.paraphrase"
+    if statement.get("presumption"):
+        yield "presumption", f"{where}.presumption"
+        if statement["presumption"].get("burden"):
+            yield "presumption.burden", f"{where}.presumption.burden"
+        if "source" in statement["presumption"]:
+            yield from _source(statement["presumption"]["source"], f"{where}.presumption.source")
     if statement["bearer"] is None:
         yield "no_bearer", f"{where}.bearer"
     else:

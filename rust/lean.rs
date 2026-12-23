@@ -212,6 +212,17 @@ impl<'a> Writer<'a> {
             opt(&s["paraphrase"])
         )
         .unwrap();
+        if let Some(kind) = s["presumption"]["kind"].as_str() {
+            write!(out, "\n  presumption := some {{ kind := .{kind}").unwrap();
+            if let Some(p) = s["presumption"]["burden"].as_str() {
+                write!(out, ", burden := some {}", self.name("roles", p)).unwrap();
+            }
+            let source = &s["presumption"]["source"];
+            if !source.is_null() {
+                write!(out, ", source := some {}", self.source_link(source)).unwrap();
+            }
+            out.push_str(" }");
+        }
         for (field, label) in [("bearer", "bearer"), ("auxiliary_party", "counterparty")] {
             let val = s[field].as_str().map_or_else(
                 || "none".into(),

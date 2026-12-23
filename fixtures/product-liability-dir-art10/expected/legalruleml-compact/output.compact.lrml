@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/product-liability-dir-art10/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 10(1)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 10(2)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 10(2)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-4" refID="Article 10(2)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-5" refID="Article 10(2)(c)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-6" refID="Article 10(5)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-7" refID="Article 10(3)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-8" refID="Article 10(4)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-9" refID="Article 10(4)(a)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+    <lrml:LegalReference refersTo="lr-10" refID="Article 10(4)(b)" refIDSystemSource="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:Roles key="roles">
+    <lrml:Role key="pa-member_state"/>
+    <lrml:Role key="pa-national_court"/>
+    <lrml:Role key="pa-defendant"/>
+  </lrml:Roles>
+  <lrml:LegalSources key="lq-art10-1">
+    <lrml:LegalSource key="lq-1-art10-1" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=Member%20States%20shall%20ensure%20that%20a%C2%A0claimant%20is%20required%20to%20prove%20the%20defectiveness%20of%20the%20product%2C%20the%20damage%20suffered%20and%20the%20causal%20link%20between%20that%20defectiveness%20and%20that%20damage)"/>
+    <lrml:LegalSource key="lq-2-art10-1" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_1/oj#selector(type=TextQuoteSelector,exact=ensure%20that%20a%C2%A0claimant%20is%20required%20to%20prove%20the%20defectiveness%20of%20the%20product%2C%20the%20damage%20suffered%20and%20the%20causal%20link%20between%20that%20defectiveness%20and%20that%20damage)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art10-2">
+    <lrml:LegalSource key="lq-1-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=The%20defectiveness%20of%20the%20product%20shall%20be%20presumed%20where%20any%20of%20the%20following%20conditions%20are%20met%3A)"/>
+    <lrml:LegalSource key="lq-2-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20defendant%20fails%20to%20disclose%20relevant%20evidence%20pursuant%20to%20Article%C2%A09%281%29)"/>
+    <lrml:LegalSource key="lq-3-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20the%20product%20does%20not%20comply%20with%20mandatory%20product%20safety%20requirements%20laid%20down%20in%20Union%20or%20national%20law%20that%20are%20intended%20to%20protect%20against%20the%20risk%20of%20the%20damage%20suffered%20by%20the%20injured%20person)"/>
+    <lrml:LegalSource key="lq-4-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20the%20damage%20was%20caused%20by%20an%20obvious%20malfunction%20of%20the%20product%20during%20reasonably%20foreseeable%20use%20or%20under%20ordinary%20circumstances)"/>
+    <lrml:LegalSource key="lq-5-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_2/oj#selector(type=TextQuoteSelector,exact=The%20defectiveness%20of%20the%20product%20shall%20be%20presumed)"/>
+    <lrml:LegalSource key="lq-6-art10-2" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_5/oj#selector(type=TextQuoteSelector,exact=The%20defendant%20shall%20have%20the%20right%20to%20rebut%20any%20of%20the%20presumptions%20referred%20to%20in%20paragraphs%C2%A02%2C%203%20and%204)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art10-3">
+    <lrml:LegalSource key="lq-1-art10-3" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_3/oj#selector(type=TextQuoteSelector,exact=The%20causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%20shall%20be%20presumed%20where%20it%20has%20been%20established%20that%20the%20product%20is%20defective%20and%20that%20the%20damage%20caused%20is%20of%20a%C2%A0kind%20typically%20consistent%20with%20the%20defect%20in%20question)"/>
+    <lrml:LegalSource key="lq-2-art10-3" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_3/oj#selector(type=TextQuoteSelector,exact=it%20has%20been%20established%20that%20the%20product%20is%20defective)"/>
+    <lrml:LegalSource key="lq-3-art10-3" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_3/oj#selector(type=TextQuoteSelector,exact=the%20damage%20caused%20is%20of%20a%C2%A0kind%20typically%20consistent%20with%20the%20defect%20in%20question)"/>
+    <lrml:LegalSource key="lq-4-art10-3" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_3/oj#selector(type=TextQuoteSelector,exact=The%20causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%20shall%20be%20presumed)"/>
+    <lrml:LegalSource key="lq-5-art10-3" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_5/oj#selector(type=TextQuoteSelector,exact=The%20defendant%20shall%20have%20the%20right%20to%20rebut%20any%20of%20the%20presumptions%20referred%20to%20in%20paragraphs%C2%A02%2C%203%20and%204)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art10-4-defect">
+    <lrml:LegalSource key="lq-1-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=A%20national%20court%20shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both%2C%20where%2C%20despite%20the%20disclosure%20of%20evidence%20in%20accordance%20with%20Article%C2%A09%20and%20taking%20into%20account%20all%20the%20relevant%20circumstances%20of%20the%20case%3A)"/>
+    <lrml:LegalSource key="lq-2-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20faces%20excessive%20difficulties%2C%20in%20particular%20due%20to%20technical%20or%20scientific%20complexity%2C%20in%20proving%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+    <lrml:LegalSource key="lq-3-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20it%20is%20likely%20that%20the%20product%20is%20defective%20or%20that%20there%20is%20a%C2%A0causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%2C%20or%20both)"/>
+    <lrml:LegalSource key="lq-4-art10-4-defect" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art10-4-link">
+    <lrml:LegalSource key="lq-1-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=A%20national%20court%20shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both%2C%20where%2C%20despite%20the%20disclosure%20of%20evidence%20in%20accordance%20with%20Article%C2%A09%20and%20taking%20into%20account%20all%20the%20relevant%20circumstances%20of%20the%20case%3A)"/>
+    <lrml:LegalSource key="lq-2-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20faces%20excessive%20difficulties%2C%20in%20particular%20due%20to%20technical%20or%20scientific%20complexity%2C%20in%20proving%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+    <lrml:LegalSource key="lq-3-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/oj#selector(type=TextQuoteSelector,exact=the%20claimant%20demonstrates%20that%20it%20is%20likely%20that%20the%20product%20is%20defective%20or%20that%20there%20is%20a%C2%A0causal%20link%20between%20the%20defectiveness%20of%20the%20product%20and%20the%20damage%2C%20or%20both)"/>
+    <lrml:LegalSource key="lq-4-art10-4-link" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_4/oj#selector(type=TextQuoteSelector,exact=shall%20presume%20the%20defectiveness%20of%20the%20product%20or%20the%20causal%20link%20between%20its%20defectiveness%20and%20the%20damage%2C%20or%20both)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art10-5">
+    <lrml:LegalSource key="lq-1-art10-5" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_5/oj#selector(type=TextQuoteSelector,exact=The%20defendant%20shall%20have%20the%20right%20to%20rebut%20any%20of%20the%20presumptions%20referred%20to%20in%20paragraphs%C2%A02%2C%203%20and%204)"/>
+    <lrml:LegalSource key="lq-2-art10-5" sameAs="http://data.europa.eu/eli/dir/2024/2853/art_10/par_5/oj#selector(type=TextQuoteSelector,exact=rebut%20any%20of%20the%20presumptions%20referred%20to%20in%20paragraphs%C2%A02%2C%203%20and%204)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="as-art10-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art10-1"/>
+      <lrml:toTarget keyref="#st-art10-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art10-1"/>
+      <lrml:toTarget keyref="#ac-art10-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art10-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art10-2"/>
+      <lrml:toTarget keyref="#st-art10-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art10-2"/>
+      <lrml:toTarget keyref="#at-c.0-art10-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-4"/>
+      <lrml:appliesSource keyref="#lq-3-art10-2"/>
+      <lrml:toTarget keyref="#at-c.1-art10-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-5"/>
+      <lrml:appliesSource keyref="#lq-4-art10-2"/>
+      <lrml:toTarget keyref="#at-c.2-art10-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-5-art10-2"/>
+      <lrml:toTarget keyref="#ac-art10-2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-6-art10-2"/>
+      <lrml:toTarget keyref="#pr-art10-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art10-3">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-1-art10-3"/>
+      <lrml:toTarget keyref="#st-art10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-2-art10-3"/>
+      <lrml:toTarget keyref="#at-c.0-art10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-3-art10-3"/>
+      <lrml:toTarget keyref="#at-c.1-art10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-7"/>
+      <lrml:appliesSource keyref="#lq-4-art10-3"/>
+      <lrml:toTarget keyref="#ac-art10-3"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-5-art10-3"/>
+      <lrml:toTarget keyref="#pr-art10-3"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art10-4-defect">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-art10-4-defect"/>
+      <lrml:toTarget keyref="#st-art10-4-defect"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-2-art10-4-defect"/>
+      <lrml:toTarget keyref="#at-c.0-art10-4-defect"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-3-art10-4-defect"/>
+      <lrml:toTarget keyref="#at-c.1-art10-4-defect"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-4-art10-4-defect"/>
+      <lrml:toTarget keyref="#ac-art10-4-defect"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art10-4-link">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-1-art10-4-link"/>
+      <lrml:toTarget keyref="#st-art10-4-link"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-9"/>
+      <lrml:appliesSource keyref="#lq-2-art10-4-link"/>
+      <lrml:toTarget keyref="#at-c.0-art10-4-link"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-10"/>
+      <lrml:appliesSource keyref="#lq-3-art10-4-link"/>
+      <lrml:toTarget keyref="#at-c.1-art10-4-link"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-8"/>
+      <lrml:appliesSource keyref="#lq-4-art10-4-link"/>
+      <lrml:toTarget keyref="#ac-art10-4-link"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art10-5">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-1-art10-5"/>
+      <lrml:toTarget keyref="#st-art10-5"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-6"/>
+      <lrml:appliesSource keyref="#lq-2-art10-5"/>
+      <lrml:toTarget keyref="#ac-art10-5"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+            <ruleml:Data xsi:type="xs:string">Directive (EU) 2024/2853 (Product Liability Directive)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+            <ruleml:Data xsi:type="xs:date">2024-11-18</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/dir/2024/2853/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-member_state">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-member_state"/>
+          <ruleml:Data xsi:type="xs:string">Member State</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-national_court">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-national_court"/>
+          <ruleml:Data xsi:type="xs:string">national court</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-pa-defendant">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://www.w3.org/2000/01/rdf-schema#label"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-defendant"/>
+          <ruleml:Data xsi:type="xs:string">defendant</ruleml:Data>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-1">
+    <lrml:appliesAssociations keyref="#as-art10-1"/>
+    <lrml:inScope keyref="#st-art10-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-1">
+    <lrml:PrescriptiveStatement key="st-art10-1">
+      <ruleml:Rule key=":ru-art10-1">
+        <ruleml:then>
+          <lrml:Obligation key="dn-art10-1">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-member_state">Member State</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art10-1">
+              <ruleml:Rel>ensure that a claimant is required to prove the defectiveness of the product, the damage suffered and the causal link between them</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-2">
+    <lrml:appliesAssociations keyref="#as-art10-2"/>
+    <lrml:inScope keyref="#st-art10-2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-2">
+    <lrml:ConstitutiveStatement key="st-art10-2">
+      <ruleml:Rule key=":ru-art10-2">
+        <ruleml:if>
+          <ruleml:Or key=":cn-c-art10-2">
+            <ruleml:Atom key=":at-c.0-art10-2">
+              <ruleml:Rel>the defendant fails to disclose relevant evidence pursuant to Article 9(1)</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Atom key=":at-c.1-art10-2">
+              <ruleml:Rel>the claimant demonstrates that the product does not comply with mandatory product safety requirements, in Union or national law, that are intended to protect against the risk of the damage suffered</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.2-art10-2">
+                <ruleml:Rel>the claimant demonstrates that the damage was caused by an obvious malfunction of the product during reasonably foreseeable use or under ordinary circumstances</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:Or>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art10-2">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>the product is defective</ruleml:Rel>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art10-2" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>
+            </ruleml:slot>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#burden"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-defendant">defendant</ruleml:Ind>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-3">
+    <lrml:appliesAssociations keyref="#as-art10-3"/>
+    <lrml:inScope keyref="#st-art10-3"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-3">
+    <lrml:ConstitutiveStatement key="st-art10-3">
+      <ruleml:Rule key=":ru-art10-3">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art10-3">
+            <ruleml:Atom key=":at-c.0-art10-3">
+              <ruleml:Rel>it has been established that the product is defective</ruleml:Rel>
+            </ruleml:Atom>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art10-3">
+                <ruleml:Rel>it has been established that the damage caused is of a kind typically consistent with the defect in question</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art10-3">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>there is a causal link between the defectiveness of the product and the damage</ruleml:Rel>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art10-3" iri="https://w3id.org/panformal/ns/profile#rebuttable"/>
+            </ruleml:slot>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#burden"/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-defendant">defendant</ruleml:Ind>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-4-defect">
+    <lrml:appliesAssociations keyref="#as-art10-4-defect"/>
+    <lrml:inScope keyref="#st-art10-4-defect"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-4-defect">
+    <lrml:PrescriptiveStatement key="st-art10-4-defect">
+      <ruleml:Rule key=":ru-art10-4-defect">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art10-4-defect">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art10-4-defect">
+                <ruleml:Rel>despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the defectiveness of the product</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art10-4-defect">
+                <ruleml:Rel>taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that the product is defective</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art10-4-defect">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-national_court">national court</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art10-4-defect">
+              <ruleml:Rel>presume the defectiveness of the product</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-4-link">
+    <lrml:appliesAssociations keyref="#as-art10-4-link"/>
+    <lrml:inScope keyref="#st-art10-4-link"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-4-link">
+    <lrml:PrescriptiveStatement key="st-art10-4-link">
+      <ruleml:Rule key=":ru-art10-4-link">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art10-4-link">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art10-4-link">
+                <ruleml:Rel>despite the disclosure of evidence in accordance with Article 9, and taking into account all the relevant circumstances of the case, the claimant faces excessive difficulties in proving the causal link between the defectiveness of the product and the damage</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.1-art10-4-link">
+                <ruleml:Rel>taking into account all the relevant circumstances of the case, the claimant demonstrates that it is likely that there is a causal link between the defectiveness of the product and the damage</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <lrml:Obligation key="dn-art10-4-link">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-national_court">national court</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art10-4-link">
+              <ruleml:Rel>presume the causal link between the defectiveness of the product and the damage</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Obligation>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art10-5">
+    <lrml:appliesAssociations keyref="#as-art10-5"/>
+    <lrml:inScope keyref="#st-art10-5"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art10-5">
+    <lrml:PrescriptiveStatement key="st-art10-5">
+      <ruleml:Rule key=":ru-art10-5">
+        <ruleml:then>
+          <lrml:Right key="dn-art10-5">
+            <ruleml:slot>
+              <lrml:Bearer/>
+              <ruleml:Ind iri="https://w3id.org/panformal/readings/product-liability-dir-art10/#pa-defendant">defendant</ruleml:Ind>
+            </ruleml:slot>
+            <ruleml:Atom key=":ac-art10-5">
+              <ruleml:Rel>rebut any of the presumptions referred to in paragraphs 2, 3 and 4</ruleml:Rel>
+            </ruleml:Atom>
+          </lrml:Right>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:PrescriptiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

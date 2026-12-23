@@ -229,6 +229,8 @@ class _Consistency:
             role = statement.get(field)
             if role is not None and role not in self.roles:
                 self._error(f"{where}.{field}", f"unknown role {role!r}")
+        if "presumption" in statement:
+            self._presumption(statement, f"{where}.presumption")
         if statement.get("closed") and not statement.get("if"):
             self._error(f"{where}.closed", "a closed rule needs an if-part")
         for j, item in enumerate(statement.get("times", [])):
@@ -254,6 +256,18 @@ class _Consistency:
                 self._error(f"{rel_where}.target", "a statement cannot relate to itself")
             if not relation["inferred"] and "quote" not in relation.get("source", {}):
                 self._error(rel_where, "a relation the text states needs a source quote")
+
+    def _presumption(self, statement: dict, where: str) -> None:
+        """A duty is not presumed. What a constitutive statement establishes may be."""
+        burden = statement["presumption"].get("burden")
+        if statement["modality"] is not None:
+            self._error(where, "only a constitutive statement can be a presumption")
+        if burden is None:
+            return
+        if burden not in self.roles:
+            self._error(f"{where}.burden", f"unknown role {burden!r}")
+        if statement["presumption"]["kind"] != "rebuttable":
+            self._error(f"{where}.burden", "only a rebuttable presumption has a burden")
 
     def _alternatives(self, alternatives: list[dict], where: str) -> None:
         primaries = sum(1 for a in alternatives if a["primary"])

@@ -61,9 +61,10 @@ def s31_2_a : Statement where
   id := "s31-2-a"
   kind := .constitutive
   asDrafted := some "shall be conclusive evidence of that fact"
+  presumption := some { kind := .conclusive, source := some { ref := some "section 31(2)", quote := some "shall be conclusive evidence of that fact" } }
   bearer := none
   counterparty := none
-  action := "the certificate is conclusive evidence of the date on which the evidence came to the prosecutor's knowledge"
+  action := "for the purposes of section 31(1)(b), evidence that the prosecutor thinks is sufficient to justify the proceedings came to the prosecutor's knowledge on the date that the certificate states"
   actionSource := some { ref := some "section 31(2)", quote := some "shall be conclusive evidence of that fact" }
   object := none
   conditions := some (
@@ -80,9 +81,10 @@ def s31_2_b : Statement where
   id := "s31-2-b"
   kind := .constitutive
   asDrafted := some "shall be treated as so signed"
+  presumption := some { kind := .rebuttable, source := some { ref := some "section 31(2)", quote := some "unless the contrary is proved" } }
   bearer := none
   counterparty := none
-  action := "the certificate is treated as so signed"
+  action := "for the purposes of section 31(1)(b), the certificate was signed by or on behalf of the prosecutor"
   actionSource := some { ref := some "section 31(2)", quote := some "shall be treated as so signed" }
   object := none
   conditions := some (
@@ -91,7 +93,7 @@ def s31_2_b : Statement where
         (.fact "a certificate states that date and purports to be so signed"),
       .not (
         .sourced { ref := some "section 31(2)", quote := some "unless the contrary is proved" }
-          (.fact "the contrary is proved"))])
+          (.fact "it is proved that the certificate was not signed by or on behalf of the prosecutor"))])
   conditionsClosed := false
   requirements := none
   timing := []

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lrml:LegalRuleML xmlns:lrml="http://docs.oasis-open.org/legalruleml/ns/v1.0/" xmlns:ruleml="http://ruleml.org/spec" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:base="https://w3id.org/panformal/readings/ai-act-art40/" type="https://w3id.org/panformal/ns/profile#Document">
+  <lrml:LegalReferences key="legal-references">
+    <lrml:LegalReference refersTo="lr-1" refID="Article 40(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+    <lrml:LegalReference refersTo="lr-2" refID="Article 42(1)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+    <lrml:LegalReference refersTo="lr-3" refID="Article 42(2)" refIDSystemSource="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+  </lrml:LegalReferences>
+  <lrml:LegalSources key="legal-sources">
+    <lrml:LegalSource key="ls-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/oj" type="https://w3id.org/panformal/ns/profile#PrimarySource"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art40-1">
+    <lrml:LegalSource key="lq-1-art40-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_40/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20be%20presumed%20to%20be%20in%20conformity%20with%20the%20requirements%20set%20out%20in%20Section%C2%A02%20of%20this%20Chapter%20or%2C%20as%20applicable%2C%20with%20the%20obligations%20set%20out%20in%20of%20Chapter%C2%A0V%2C%20Sections%C2%A02%20and%203%2C%20of%20this%20Regulation%2C%20to%20the%20extent%20that%20those%20standards%20cover%20those%20requirements%20or%20obligations)"/>
+    <lrml:LegalSource key="lq-2-art40-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_40/par_1/oj#selector(type=TextQuoteSelector,exact=are%20in%20conformity%20with%20harmonised%20standards%20or%20parts%20thereof)"/>
+    <lrml:LegalSource key="lq-3-art40-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_40/par_1/oj#selector(type=TextQuoteSelector,exact=the%20references%20of%20which%20have%20been%20published%20in%20the%20Official%20Journal%20of%20the%20European%20Union%20in%20accordance%20with%20Regulation%20%28EU%29%20No%C2%A01025%2F2012)"/>
+    <lrml:LegalSource key="lq-4-art40-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_40/par_1/oj#selector(type=TextQuoteSelector,exact=High-risk%20AI%20systems%20or%20general-purpose%20AI%20models)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art42-1">
+    <lrml:LegalSource key="lq-1-art42-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_1/oj#selector(type=TextQuoteSelector,exact=shall%20be%20presumed%20to%20comply%20with%20the%20relevant%20requirements%20laid%20down%20in%C2%A0Article%C2%A010%284%29)"/>
+    <lrml:LegalSource key="lq-2-art42-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_1/oj#selector(type=TextQuoteSelector,exact=have%20been%20trained%20and%20tested%20on%20data%20reflecting%20the%20specific%20geographical%2C%20behavioural%2C%20contextual%20or%20functional%20setting%20within%20which%20they%20are%20intended%20to%20be%20used)"/>
+    <lrml:LegalSource key="lq-3-art42-1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_1/oj#selector(type=TextQuoteSelector,exact=High-risk%20AI%20systems)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art42-2">
+    <lrml:LegalSource key="lq-1-art42-2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20presumed%20to%20comply%20with%20the%20cybersecurity%20requirements%20set%20out%20in%20Article%C2%A015%20of%20this%20Regulation%20in%20so%20far%20as%20the%20cybersecurity%20certificate%20or%20statement%20of%20conformity%20or%20parts%20thereof%20cover%20those%20requirements)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art42-2.r1">
+    <lrml:LegalSource key="lq-1-art42-2.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20presumed%20to%20comply%20with%20the%20cybersecurity%20requirements%20set%20out%20in%20Article%C2%A015%20of%20this%20Regulation%20in%20so%20far%20as%20the%20cybersecurity%20certificate%20or%20statement%20of%20conformity%20or%20parts%20thereof%20cover%20those%20requirements)"/>
+    <lrml:LegalSource key="lq-2-art42-2.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=have%20been%20certified)"/>
+    <lrml:LegalSource key="lq-3-art42-2.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=for%20which%20a%C2%A0statement%20of%20conformity%20has%20been%20issued%20under%20a%C2%A0cybersecurity%20scheme%20pursuant%20to%20Regulation%20%28EU%29%202019%2F881)"/>
+    <lrml:LegalSource key="lq-4-art42-2.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=the%20references%20of%20which%20have%20been%20published%20in%20the%20Official%20Journal%20of%20the%20European%20Union)"/>
+    <lrml:LegalSource key="lq-5-art42-2.r1" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=High-risk%20AI%20systems)"/>
+  </lrml:LegalSources>
+  <lrml:LegalSources key="lq-art42-2.r2">
+    <lrml:LegalSource key="lq-1-art42-2.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=shall%20be%20presumed%20to%20comply%20with%20the%20cybersecurity%20requirements%20set%20out%20in%20Article%C2%A015%20of%20this%20Regulation%20in%20so%20far%20as%20the%20cybersecurity%20certificate%20or%20statement%20of%20conformity%20or%20parts%20thereof%20cover%20those%20requirements)"/>
+    <lrml:LegalSource key="lq-2-art42-2.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=have%20been%20certified)"/>
+    <lrml:LegalSource key="lq-3-art42-2.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=for%20which%20a%C2%A0statement%20of%20conformity%20has%20been%20issued%20under%20a%C2%A0cybersecurity%20scheme%20pursuant%20to%20Regulation%20%28EU%29%202019%2F881)"/>
+    <lrml:LegalSource key="lq-4-art42-2.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=the%20references%20of%20which%20have%20been%20published%20in%20the%20Official%20Journal%20of%20the%20European%20Union)"/>
+    <lrml:LegalSource key="lq-5-art42-2.r2" sameAs="http://data.europa.eu/eli/reg/2024/1689/art_42/par_2/oj#selector(type=TextQuoteSelector,exact=High-risk%20AI%20systems)"/>
+  </lrml:LegalSources>
+  <lrml:Associations key="as-art40-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art40-1"/>
+      <lrml:toTarget keyref="#st-art40-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-2-art40-1"/>
+      <lrml:toTarget keyref="#at-c.0-art40-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-3-art40-1"/>
+      <lrml:toTarget keyref="#at-c.1-art40-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-1-art40-1"/>
+      <lrml:toTarget keyref="#ac-art40-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-1"/>
+      <lrml:appliesSource keyref="#lq-4-art40-1"/>
+      <lrml:toTarget keyref="#ob-art40-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art42-1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art42-1"/>
+      <lrml:toTarget keyref="#st-art42-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-2-art42-1"/>
+      <lrml:toTarget keyref="#at-c-art42-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-1-art42-1"/>
+      <lrml:toTarget keyref="#ac-art42-1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-2"/>
+      <lrml:appliesSource keyref="#lq-3-art42-1"/>
+      <lrml:toTarget keyref="#ob-art42-1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art42-2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art42-2"/>
+      <lrml:toTarget keyref="#al-art42-2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art42-2.r1">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art42-2.r1"/>
+      <lrml:toTarget keyref="#st-art42-2.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art42-2.r1"/>
+      <lrml:toTarget keyref="#at-c.0.0-art42-2.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art42-2.r1"/>
+      <lrml:toTarget keyref="#at-c.0.1-art42-2.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art42-2.r1"/>
+      <lrml:toTarget keyref="#at-c.1-art42-2.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art42-2.r1"/>
+      <lrml:toTarget keyref="#ac-art42-2.r1"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art42-2.r1"/>
+      <lrml:toTarget keyref="#ob-art42-2.r1"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Associations key="as-art42-2.r2">
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art42-2.r2"/>
+      <lrml:toTarget keyref="#st-art42-2.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-2-art42-2.r2"/>
+      <lrml:toTarget keyref="#at-c.0.0-art42-2.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-3-art42-2.r2"/>
+      <lrml:toTarget keyref="#at-c.0.1-art42-2.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-4-art42-2.r2"/>
+      <lrml:toTarget keyref="#at-c.1-art42-2.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-1-art42-2.r2"/>
+      <lrml:toTarget keyref="#ac-art42-2.r2"/>
+    </lrml:Association>
+    <lrml:Association>
+      <lrml:appliesSource keyref="#lr-3"/>
+      <lrml:appliesSource keyref="#lq-5-art42-2.r2"/>
+      <lrml:toTarget keyref="#ob-art42-2.r2"/>
+    </lrml:Association>
+  </lrml:Associations>
+  <lrml:Statements key="register">
+    <lrml:FactualStatement key="fs-document">
+      <lrml:hasTemplate>
+        <ruleml:Atom>
+          <ruleml:Rel iri="http://purl.org/dc/terms/conformsTo"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/readings/ai-act-art40/"/>
+          <ruleml:Ind iri="https://w3id.org/panformal/ns/profile/0.1"/>
+        </ruleml:Atom>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+    <lrml:FactualStatement key="fs-source">
+      <lrml:hasTemplate>
+        <ruleml:And>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/title"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+            <ruleml:Data xsi:type="xs:string">Regulation (EU) 2024/1689 (Artificial Intelligence Act)</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://data.europa.eu/eli/ontology#version_date"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+            <ruleml:Data xsi:type="xs:date">2024-07-12</ruleml:Data>
+          </ruleml:Atom>
+          <ruleml:Atom>
+            <ruleml:Rel iri="http://purl.org/dc/terms/language"/>
+            <ruleml:Ind iri="http://data.europa.eu/eli/reg/2024/1689/oj"/>
+            <ruleml:Data xsi:type="xs:language">en</ruleml:Data>
+          </ruleml:Atom>
+        </ruleml:And>
+      </lrml:hasTemplate>
+    </lrml:FactualStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art40-1">
+    <lrml:appliesAssociations keyref="#as-art40-1"/>
+    <lrml:inScope keyref="#st-art40-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art40-1">
+    <lrml:ConstitutiveStatement key="st-art40-1">
+      <ruleml:Rule key=":ru-art40-1">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art40-1">
+            <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+              <ruleml:Atom key=":at-c.0-art40-1">
+                <ruleml:Rel>the system or model is in conformity with harmonised standards or parts of them</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Operation>
+            <ruleml:Atom key=":at-c.1-art40-1">
+              <ruleml:Rel>the references of those standards or parts have been published in the Official Journal in accordance with Regulation (EU) No 1025/2012</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art40-1">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>the system or model is in conformity with the requirements in Chapter III, Section 2, or, as applicable, with the obligations in Chapter V, Sections 2 and 3, to the extent that the standards cover them</ruleml:Rel>
+            <ruleml:Ind key=":ob-art40-1">a high-risk AI system or a general-purpose AI model</ruleml:Ind>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art40-1" iri="https://w3id.org/panformal/ns/profile#unstated"/>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art42-1">
+    <lrml:appliesAssociations keyref="#as-art42-1"/>
+    <lrml:inScope keyref="#st-art42-1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art42-1">
+    <lrml:ConstitutiveStatement key="st-art42-1">
+      <ruleml:Rule key=":ru-art42-1">
+        <ruleml:if>
+          <ruleml:Operation type="https://w3id.org/panformal/ns/profile#Judgement">
+            <ruleml:Atom key=":at-c-art42-1">
+              <ruleml:Rel>the system has been trained and tested on data reflecting the specific geographical, behavioural, contextual or functional setting within which it is intended to be used</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:Operation>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art42-1">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>the system complies with the relevant requirements in Article 10(4)</ruleml:Rel>
+            <ruleml:Ind key=":ob-art42-1">a high-risk AI system</ruleml:Ind>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art42-1" iri="https://w3id.org/panformal/ns/profile#unstated"/>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Alternatives key="al-art42-2">
+    <lrml:Comment>To what does 'the references of which' refer?</lrml:Comment>
+    <lrml:hasAlternative keyref="#st-art42-2.r1"/>
+    <lrml:hasAlternative keyref="#st-art42-2.r2"/>
+  </lrml:Alternatives>
+  <lrml:Context key="cx-art42-2">
+    <lrml:appliesAssociations keyref="#as-art42-2"/>
+    <lrml:appliesAlternatives keyref="#al-art42-2"/>
+  </lrml:Context>
+  <lrml:Context key="cx-art42-2.r1">
+    <lrml:appliesAssociations keyref="#as-art42-2.r1"/>
+    <lrml:inScope keyref="#st-art42-2.r1"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art42-2.r1">
+    <lrml:ConstitutiveStatement key="st-art42-2.r1" type="https://w3id.org/panformal/ns/profile#PrimaryReading">
+      <lrml:Comment>to the cybersecurity scheme</lrml:Comment>
+      <ruleml:Rule key=":ru-art42-2.r1">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art42-2.r1">
+            <ruleml:Or key=":cn-c.0-art42-2.r1">
+              <ruleml:Atom key=":at-c.0.0-art42-2.r1">
+                <ruleml:Rel>the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.1-art42-2.r1">
+                <ruleml:Rel>a statement of conformity has been issued for the system under such a scheme</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Atom key=":at-c.1-art42-2.r1">
+              <ruleml:Rel>the references of that scheme have been published in the Official Journal</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art42-2.r1">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them</ruleml:Rel>
+            <ruleml:Ind key=":ob-art42-2.r1">a high-risk AI system</ruleml:Ind>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art42-2.r1" iri="https://w3id.org/panformal/ns/profile#unstated"/>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+  <lrml:Context key="cx-art42-2.r2">
+    <lrml:appliesAssociations keyref="#as-art42-2.r2"/>
+    <lrml:inScope keyref="#st-art42-2.r2"/>
+  </lrml:Context>
+  <lrml:Statements key="ss-art42-2.r2">
+    <lrml:ConstitutiveStatement key="st-art42-2.r2">
+      <lrml:Comment>to the high-risk AI systems themselves</lrml:Comment>
+      <ruleml:Rule key=":ru-art42-2.r2">
+        <ruleml:if>
+          <ruleml:And key=":cn-c-art42-2.r2">
+            <ruleml:Or key=":cn-c.0-art42-2.r2">
+              <ruleml:Atom key=":at-c.0.0-art42-2.r2">
+                <ruleml:Rel>the system has been certified under a cybersecurity scheme pursuant to Regulation (EU) 2019/881</ruleml:Rel>
+              </ruleml:Atom>
+              <ruleml:Atom key=":at-c.0.1-art42-2.r2">
+                <ruleml:Rel>a statement of conformity has been issued for the system under such a scheme</ruleml:Rel>
+              </ruleml:Atom>
+            </ruleml:Or>
+            <ruleml:Atom key=":at-c.1-art42-2.r2">
+              <ruleml:Rel>the references of the system have been published in the Official Journal</ruleml:Rel>
+            </ruleml:Atom>
+          </ruleml:And>
+        </ruleml:if>
+        <ruleml:then>
+          <ruleml:Atom key=":ac-art42-2.r2">
+            <lrml:Paraphrase>shall be presumed</lrml:Paraphrase>
+            <ruleml:Rel>the system complies with the cybersecurity requirements in Article 15, in so far as the certificate or statement of conformity, or parts of it, covers them</ruleml:Rel>
+            <ruleml:Ind key=":ob-art42-2.r2">a high-risk AI system</ruleml:Ind>
+            <ruleml:slot>
+              <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#presumption"/>
+              <ruleml:Ind key=":pr-art42-2.r2" iri="https://w3id.org/panformal/ns/profile#unstated"/>
+            </ruleml:slot>
+          </ruleml:Atom>
+        </ruleml:then>
+      </ruleml:Rule>
+    </lrml:ConstitutiveStatement>
+  </lrml:Statements>
+</lrml:LegalRuleML>

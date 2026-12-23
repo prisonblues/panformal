@@ -32,6 +32,7 @@ TIME_SLOTS = (
     vocab.IN_XSD_DATE,
 )
 TIME_KIND_OF = {iri: kind for kind, iri in vocab.TIME_KINDS.items()}
+PRESUMPTION_OF = {iri: kind for kind, iri in vocab.PRESUMPTIONS.items()}
 BEGINNING_OP_OF = {iri: op for op, iri in vocab.BEGINNING_OPS.items()}
 OUTCOME_OF = {iri: name for name, iri in vocab.OUTCOMES.items()}
 UNIT_OF = {iri: unit for unit, iri in vocab.UNITS.items()}

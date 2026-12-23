@@ -10,7 +10,7 @@
       "format": "model"
     },
     "model": {
-      "occurrences": 41
+      "occurrences": 45
     },
     "write": {
       "format": "legalruleml-compact",
@@ -23,8 +23,8 @@
     }
   },
   "ledger": {
-    "occurrences": 41,
-    "carried": 41,
+    "occurrences": 45,
+    "carried": 45,
     "approximated": 0,
     "lost": 0,
     "read": null,
@@ -55,6 +55,11 @@
         "lost": 0
       },
       "paraphrase": {
+        "carried": 2,
+        "approximated": 0,
+        "lost": 0
+      },
+      "presumption": {
         "carried": 2,
         "approximated": 0,
         "lost": 0
@@ -100,7 +105,7 @@
         "lost": 0
       },
       "association": {
-        "carried": 12,
+        "carried": 14,
         "approximated": 0,
         "lost": 0
       },

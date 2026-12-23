@@ -19,7 +19,7 @@ fn fields(kind: &str, atom: bool) -> &'static str {
         "roles" => "key label sub_class_of source",
         "terms" => "key label is_defined_by source",
         "statements" | "statement" => {
-            "key description modality paraphrase bearer auxiliary_party action object scope if closed requirements times relations question alternatives source jurisdiction"
+            "key description modality paraphrase presumption bearer auxiliary_party action object scope if closed requirements times relations question alternatives source jurisdiction"
         }
         "action" | "object" => "text source",
         "scope" | "if" | "requirements" | "formulas" => {
@@ -33,10 +33,20 @@ fn fields(kind: &str, atom: bool) -> &'static str {
             "kind paraphrase duration comment comparator has_beginning beginnings conforms_to qualifier date source"
         }
         "beginnings" => "op events",
+        "presumption" => "kind burden source",
         "duration" => "numeric_duration unit_type",
         "relations" => "type target inferred source",
         "alternatives" => "primary answer statement",
         _ => unreachable!("unexpected object in {kind}"),
+    }
+}
+
+/// What a comment says of a presumption (`PRESUMPTION_WORDS` in constructs.py).
+pub fn presumption_words(p: &V) -> &'static str {
+    match text(&p["kind"]) {
+        "rebuttable" => "Presumed, not proved: the text lets the contrary be proved.",
+        "conclusive" => "Presumed, not proved: the text does not let the contrary be proved.",
+        _ => "Presumed, not proved: the text does not say whether the contrary can be proved.",
     }
 }
 

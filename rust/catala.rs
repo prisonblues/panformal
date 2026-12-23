@@ -589,6 +589,20 @@ impl<'a> Context<'a> {
             if let Some(p) = s["paraphrase"].as_str() {
                 note(out, "", &format!("As drafted: “{}”.", clean(p)));
             }
+            let presumption = &s["presumption"];
+            if !presumption.is_null() {
+                let mut words = presumption_words(presumption).to_owned();
+                if let Some(p) = presumption["burden"].as_str() {
+                    words += &format!(" It is for {} to prove it.", party(p));
+                }
+                note(out, "", &words);
+                if !presumption["source"].is_null() {
+                    out.push(format!(
+                        "# Presumption from {}",
+                        citation(&presumption["source"], self.src)
+                    ));
+                }
+            }
             if let Some(p) = s["auxiliary_party"].as_str() {
                 note(out, "", &format!("Owed to {}.", party(p)));
             }

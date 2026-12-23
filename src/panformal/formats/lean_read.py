@@ -54,8 +54,11 @@ STRUCTURES: dict[str, tuple[tuple[str, Type, object], ...]] = {
     "Beginnings": (("pick", "Pick", REQUIRED), ("events", _list(S), REQUIRED)),
     "Relation": (("type", "RelationType", REQUIRED), ("target", S, REQUIRED),
                  ("basis", "Basis", REQUIRED), ("source", _opt("SourceLink"), None)),
+    "Presumption": (("kind", "PresumptionKind", REQUIRED), ("burden", _opt("Party"), None),
+                    ("source", _opt("SourceLink"), None)),
     "Statement": (("id", S, REQUIRED), ("description", _opt(S), None), ("kind", "Kind", REQUIRED),
-                  ("asDrafted", _opt(S), None), ("bearer", _opt("Party"), REQUIRED),
+                  ("asDrafted", _opt(S), None), ("presumption", _opt("Presumption"), None),
+                  ("bearer", _opt("Party"), REQUIRED),
                   ("counterparty", _opt("Party"), None), ("action", S, REQUIRED),
                   ("actionSource", _opt("SourceLink"), None), ("object", _opt(S), None),
                   ("objectSource", _opt("SourceLink"), None), ("scope", _opt("Cond"), None),
@@ -93,6 +96,7 @@ INDUCTIVES: dict[str, dict[str, tuple[Type, ...]]] = {
     "Kind": _enum("obligation prohibition permission right constitutive"),
     "RelationType": _enum("overrides reparation"),
     "Basis": _enum("text inferred"),
+    "PresumptionKind": _enum("rebuttable conclusive unstated"),
     "Pick": _enum("latest earliest"),
     "Outcome": _enum("performed expired breached"),
 }  # fmt: skip
@@ -391,6 +395,7 @@ _ATOMS = {"fact": "fact", "judgement": "judgement", "reference": "holds", "outco
 _FIELD_PLACES = {
     "description": ("description", ".description"),
     "asDrafted": ("paraphrase", ".paraphrase"),
+    "presumption": ("presumption", ".presumption"),
     "counterparty": ("auxiliary_party", ".auxiliary_party"),
     "actionSource": ("association", ".action.source"),
     "objectSource": ("association", ".object.source"),
@@ -644,6 +649,8 @@ class Builder:
                 raise LeanError(obj.line, "a Statement description cannot be empty")
             out["description"] = f["description"]
         out["paraphrase"] = f["asDrafted"]
+        if f["presumption"] is not None:
+            out["presumption"] = self.presumption(f["presumption"], f"{where}.presumption")
         out["bearer"] = None if f["bearer"] is None else self.role(f["bearer"])
         if f["counterparty"] is not None:
             out["auxiliary_party"] = self.role(f["counterparty"])
@@ -699,6 +706,18 @@ class Builder:
             has_description=f["description"] is not None,
         )
         return out | notes
+
+    def presumption(self, obj: Obj, where: str) -> dict:
+        self.unread(obj.comments, ("presumption", where), linked=False)
+        self.unread_loose(obj, ("presumption", where))
+        out = {"kind": obj.fields["kind"].ctor}
+        if obj.fields["burden"] is not None:
+            out["burden"] = self.role(obj.fields["burden"])
+        if obj.fields["source"] is not None:
+            out["source"] = self.source_link(
+                obj.fields["source"], ("association", f"{where}.source")
+            )
+        return out
 
     def loose_fields(self, obj: Obj, out: dict, where: str) -> None:
         """Comments before a Statement's field that its value does not hold."""

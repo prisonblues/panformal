@@ -21,6 +21,8 @@ Outcome
 Panformal
 Party
 Pick
+Presumption
+PresumptionKind
 Prop
 Reading
 Relation
