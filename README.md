@@ -254,6 +254,19 @@ back. If that check fails, panformal has a bug: it exits 5 and names the place.
 `--no-verify` skips the reading back, for bulk runs. See
 [DECISIONS D25](https://github.com/prisonblues/panformal/blob/main/docs/DECISIONS.md).
 
+A reading can have cases: worked examples that say what is known and what each statement
+should then say. `panformal tests` checks that they fit the reading, and writes them as
+tests that L4, Catala, s(CASP) or Lean runs:
+
+```
+panformal tests reading.lrml cases.json                  # do they fit the reading?
+panformal tests reading.lrml cases.json -t l4 -o tests/  # one file for each case
+```
+
+[`fixtures/gdpr-art34-3/cases.json`](https://github.com/prisonblues/panformal/blob/main/fixtures/gdpr-art34-3/cases.json)
+is an example, and [SEMANTICS section 4](https://github.com/prisonblues/panformal/blob/main/docs/SEMANTICS.md)
+is the guide.
+
 For many readings at once, `convert_many(items, targets, workers=N)` (CLI:
 `panformal batch INPUT... -t l4 -t lean --workers N`) converts them in a pool of
 processes and returns the results in input order; an item that fails is reported in

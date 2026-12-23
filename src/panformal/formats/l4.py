@@ -755,11 +755,20 @@ def write(doc: dict) -> Written:
 
 
 def _write_python(doc: dict) -> Written:
+    return _written(doc)[0]
+
+
+def names(doc: dict) -> _Context:
+    """The names the writer gives a document's rules and inputs."""
+    return _written(doc)[1]
+
+
+def _written(doc: dict) -> tuple[Written, _Context]:
     ctx = _context(doc)
     fragments = {s["key"]: _statement(ctx, s) for s in doc["statements"]}
     sections = [_header(doc), _parties(ctx), _terms(ctx), _actions(ctx), _inputs(ctx)]
     text = "\n".join(part for part in [*sections, *fragments.values()] if part)
-    return Written(text=text, fragments=fragments)
+    return Written(text=text, fragments=fragments), ctx
 
 
 # The table says what the L4 code carries, for an L4 user. panformal's own

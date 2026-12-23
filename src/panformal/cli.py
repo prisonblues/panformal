@@ -8,11 +8,12 @@ from pathlib import Path
 from . import formats
 from .batch import BatchResult, convert_many
 from .cache import DirectoryCache
+from .cases import validate_cases, write_tests
 from .convert import VERSION, ConversionResult, convert, read_with_imports
 from .formats.legalruleml._check import check as check_profile
 from .model import InvalidDocument, validate
 from .modules import load_modules
-from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_OK
+from .report import EXIT_ERROR, EXIT_INTERNAL, EXIT_LOST, EXIT_OK
 
 USAGE = """\
 panformal -f FORMAT -t FORMAT INPUT [-o OUTPUT] [--report FILE] [--accept approx|loss]
@@ -22,12 +23,14 @@ panformal -f FORMAT -t FORMAT INPUT [-o OUTPUT] [--report FILE] [--accept approx
        panformal --list-formats
        panformal validate [-f FORMAT] INPUT
        panformal check INPUT
+       panformal tests INPUT CASES [-f FORMAT] [-t FORMAT -o DIR] [--accept loss]
        panformal coverage -t FORMAT"""
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     commands = {"validate": _validate, "check": _check, "coverage": _coverage, "batch": _batch}
+    commands["tests"] = _tests
     if argv and argv[0] in commands:
         return commands[argv[0]](argv[1:])
     return _convert(argv)
@@ -197,6 +200,39 @@ def _coverage(argv: list[str]) -> int:
     level = "structural" if fmt.structural else "refused"
     print(f"{'ruleml':<{width}}  {level}  foreign RuleML is unevaluated")
     return EXIT_OK
+
+
+def _tests(argv: list[str]) -> int:
+    """Check cases against a reading and, with -t, write them as that format's tests."""
+    parser = argparse.ArgumentParser(prog="panformal tests")
+    parser.add_argument("input", help="the reading")
+    parser.add_argument("cases", help="its cases, as JSON")
+    parser.add_argument("-f", "--from", dest="source", help="the reading's format")
+    parser.add_argument("-t", "--to", dest="target", help="l4, catala, scasp or lean")
+    parser.add_argument("-o", "--output", default=".", help="folder for the test files")
+    parser.add_argument("--accept", action="append", choices=["loss"], default=[])
+    args = parser.parse_args(argv)
+    try:
+        text, source, modules = _read_program(args.input, _source_format(args.source, args.input))
+        doc = read_with_imports(text, source, modules=modules).doc
+        cases = json.loads(_read_input(args.cases))
+        if args.target is None:
+            issues = validate_cases(cases, doc)
+            for issue in issues:
+                print(issue, file=sys.stderr)
+            return EXIT_ERROR if issues else EXIT_OK
+        made = write_tests(doc, cases, args.target)
+        folder = Path(args.output)
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, content in made.files.items():
+            _write_output(str(folder / name), content)
+            print(folder / name)
+    except (ValueError, OSError) as exc:
+        return _fail(exc)
+    print(f"{made.tested} expectations tested", file=sys.stderr)
+    for untested in made.untested:
+        print(untested, file=sys.stderr)
+    return EXIT_LOST if made.untested and "loss" not in args.accept else EXIT_OK
 
 
 BATCH_PATTERN = "panformal-out/{name}/{target}{ext}"

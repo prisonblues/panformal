@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "panformal cases",
+  "description": "Worked examples of one reading: what is known, and what each statement should then say (docs/DECISIONS.md D35). A file of its own beside the reading, because a case tests a reading and is no part of what the law says.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cases_version", "cases"],
+  "properties": {
+    "cases_version": {
+      "const": "0.1"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "author", "given", "expect"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The story, in words."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who worked out the expected values, a person or a program. Always stated, so an answer a program made is never taken for a lawyer's."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the example comes from, when it is not the author's own: a judgment, a recital, an official's guidance."
+        },
+        "given": {
+          "type": "array",
+          "description": "The inputs that are known. Every other input is unknown (`neither`).",
+          "items": {
+            "$ref": "#/$defs/given"
+          }
+        },
+        "expect": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Each statement's key, and the value docs/SEMANTICS.md section 1 gives it. An ambiguous statement's value is its primary reading's.",
+          "propertyNames": {
+            "$ref": "#/$defs/key"
+          },
+          "additionalProperties": {
+            "enum": ["true", "false", "neither"]
+          }
+        }
+      }
+    },
+    "given": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": {
+          "enum": ["fact", "judgement", "holds"]
+        },
+        "rel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The words of the fact or judgement, exactly as the reading has them."
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The statement or provision a `holds` input names."
+        },
+        "outcome": {
+          "enum": ["performed", "expired", "breached"]
+        },
+        "value": {
+          "enum": ["true", "false"]
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "holds"
+          }
+        }
+      },
+      "then": {
+        "required": ["target"],
+        "not": {
+          "required": ["rel"]
+        }
+      },
+      "else": {
+        "required": ["rel"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["target"]
+            },
+            {
+              "required": ["outcome"]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

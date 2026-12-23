@@ -1044,6 +1044,11 @@ def write(doc: dict) -> Written:
     return _write_python(doc)
 
 
+def names(doc: dict) -> _Context:
+    """The names the writer gives a document's statements and inputs."""
+    return _context(doc)
+
+
 def _write_python(doc: dict) -> Written:
     ctx = _context(doc)
     fragments = {s["key"]: _statement(ctx, s) for s in doc["statements"]}

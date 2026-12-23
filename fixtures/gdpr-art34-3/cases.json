@@ -1,0 +1,77 @@
+{
+  "cases_version": "0.1",
+  "cases": [
+    {
+      "key": "protected-data-lost",
+      "description": "A breach is likely to put people at high risk. The controller had encrypted the affected data so that nobody without the key can read it, so point (a) is met and the duty in paragraph 1 gives way.",
+      "author": "Claude (an AI). Not reviewed by a person.",
+      "given": [
+        {
+          "kind": "judgement",
+          "rel": "the breach is likely to result in a high risk to the rights and freedoms of natural persons",
+          "value": "true"
+        },
+        {
+          "kind": "judgement",
+          "rel": "the controller has implemented appropriate technical and organisational protection measures",
+          "value": "true"
+        },
+        {
+          "kind": "fact",
+          "rel": "those measures were applied to the personal data affected by the breach",
+          "value": "true"
+        },
+        {
+          "kind": "judgement",
+          "rel": "the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise",
+          "value": "false"
+        },
+        {
+          "kind": "judgement",
+          "rel": "communicating to each data subject would involve disproportionate effort",
+          "value": "false"
+        }
+      ],
+      "expect": {
+        "art34-1": "false",
+        "art34-3": "true"
+      }
+    },
+    {
+      "key": "no-point-is-met",
+      "description": "The same breach, and none of the points of paragraph 3 is met, so the controller must tell the data subjects.",
+      "author": "Claude (an AI). Not reviewed by a person.",
+      "given": [
+        {
+          "kind": "judgement",
+          "rel": "the breach is likely to result in a high risk to the rights and freedoms of natural persons",
+          "value": "true"
+        },
+        {
+          "kind": "judgement",
+          "rel": "the controller has implemented appropriate technical and organisational protection measures",
+          "value": "false"
+        },
+        {
+          "kind": "fact",
+          "rel": "those measures were applied to the personal data affected by the breach",
+          "value": "false"
+        },
+        {
+          "kind": "judgement",
+          "rel": "the controller has taken subsequent measures which ensure that the high risk is no longer likely to materialise",
+          "value": "false"
+        },
+        {
+          "kind": "judgement",
+          "rel": "communicating to each data subject would involve disproportionate effort",
+          "value": "false"
+        }
+      ],
+      "expect": {
+        "art34-1": "true",
+        "art34-3": "neither"
+      }
+    }
+  ]
+}

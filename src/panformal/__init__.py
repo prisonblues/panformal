@@ -5,6 +5,7 @@ The public API is what this module exports. Everything else is internal.
 
 from .batch import BatchResult, Converter, ItemResult, convert_many
 from .cache import DirectoryCache, MemoryCache, VerifyCache
+from .cases import CaseTests, Untested, validate_cases, write_tests
 from .convert import VERSION as __version__
 from .convert import ConversionResult, ReadResult, convert, read, read_with_imports
 from .formats import FORMATS
@@ -17,6 +18,7 @@ from .report import Critical, ImportEntry, ImportLog, ImportRefused, LossReport,
 __all__ = [
     "FORMATS",
     "BatchResult",
+    "CaseTests",
     "ConversionResult",
     "Converter",
     "Critical",
@@ -31,6 +33,7 @@ __all__ = [
     "MemoryCache",
     "ReadResult",
     "SteelThreadBroken",
+    "Untested",
     "VerifyCache",
     "__version__",
     "check_profile",
@@ -41,4 +44,6 @@ __all__ = [
     "read_with_imports",
     "read_structure",
     "validate",
+    "validate_cases",
+    "write_tests",
 ]
