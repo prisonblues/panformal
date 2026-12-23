@@ -30,8 +30,9 @@ fn fields(kind: &str, atom: bool) -> &'static str {
             }
         }
         "times" => {
-            "kind paraphrase duration comment comparator has_beginning conforms_to qualifier date source"
+            "kind paraphrase duration comment comparator has_beginning beginnings conforms_to qualifier date source"
         }
+        "beginnings" => "op events",
         "duration" => "numeric_duration unit_type",
         "relations" => "type target inferred source",
         "alternatives" => "primary answer statement",

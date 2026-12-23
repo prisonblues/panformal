@@ -150,6 +150,7 @@ def s11_3 : Statement where
       bound := some { value := 3, unit := .year },
       comparator := some .gt,
       runsFrom := some "the later of the date on which the cause of action accrued and the date of knowledge of the person injured",
+      beginnings := some { pick := .latest, events := ["the date on which the cause of action accrued", "the date of knowledge of the person injured"] },
       source := some { ref := some "section 11(4)", quote := some "the period applicable is three years from—" } }]
   relations := []
   source := some { ref := some "section 11(3)", quote := some "An action to which this section applies shall not be brought after the expiration of the period applicable in accordance with subsection (4) or (5) below." }

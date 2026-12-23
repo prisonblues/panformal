@@ -16,6 +16,14 @@ pub const CLOSED_IN_SCOPE: &str = "https://w3id.org/panformal/ns/profile#closedI
 pub const EXCLUSIVE_OR: &str = "https://w3id.org/panformal/ns/profile#exclusiveOr";
 pub const DERIVED_BASE: &str = "https://w3id.org/panformal/ns/profile#derivedBase";
 pub const HOLDS: &str = "https://w3id.org/panformal/ns/profile#holds";
+pub fn outcomes(name: &str) -> &'static str {
+    match name {
+        "performed" => "https://w3id.org/panformal/ns/profile#performed",
+        "expired" => "https://w3id.org/panformal/ns/profile#expired",
+        "breached" => "https://w3id.org/panformal/ns/profile#breached",
+        _ => unreachable!("unknown vocabulary term {name}"),
+    }
+}
 pub const STANDARD: &str = "https://w3id.org/panformal/ns/profile#standard";
 pub const COMPARATOR: &str = "https://w3id.org/panformal/ns/profile#comparator";
 pub const QUALIFIER: &str = "https://w3id.org/panformal/ns/profile#qualifier";
@@ -60,6 +68,14 @@ pub const DURATION: &str = "http://www.w3.org/2006/time#Duration";
 pub const NUMERIC_DURATION: &str = "http://www.w3.org/2006/time#numericDuration";
 pub const UNIT_TYPE: &str = "http://www.w3.org/2006/time#unitType";
 pub const HAS_BEGINNING: &str = "http://www.w3.org/2006/time#hasBeginning";
+pub const BEGINNINGS: &str = "https://w3id.org/panformal/ns/profile#beginnings";
+pub fn beginning_ops(name: &str) -> &'static str {
+    match name {
+        "latest" => "https://w3id.org/panformal/ns/profile#latest",
+        "earliest" => "https://w3id.org/panformal/ns/profile#earliest",
+        _ => unreachable!("unknown vocabulary term {name}"),
+    }
+}
 pub const IN_XSD_DATE: &str = "http://www.w3.org/2006/time#inXSDDate";
 pub fn units(name: &str) -> &'static str {
     match name {

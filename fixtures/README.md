@@ -91,6 +91,7 @@ least two fixtures for every construct (⚠ marks those with fewer). The table i
 | `time.until` | nis2-art3, uk-foia-s10, uk-wtr-reg13 | 3 |
 | `time.duration` | ai-act-art6, crd-art9-10, gdpr-art12-3, gdpr-art33-1, late-payment-dir-art3, nis2-art23-4, nis2-art3, package-travel-dir-art12, prospectus-art20-2, uk-companies-act-s442, uk-consumer-rights-act-s19, uk-employment-rights-act-s86, uk-foia-s10, uk-limitation-act-s11, uk-wtr-reg10, uk-wtr-reg13 | 16 |
 | `time.has_beginning` | ai-act-art6, crd-art9-10, gdpr-art12-3, gdpr-art33-1, late-payment-dir-art3, nis2-art23-4, nis2-art3, package-travel-dir-art12, prospectus-art20-2, uk-companies-act-s442, uk-consumer-rights-act-s19, uk-foia-s10, uk-late-payment-act-s5a, uk-limitation-act-s11, uk-wtr-reg13 | 15 |
+| `time.beginnings` | uk-consumer-rights-act-s19, uk-limitation-act-s11 | 2 |
 | `time.conforms_to` | ai-act-art6, crd-art9-10, dora-art19-1, gdpr-art12-3, gdpr-art33-1, late-payment-dir-art3, nis2-art23-4, nis2-art3, package-travel-dir-art12, prospectus-art20-2, uk-companies-act-s442, uk-wtr-reg13 | 12 |
 | `time.qualifier` | gdpr-art33-1, nis2-art23-4, uk-consumer-rights-act-s19 | 3 |
 | `time.date` | ai-act-art6, nis2-art3 | 2 |

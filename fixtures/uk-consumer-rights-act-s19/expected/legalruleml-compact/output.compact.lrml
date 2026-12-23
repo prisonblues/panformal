@@ -413,7 +413,7 @@
                   <ruleml:Var>occurrence</ruleml:Var>
                 </ruleml:Atom>
                 <ruleml:Atom key=":ti-0-s19-3-a">
-                  <lrml:Paraphrase>the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation has been notified</lrml:Paraphrase>
+                  <lrml:Paraphrase>the end of 30 days beginning with the first day after ownership (or possession) has been transferred, the goods have been delivered and any installation or other action the contract requires has been notified</lrml:Paraphrase>
                   <ruleml:Rel iri="https://w3id.org/panformal/ns/profile#deadline"/>
                   <ruleml:Var>occurrence</ruleml:Var>
                   <ruleml:slot>
@@ -436,7 +436,16 @@
                   </ruleml:slot>
                   <ruleml:slot>
                     <ruleml:Ind iri="http://www.w3.org/2006/time#hasBeginning"/>
-                    <ruleml:Ind>the first day after ownership or possession of the goods has been transferred to the consumer, the goods have been delivered, and any installation the contract requires has been notified</ruleml:Ind>
+                    <ruleml:Ind>the first day after these have all happened: ownership of the goods has been transferred to the consumer (or possession, for a contract of hire, a hire-purchase agreement or a conditional sales contract); the goods have been delivered; and where the contract requires the trader to install the goods or take other action to enable the consumer to use them, the trader has notified the consumer that the action has been taken</ruleml:Ind>
+                  </ruleml:slot>
+                  <ruleml:slot>
+                    <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#beginnings"/>
+                    <ruleml:Expr>
+                      <ruleml:Fun iri="https://w3id.org/panformal/ns/profile#latest"/>
+                      <ruleml:Ind>ownership of the goods has been transferred to the consumer (or possession, for a contract of hire, a hire-purchase agreement or a conditional sales contract)</ruleml:Ind>
+                      <ruleml:Ind>the goods have been delivered</ruleml:Ind>
+                      <ruleml:Ind>where the contract requires the trader to install the goods or take other action to enable the consumer to use them, the trader has notified the consumer that the action has been taken</ruleml:Ind>
+                    </ruleml:Expr>
                   </ruleml:slot>
                   <ruleml:slot>
                     <ruleml:Ind iri="https://w3id.org/panformal/ns/profile#qualifier"/>

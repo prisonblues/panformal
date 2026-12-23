@@ -331,6 +331,18 @@ structure Date where
   day : Nat
   deriving DecidableEq, Repr
 
+/-- Which of several events a period runs from. -/
+inductive Pick where
+  | latest | earliest
+  deriving Repr, DecidableEq
+
+/-- A period that runs from the latest, or the earliest, of several events. The kernel
+holds it as data and works out no date. -/
+structure Beginnings where
+  pick : Pick
+  events : List String
+  deriving Repr, DecidableEq
+
 structure TimeItem where
   kind : TimeKind
   text : String
@@ -338,6 +350,7 @@ structure TimeItem where
   boundReason : Option String := none
   comparator : Option Comparator := none
   runsFrom : Option String := none
+  beginnings : Option Beginnings := none
   convention : Option Convention := none
   qualifier : Option String := none
   date : Option Date := none

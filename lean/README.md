@@ -67,7 +67,8 @@ quotes and descriptions from comments (D20).
   `Cond.eval_sourced`).
 - `Party` (with its parent, and optional `sourced` provenance; `Party.isA` unwraps it,
   proved by `Party.isA_sourced_left` and `Party.isA_sourced_right`), `Term` (with
-  `definedBy` and `source`), `Source`, `TimeItem`, `Relation`, `Statement` (with
+  `definedBy` and `source`), `Source`, `TimeItem` (whose
+  `beginnings` is a `Pick`, latest or earliest, over events), `Relation`, `Statement` (with
   `description`, `actionSource`, `objectSource`, `source` and `jurisdiction`), `Reading`,
   `Ambiguous`, `Norm` and `Document` (with `base`).
 - `Statement.applies`: no scope and no conditions gives `true`. Closed conditions

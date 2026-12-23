@@ -26,11 +26,13 @@ TIME_SLOTS = (
     vocab.HAS_DURATION,
     vocab.COMPARATOR,
     vocab.HAS_BEGINNING,
+    vocab.BEGINNINGS,
     vocab.CONFORMS_TO,
     vocab.QUALIFIER,
     vocab.IN_XSD_DATE,
 )
 TIME_KIND_OF = {iri: kind for kind, iri in vocab.TIME_KINDS.items()}
+BEGINNING_OP_OF = {iri: op for op, iri in vocab.BEGINNING_OPS.items()}
 OUTCOME_OF = {iri: name for name, iri in vocab.OUTCOMES.items()}
 UNIT_OF = {iri: unit for unit, iri in vocab.UNITS.items()}
 CONVENTION_OF = {iri: name for name, iri in vocab.CONVENTIONS.items()}

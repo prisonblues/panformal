@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from ... import vocab
 from ...model import VERSION, canonical
 from ._profile import (
+    BEGINNING_OP_OF,
     CONVENTION_OF,
     OUTCOME_OF,
     RELATION_KEY,
@@ -447,6 +448,12 @@ class _Time:
         ):
             if iri in slots:
                 fields[field] = slots[iri].text
+        if vocab.BEGINNINGS in slots:
+            fun, events, _ = _atom_parts(slots[vocab.BEGINNINGS])
+            fields["beginnings"] = {
+                "op": BEGINNING_OP_OF[fun.get("iri")],
+                "events": [event.text for event in events],
+            }
         if vocab.CONFORMS_TO in slots:
             fields["conforms_to"] = CONVENTION_OF[slots[vocab.CONFORMS_TO].get("iri")]
         return fields

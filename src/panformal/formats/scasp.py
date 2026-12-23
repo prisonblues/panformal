@@ -610,6 +610,10 @@ def _time_lines(a: str, index: int, item: dict, source: str) -> list[str]:
     for name, key in _TIME_FACTS:
         if item.get(key):
             lines.append(f"time_{name}({a}, {index}, {quoted(item[key])}).")
+    if item.get("beginnings"):
+        op, events = item["beginnings"]["op"], item["beginnings"]["events"]
+        for k, event in enumerate(events, 1):
+            lines.append(f"time_beginning({a}, {index}, {op}, {k}, {quoted(event)}).")
     if item.get("date"):
         year, month, day = (int(x) for x in item["date"].split("-"))
         lines.append(f"time_date({a}, {index}, date({year}, {month}, {day})).")
@@ -1040,6 +1044,7 @@ COVERAGE: dict[str, Support] = {
         "full", f"{_TIME}; a reason for no bound is a time_bound_reason/3 fact"
     ),
     "time.has_beginning": Support("full", _TIME),
+    "time.beginnings": Support("full", "one time_beginning/5 fact per event"),
     "time.conforms_to": Support("full", _TIME),
     "time.qualifier": Support("full", _TIME),
     "time.date": Support("full", _TIME),

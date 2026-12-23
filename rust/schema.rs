@@ -74,6 +74,13 @@ fn matches(v: &Value, s: &Value) -> bool {
                     }
                 }
             }
+            if let Some(deps) = s["dependentSchemas"].as_object() {
+                for (key, schema) in deps {
+                    if obj.contains_key(key) && !matches(v, schema) {
+                        return false;
+                    }
+                }
+            }
             if let Some(names) = s["propertyNames"]["enum"].as_array()
                 && obj.keys().any(|k| !names.iter().any(|n| n == k))
             {
@@ -102,6 +109,8 @@ fn matches(v: &Value, s: &Value) -> bool {
             let n = a.len() as u64;
             n >= s["minItems"].as_u64().unwrap_or(0)
                 && n <= s["maxItems"].as_u64().unwrap_or(u64::MAX)
+                && (s["uniqueItems"] != true
+                    || a.iter().enumerate().all(|(i, x)| !a[..i].contains(x)))
                 && s.get("items")
                     .is_none_or(|item| a.iter().all(|x| matches(x, item)))
         }

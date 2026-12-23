@@ -3003,3 +3003,29 @@ any construct: a table that leaves one out is refused.
 that has one, and the library declines one itself, so the Python writers make the output.
 
 (Decided 22 December 2026.)
+
+## D32. Periods that run from the later or earlier of several events
+
+A time item may carry `beginnings`: `latest` or `earliest`, and two or more events in
+words. `has_beginning` is then required and still gives the whole start in words.
+
+**Why.** The Limitation Act 1980, section 11(4), gives three years from the accrual of the
+cause of action or the date of knowledge, if later. The reading held that as one phrase,
+so a consumer had to parse English to learn that two dates matter and which one wins. The
+Consumer Rights Act 2015, section 22(3), runs from the day after the last of three events.
+
+**Why beside `has_beginning`, not instead of it.** A reader that knows only the words loses
+nothing, and every document valid before is still valid and means the same.
+
+**What it does not do.** panformal works out no date. The profile defines the two words:
+the latest has no value until every event has happened, the earliest is the first. Nothing
+says how an event that never happens is treated; where the text does say, that is a
+condition. Events are words, not links to statements, as in `has_beginning`. There is no
+nesting ("the later of A and the earlier of B and C"): no fixture needs it.
+
+**Targets.** Data in LegalRuleML (`pf:beginnings`), JSON, Lean (`TimeItem.beginnings`) and
+s(CASP) (`time_beginning/5`). A comment in L4, whose `WITHIN` counts from when the rule
+starts, and in Catala, whose durations have no start. The Rust
+writers and the Lean reader carry it too, so the fixture keeps its byte-for-byte check.
+
+(Decided 22 December 2026.)

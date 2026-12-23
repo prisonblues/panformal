@@ -497,9 +497,17 @@ slots, at most one of each, in this order:
 | `time:hasDuration` | `Expr(Fun time:Duration)` with slots `time:numericDuration` (an `xs:decimal` above 0) and `time:unitType` | the bound |
 | `pf:comparator` | `xs:string`: `<=`, `<`, `>=` or `>` | how the time of the act compares with the bound |
 | `time:hasBeginning` | `Ind` holding the event's words | what the period runs from |
+| `pf:beginnings` | `Expr(Fun pf:latest)` or `Expr(Fun pf:earliest)` over two or more `Ind`s, each holding one event's words | the events the period runs from the latest, or the earliest, of |
 | `dcterms:conformsTo` | `Ind/@iri`: the act that says how the period is counted | the counting convention |
 | `pf:qualifier` | `xs:string` | words that limit the item ("where feasible") |
 | `time:inXSDDate` | `xs:date` | a calendar date the text states |
+
+**Several beginnings.** "Three years from the date the cause of action accrued or the date
+of knowledge (if later)" runs from the later of two events. `pf:beginnings` names them one
+by one, beside the `time:hasBeginning` that gives the whole start in words. A period from
+the `pf:latest` of its events has no start until every one of them has happened; one from
+the `pf:earliest` starts with the first. If the text does not say which event counts, the
+item has only its words.
 
 The units are `time:unitHour`, `unitDay`, `unitWeek`, `unitMonth`, `unitYear` and
 `pf:unitWorkingDay`. `xs:duration` cannot say "week" or "working day", so the profile
@@ -755,6 +763,8 @@ namespace.
 | `pf:fromDate` | property | `Rel/@iri`, over the occurrence | The occurrence is on or after an event or a bound |
 | `pf:until` | property | `Rel/@iri`, over the occurrence | The occurrence is before an event or a bound |
 | `pf:comparator` | property | slot key | `<=`, `<`, `>=` or `>` |
+| `pf:beginnings` | property | slot key | The events a period runs from the latest or earliest of |
+| `pf:latest`, `pf:earliest` | function | `Fun/@iri` in `pf:beginnings` | The last, or the first, of its events to happen |
 | `pf:qualifier` | property | slot key | Words that limit a time item, as a string |
 | `pf:bearer` | property | slot key | The party a constitutive statement is addressed to |
 | `pf:auxiliaryParty` | property | slot key | The party a constitutive statement relates to |
@@ -854,11 +864,13 @@ Content and time
   occurrence); or a `pf:Judgement` Operation over a `pf:standard` atom whose arguments
   are the occurrence and one `xs:string` (in a constitutive `then`, that atom alone). Either kind's slot
   keys come from `time:hasDuration`, `pf:comparator`, `time:hasBeginning`,
-  `dcterms:conformsTo`, `pf:qualifier` and `time:inXSDDate`, each at most once.
+  `pf:beginnings`, `dcterms:conformsTo`, `pf:qualifier` and `time:inXSDDate`, each at most once.
 - **C17** `time:hasDuration` holds a `time:Duration` Expr with exactly one
   `time:numericDuration` (an `xs:decimal` above 0) and one `time:unitType` from the six
   units of section 7.3. A time item has a Comment exactly when it has no
   `time:hasDuration`.
+  `pf:beginnings` holds one `pf:latest` or `pf:earliest` Expr over two or more different
+  events, and only beside a `time:hasBeginning`.
 - **C18** `pf:comparator` is one of `<=`, `<`, `>=`, `>`. `dcterms:conformsTo` in a time
   item names `http://data.europa.eu/eli/reg/1971/1182/oj` or
   `http://www.legislation.gov.uk/id/ukpga/1978/30`.
@@ -1027,7 +1039,7 @@ means the same thing in each.
 | `question` | statement | the `lrml:Comment` on the `lrml:Alternatives` |
 | `alternatives` | statement | `lrml:Alternatives`, one `hasAlternative` each, numbered r1, r2, ... by position |
 | `jurisdiction` | statement | the `lrml:Jurisdiction` an Association applies to the statement, by its `@sameAs` |
-| `op` | formula | the RuleML node: `ruleml:And`, `ruleml:Or`, `ruleml:Neg` or `ruleml:Atom` |
+| `op` | formula, beginnings | the RuleML node: `ruleml:And`, `ruleml:Or`, `ruleml:Neg` or `ruleml:Atom`; in beginnings, `pf:latest` or `pf:earliest` |
 | `formulas` | formula | the `ruleml:formula` (or, under `Neg`, `ruleml:strong`) edges |
 | `kind` | atom | `fact` (a bare atom), `judgement` (`ruleml:Operation` typed `pf:Judgement`) or `holds` (`pf:holds`) |
 | `kind` | time item | `pf:deadline`, `pf:standard`, `pf:period`, `pf:recurring`, `pf:fromDate` or `pf:until` |
@@ -1040,6 +1052,8 @@ means the same thing in each.
 | `comment` | time item | the `lrml:Comment` that says why there is no bound |
 | `comparator` | time item | `pf:comparator` |
 | `has_beginning` | time item | `time:hasBeginning` |
+| `beginnings` | time item | `pf:beginnings` |
+| `events` | beginnings | the arguments of `pf:latest` or `pf:earliest` |
 | `conforms_to` | time item | `dcterms:conformsTo`, the act that says how the period is counted |
 | `qualifier` | time item | `pf:qualifier` |
 | `date` | time item | `time:inXSDDate`, or the `ruleml:Time` of a TemporalCharacteristic |

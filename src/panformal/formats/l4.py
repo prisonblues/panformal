@@ -346,16 +346,24 @@ def _timing_note(ctx: _Context, item: dict, body: dict) -> str:
         parts.append(f"no bound: {clean(item['comment']).rstrip('.')}")
     for key, label in (
         ("has_beginning", "runs from"),
+        ("beginnings", "that is"),
         ("conforms_to", "counted under"),
         ("qualifier", "qualified by"),
         ("date", "date"),
     ):
         if item.get(key):
-            parts.append(f"{label} “{item[key]}”" if key == "qualifier" else f"{label} {item[key]}")
+            value = _beginnings(item[key]) if key == "beginnings" else item[key]
+            parts.append(f"{label} “{value}”" if key == "qualifier" else f"{label} {value}")
     if "source" in item:
         parts.append("from " + _source_note(ctx, item["source"]))
     parts.append(_timing_carried(item, body))
     return "; ".join(parts) + "."
+
+
+def _beginnings(value: dict) -> str:
+    """The events a period runs from the latest or earliest of, for a comment."""
+    events = ", ".join(f"“{clean(event)}”" for event in value["events"])
+    return f"the {value['op']} of {events}"
 
 
 def _timing_carried(item: dict, body: dict) -> str:
@@ -831,6 +839,7 @@ _CODE = {
         "a lower bound (>= or >) is a comment only",
     ),
     "time.has_beginning": Support("partial", "a comment; WITHIN counts from when the rule starts"),
+    "time.beginnings": Support("partial", "a comment"),
     "time.conforms_to": Support("partial", "a comment"),
     "time.qualifier": Support("partial", "a comment"),
     "time.date": Support("partial", "a comment"),

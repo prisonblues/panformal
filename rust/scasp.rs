@@ -388,9 +388,18 @@ impl<'a> Context<'a> {
                 ("runs_from", "has_beginning"),
                 ("convention", "conforms_to"),
                 ("qualifier", "qualifier"),
+                ("beginning", "beginnings"),
                 ("date", "date"),
                 ("bound_reason", "comment"),
             ] {
+                for (n, event) in items(&t[k]["events"]).iter().enumerate() {
+                    out.push(format!(
+                        "time_beginning({a}, {i}, {}, {}, {}).",
+                        text(&t[k]["op"]),
+                        n + 1,
+                        quoted(text(event))
+                    ));
+                }
                 if let Some(value) = t[k].as_str() {
                     let term = if k == "date" {
                         format!(

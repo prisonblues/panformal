@@ -40,6 +40,7 @@ KERNEL_NAMES = frozenset(
     """
     Panformal Belnap Assignment Inputs SourceLink Cond Party Term Source TimeKind TimeUnit
     Comparator Convention Decimal Bound Date TimeItem Kind RelationType Basis Relation Outcome
+    Pick Beginnings
     Statement Reading Ambiguous Norm Document some none true false source document
     """.split()  # noqa: SIM905 (a word list reads better as text)
 )
@@ -316,6 +317,10 @@ def _time_fields(w: _Writer, item: dict) -> list[str]:
     for key, field in (("has_beginning", "runsFrom"), ("qualifier", "qualifier")):
         if item.get(key):
             fields.append(f"{field} := some {lean_string(item[key])}")
+    if item.get("beginnings"):
+        events = ", ".join(lean_string(e) for e in item["beginnings"]["events"])
+        pick = item["beginnings"]["op"]
+        fields.append(f"beginnings := some {{ pick := .{pick}, events := [{events}] }}")
     if item.get("conforms_to"):
         fields.append(f"convention := some {_CONVENTIONS[item['conforms_to']]}")
     if item.get("date"):
@@ -543,6 +548,7 @@ COVERAGE: dict[str, Support] = {
     "time.until": Support("full", _TIME_AS_DATA),
     "time.duration": Support("full", _TIME_AS_DATA),
     "time.has_beginning": Support("full", _TIME_AS_DATA),
+    "time.beginnings": Support("full", _TIME_AS_DATA),
     "time.conforms_to": Support("full", _TIME_AS_DATA),
     "time.qualifier": Support("full", _TIME_AS_DATA),
     "time.date": Support("full", _TIME_AS_DATA),

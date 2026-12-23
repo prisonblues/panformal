@@ -48,7 +48,13 @@ REFERENCES = frozenset({vocab.HOLDS, *vocab.OUTCOMES.values()})
 COMPARATORS = {"<=", "<", ">=", ">"}
 ATTRIBUTE_NAMESPACES = {"", "http://www.w3.org/XML/1998/namespace", XSI}
 LAST_RULE = 25
-SLOT_TERMS = {vocab.COMPARATOR, vocab.QUALIFIER, vocab.BEARER, vocab.AUXILIARY_PARTY}
+SLOT_TERMS = {
+    vocab.COMPARATOR,
+    vocab.QUALIFIER,
+    vocab.BEGINNINGS,
+    vocab.BEARER,
+    vocab.AUXILIARY_PARTY,
+}
 
 # Qualified tags ({namespace}local), so a test of a node's kind compares element.tag.
 STATEMENT_TAGS = tuple(lrml(name) for name in STATEMENTS)
@@ -343,6 +349,7 @@ class _Checker:
                 *TIME_RELS,
             },
             ("Ind", "iri"): {vocab.JUDGEMENT},
+            ("Fun", "iri"): set(vocab.BEGINNING_OPS.values()),
             ("Jurisdiction", "sameAs"): set(vocab.EXTENTS.values()),
         }
 
@@ -631,7 +638,7 @@ class _Checker:
                 self.add(16, atom, "a time atom has a Paraphrase and one argument, the occurrence")
             keys = [key for key, _ in slots]
             if any(k not in TIME_SLOTS for k in keys) or len(set(keys)) != len(keys):
-                self.add(16, atom, "time slots are the profile's six, each at most once")
+                self.add(16, atom, "time slots are the profile's seven, each at most once")
 
     def c17(self) -> None:
         for atom in self._time_atoms():
@@ -648,6 +655,24 @@ class _Checker:
                     "time:hasDuration holds one time:Duration with a positive "
                     "numericDuration and an allowed unitType",
                 )
+            if vocab.BEGINNINGS in slots and not self._beginnings(slots):
+                self.add(
+                    17,
+                    atom,
+                    "pf:beginnings holds one pf:latest or pf:earliest over two or more different "
+                    "events, beside a time:hasBeginning",
+                )
+
+    def _beginnings(self, slots: dict[str, "_Element"]) -> bool:
+        """One latest or earliest over two or more events, beside the start in words."""
+        expr = slots[vocab.BEGINNINGS]
+        if vocab.HAS_BEGINNING not in slots or not _is(expr, EXPR):
+            return False
+        fun, args, others = _atom_parts(expr)
+        words = [a.text for a in args if _is(a, IND) and not a.attrib and a.text]
+        named = fun is not None and fun.get("iri") in vocab.BEGINNING_OPS.values()
+        distinct = len(set(words)) == len(args) >= 2
+        return named and distinct and not others
 
     def _duration(self, expr: "_Element") -> bool:
         if not _is(expr, EXPR):

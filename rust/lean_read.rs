@@ -263,6 +263,20 @@ impl<'a> Reader<'a> {
         self.eat(" }")?;
         Some(json!({"numeric_duration":number,"unit_type":unit}))
     }
+    fn beginnings(&mut self) -> Option<V> {
+        self.eat("{ pick := .")?;
+        let op = match self.ident()? {
+            s @ ("latest" | "earliest") => s,
+            _ => return None,
+        };
+        self.eat(", events := [")?;
+        let mut events = vec![self.string()?];
+        while self.eat(", ").is_some() {
+            events.push(self.string()?);
+        }
+        self.eat("] }")?;
+        Some(json!({"op":op,"events":events}))
+    }
     fn time(&mut self) -> Option<V> {
         self.eat("kind := .")?;
         let kind = match self.ident()? {
@@ -279,6 +293,7 @@ impl<'a> Reader<'a> {
                 "bound" => ("duration", self.bound()?),
                 "boundReason" => ("comment", self.string()?),
                 "runsFrom" => ("has_beginning", self.string()?),
+                "beginnings" => ("beginnings", self.beginnings()?),
                 "qualifier" => ("qualifier", self.string()?),
                 "source" => ("source", self.source_link()?),
                 "comparator" => {

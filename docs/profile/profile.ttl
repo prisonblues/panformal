@@ -160,6 +160,24 @@ pf:comparator
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
 
+pf:beginnings
+    a rdf:Property ;
+    rdfs:label "beginnings"@en ;
+    rdfs:comment "The events a period runs from the latest or the earliest of, as one pf:latest or pf:earliest term. time:hasBeginning beside it gives the same start in words."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:latest
+    a rdf:Property ;
+    rdfs:label "latest"@en ;
+    rdfs:comment "A function over two or more events: the last of them to happen. It has no value until every one has happened."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
+pf:earliest
+    a rdf:Property ;
+    rdfs:label "earliest"@en ;
+    rdfs:comment "A function over two or more events: the first of them to happen."@en ;
+    rdfs:isDefinedBy <https://w3id.org/panformal/ns/profile> .
+
 pf:qualifier
     a rdf:Property ;
     rdfs:label "qualifier"@en ;

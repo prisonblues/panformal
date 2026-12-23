@@ -79,6 +79,9 @@ DURATION = f"{TIME}Duration"
 NUMERIC_DURATION = f"{TIME}numericDuration"
 UNIT_TYPE = f"{TIME}unitType"
 HAS_BEGINNING = f"{TIME}hasBeginning"
+# Which of several events a period runs from (PROFILE.md 7.3), by model name.
+BEGINNINGS = f"{PROFILE_NS}beginnings"
+BEGINNING_OPS = {"latest": f"{PROFILE_NS}latest", "earliest": f"{PROFILE_NS}earliest"}
 IN_XSD_DATE = f"{TIME}inXSDDate"
 UNITS = {
     "hour": f"{TIME}unitHour",
